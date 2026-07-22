@@ -1,0 +1,158 @@
+[gd_resource type="Theme" format=3 uid="uid://snm72kv0iciv"]
+
+[ext_resource type="Texture2D" uid="uid://n30txyqlv0bu" path="res://theme/icon/checkbox.png" id="1_tclyq"]
+[ext_resource type="Texture2D" uid="uid://c2ijheurcxi4l" path="res://theme/icon/uncheckbox.png" id="2_2yo2n"]
+[ext_resource type="Texture2D" uid="uid://ckn20jvk2gn7f" path="res://theme/icon/toggle-on.png" id="3_u20vx"]
+[ext_resource type="Texture2D" uid="uid://btc0l7nipsgf7" path="res://theme/icon/toggle-off.png" id="4_tsepe"]
+[ext_resource type="Texture2D" uid="uid://qwpow3emsb10" path="res://theme/icon/expand.png" id="5_2yo2n"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_abrne"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.43529412, 0.7647059, 0.8745098, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yd3fu"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9529412, 0.52156866, 0.09411765, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k1aya"]
+content_margin_left = 16.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9529412, 0.52156866, 0.09411765, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_23v3e"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9529412, 0.52156866, 0.09411765, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u20vx"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9529412, 0.52156866, 0.09411765, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tclyq"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.43529412, 0.7647059, 0.8745098, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tsepe"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jp3pa"]
+content_margin_top = 8.0
+
+[resource]
+Button/colors/font_hover_pressed_color = Color(0.9529412, 0.52156866, 0.09411765, 1)
+Button/colors/font_pressed_color = Color(0.9529412, 0.52156866, 0.09411765, 1)
+Button/font_sizes/font_size = 24
+Button/styles/disabled = SubResource("StyleBoxFlat_abrne")
+Button/styles/hover = SubResource("StyleBoxFlat_yd3fu")
+Button/styles/hover_pressed = SubResource("StyleBoxFlat_k1aya")
+Button/styles/normal = SubResource("StyleBoxFlat_abrne")
+Button/styles/pressed = SubResource("StyleBoxFlat_23v3e")
+CheckBox/constants/h_separation = 12
+CheckBox/icons/checked = ExtResource("1_tclyq")
+CheckBox/icons/checked_disabled = ExtResource("1_tclyq")
+CheckBox/icons/unchecked = ExtResource("2_2yo2n")
+CheckBox/icons/unchecked_disabled = ExtResource("2_2yo2n")
+CheckButton/constants/h_separation = 12
+CheckButton/icons/checked = ExtResource("3_u20vx")
+CheckButton/icons/checked_disabled = ExtResource("3_u20vx")
+CheckButton/icons/unchecked = ExtResource("4_tsepe")
+CheckButton/icons/unchecked_disabled = ExtResource("4_tsepe")
+LineEdit/styles/focus = SubResource("StyleBoxFlat_u20vx")
+LineEdit/styles/normal = SubResource("StyleBoxFlat_tclyq")
+LineEdit/styles/read_only = SubResource("StyleBoxFlat_tclyq")
+OptionButton/constants/arrow_margin = 16
+OptionButton/icons/arrow = ExtResource("5_2yo2n")
+Panel/styles/panel = SubResource("StyleBoxFlat_tclyq")
+PopupMenu/constants/v_separation = 12
+PopupMenu/font_sizes/font_size = 24
+PopupMenu/icons/checked = ExtResource("1_tclyq")
+PopupMenu/icons/checked_disabled = ExtResource("1_tclyq")
+PopupMenu/icons/unchecked = ExtResource("2_2yo2n")
+PopupMenu/icons/unchecked_disabled = ExtResource("2_2yo2n")
+PopupMenu/styles/hover = SubResource("StyleBoxFlat_yd3fu")
+PopupMenu/styles/panel = SubResource("StyleBoxFlat_tclyq")
+TabBar/styles/tab_selected = SubResource("StyleBoxFlat_abrne")
+TabBar/styles/tab_unselected = SubResource("StyleBoxEmpty_tsepe")
+TabContainer/constants/side_margin = 0
+TabContainer/constants/tab_separation = 8
+TabContainer/styles/panel = SubResource("StyleBoxEmpty_jp3pa")
+TabContainer/styles/tab_disabled = SubResource("StyleBoxEmpty_tsepe")
+TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_abrne")
+TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_abrne")
+TabContainer/styles/tab_unselected = SubResource("StyleBoxEmpty_tsepe")
+TextEdit/styles/focus = SubResource("StyleBoxFlat_u20vx")
+TextEdit/styles/normal = SubResource("StyleBoxFlat_tclyq")
+TextEdit/styles/read_only = SubResource("StyleBoxFlat_tclyq")
