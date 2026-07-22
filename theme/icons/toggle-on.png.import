@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2ijheurcxi4l"
-path="res://.godot/imported/uncheckbox.png-882553e6a4af5088f6665a1c491e0614.ctex"
+uid="uid://ckn20jvk2gn7f"
+path="res://.godot/imported/toggle-on.png-58dc0c6984efda7ecdd4b2b8e4b7ddbc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://theme/icon/uncheckbox.png"
-dest_files=["res://.godot/imported/uncheckbox.png-882553e6a4af5088f6665a1c491e0614.ctex"]
+source_file="res://theme/icons/toggle-on.png"
+dest_files=["res://.godot/imported/toggle-on.png-58dc0c6984efda7ecdd4b2b8e4b7ddbc.ctex"]
 
 [params]
 

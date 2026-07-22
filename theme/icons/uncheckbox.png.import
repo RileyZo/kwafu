@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4gwohy74rkpi"
-path="res://.godot/imported/Layer_0008_3.png-4c895507be5d01a59b9683df15fb62a0.ctex"
+uid="uid://c2ijheurcxi4l"
+path="res://.godot/imported/uncheckbox.png-1434f082209aab8d9cb63d4fa276cc13.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scene/main_enum/background_layers/Layer_0008_3.png"
-dest_files=["res://.godot/imported/Layer_0008_3.png-4c895507be5d01a59b9683df15fb62a0.ctex"]
+source_file="res://theme/icons/uncheckbox.png"
+dest_files=["res://.godot/imported/uncheckbox.png-1434f082209aab8d9cb63d4fa276cc13.ctex"]
 
 [params]
 

@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://cplam01eo0qal"
-path="res://.godot/imported/AlimamaFangYuanTiVF-Thin.ttf-d531019e63c4cc91433c1dafb47edb5d.fontdata"
+path="res://.godot/imported/AlimamaFangYuanTiVF-Thin.ttf-29fa64c51dbfc462a1d34d9b5320e44a.fontdata"
 
 [deps]
 
-source_file="res://theme/font/AlimamaFangYuanTiVF-Thin.ttf"
-dest_files=["res://.godot/imported/AlimamaFangYuanTiVF-Thin.ttf-d531019e63c4cc91433c1dafb47edb5d.fontdata"]
+source_file="res://theme/fonts/AlimamaFangYuanTiVF-Thin.ttf"
+dest_files=["res://.godot/imported/AlimamaFangYuanTiVF-Thin.ttf-29fa64c51dbfc462a1d34d9b5320e44a.fontdata"]
 
 [params]
 

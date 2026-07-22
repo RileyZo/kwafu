@@ -1,10 +1,10 @@
 [gd_resource type="Theme" format=3 uid="uid://snm72kv0iciv"]
 
-[ext_resource type="Texture2D" uid="uid://n30txyqlv0bu" path="res://theme/icon/checkbox.png" id="1_tclyq"]
-[ext_resource type="Texture2D" uid="uid://c2ijheurcxi4l" path="res://theme/icon/uncheckbox.png" id="2_2yo2n"]
-[ext_resource type="Texture2D" uid="uid://ckn20jvk2gn7f" path="res://theme/icon/toggle-on.png" id="3_u20vx"]
-[ext_resource type="Texture2D" uid="uid://btc0l7nipsgf7" path="res://theme/icon/toggle-off.png" id="4_tsepe"]
-[ext_resource type="Texture2D" uid="uid://qwpow3emsb10" path="res://theme/icon/expand.png" id="5_2yo2n"]
+[ext_resource type="Texture2D" uid="uid://n30txyqlv0bu" path="res://theme/icons/checkbox.png" id="1_tclyq"]
+[ext_resource type="Texture2D" uid="uid://c2ijheurcxi4l" path="res://theme/icons/uncheckbox.png" id="2_2yo2n"]
+[ext_resource type="Texture2D" uid="uid://ckn20jvk2gn7f" path="res://theme/icons/toggle-on.png" id="3_u20vx"]
+[ext_resource type="Texture2D" uid="uid://btc0l7nipsgf7" path="res://theme/icons/toggle-off.png" id="4_tsepe"]
+[ext_resource type="Texture2D" uid="uid://qwpow3emsb10" path="res://theme/icons/expand.png" id="5_2yo2n"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_abrne"]
 content_margin_left = 16.0

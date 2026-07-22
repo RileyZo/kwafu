@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://n30txyqlv0bu"
-path="res://.godot/imported/checkbox.png-e72db7bd68c8488eac1277373b4aafdd.ctex"
+uid="uid://hhdf8kkf6ebv"
+path="res://.godot/imported/Layer_0007_Lights.png-6f8e3e1c8b8bbc98e314d571f9d581f7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://theme/icon/checkbox.png"
-dest_files=["res://.godot/imported/checkbox.png-e72db7bd68c8488eac1277373b4aafdd.ctex"]
+source_file="res://scenes/main_enum/background_layers/Layer_0007_Lights.png"
+dest_files=["res://.godot/imported/Layer_0007_Lights.png-6f8e3e1c8b8bbc98e314d571f9d581f7.ctex"]
 
 [params]
 

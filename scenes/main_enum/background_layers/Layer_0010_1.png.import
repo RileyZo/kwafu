@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btc0l7nipsgf7"
-path="res://.godot/imported/toggle-off.png-faaa2d1701efd7f844ce005f62ee592a.ctex"
+uid="uid://dt4dx43fuyn7s"
+path="res://.godot/imported/Layer_0010_1.png-1c8a672c2020dd0f9d790a278fde7046.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://theme/icon/toggle-off.png"
-dest_files=["res://.godot/imported/toggle-off.png-faaa2d1701efd7f844ce005f62ee592a.ctex"]
+source_file="res://scenes/main_enum/background_layers/Layer_0010_1.png"
+dest_files=["res://.godot/imported/Layer_0010_1.png-1c8a672c2020dd0f9d790a278fde7046.ctex"]
 
 [params]
 
