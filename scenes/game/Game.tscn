@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://l6l7f27u7711"]
 
+[ext_resource type="Script" uid="uid://c0ekfe7va88t7" path="res://scenes/game/Camera2d.cs" id="1_klkup"]
+
 [node name="Game" type="Node" unique_id=2146128999]
 
 [node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=1169152213]
@@ -10,6 +12,7 @@ layer = 0
 
 [node name="World" type="Node2D" parent="EntityLayer" unique_id=253829216]
 
-[node name="Camera2D" type="Camera2D" parent="EntityLayer/World" unique_id=685013332]
+[node name="GameCamera2D" type="Camera2D" parent="EntityLayer/World" unique_id=685013332]
+script = ExtResource("1_klkup")
 
 [node name="GUILayer" type="CanvasLayer" parent="." unique_id=378049667]
