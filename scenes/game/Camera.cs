@@ -3,7 +3,7 @@ using SunriseSunset;
 
 namespace SunriseSunset
 {
-	public partial class GameCamera2D : Camera2D
+	public partial class Camera : Camera2D
 	{
 		[Signal]
 		public delegate void CameraMovedEventHandler();//鼠标移动

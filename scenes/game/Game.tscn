@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://l6l7f27u7711"]
 
-[ext_resource type="Script" uid="uid://c0ekfe7va88t7" path="res://scenes/game/Camera2d.cs" id="1_klkup"]
+[ext_resource type="Script" uid="uid://bbxbx3g0ovaml" path="res://scenes/game/Camera.cs" id="1_klkup"]
 
 [node name="Game" type="Node" unique_id=2146128999]
 
