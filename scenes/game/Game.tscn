@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://l6l7f27u7711"]
 
+[ext_resource type="PackedScene" uid="uid://ce15ecth3wl6o" path="res://scenes/game/celestial_bodys/CelestialBody.tscn" id="1_klkup"]
+
 [node name="Game" type="Node" unique_id=2146128999]
 
 [node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=1169152213]
@@ -11,5 +13,8 @@ layer = 0
 [node name="World" type="Node2D" parent="EntityLayer" unique_id=253829216]
 
 [node name="Camera2D" type="Camera2D" parent="EntityLayer/World" unique_id=685013332]
+
+[node name="CelestialBody" parent="EntityLayer/World" unique_id=857032683 instance=ExtResource("1_klkup")]
+position = Vector2(960, 540)
 
 [node name="GUILayer" type="CanvasLayer" parent="." unique_id=378049667]
