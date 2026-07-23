@@ -73,8 +73,9 @@ namespace SunriseSunset
 		#region 标准公开输入接口
 		/// <summary>开始拖拽相机</summary>
 		/// <param name="mouseWorldPos">鼠标当前世界坐标</param>
-		public void OnMouseDragStart(Vector2 mouseWorldPos)
+		public void DragStart(Vector2 mouseWorldPos)
 		{
+			GD.Print(0);
 			_isDragging = true;
 			_dragStartMouseWorldPos = mouseWorldPos;
 			_dragStartCameraPosition = Position;
@@ -82,17 +83,20 @@ namespace SunriseSunset
 
 		/// <summary>拖拽移动相机</summary>
 		/// <param name="mouseWorldPos">鼠标当前世界坐标</param>
-		public void OnMouseDragMove(Vector2 mouseWorldPos)
+		public void DragMove(Vector2 mouseWorldPos)
 		{
+			if (!_isDragging) return;
+			GD.Print(1);
 			Vector2 worldDelta = mouseWorldPos - _dragStartMouseWorldPos;
 			Position = _dragStartCameraPosition - worldDelta;
 			EmitSignal(SignalName.CameraMoved);
 		}
 
 		/// <summary>结束拖拽相机</summary>
-		public void OnMouseDragEnd()
+		public void DragEnd()
 		{
 			_isDragging = false;
+			GD.Print(2);
 		}
 
 		/// <summary>鼠标滚轮缩放</summary>
