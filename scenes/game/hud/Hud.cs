@@ -7,21 +7,36 @@ namespace SunriseSunset
 	{
 		[Export] public Camera Camera;
 
+        private Vector2 _startDragMousePosition;
+
         public override void _GuiInput(InputEvent @event)
         {
-            if (@event is InputEventMouseButton mouseButton &&
-                mouseButton.ButtonIndex == MouseButton.Left)
+            if (@event is InputEventMouseButton mouseButton)
             {
-                if (mouseButton.Pressed)
+                switch (mouseButton.ButtonIndex)
                 {
-                    Camera.DragStart(mouseButton.GlobalPosition);
+                    case MouseButton.Left:
+                        if (mouseButton.Pressed)
+                        {
+                            _startDragMousePosition = mouseButton.GlobalPosition;
+                            Camera.DragStart();
+                        }
+                        else
+                        {
+                            Camera.DragEnd();
+                        }
+                        break;
+                    case MouseButton.WheelUp:
+                        Camera.ChangeZoom(true);
+                        break;
+                    case MouseButton.WheelDown:
+                        Camera.ChangeZoom(false);
+                        break;
                 }
-                else
-                {
-                    Camera.DragEnd();
-                }  
             }
-            Camera.DragMove(GetGlobalMousePosition());
+
+            Vector2 mouseOffset = GetGlobalMousePosition() - _startDragMousePosition;
+            Camera.DragMove(mouseOffset);
         }
 	}
 }
