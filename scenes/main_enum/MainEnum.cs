@@ -2,7 +2,7 @@ using Godot;
 
 namespace SunriseSunset
 {
-    public partial class MainUIController : Control
+    public partial class MainEnum : Control
     {
         [Export] private Control MainMenuPage;
 

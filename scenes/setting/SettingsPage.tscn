@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bur2u4u3ghc2e"]
 
 [ext_resource type="Script" uid="uid://bafgclkt1h8oq" path="res://scenes/setting/SettingsPageController.cs" id="1_1j7rm"]
-[ext_resource type="PackedScene" uid="uid://cnnbckuhnky85" path="res://scenes/main_enum/MainEnum.tscn" id="2_r3x8b"]
 
 [node name="SettingsPage" type="Control" unique_id=276643523 node_paths=PackedStringArray("DisplayModeOptionButton", "BackButton")]
 layout_mode = 3
@@ -13,7 +12,6 @@ grow_vertical = 2
 script = ExtResource("1_1j7rm")
 DisplayModeOptionButton = NodePath("MarginContainer/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/DisplayModeOptionButton")
 BackButton = NodePath("MarginContainer/CenterContainer/PanelContainer/VBoxContainer/BackButton")
-MainMenuScene = ExtResource("2_r3x8b")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1584698440]
 layout_mode = 1
