@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bwpmd1buwny6c"]
+
+[ext_resource type="Script" uid="uid://yjov6p2ccxee" path="res://scenes/main_enum/about/AboutPageController.cs" id="1_er561"]
+[ext_resource type="PackedScene" uid="uid://cnnbckuhnky85" path="res://scenes/main_enum/MainEnum.tscn" id="2_or8d2"]
+
+[node name="AboutPage" type="Control" unique_id=337642360 node_paths=PackedStringArray("BackButton")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_er561")
+BackButton = NodePath("MarginContainer/CenterContainer/PanelContainer/VBoxContainer/BackButton")
+MainMenuScene = ExtResource("2_or8d2")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1288655450]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer" unique_id=381375518]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/CenterContainer" unique_id=1946061353]
+custom_minimum_size = Vector2(512, 512)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/CenterContainer/PanelContainer" unique_id=2034815309]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/CenterContainer/PanelContainer/VBoxContainer" unique_id=625765028]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 56
+text = "关于"
+
+[node name="AboutLabel" type="Label" parent="MarginContainer/CenterContainer/PanelContainer/VBoxContainer" unique_id=1256653451]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+text = "周岗11111111111111124324233452123"
+autowrap_mode = 2
+
+[node name="BackButton" type="Button" parent="MarginContainer/CenterContainer/PanelContainer/VBoxContainer" unique_id=1325692244]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+text = "返回"

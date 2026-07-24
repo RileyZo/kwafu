@@ -14,8 +14,9 @@
 [ext_resource type="Texture2D" uid="uid://dlr08ovqoi60v" path="res://scenes/main_enum/background_layers/Layer_0001_8.png" id="12_f83la"]
 [ext_resource type="Texture2D" uid="uid://c4k6b7oernon3" path="res://scenes/main_enum/background_layers/Layer_0000_9.png" id="13_78vqh"]
 [ext_resource type="Script" uid="uid://t12ep2dkoeo0" path="res://scenes/main_enum/mainUI/MainUIController.cs" id="14_bk1pu"]
-[ext_resource type="Script" uid="uid://c6yci60py7nyc" path="res://scenes/main_enum/SettingsPage/SettingsPageController.cs" id="15_sc1a0"]
 [ext_resource type="PackedScene" uid="uid://l6l7f27u7711" path="res://scenes/game/Game.tscn" id="15_wvwoa"]
+[ext_resource type="PackedScene" uid="uid://bur2u4u3ghc2e" path="res://scenes/setting/SettingsPage.tscn" id="16_bietc"]
+[ext_resource type="PackedScene" uid="uid://bwpmd1buwny6c" path="res://scenes/main_enum/about/AboutPage.tscn" id="17_ruref"]
 
 [node name="MainEnum" type="Node" unique_id=1896248312]
 
@@ -74,7 +75,7 @@ texture = ExtResource("12_f83la")
 [node name="11" type="Sprite2D" parent="BackgroundLayer/ParallaxRoot" unique_id=309607853]
 texture = ExtResource("13_78vqh")
 
-[node name="MainUI" type="Control" parent="." unique_id=739988298 node_paths=PackedStringArray("MainMenuPage", "SettingsPage", "AboutPage", "ContinueButton", "NewGameButton", "SettingsButton", "AboutButton", "ExitButton", "SettingsBackButton", "AboutBackButton")]
+[node name="MainUI" type="Control" parent="." unique_id=739988298 node_paths=PackedStringArray("MainMenuPage", "ContinueButton", "NewGameButton", "SettingsButton", "AboutButton", "ExitButton")]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -89,16 +90,14 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("14_bk1pu")
 MainMenuPage = NodePath("MainMenuPage")
-SettingsPage = NodePath("SettingsPage")
-AboutPage = NodePath("AboutPage")
 ContinueButton = NodePath("MainMenuPage/MarginContainer/CenterContainer/VBoxContainer/ContinueGameButton")
 NewGameButton = NodePath("MainMenuPage/MarginContainer/CenterContainer/VBoxContainer/NewGameButton")
 SettingsButton = NodePath("MainMenuPage/MarginContainer/CenterContainer/VBoxContainer/SettingButton")
 AboutButton = NodePath("MainMenuPage/MarginContainer/CenterContainer/VBoxContainer/AboutButton")
 ExitButton = NodePath("MainMenuPage/MarginContainer/CenterContainer/VBoxContainer/ExitButton")
-SettingsBackButton = NodePath("SettingsPage/MarginContainer/CenterContainer/PanelContainer/VBoxContainer/BackButton")
-AboutBackButton = NodePath("AboutPage/MarginContainer/CenterContainer/PanelContainer/VBoxContainer/BackButton")
 GameScene = ExtResource("15_wvwoa")
+SettingsScene = ExtResource("16_bietc")
+AboutScene = ExtResource("17_ruref")
 metadata/_edit_group_ = true
 
 [node name="MainMenuPage" type="Control" parent="MainUI" unique_id=33888215]
@@ -164,115 +163,3 @@ text = "设置"
 custom_minimum_size = Vector2(260, 52)
 layout_mode = 2
 text = "关于"
-
-[node name="SettingsPage" type="Control" parent="MainUI" unique_id=1262405014 node_paths=PackedStringArray("DisplayModeOptionButton")]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = -40.0
-offset_bottom = -40.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("15_sc1a0")
-DisplayModeOptionButton = NodePath("MarginContainer/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/DisplayModeOptionButton")
-
-[node name="MarginContainer" type="MarginContainer" parent="MainUI/SettingsPage" unique_id=1736749582]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -94.0
-offset_top = -55.0
-offset_right = 94.0
-offset_bottom = 55.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="CenterContainer" type="CenterContainer" parent="MainUI/SettingsPage/MarginContainer" unique_id=2006298294]
-layout_mode = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="MainUI/SettingsPage/MarginContainer/CenterContainer" unique_id=1425930849]
-custom_minimum_size = Vector2(512, 512)
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MainUI/SettingsPage/MarginContainer/CenterContainer/PanelContainer" unique_id=369403814]
-layout_mode = 2
-
-[node name="TitleLabel" type="Label" parent="MainUI/SettingsPage/MarginContainer/CenterContainer/PanelContainer/VBoxContainer" unique_id=767695689]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 2
-theme_override_font_sizes/font_size = 56
-text = "设置"
-horizontal_alignment = 1
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MainUI/SettingsPage/MarginContainer/CenterContainer/PanelContainer/VBoxContainer" unique_id=670826755]
-layout_mode = 2
-
-[node name="ModeLabel" type="Label" parent="MainUI/SettingsPage/MarginContainer/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1489530934]
-layout_mode = 2
-size_flags_horizontal = 6
-text = "显示模式"
-
-[node name="DisplayModeOptionButton" type="OptionButton" parent="MainUI/SettingsPage/MarginContainer/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=87655354]
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-item_count = 2
-popup/item_0/text = "全屏"
-popup/item_0/id = 0
-popup/item_1/text = "窗口"
-popup/item_1/id = 1
-
-[node name="BackButton" type="Button" parent="MainUI/SettingsPage/MarginContainer/CenterContainer/PanelContainer/VBoxContainer" unique_id=593718864]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 10
-text = "返回"
-
-[node name="AboutPage" type="Control" parent="MainUI" unique_id=878804827]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="MainUI/AboutPage" unique_id=756810283]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="CenterContainer" type="CenterContainer" parent="MainUI/AboutPage/MarginContainer" unique_id=1367234877]
-layout_mode = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="MainUI/AboutPage/MarginContainer/CenterContainer" unique_id=1941079928]
-custom_minimum_size = Vector2(512, 512)
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MainUI/AboutPage/MarginContainer/CenterContainer/PanelContainer" unique_id=1939715365]
-layout_mode = 2
-
-[node name="TitleLabel" type="Label" parent="MainUI/AboutPage/MarginContainer/CenterContainer/PanelContainer/VBoxContainer" unique_id=1303835659]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 56
-text = "关于"
-
-[node name="AboutLabel" type="Label" parent="MainUI/AboutPage/MarginContainer/CenterContainer/PanelContainer/VBoxContainer" unique_id=976590208]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-text = "周岗11111111111111124324233452123"
-autowrap_mode = 2
-
-[node name="BackButton" type="Button" parent="MainUI/AboutPage/MarginContainer/CenterContainer/PanelContainer/VBoxContainer" unique_id=1054021058]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 10
-text = "返回"

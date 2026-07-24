@@ -2,11 +2,9 @@ using Godot;
 
 namespace SunriseSunset
 {
-	public partial class MainUIController : Control
-	{
+    public partial class MainUIController : Control
+    {
         [Export] private Control MainMenuPage;
-        [Export] private Control SettingsPage;
-        [Export] private Control AboutPage;
 
         [Export] private Button ContinueButton;
         [Export] private Button NewGameButton;
@@ -14,64 +12,66 @@ namespace SunriseSunset
         [Export] private Button AboutButton;
         [Export] private Button ExitButton;
 
-        [Export] private Button SettingsBackButton;
-        [Export] private Button AboutBackButton;
-
         [Export] private PackedScene GameScene;
+        [Export] private PackedScene SettingsScene;
+        [Export] private PackedScene AboutScene;
 
         public override void _Ready()
         {
-            ContinueButton.Pressed += OnContinuePressed;
-            NewGameButton.Pressed += OnNewGamePressed;
-            SettingsButton.Pressed += OnSettingsPressed;
-            AboutButton.Pressed += OnAboutPressed;
-            ExitButton.Pressed += OnExitPressed;
+            if (ContinueButton != null)
+            {
+                ContinueButton.Pressed += OnContinuePressed;
+            }
 
-            SettingsBackButton.Pressed += OnSettingsBackPressed;
-            AboutBackButton.Pressed += OnAboutBackPressed;
+            if (NewGameButton != null)
+            {
+                NewGameButton.Pressed += OnNewGamePressed;
+            }
+
+            if (SettingsButton != null)
+            {
+                SettingsButton.Pressed += OnSettingsPressed;
+            }
+
+            if (AboutButton != null)
+            {
+                AboutButton.Pressed += OnAboutPressed;
+            }
+
+            if (ExitButton != null)
+            {
+                ExitButton.Pressed += OnExitPressed;
+            }
 
             ShowMainMenu();
         }
 
         private void ShowMainMenu()
         {
-            MainMenuPage.Visible = true;
-            SettingsPage.Visible = false;
-            AboutPage.Visible = false;
-        }
-
-        private void ShowSettingsPage()
-        {
-            MainMenuPage.Visible = false;
-            SettingsPage.Visible = true;
-            AboutPage.Visible = false;
-        }
-
-        private void ShowAboutPage()
-        {
-            MainMenuPage.Visible = false;
-            SettingsPage.Visible = false;
-            AboutPage.Visible = true;
+            if (MainMenuPage != null)
+            {
+                MainMenuPage.Visible = true;
+            }
         }
 
         private void OnContinuePressed()
         {
-            ChangeToGameScene();
+            ChangeToScene(GameScene);
         }
 
         private void OnNewGamePressed()
         {
-            ChangeToGameScene();
+            ChangeToScene(GameScene);
         }
 
         private void OnSettingsPressed()
         {
-            ShowSettingsPage();
+            ChangeToScene(SettingsScene);
         }
 
         private void OnAboutPressed()
         {
-            ShowAboutPage();
+            ChangeToScene(AboutScene);
         }
 
         private void OnExitPressed()
@@ -79,25 +79,14 @@ namespace SunriseSunset
             GetTree().Quit();
         }
 
-        private void OnSettingsBackPressed()
+        private void ChangeToScene(PackedScene targetScene)
         {
-            ShowMainMenu();
-        }
-
-        private void OnAboutBackPressed()
-        {
-            ShowMainMenu();
-        }
-
-        private void ChangeToGameScene()
-        {
-            if (GameScene == null)
+            if (targetScene == null)
             {
-                GD.PushError("GameScene 没有在 Inspector 中绑定。");
                 return;
             }
 
-            GetTree().ChangeSceneToPacked(GameScene);
+            GetTree().ChangeSceneToPacked(targetScene);
         }
-	}
+    }
 }
