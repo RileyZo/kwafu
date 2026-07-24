@@ -3,137 +3,140 @@ using SunriseSunset;
 
 namespace SunriseSunset
 {
-	public partial class Camera : Camera2D
-	{
-		[Signal]
-		public delegate void CameraMovedEventHandler();//鼠标移动
-		[Signal]
-		public delegate void CameraZoomedEventHandler();//缩放
-		[Signal]
-		public delegate void CameraRotatedEventHandler();//旋转
+    public partial class Camera : Camera2D
+    {
+        /// <summary>
+        /// 通过<see cref="DragStart"/>改变位置时发出。
+        /// </summary>
+        /// <param name="position">变化后的全局位置</param>
+        [Signal] public delegate void PositionChangedEventHandler(Vector2 position);
 
-		/// <summary>是否正在拖拽相机</summary>
-		private bool _isDragging = false;
-		/// <summary>拖拽起始鼠标【世界坐标】</summary>
-		private Vector2 _dragStartMouseWorldPos;
-		/// <summary>拖拽起始相机位置</summary>
-		private Vector2 _dragStartCameraPosition;
+        /// <summary>
+        /// 通过<see cref="ChangeZoom(bool)"/>改变缩放后，在达到线性插值死去前每次对缩放值进行插值过渡都会发出。
+        /// </summary>
+        /// <param name="zoom">插值后的缩放值</param>
+        [Signal] public delegate void ZoomChangedEventHandler(Vector2 zoom);
 
-		[Export] public bool DragWithLeftMouseButton = true;
-		[Export] public bool DragWithRightMouseButton = true;
-		[Export] public float ZoomSpeed = 1.1f;
+        /// <summary>
+        /// 通过<see cref="ChangeRotation(float)"/>改变旋转时发出。
+        /// </summary>
+        /// <param name="rotation">改变后的旋转值</param>
+        [Signal] public delegate void RotationChangedEventHandler(float rotation);
 
-		#region 自测用输入
-		/*
-		public override void _Input(InputEvent @event)
-		{
-			if (@event is InputEventMouseButton mouseButtonEvent)
-			{
-				if (mouseButtonEvent.ButtonIndex == MouseButton.WheelUp)
-				{
-					Vector2 mouseWorldPos = GetGlobalMousePosition();
-					ZoomCamera(ZoomSpeed, mouseWorldPos);
-					return;
-				}
-				if (mouseButtonEvent.ButtonIndex == MouseButton.WheelDown)
-				{
-					Vector2 mouseWorldPos = GetGlobalMousePosition();
-					ZoomCamera(1f / ZoomSpeed, mouseWorldPos);
-					return;
-				}
+        /// <summary>
+        /// 最大缩放值。
+        /// </summary>
+        [Export] public Vector2 MaxZoom = Vector2.Zero;
 
-				bool isDragButton = (DragWithLeftMouseButton && mouseButtonEvent.ButtonIndex == MouseButton.Left)
-				                    || (DragWithRightMouseButton && mouseButtonEvent.ButtonIndex == MouseButton.Right);
-				if (isDragButton)
-				{
-					if (mouseButtonEvent.Pressed)
-					{
-						_isDragging = true;
-						_dragStartMouseWorldPos = GetGlobalMousePosition();
-						_dragStartCameraPosition = Position;
-					}
-					else
-					{
-						_isDragging = false;
-					}
-				}
-			}
+        /// <summary>
+        /// 最小缩放值。
+        /// </summary>
+        [Export] public Vector2 MinZoom = Vector2.Zero;
 
-			if (@event is InputEventMouseMotion mouseMotionEvent && _isDragging)
-			{
-				Vector2 currentWorldMouse = GetGlobalMousePosition();
-				Vector2 worldDelta = currentWorldMouse - _dragStartMouseWorldPos;
-				Position = _dragStartCameraPosition - worldDelta;
-				EmitSignal(SignalName.CameraMoved);
-			}
-		}
-		*/
-		#endregion
+        /// <summary>
+        /// 缩放倍率。缩放时，缩放值将乘以或除以这个倍率。
+        /// </summary>
+        [Export] public float ZoomFactor = 0.95f;
 
-		#region 标准公开输入接口
-		/// <summary>开始拖拽相机</summary>
-		/// <param name="mouseWorldPos">鼠标当前世界坐标</param>
-		public void OnMouseDragStart(Vector2 mouseWorldPos)
-		{
-			_isDragging = true;
-			_dragStartMouseWorldPos = mouseWorldPos;
-			_dragStartCameraPosition = Position;
-		}
+        /// <summary>
+        /// 缩放平滑过渡的线性插值死区，缩放差值低于这个值时将停止插值。
+        /// </summary>
+        [Export] public float ZoomLerpDeathZone = 0.001f;
 
-		/// <summary>拖拽移动相机</summary>
-		/// <param name="mouseWorldPos">鼠标当前世界坐标</param>
-		public void OnMouseDragMove(Vector2 mouseWorldPos)
-		{
-			Vector2 worldDelta = mouseWorldPos - _dragStartMouseWorldPos;
-			Position = _dragStartCameraPosition - worldDelta;
-			EmitSignal(SignalName.CameraMoved);
-		}
+        /// <summary>
+        /// 缩放平滑过渡的线性插值倍率。值越高，插值速度越快。
+        /// </summary>
+        [Export] public float ZoomLerpFactor = 10.0f;
 
-		/// <summary>结束拖拽相机</summary>
-		public void OnMouseDragEnd()
-		{
-			_isDragging = false;
-		}
+        // 是否处于拖动状态
+        private bool _isDragging = false;
 
-		/// <summary>鼠标滚轮缩放</summary>
-		/// <param name="factor">缩放系数，放大>1，缩小<1</param>
-		/// <param name="mouseWorldPos">鼠标当前世界坐标</param>
-		public void OnMouseZoom(float factor, Vector2 mouseWorldPos)
-		{
-			ZoomCamera(factor, mouseWorldPos);
-		}
-		#endregion
+        // 摄像头开始拖动时的位置
+        private Vector2 _startPosition = Vector2.Zero;
 
-		/// <summary>执行相机缩放</summary>
-		/// <param name="factor">缩放系数</param>
-		/// <param name="mouseWorldPos">缩放点世界坐标</param>
-		public void ZoomCamera(float factor, Vector2 mouseWorldPos)
-		{
-			Vector2 oldZoom = Zoom;
-			Zoom *= new Vector2(factor, factor);
-			Zoom = Zoom.Clamp(new Vector2(0.1f, 0.1f), new Vector2(8f, 8f));
+        // 目标缩放倍率
+        private Vector2 _aimZoom = Vector2.One;
 
-			// 定点缩放位置校正
-			Vector2 shift = mouseWorldPos * (oldZoom - Zoom) / Zoom;
-			GlobalPosition += shift;
+        /// <summary>
+        /// 让摄像头进入拖动状态。
+        /// </summary>
+        public void DragStart()
+        {
+            _isDragging = true;
+            _startPosition = Position;
+        }
 
-			EmitSignal(SignalName.CameraZoomed);
-			if (_isDragging)
-			{
-				EmitSignal(SignalName.CameraMoved);
-			}
-		}
+        /// <summary>
+        /// 让摄像头脱离拖动状态。
+        /// </summary>
+        public void DragEnd()
+        {
+            _isDragging = false;
+        }
 
-		/// <summary>旋转相机</summary>
-		/// <param name="angle">旋转增量</param>
-		public void RotateCamera(float angle)
-		{
-			Rotation += angle;
-			EmitSignal(SignalName.CameraRotated);
-			if (_isDragging)
-			{
-				EmitSignal(SignalName.CameraMoved);
-			}
-		}
-	}
+        /// <summary>
+        /// 根据拖动偏移移动摄像头。只有在调用此方法之前调用了<see cref="DragStart"/>方法且没有调用<see cref="DragEnd"/>方法，摄像头的位置才会移动。
+        /// </summary>
+        /// <param name="offset">拖动的偏移量</param>
+        public void DragMove(Vector2 offset)
+        {
+            if (_isDragging)
+            {
+                Position = _startPosition - offset / Zoom.X;
+                EmitSignal(SignalName.PositionChanged, GlobalPosition);
+            }
+        }
+
+        /// <summary>
+        /// 更改摄像头缩放。缩放大小受到<see cref="MinZoom"/>和<see cref="MaxZoom"/>的限制。
+        /// </summary>
+        /// <param name="isZoomIn">是否放大</param>
+        public void ChangeZoom(bool isZoomIn)
+        {
+            if (isZoomIn)
+            {
+                _aimZoom /= ZoomFactor;
+                if (MaxZoom != Vector2.Zero)
+                {
+                    _aimZoom = new Vector2(
+                        Mathf.Min(MaxZoom.X, _aimZoom.X),
+                        Mathf.Min(MaxZoom.Y, _aimZoom.Y)
+                    );
+                }
+            }
+            else
+            {
+                _aimZoom *= ZoomFactor;
+                if (MinZoom != Vector2.Zero)
+                {
+                    _aimZoom = new Vector2(
+                        Mathf.Max(MinZoom.X, _aimZoom.X),
+                        Mathf.Max(MinZoom.Y, _aimZoom.Y)
+                    );
+                }
+            }
+
+            EmitSignal(SignalName.ZoomChanged, Zoom);
+        }
+
+        /// <summary>
+        /// 更改摄像头旋转值并触发<see cref="RotationChanged">信号。
+        /// </summary>
+        /// <param name="rotation"></param>
+        public void ChangeRotation(float rotation)
+        {
+            Rotation = rotation;
+            EmitSignal(SignalName.RotationChanged, Rotation);
+        }
+
+        // 摄像头将在每一帧对缩放变化进行线性插值
+        public override void _Process(double delta)
+        {
+            // 只有差值大于死区时才会进行插值
+            if ((Zoom - _aimZoom).Length() > ZoomLerpDeathZone)
+            {
+                Zoom = Zoom.Lerp(_aimZoom, (float)delta * ZoomLerpFactor);
+            }
+        }
+    }
 }

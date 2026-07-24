@@ -1,21 +1,31 @@
 [gd_scene format=3 uid="uid://l6l7f27u7711"]
 
 [ext_resource type="PackedScene" uid="uid://ce15ecth3wl6o" path="res://scenes/game/celestial_bodys/CelestialBody.tscn" id="1_klkup"]
+[ext_resource type="Script" uid="uid://bbxbx3g0ovaml" path="res://scenes/game/Camera.cs" id="1_vrspl"]
+[ext_resource type="Script" uid="uid://ck382cd3w3sdj" path="res://scenes/game/hud/Hud.cs" id="3_7qcb4"]
 
 [node name="Game" type="Node" unique_id=2146128999]
+
+[node name="World" type="Node2D" parent="." unique_id=253829216]
+
+[node name="CelestialBody" parent="World" unique_id=857032683 instance=ExtResource("1_klkup")]
+position = Vector2(960, 540)
+PlanetRadius = 50.0
+
+[node name="Camera2D" type="Camera2D" parent="World" unique_id=685013332]
+script = ExtResource("1_vrspl")
 
 [node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=1169152213]
 layer = -1
 
-[node name="EntityLayer" type="CanvasLayer" parent="." unique_id=624609467]
-layer = 0
-
-[node name="World" type="Node2D" parent="EntityLayer" unique_id=253829216]
-
-[node name="Camera2D" type="Camera2D" parent="EntityLayer/World" unique_id=685013332]
-
-[node name="CelestialBody" parent="EntityLayer/World" unique_id=857032683 instance=ExtResource("1_klkup")]
-position = Vector2(960, 540)
-PlanetRadius = 50.0
-
 [node name="GUILayer" type="CanvasLayer" parent="." unique_id=378049667]
+
+[node name="HUD" type="Control" parent="GUILayer" unique_id=457166809 node_paths=PackedStringArray("Camera")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_7qcb4")
+Camera = NodePath("../../World/Camera2D")
