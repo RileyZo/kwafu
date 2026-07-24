@@ -1,0 +1,278 @@
+[gd_scene format=3 uid="uid://cnnbckuhnky85"]
+
+[ext_resource type="Script" uid="uid://buy36cn1l36qb" path="res://scenes/main_enum/mainMenuParallax/MainMenuParallaxController.cs" id="1_pvnf4"]
+[ext_resource type="Texture2D" uid="uid://bbst0ajcrgwp8" path="res://scenes/main_enum/background_layers/Layer_0011_0.png" id="2_wvwoa"]
+[ext_resource type="Texture2D" uid="uid://dt4dx43fuyn7s" path="res://scenes/main_enum/background_layers/Layer_0010_1.png" id="3_bietc"]
+[ext_resource type="Texture2D" uid="uid://ctw28boqsfuew" path="res://scenes/main_enum/background_layers/Layer_0009_2.png" id="4_ruref"]
+[ext_resource type="Texture2D" uid="uid://b4gwohy74rkpi" path="res://scenes/main_enum/background_layers/Layer_0008_3.png" id="5_x0ig6"]
+[ext_resource type="Texture2D" uid="uid://hhdf8kkf6ebv" path="res://scenes/main_enum/background_layers/Layer_0007_Lights.png" id="6_2dini"]
+[ext_resource type="Texture2D" uid="uid://dcv6ans0o551f" path="res://scenes/main_enum/background_layers/Layer_0006_4.png" id="7_m2hbk"]
+[ext_resource type="Texture2D" uid="uid://c6sxk784jjx8o" path="res://scenes/main_enum/background_layers/Layer_0005_5.png" id="8_x6i2p"]
+[ext_resource type="Texture2D" uid="uid://dg2scgksnlv2t" path="res://scenes/main_enum/background_layers/Layer_0004_Lights.png" id="9_s8poc"]
+[ext_resource type="Texture2D" uid="uid://bm1ny5slaq5bd" path="res://scenes/main_enum/background_layers/Layer_0003_6.png" id="10_d4pak"]
+[ext_resource type="Texture2D" uid="uid://cqopx8eeoyqai" path="res://scenes/main_enum/background_layers/Layer_0002_7.png" id="11_b8agb"]
+[ext_resource type="Texture2D" uid="uid://dlr08ovqoi60v" path="res://scenes/main_enum/background_layers/Layer_0001_8.png" id="12_f83la"]
+[ext_resource type="Texture2D" uid="uid://c4k6b7oernon3" path="res://scenes/main_enum/background_layers/Layer_0000_9.png" id="13_78vqh"]
+[ext_resource type="Script" uid="uid://t12ep2dkoeo0" path="res://scenes/main_enum/mainUI/MainUIController.cs" id="14_bk1pu"]
+[ext_resource type="Script" uid="uid://c6yci60py7nyc" path="res://scenes/main_enum/SettingsPage/SettingsPageController.cs" id="15_sc1a0"]
+[ext_resource type="PackedScene" uid="uid://l6l7f27u7711" path="res://scenes/game/Game.tscn" id="15_wvwoa"]
+
+[node name="MainEnum" type="Node" unique_id=1896248312]
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=325963654]
+layer = -1
+
+[node name="ParallaxRoot" type="Node2D" parent="BackgroundLayer" unique_id=1091441591 node_paths=PackedStringArray("Layer11", "Layer10", "Layer9", "Layer8", "Layer7", "Layer6", "Layer5", "Layer4", "Layer3", "Layer2", "Layer1", "Layer0")]
+script = ExtResource("1_pvnf4")
+Layer11 = NodePath("11")
+Layer10 = NodePath("10")
+Layer9 = NodePath("9")
+Layer8 = NodePath("8")
+Layer7 = NodePath("7")
+Layer6 = NodePath("6")
+Layer5 = NodePath("5")
+Layer4 = NodePath("4")
+Layer3 = NodePath("3")
+Layer2 = NodePath("2")
+Layer1 = NodePath("1")
+Layer0 = NodePath("0")
+OverscanY = 1.0
+
+[node name="0" type="Sprite2D" parent="BackgroundLayer/ParallaxRoot" unique_id=638854332]
+texture = ExtResource("2_wvwoa")
+
+[node name="1" type="Sprite2D" parent="BackgroundLayer/ParallaxRoot" unique_id=279584076]
+texture = ExtResource("3_bietc")
+
+[node name="2" type="Sprite2D" parent="BackgroundLayer/ParallaxRoot" unique_id=1345362947]
+texture = ExtResource("4_ruref")
+
+[node name="3" type="Sprite2D" parent="BackgroundLayer/ParallaxRoot" unique_id=1656654901]
+texture = ExtResource("5_x0ig6")
+
+[node name="4" type="Sprite2D" parent="BackgroundLayer/ParallaxRoot" unique_id=1056650738]
+texture = ExtResource("6_2dini")
+
+[node name="5" type="Sprite2D" parent="BackgroundLayer/ParallaxRoot" unique_id=718524814]
+texture = ExtResource("7_m2hbk")
+
+[node name="6" type="Sprite2D" parent="BackgroundLayer/ParallaxRoot" unique_id=630371262]
+texture = ExtResource("8_x6i2p")
+
+[node name="7" type="Sprite2D" parent="BackgroundLayer/ParallaxRoot" unique_id=1691451657]
+texture = ExtResource("9_s8poc")
+
+[node name="8" type="Sprite2D" parent="BackgroundLayer/ParallaxRoot" unique_id=706453367]
+texture = ExtResource("10_d4pak")
+
+[node name="9" type="Sprite2D" parent="BackgroundLayer/ParallaxRoot" unique_id=46880521]
+texture = ExtResource("11_b8agb")
+
+[node name="10" type="Sprite2D" parent="BackgroundLayer/ParallaxRoot" unique_id=23301911]
+texture = ExtResource("12_f83la")
+
+[node name="11" type="Sprite2D" parent="BackgroundLayer/ParallaxRoot" unique_id=309607853]
+texture = ExtResource("13_78vqh")
+
+[node name="MainUI" type="Control" parent="." unique_id=739988298 node_paths=PackedStringArray("MainMenuPage", "SettingsPage", "AboutPage", "ContinueButton", "NewGameButton", "SettingsButton", "AboutButton", "ExitButton", "SettingsBackButton", "AboutBackButton")]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("14_bk1pu")
+MainMenuPage = NodePath("MainMenuPage")
+SettingsPage = NodePath("SettingsPage")
+AboutPage = NodePath("AboutPage")
+ContinueButton = NodePath("MainMenuPage/MarginContainer/CenterContainer/VBoxContainer/ContinueGameButton")
+NewGameButton = NodePath("MainMenuPage/MarginContainer/CenterContainer/VBoxContainer/NewGameButton")
+SettingsButton = NodePath("MainMenuPage/MarginContainer/CenterContainer/VBoxContainer/SettingButton")
+AboutButton = NodePath("MainMenuPage/MarginContainer/CenterContainer/VBoxContainer/AboutButton")
+ExitButton = NodePath("MainMenuPage/MarginContainer/CenterContainer/VBoxContainer/ExitButton")
+SettingsBackButton = NodePath("SettingsPage/MarginContainer/CenterContainer/PanelContainer/VBoxContainer/BackButton")
+AboutBackButton = NodePath("AboutPage/MarginContainer/CenterContainer/PanelContainer/VBoxContainer/BackButton")
+GameScene = ExtResource("15_wvwoa")
+metadata/_edit_group_ = true
+
+[node name="MainMenuPage" type="Control" parent="MainUI" unique_id=33888215]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MarginContainer" type="MarginContainer" parent="MainUI/MainMenuPage" unique_id=1068863464]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -110.0
+offset_top = -122.5
+offset_right = 110.0
+offset_bottom = 122.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="MainUI/MainMenuPage/MarginContainer" unique_id=1413084479]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainUI/MainMenuPage/MarginContainer/CenterContainer" unique_id=887867770]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="TitleLabel" type="Label" parent="MainUI/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=932035057]
+layout_mode = 2
+theme_override_font_sizes/font_size = 100
+text = "日出日落"
+horizontal_alignment = 1
+
+[node name="Space" type="Label" parent="MainUI/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=1033240431]
+layout_mode = 2
+theme_override_font_sizes/font_size = 90
+
+[node name="ContinueGameButton" type="Button" parent="MainUI/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=1760124599]
+custom_minimum_size = Vector2(260, 52)
+layout_mode = 2
+text = "继续游戏"
+
+[node name="LoadButton" type="Button" parent="MainUI/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=1644537595]
+custom_minimum_size = Vector2(256, 52)
+layout_mode = 2
+text = "加载游戏"
+
+[node name="NewGameButton" type="Button" parent="MainUI/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=311132987]
+custom_minimum_size = Vector2(260, 52)
+layout_mode = 2
+text = "新游戏"
+
+[node name="ExitButton" type="Button" parent="MainUI/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=907062979]
+custom_minimum_size = Vector2(260, 52)
+layout_mode = 2
+text = "退出游戏"
+
+[node name="SettingButton" type="Button" parent="MainUI/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=638992735]
+custom_minimum_size = Vector2(260, 52)
+layout_mode = 2
+text = "设置"
+
+[node name="AboutButton" type="Button" parent="MainUI/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=836474508]
+custom_minimum_size = Vector2(260, 52)
+layout_mode = 2
+text = "关于"
+
+[node name="SettingsPage" type="Control" parent="MainUI" unique_id=1262405014 node_paths=PackedStringArray("DisplayModeOptionButton")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -40.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15_sc1a0")
+DisplayModeOptionButton = NodePath("MarginContainer/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/DisplayModeOptionButton")
+
+[node name="MarginContainer" type="MarginContainer" parent="MainUI/SettingsPage" unique_id=1736749582]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -94.0
+offset_top = -55.0
+offset_right = 94.0
+offset_bottom = 55.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="MainUI/SettingsPage/MarginContainer" unique_id=2006298294]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="MainUI/SettingsPage/MarginContainer/CenterContainer" unique_id=1425930849]
+custom_minimum_size = Vector2(512, 512)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainUI/SettingsPage/MarginContainer/CenterContainer/PanelContainer" unique_id=369403814]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="MainUI/SettingsPage/MarginContainer/CenterContainer/PanelContainer/VBoxContainer" unique_id=767695689]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 56
+text = "设置"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainUI/SettingsPage/MarginContainer/CenterContainer/PanelContainer/VBoxContainer" unique_id=670826755]
+layout_mode = 2
+
+[node name="ModeLabel" type="Label" parent="MainUI/SettingsPage/MarginContainer/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1489530934]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "显示模式"
+
+[node name="DisplayModeOptionButton" type="OptionButton" parent="MainUI/SettingsPage/MarginContainer/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=87655354]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+item_count = 2
+popup/item_0/text = "全屏"
+popup/item_0/id = 0
+popup/item_1/text = "窗口"
+popup/item_1/id = 1
+
+[node name="BackButton" type="Button" parent="MainUI/SettingsPage/MarginContainer/CenterContainer/PanelContainer/VBoxContainer" unique_id=593718864]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+text = "返回"
+
+[node name="AboutPage" type="Control" parent="MainUI" unique_id=878804827]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MainUI/AboutPage" unique_id=756810283]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="MainUI/AboutPage/MarginContainer" unique_id=1367234877]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="MainUI/AboutPage/MarginContainer/CenterContainer" unique_id=1941079928]
+custom_minimum_size = Vector2(512, 512)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainUI/AboutPage/MarginContainer/CenterContainer/PanelContainer" unique_id=1939715365]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="MainUI/AboutPage/MarginContainer/CenterContainer/PanelContainer/VBoxContainer" unique_id=1303835659]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 56
+text = "关于"
+
+[node name="AboutLabel" type="Label" parent="MainUI/AboutPage/MarginContainer/CenterContainer/PanelContainer/VBoxContainer" unique_id=976590208]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+text = "周岗11111111111111124324233452123"
+autowrap_mode = 2
+
+[node name="BackButton" type="Button" parent="MainUI/AboutPage/MarginContainer/CenterContainer/PanelContainer/VBoxContainer" unique_id=1054021058]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+text = "返回"
