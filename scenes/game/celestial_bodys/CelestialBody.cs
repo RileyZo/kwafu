@@ -4,11 +4,12 @@ using System.Collections.Generic;
 
 public partial class CelestialBody : Node2D
 {
-	[Export] public Node2D Center;
+	[Export] public float SunRadius = 10;
 	[Export] public float RailRadius = 800;
-	[Export] public float PlanetRadius = 3; 
+	[Export] public float PlanetRadius = 10; 
 	[Export] public float PlanetRevolution = 8f;//公转速度
-	[Export] public float PlanetRotation = 5f;//自转速度
+	[Export] public float PlanetRotation = 4f;//自转速度
+	private Sprite2D _Sun;
 	private Sprite2D _Planet;
 	private Line2D _Rail;
 	private Line2D _Meridian;
@@ -21,13 +22,16 @@ public partial class CelestialBody : Node2D
 	
 	public override void _Ready()
 	{
+		_Sun = GetNode<Sprite2D>("CentralCelestialBody/sun");
 		_Planet = GetNode<Sprite2D>("Planet/ThePlanet/Planet");
 		_Rail = GetNode<Line2D>("Planet/PlanetRail");
 		_Meridian = GetNode<Line2D>("Planet/ThePlanet/Planet/Meridian");
 		_mat = _Planet.Material as ShaderMaterial;//光照材质
 
         Rail = new (RailRadius, RailRadius);
-		_Planet.Scale = new (PlanetRadius/10,PlanetRadius/10);
+		_Sun.Scale = new (SunRadius/10,SunRadius/10);
+		_Planet.Scale = new (PlanetRadius/100,PlanetRadius/100);
+
 
 		Vector2[] points = new Vector2[_pointCount];
 		for(int i=0; i<_pointCount; i++)
@@ -35,7 +39,7 @@ public partial class CelestialBody : Node2D
 			float angle = Mathf.Tau * i / _pointCount;
 			float x = Mathf.Cos(angle) * Rail.X;
 			float y = Mathf.Sin(angle) * Rail.Y;
-			points[i] = Center.Position + new Vector2(x,y);
+			points[i] = _Sun.Position + new Vector2(x,y);
 		}
 		_Rail.Points = points;
 		_Rail.Closed = true; //闭合椭圆
@@ -54,12 +58,12 @@ public partial class CelestialBody : Node2D
 		_RevolutionAngle += PlanetRevolution/5000 * (float)delta;
     	float x = Mathf.Cos(_RevolutionAngle) * Rail.X;
     	float y = Mathf.Sin(_RevolutionAngle) * Rail.Y;
-    	_Planet.Position = Center.Position + new Vector2(x,y);//行星公转
+    	_Planet.Position = _Sun.Position + new Vector2(x,y);//行星公转
 
-		_RotationAngle += PlanetRotation/50 * (float)delta;
+		_RotationAngle += PlanetRotation/100 * (float)delta;
 		_Planet.Rotation = _RotationAngle;//行星自转
 
-        _mat.SetShaderParameter("light_world_pos", Center.Position);      //光源位置
+        _mat.SetShaderParameter("light_world_pos", _Sun.Position);      //光源位置
     	_mat.SetShaderParameter("satellite_world_pos", _Planet.Position); //受体位置
 		_mat.SetShaderParameter("planet_rotation", _RotationAngle);       //反转法线
     }
@@ -68,7 +72,7 @@ public partial class CelestialBody : Node2D
     float radius = 50f;
     if (_Planet.Texture != null)
     {
-        radius = _Planet.Texture.GetWidth()*0.45f;
+        radius = _Planet.Texture.GetWidth()*0.5f;
     }
     
     List<Vector2> points = new List<Vector2>();
@@ -95,6 +99,6 @@ public partial class CelestialBody : Node2D
     }
     
     _Meridian.Points = points.ToArray();
-    _Meridian.Closed = true;
+    _Meridian.Closed = false;
 	}
 }
