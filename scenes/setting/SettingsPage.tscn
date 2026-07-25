@@ -10,50 +10,64 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_1j7rm")
-DisplayModeOptionButton = NodePath("MarginContainer/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/DisplayModeOptionButton")
-BackButton = NodePath("MarginContainer/CenterContainer/PanelContainer/VBoxContainer/BackButton")
+DisplayModeOptionButton = NodePath("MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer/SettingType1/SettingsContainer/SettingItem1/DisplayModeOptionButton")
+BackButton = NodePath("MainMargin/PanelContainer/MainLayer/BackButton")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1584698440]
+[node name="MainMargin" type="MarginContainer" parent="." unique_id=2026774293]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -94.0
-offset_top = -55.0
-offset_right = 94.0
-offset_bottom = 55.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 128
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 128
+theme_override_constants/margin_bottom = 128
 
-[node name="CenterContainer" type="CenterContainer" parent="MarginContainer" unique_id=1164513972]
-layout_mode = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/CenterContainer" unique_id=871005330]
+[node name="PanelContainer" type="PanelContainer" parent="MainMargin" unique_id=871005330]
 custom_minimum_size = Vector2(512, 512)
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/CenterContainer/PanelContainer" unique_id=95707152]
+[node name="MainLayer" type="VBoxContainer" parent="MainMargin/PanelContainer" unique_id=95707152]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="TabContainer" type="TabContainer" parent="MainMargin/PanelContainer/MainLayer" unique_id=1238383255]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+tab_0/title = "显示设置"
+tab_1/title = "声音设置"
+tab_2/title = "游戏设置"
+
+[node name="PanelContainer" type="PanelContainer" parent="MainMargin/PanelContainer/MainLayer/TabContainer" unique_id=1522688276]
+layout_mode = 2
+metadata/_tab_index = 0
+metadata/_tab_name = "显示设置"
+
+[node name="SettingType1" type="ScrollContainer" parent="MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer" unique_id=2060302879]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SettingsContainer" type="VBoxContainer" parent="MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer/SettingType1" unique_id=274806797]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="SettingItem1" type="HBoxContainer" parent="MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer/SettingType1/SettingsContainer" unique_id=446433762]
 layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="MarginContainer/CenterContainer/PanelContainer/VBoxContainer" unique_id=296350097]
+[node name="ModeLabel" type="Label" parent="MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer/SettingType1/SettingsContainer/SettingItem1" unique_id=1241233000]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 2
-theme_override_font_sizes/font_size = 56
-text = "设置"
-horizontal_alignment = 1
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/CenterContainer/PanelContainer/VBoxContainer" unique_id=446433762]
-layout_mode = 2
-
-[node name="ModeLabel" type="Label" parent="MarginContainer/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1241233000]
-layout_mode = 2
-size_flags_horizontal = 6
+size_flags_horizontal = 3
 text = "显示模式"
 
-[node name="DisplayModeOptionButton" type="OptionButton" parent="MarginContainer/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1474538718]
+[node name="DisplayModeOptionButton" type="OptionButton" parent="MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer/SettingType1/SettingsContainer/SettingItem1" unique_id=1474538718]
+custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
-size_flags_horizontal = 6
+size_flags_horizontal = 2
 size_flags_vertical = 4
 item_count = 2
 popup/item_0/text = "全屏"
@@ -61,8 +75,21 @@ popup/item_0/id = 0
 popup/item_1/text = "窗口"
 popup/item_1/id = 1
 
-[node name="BackButton" type="Button" parent="MarginContainer/CenterContainer/PanelContainer/VBoxContainer" unique_id=1729359769]
+[node name="PanelContainer2" type="PanelContainer" parent="MainMargin/PanelContainer/MainLayer/TabContainer" unique_id=1216246877]
+visible = false
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 10
+metadata/_tab_index = 1
+metadata/_tab_name = "声音设置"
+
+[node name="PanelContainer3" type="PanelContainer" parent="MainMargin/PanelContainer/MainLayer/TabContainer" unique_id=89153634]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+metadata/_tab_name = "游戏设置"
+
+[node name="BackButton" type="Button" parent="MainMargin/PanelContainer/MainLayer" unique_id=1729359769]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
 text = "返回"

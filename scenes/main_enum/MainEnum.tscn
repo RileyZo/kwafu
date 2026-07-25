@@ -178,10 +178,6 @@ text = "加载游戏"
 layout_mode = 2
 text = "新游戏"
 
-[node name="ExitButton" type="Button" parent="MainEnum/TabContainer/CenterContainer/VBoxContainer" unique_id=907062979]
-layout_mode = 2
-text = "退出游戏"
-
 [node name="SettingButton" type="Button" parent="MainEnum/TabContainer/CenterContainer/VBoxContainer" unique_id=638992735]
 layout_mode = 2
 text = "设置"
@@ -189,6 +185,10 @@ text = "设置"
 [node name="AboutButton" type="Button" parent="MainEnum/TabContainer/CenterContainer/VBoxContainer" unique_id=836474508]
 layout_mode = 2
 text = "关于"
+
+[node name="ExitButton" type="Button" parent="MainEnum/TabContainer/CenterContainer/VBoxContainer" unique_id=907062979]
+layout_mode = 2
+text = "退出游戏"
 
 [node name="AboutPage" parent="MainEnum/TabContainer" unique_id=337642360 instance=ExtResource("16_bietc")]
 visible = false
