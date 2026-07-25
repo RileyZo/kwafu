@@ -1,0 +1,201 @@
+[gd_scene format=3 uid="uid://cnnbckuhnky85"]
+
+[ext_resource type="Script" uid="uid://bhu287o56fcxy" path="res://scenes/main_enum/ParallaxBackground.cs" id="1_3gssx"]
+[ext_resource type="Texture2D" uid="uid://dt4dx43fuyn7s" path="res://scenes/main_enum/background_layers/Layer_0010_1.png" id="3_bietc"]
+[ext_resource type="Texture2D" uid="uid://ctw28boqsfuew" path="res://scenes/main_enum/background_layers/Layer_0009_2.png" id="4_ruref"]
+[ext_resource type="Texture2D" uid="uid://b4gwohy74rkpi" path="res://scenes/main_enum/background_layers/Layer_0008_3.png" id="5_x0ig6"]
+[ext_resource type="Texture2D" uid="uid://dcv6ans0o551f" path="res://scenes/main_enum/background_layers/Layer_0006_4.png" id="7_m2hbk"]
+[ext_resource type="Texture2D" uid="uid://c6sxk784jjx8o" path="res://scenes/main_enum/background_layers/Layer_0005_5.png" id="8_x6i2p"]
+[ext_resource type="Texture2D" uid="uid://bm1ny5slaq5bd" path="res://scenes/main_enum/background_layers/Layer_0003_6.png" id="10_d4pak"]
+[ext_resource type="Texture2D" uid="uid://cqopx8eeoyqai" path="res://scenes/main_enum/background_layers/Layer_0002_7.png" id="11_b8agb"]
+[ext_resource type="Texture2D" uid="uid://dlr08ovqoi60v" path="res://scenes/main_enum/background_layers/Layer_0001_8.png" id="12_f83la"]
+[ext_resource type="Texture2D" uid="uid://c4k6b7oernon3" path="res://scenes/main_enum/background_layers/Layer_0000_9.png" id="13_78vqh"]
+[ext_resource type="Script" uid="uid://t12ep2dkoeo0" path="res://scenes/main_enum/MainEnum.cs" id="14_bk1pu"]
+[ext_resource type="PackedScene" uid="uid://l6l7f27u7711" path="res://scenes/game/Game.tscn" id="15_wvwoa"]
+[ext_resource type="PackedScene" uid="uid://bwpmd1buwny6c" path="res://scenes/main_enum/about/AboutPage.tscn" id="16_bietc"]
+[ext_resource type="PackedScene" uid="uid://bur2u4u3ghc2e" path="res://scenes/setting/SettingsPage.tscn" id="17_ruref"]
+
+[node name="MainEnum" type="Node" unique_id=1896248312]
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=325963654]
+layer = -1
+
+[node name="ParallaxBackground" type="Control" parent="BackgroundLayer" unique_id=2111384917 node_paths=PackedStringArray("ParallaxLayers")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3gssx")
+ParallaxLayers = {
+NodePath("ParallaxLayer1"): NodePath("ParallaxLayer1/TextureRect"),
+NodePath("ParallaxLayer2"): NodePath("ParallaxLayer2/TextureRect"),
+NodePath("ParallaxLayer3"): NodePath("ParallaxLayer3/TextureRect"),
+NodePath("ParallaxLayer4"): NodePath("ParallaxLayer4/TextureRect"),
+NodePath("ParallaxLayer5"): NodePath("ParallaxLayer5/TextureRect"),
+NodePath("ParallaxLayer6"): NodePath("ParallaxLayer6/TextureRect"),
+NodePath("ParallaxLayer7"): NodePath("ParallaxLayer7/TextureRect"),
+NodePath("ParallaxLayer8"): NodePath("ParallaxLayer8/TextureRect"),
+NodePath("ParallaxLayer9"): NodePath("ParallaxLayer9/TextureRect")
+}
+
+[node name="ParallaxLayer1" type="Parallax2D" parent="BackgroundLayer/ParallaxBackground" unique_id=477527998]
+
+[node name="TextureRect" type="TextureRect" parent="BackgroundLayer/ParallaxBackground/ParallaxLayer1" unique_id=333878581]
+modulate = Color(1, 1, 1, 0.99607843)
+offset_right = 928.0
+offset_bottom = 793.0
+texture = ExtResource("3_bietc")
+stretch_mode = 6
+
+[node name="ParallaxLayer2" type="Parallax2D" parent="BackgroundLayer/ParallaxBackground" unique_id=1992134040]
+autoscroll = Vector2(-16, 0)
+
+[node name="TextureRect" type="TextureRect" parent="BackgroundLayer/ParallaxBackground/ParallaxLayer2" unique_id=448307447]
+offset_right = 928.0
+offset_bottom = 793.0
+texture = ExtResource("4_ruref")
+stretch_mode = 6
+
+[node name="ParallaxLayer3" type="Parallax2D" parent="BackgroundLayer/ParallaxBackground" unique_id=1312679634]
+autoscroll = Vector2(-32, 0)
+
+[node name="TextureRect" type="TextureRect" parent="BackgroundLayer/ParallaxBackground/ParallaxLayer3" unique_id=820375252]
+offset_right = 928.0
+offset_bottom = 793.0
+texture = ExtResource("5_x0ig6")
+stretch_mode = 6
+
+[node name="ParallaxLayer4" type="Parallax2D" parent="BackgroundLayer/ParallaxBackground" unique_id=412698396]
+autoscroll = Vector2(-48, 0)
+
+[node name="TextureRect" type="TextureRect" parent="BackgroundLayer/ParallaxBackground/ParallaxLayer4" unique_id=1149440961]
+offset_right = 928.0
+offset_bottom = 793.0
+texture = ExtResource("7_m2hbk")
+stretch_mode = 6
+
+[node name="ParallaxLayer5" type="Parallax2D" parent="BackgroundLayer/ParallaxBackground" unique_id=1361275797]
+autoscroll = Vector2(-54, 0)
+
+[node name="TextureRect" type="TextureRect" parent="BackgroundLayer/ParallaxBackground/ParallaxLayer5" unique_id=810047262]
+offset_right = 928.0
+offset_bottom = 793.0
+texture = ExtResource("8_x6i2p")
+stretch_mode = 6
+
+[node name="ParallaxLayer6" type="Parallax2D" parent="BackgroundLayer/ParallaxBackground" unique_id=111378068]
+autoscroll = Vector2(-70, 0)
+
+[node name="TextureRect" type="TextureRect" parent="BackgroundLayer/ParallaxBackground/ParallaxLayer6" unique_id=129697302]
+offset_right = 928.0
+offset_bottom = 793.0
+texture = ExtResource("10_d4pak")
+stretch_mode = 6
+
+[node name="ParallaxLayer7" type="Parallax2D" parent="BackgroundLayer/ParallaxBackground" unique_id=767854990]
+autoscroll = Vector2(-86, 0)
+
+[node name="TextureRect" type="TextureRect" parent="BackgroundLayer/ParallaxBackground/ParallaxLayer7" unique_id=100924887]
+offset_right = 928.0
+offset_bottom = 793.0
+texture = ExtResource("11_b8agb")
+stretch_mode = 6
+
+[node name="ParallaxLayer8" type="Parallax2D" parent="BackgroundLayer/ParallaxBackground" unique_id=1041391799]
+autoscroll = Vector2(-102, 0)
+
+[node name="TextureRect" type="TextureRect" parent="BackgroundLayer/ParallaxBackground/ParallaxLayer8" unique_id=713148076]
+offset_right = 928.0
+offset_bottom = 793.0
+texture = ExtResource("12_f83la")
+stretch_mode = 6
+
+[node name="ParallaxLayer9" type="Parallax2D" parent="BackgroundLayer/ParallaxBackground" unique_id=1932802676]
+autoscroll = Vector2(-108, 0)
+
+[node name="TextureRect" type="TextureRect" parent="BackgroundLayer/ParallaxBackground/ParallaxLayer9" unique_id=1061003025]
+offset_right = 928.0
+offset_bottom = 793.0
+texture = ExtResource("13_78vqh")
+stretch_mode = 6
+
+[node name="MainEnum" type="Control" parent="." unique_id=739988298 node_paths=PackedStringArray("TabContainer", "ContinueButton", "NewGameButton", "SettingsButton", "AboutButton", "ExitButton")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("14_bk1pu")
+TabContainer = NodePath("TabContainer")
+ContinueButton = NodePath("TabContainer/CenterContainer/VBoxContainer/ContinueGameButton")
+NewGameButton = NodePath("TabContainer/CenterContainer/VBoxContainer/NewGameButton")
+SettingsButton = NodePath("TabContainer/CenterContainer/VBoxContainer/SettingButton")
+AboutButton = NodePath("TabContainer/CenterContainer/VBoxContainer/AboutButton")
+ExitButton = NodePath("TabContainer/CenterContainer/VBoxContainer/ExitButton")
+GameScene = ExtResource("15_wvwoa")
+metadata/_edit_group_ = true
+
+[node name="TabContainer" type="TabContainer" parent="MainEnum" unique_id=1177837934]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+current_tab = 0
+tabs_visible = false
+
+[node name="CenterContainer" type="CenterContainer" parent="MainEnum/TabContainer" unique_id=1413084479]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainEnum/TabContainer/CenterContainer" unique_id=887867770]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="MainEnum/TabContainer/CenterContainer/VBoxContainer" unique_id=932035057]
+layout_mode = 2
+theme_override_font_sizes/font_size = 100
+text = "日出日落"
+horizontal_alignment = 1
+
+[node name="Space" type="Label" parent="MainEnum/TabContainer/CenterContainer/VBoxContainer" unique_id=1033240431]
+layout_mode = 2
+theme_override_font_sizes/font_size = 90
+
+[node name="ContinueGameButton" type="Button" parent="MainEnum/TabContainer/CenterContainer/VBoxContainer" unique_id=1760124599]
+layout_mode = 2
+text = "继续游戏"
+
+[node name="LoadButton" type="Button" parent="MainEnum/TabContainer/CenterContainer/VBoxContainer" unique_id=1644537595]
+layout_mode = 2
+text = "加载游戏"
+
+[node name="NewGameButton" type="Button" parent="MainEnum/TabContainer/CenterContainer/VBoxContainer" unique_id=311132987]
+layout_mode = 2
+text = "新游戏"
+
+[node name="SettingButton" type="Button" parent="MainEnum/TabContainer/CenterContainer/VBoxContainer" unique_id=638992735]
+layout_mode = 2
+text = "设置"
+
+[node name="AboutButton" type="Button" parent="MainEnum/TabContainer/CenterContainer/VBoxContainer" unique_id=836474508]
+layout_mode = 2
+text = "关于"
+
+[node name="ExitButton" type="Button" parent="MainEnum/TabContainer/CenterContainer/VBoxContainer" unique_id=907062979]
+layout_mode = 2
+text = "退出游戏"
+
+[node name="AboutPage" parent="MainEnum/TabContainer" unique_id=337642360 instance=ExtResource("16_bietc")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="SettingsPage" parent="MainEnum/TabContainer" unique_id=276643523 instance=ExtResource("17_ruref")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2

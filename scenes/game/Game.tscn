@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://l6l7f27u7711"]
 
 [ext_resource type="PackedScene" uid="uid://ce15ecth3wl6o" path="res://scenes/game/celestial_bodys/CelestialBody.tscn" id="1_klkup"]
-[ext_resource type="Script" uid="uid://bbxbx3g0ovaml" path="res://scenes/game/Camera.cs" id="1_vrspl"]
+[ext_resource type="Script" uid="uid://blixh8iu0v3ck" path="res://scenes/game/Camera.cs" id="1_vrspl"]
 [ext_resource type="Script" uid="uid://ck382cd3w3sdj" path="res://scenes/game/hud/Hud.cs" id="3_7qcb4"]
 
 [node name="Game" type="Node" unique_id=2146128999]
@@ -21,6 +21,7 @@ layer = -1
 [node name="GUILayer" type="CanvasLayer" parent="." unique_id=378049667]
 
 [node name="HUD" type="Control" parent="GUILayer" unique_id=457166809 node_paths=PackedStringArray("Camera")]
+custom_minimum_size = Vector2(180, 48)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

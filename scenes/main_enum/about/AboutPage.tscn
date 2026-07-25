@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bwpmd1buwny6c"]
+
+[ext_resource type="Script" uid="uid://yjov6p2ccxee" path="res://scenes/main_enum/about/AboutPageController.cs" id="1_er561"]
+
+[node name="AboutPage" type="Control" unique_id=337642360 node_paths=PackedStringArray("BackButton")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+script = ExtResource("1_er561")
+BackButton = NodePath("MarginContainer/PanelContainer/VBoxContainer/BackButton")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1288655450]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 128
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 128
+theme_override_constants/margin_bottom = 128
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=1946061353]
+custom_minimum_size = Vector2(512, 512)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer" unique_id=2034815309]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=625765028]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "关于游戏"
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=515856102]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AboutLabel" type="Label" parent="MarginContainer/PanelContainer/VBoxContainer/PanelContainer" unique_id=1256653451]
+custom_minimum_size = Vector2(128, 24)
+layout_mode = 2
+size_flags_vertical = 2
+text = "你们都是来招笑的"
+autowrap_mode = 2
+
+[node name="BackButton" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=1325692244]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "返回"
