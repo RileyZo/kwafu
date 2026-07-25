@@ -15,6 +15,8 @@
 [ext_resource type="Texture2D" uid="uid://c4k6b7oernon3" path="res://scenes/main_enum/background_layers/Layer_0000_9.png" id="13_78vqh"]
 [ext_resource type="Script" uid="uid://t12ep2dkoeo0" path="res://scenes/main_enum/MainEnum.cs" id="14_bk1pu"]
 [ext_resource type="PackedScene" uid="uid://l6l7f27u7711" path="res://scenes/game/Game.tscn" id="15_wvwoa"]
+[ext_resource type="PackedScene" uid="uid://bwpmd1buwny6c" path="res://scenes/main_enum/about/AboutPage.tscn" id="16_bietc"]
+[ext_resource type="PackedScene" uid="uid://bur2u4u3ghc2e" path="res://scenes/setting/SettingsPage.tscn" id="17_ruref"]
 
 [node name="MainEnum" type="Node" unique_id=1896248312]
 
@@ -73,7 +75,7 @@ texture = ExtResource("12_f83la")
 [node name="11" type="Sprite2D" parent="BackgroundLayer/ParallaxRoot" unique_id=309607853]
 texture = ExtResource("13_78vqh")
 
-[node name="MainEnum" type="Control" parent="." unique_id=739988298 node_paths=PackedStringArray("MainMenuPage", "ContinueButton", "NewGameButton", "SettingsButton", "AboutButton", "ExitButton")]
+[node name="MainEnum" type="Control" parent="." unique_id=739988298 node_paths=PackedStringArray("TabContainer", "ContinueButton", "NewGameButton", "SettingsButton", "AboutButton", "ExitButton")]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -87,21 +89,27 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("14_bk1pu")
-MainMenuPage = NodePath("MainMenuPage")
-ContinueButton = NodePath("MainMenuPage/MarginContainer/CenterContainer/VBoxContainer/ContinueGameButton")
-NewGameButton = NodePath("MainMenuPage/MarginContainer/CenterContainer/VBoxContainer/NewGameButton")
-SettingsButton = NodePath("MainMenuPage/MarginContainer/CenterContainer/VBoxContainer/SettingButton")
-AboutButton = NodePath("MainMenuPage/MarginContainer/CenterContainer/VBoxContainer/AboutButton")
-ExitButton = NodePath("MainMenuPage/MarginContainer/CenterContainer/VBoxContainer/ExitButton")
+TabContainer = NodePath("TabContainer")
+ContinueButton = NodePath("TabContainer/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer/ContinueGameButton")
+NewGameButton = NodePath("TabContainer/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer/NewGameButton")
+SettingsButton = NodePath("TabContainer/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer/SettingButton")
+AboutButton = NodePath("TabContainer/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer/AboutButton")
+ExitButton = NodePath("TabContainer/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer/ExitButton")
 GameScene = ExtResource("15_wvwoa")
 metadata/_edit_group_ = true
 
-[node name="MainMenuPage" type="Control" parent="MainEnum" unique_id=33888215]
-anchors_preset = 0
+[node name="TabContainer" type="TabContainer" parent="MainEnum" unique_id=1177837934]
+layout_mode = 0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 8.0
+current_tab = 0
+tabs_visible = false
 
-[node name="MarginContainer" type="MarginContainer" parent="MainEnum/MainMenuPage" unique_id=1068863464]
+[node name="MainMenuPage" type="Control" parent="MainEnum/TabContainer" unique_id=33888215]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="MainEnum/TabContainer/MainMenuPage" unique_id=1068863464]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -113,49 +121,59 @@ offset_bottom = 122.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="CenterContainer" type="CenterContainer" parent="MainEnum/MainMenuPage/MarginContainer" unique_id=1413084479]
+[node name="CenterContainer" type="CenterContainer" parent="MainEnum/TabContainer/MainMenuPage/MarginContainer" unique_id=1413084479]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainEnum/MainMenuPage/MarginContainer/CenterContainer" unique_id=887867770]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainEnum/TabContainer/MainMenuPage/MarginContainer/CenterContainer" unique_id=887867770]
 layout_mode = 2
 theme_override_constants/separation = 15
 
-[node name="TitleLabel" type="Label" parent="MainEnum/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=932035057]
+[node name="TitleLabel" type="Label" parent="MainEnum/TabContainer/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=932035057]
 layout_mode = 2
 theme_override_font_sizes/font_size = 100
 text = "日出日落"
 horizontal_alignment = 1
 
-[node name="Space" type="Label" parent="MainEnum/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=1033240431]
+[node name="Space" type="Label" parent="MainEnum/TabContainer/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=1033240431]
 layout_mode = 2
 theme_override_font_sizes/font_size = 90
 
-[node name="ContinueGameButton" type="Button" parent="MainEnum/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=1760124599]
+[node name="ContinueGameButton" type="Button" parent="MainEnum/TabContainer/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=1760124599]
 custom_minimum_size = Vector2(260, 52)
 layout_mode = 2
 text = "继续游戏"
 
-[node name="LoadButton" type="Button" parent="MainEnum/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=1644537595]
+[node name="LoadButton" type="Button" parent="MainEnum/TabContainer/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=1644537595]
 custom_minimum_size = Vector2(256, 52)
 layout_mode = 2
 text = "加载游戏"
 
-[node name="NewGameButton" type="Button" parent="MainEnum/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=311132987]
+[node name="NewGameButton" type="Button" parent="MainEnum/TabContainer/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=311132987]
 custom_minimum_size = Vector2(260, 52)
 layout_mode = 2
 text = "新游戏"
 
-[node name="ExitButton" type="Button" parent="MainEnum/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=907062979]
+[node name="ExitButton" type="Button" parent="MainEnum/TabContainer/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=907062979]
 custom_minimum_size = Vector2(260, 52)
 layout_mode = 2
 text = "退出游戏"
 
-[node name="SettingButton" type="Button" parent="MainEnum/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=638992735]
+[node name="SettingButton" type="Button" parent="MainEnum/TabContainer/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=638992735]
 custom_minimum_size = Vector2(260, 52)
 layout_mode = 2
 text = "设置"
 
-[node name="AboutButton" type="Button" parent="MainEnum/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=836474508]
+[node name="AboutButton" type="Button" parent="MainEnum/TabContainer/MainMenuPage/MarginContainer/CenterContainer/VBoxContainer" unique_id=836474508]
 custom_minimum_size = Vector2(260, 52)
 layout_mode = 2
 text = "关于"
+
+[node name="AboutPage" parent="MainEnum/TabContainer" unique_id=337642360 instance=ExtResource("16_bietc")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="SettingsPage" parent="MainEnum/TabContainer" unique_id=276643523 instance=ExtResource("17_ruref")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2

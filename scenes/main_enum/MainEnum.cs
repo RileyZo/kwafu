@@ -4,74 +4,62 @@ namespace SunriseSunset
 {
     public partial class MainEnum : Control
     {
-        [Export] private Control MainMenuPage;
-
+        [Export] private TabContainer TabContainer;
+        
         [Export] private Button ContinueButton;
         [Export] private Button NewGameButton;
         [Export] private Button SettingsButton;
         [Export] private Button AboutButton;
         [Export] private Button ExitButton;
-
+        
         [Export] private PackedScene GameScene;
-        [Export] private PackedScene SettingsScene;
-        [Export] private PackedScene AboutScene;
 
         public override void _Ready()
         {
+            
             if (ContinueButton != null)
-            {
                 ContinueButton.Pressed += OnContinuePressed;
-            }
 
             if (NewGameButton != null)
-            {
                 NewGameButton.Pressed += OnNewGamePressed;
-            }
 
             if (SettingsButton != null)
-            {
                 SettingsButton.Pressed += OnSettingsPressed;
-            }
 
             if (AboutButton != null)
-            {
                 AboutButton.Pressed += OnAboutPressed;
-            }
 
             if (ExitButton != null)
-            {
                 ExitButton.Pressed += OnExitPressed;
-            }
 
-            ShowMainMenu();
+            if (TabContainer != null)
+                TabContainer.CurrentTab = 0;
         }
 
-        private void ShowMainMenu()
+        private void SwitchToTab(int tabIndex)
         {
-            if (MainMenuPage != null)
-            {
-                MainMenuPage.Visible = true;
-            }
-        }
-
-        private void OnContinuePressed()
-        {
-            ChangeToScene(GameScene);
-        }
-
-        private void OnNewGamePressed()
-        {
-            ChangeToScene(GameScene);
-        }
-
-        private void OnSettingsPressed()
-        {
-            ChangeToScene(SettingsScene);
+            if (TabContainer != null)
+                TabContainer.CurrentTab = tabIndex;
         }
 
         private void OnAboutPressed()
         {
-            ChangeToScene(AboutScene);
+            SwitchToTab(1);
+        }
+
+        private void OnSettingsPressed()
+        {
+            SwitchToTab(2);
+        }
+
+        private void OnContinuePressed()
+        {
+            ChangeToGameScene();
+        }
+
+        private void OnNewGamePressed()
+        {
+            ChangeToGameScene();
         }
 
         private void OnExitPressed()
@@ -79,14 +67,11 @@ namespace SunriseSunset
             GetTree().Quit();
         }
 
-        private void ChangeToScene(PackedScene targetScene)
+        private void ChangeToGameScene()
         {
-            if (targetScene == null)
-            {
+            if (GameScene == null)
                 return;
-            }
-
-            GetTree().ChangeSceneToPacked(targetScene);
+            GetTree().ChangeSceneToPacked(GameScene);
         }
     }
 }
