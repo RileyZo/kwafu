@@ -32,7 +32,7 @@ script = ExtResource("1_vrspl")
 
 [node name="GUILayer" type="CanvasLayer" parent="." unique_id=378049667]
 
-[node name="HUD" type="Control" parent="GUILayer" unique_id=457166809 node_paths=PackedStringArray("Camera")]
+[node name="HUD" type="Control" parent="GUILayer" unique_id=457166809]
 custom_minimum_size = Vector2(180, 48)
 layout_mode = 3
 anchors_preset = 15
@@ -41,8 +41,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_7qcb4")
-Camera = NodePath("../../World/Camera2D")
 
 [connection signal="PositionChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraPositionChanged"]
 [connection signal="RotationChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraRotationChanged"]
 [connection signal="ZoomChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraZoomChanged"]
+[connection signal="DragEnd" from="GUILayer/HUD" to="World/Camera2D" method="DragEnd"]
+[connection signal="DragMove" from="GUILayer/HUD" to="World/Camera2D" method="DragMove"]
+[connection signal="DragStart" from="GUILayer/HUD" to="World/Camera2D" method="DragStart"]
+[connection signal="WheelInput" from="GUILayer/HUD" to="World/Camera2D" method="ChangeZoom"]

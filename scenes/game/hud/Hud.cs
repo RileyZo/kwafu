@@ -5,7 +5,10 @@ namespace SunriseSunset
 {
 	public partial class Hud : Control
 	{
-		[Export] public Camera Camera;
+        [Signal] public delegate void DragStartEventHandler();
+        [Signal] public delegate void DragEndEventHandler();
+        [Signal] public delegate void DragMoveEventHandler(Vector2 mouseOffset);
+        [Signal] public delegate void WheelInputEventHandler(bool isUp);
 
         private Vector2 _startDragMousePosition;
 
@@ -19,24 +22,24 @@ namespace SunriseSunset
                         if (mouseButton.Pressed)
                         {
                             _startDragMousePosition = mouseButton.GlobalPosition;
-                            Camera.DragStart();
+                            EmitSignal(SignalName.DragStart);
                         }
                         else
                         {
-                            Camera.DragEnd();
+                            EmitSignal(SignalName.DragEnd);
                         }
                         break;
                     case MouseButton.WheelUp:
-                        Camera.ChangeZoom(true);
+                        EmitSignal(SignalName.WheelInput, true);
                         break;
                     case MouseButton.WheelDown:
-                        Camera.ChangeZoom(false);
+                        EmitSignal(SignalName.WheelInput, false);
                         break;
                 }
             }
 
             Vector2 mouseOffset = GetGlobalMousePosition() - _startDragMousePosition;
-            Camera.DragMove(mouseOffset);
+            EmitSignal(SignalName.DragMove, mouseOffset);
         }
 	}
 }
