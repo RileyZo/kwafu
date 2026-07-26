@@ -4,20 +4,8 @@ namespace SunriseSunset
 {
     public partial class AboutPageController : Control
     {
-        [Export] private Button BackButton;
+        [Signal] public delegate void PageClosedEventHandler();
 
-        public override void _Ready()
-        {
-            if (BackButton != null)
-                BackButton.Pressed += OnBackPressed;
-        }
-
-        private void OnBackPressed()
-        {
-            
-            var tabContainer = GetParent() as TabContainer;
-            if (tabContainer != null)
-                tabContainer.CurrentTab = 0;
-        }
+        public void OnBackButtonPressed() => EmitSignal(SignalName.PageClosed);
     }
 }

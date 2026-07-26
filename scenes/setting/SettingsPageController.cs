@@ -4,8 +4,9 @@ namespace SunriseSunset
 {
     public partial class SettingsPageController : Control
     {
+        [Signal] public delegate void PageClosedEventHandler();
+
         [Export] private OptionButton DisplayModeOptionButton;
-        [Export] private Button BackButton;
 
         public override void _Ready()
         {
@@ -14,9 +15,6 @@ namespace SunriseSunset
 
             if (DisplayModeOptionButton != null)
                 DisplayModeOptionButton.ItemSelected += OnDisplayModeSelected;
-
-            if (BackButton != null)
-                BackButton.Pressed += OnBackPressed;
         }
 
         private void SetupOptions()
@@ -46,11 +44,6 @@ namespace SunriseSunset
                 DisplayServer.WindowSetMode(DisplayServer.WindowMode.Fullscreen);
         }
 
-        private void OnBackPressed()
-        {
-            var tabContainer = GetParent() as TabContainer;
-            if (tabContainer != null)
-                tabContainer.CurrentTab = 0;
-        }
+        public void OnBackButtonPressed() => EmitSignal(SignalName.PageClosed);
     }
 }

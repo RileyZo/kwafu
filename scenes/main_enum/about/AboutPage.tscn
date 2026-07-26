@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://yjov6p2ccxee" path="res://scenes/main_enum/about/AboutPageController.cs" id="1_er561"]
 
-[node name="AboutPage" type="Control" unique_id=337642360 node_paths=PackedStringArray("BackButton")]
+[node name="AboutPage" type="Control" unique_id=337642360]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,7 +12,6 @@ grow_vertical = 2
 size_flags_horizontal = 6
 size_flags_vertical = 6
 script = ExtResource("1_er561")
-BackButton = NodePath("MarginContainer/PanelContainer/VBoxContainer/BackButton")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1288655450]
 layout_mode = 1
@@ -56,3 +55,5 @@ layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "返回"
+
+[connection signal="pressed" from="MarginContainer/PanelContainer/VBoxContainer/BackButton" to="." method="OnBackButtonPressed"]

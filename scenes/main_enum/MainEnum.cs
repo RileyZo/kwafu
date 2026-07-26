@@ -4,74 +4,41 @@ namespace SunriseSunset
 {
     public partial class MainEnum : Control
     {
+        /// <summary>
+        /// 包含各个页面的<see cref="Godot.TabContainer"/>。
+        /// </summary>
         [Export] private TabContainer TabContainer;
-        
-        [Export] private Button ContinueButton;
-        [Export] private Button NewGameButton;
-        [Export] private Button SettingsButton;
-        [Export] private Button AboutButton;
-        [Export] private Button ExitButton;
-        
+
+        /// <summary>
+        /// 游戏场景的<see cref="Godot.PackedScene"/>;
+        /// </summary>
         [Export] private PackedScene GameScene;
 
-        public override void _Ready()
+        private const int MAIN_ENUM_PAGE_INDEX = 0;
+
+        public void OpenPage(int pageIndex)
         {
-            
-            if (ContinueButton != null)
-                ContinueButton.Pressed += OnContinuePressed;
-
-            if (NewGameButton != null)
-                NewGameButton.Pressed += OnNewGamePressed;
-
-            if (SettingsButton != null)
-                SettingsButton.Pressed += OnSettingsPressed;
-
-            if (AboutButton != null)
-                AboutButton.Pressed += OnAboutPressed;
-
-            if (ExitButton != null)
-                ExitButton.Pressed += OnExitPressed;
-
-            if (TabContainer != null)
-                TabContainer.CurrentTab = 0;
+            TabContainer.CurrentTab = pageIndex;
         }
 
-        private void SwitchToTab(int tabIndex)
-        {
-            if (TabContainer != null)
-                TabContainer.CurrentTab = tabIndex;
-        }
+        /// <summary>
+        /// 显示主菜单栏。
+        /// </summary>
+        public void ShowMainEnum() => TabContainer.CurrentTab = MAIN_ENUM_PAGE_INDEX;
 
-        private void OnAboutPressed()
-        {
-            SwitchToTab(1);
-        }
+        /// <summary>
+        /// 打开新游戏。
+        /// </summary>
+        public void NewGame() => GetTree().ChangeSceneToPacked(GameScene);
 
-        private void OnSettingsPressed()
-        {
-            SwitchToTab(2);
-        }
+        /// <summary>
+        /// 继续游戏。目前暂时作为打开新游戏处理。
+        /// </summary>
+        public void ContinnueGame() => GetTree().ChangeSceneToPacked(GameScene);
 
-        private void OnContinuePressed()
-        {
-            ChangeToGameScene();
-        }
-
-        private void OnNewGamePressed()
-        {
-            ChangeToGameScene();
-        }
-
-        private void OnExitPressed()
-        {
-            GetTree().Quit();
-        }
-
-        private void ChangeToGameScene()
-        {
-            if (GameScene == null)
-                return;
-            GetTree().ChangeSceneToPacked(GameScene);
-        }
+        /// <summary>
+        /// 退出游戏。
+        /// </summary>
+        public void ExitGame() => GetTree().Quit();
     }
 }

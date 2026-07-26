@@ -121,7 +121,7 @@ offset_bottom = 793.0
 texture = ExtResource("13_78vqh")
 stretch_mode = 6
 
-[node name="MainEnum" type="Control" parent="." unique_id=739988298 node_paths=PackedStringArray("TabContainer", "ContinueButton", "NewGameButton", "SettingsButton", "AboutButton", "ExitButton")]
+[node name="MainEnum" type="Control" parent="." unique_id=739988298 node_paths=PackedStringArray("TabContainer")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -130,11 +130,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("14_bk1pu")
 TabContainer = NodePath("TabContainer")
-ContinueButton = NodePath("TabContainer/CenterContainer/VBoxContainer/ContinueGameButton")
-NewGameButton = NodePath("TabContainer/CenterContainer/VBoxContainer/NewGameButton")
-SettingsButton = NodePath("TabContainer/CenterContainer/VBoxContainer/SettingButton")
-AboutButton = NodePath("TabContainer/CenterContainer/VBoxContainer/AboutButton")
-ExitButton = NodePath("TabContainer/CenterContainer/VBoxContainer/ExitButton")
 GameScene = ExtResource("15_wvwoa")
 metadata/_edit_group_ = true
 
@@ -199,3 +194,11 @@ metadata/_tab_index = 1
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
+
+[connection signal="pressed" from="MainEnum/TabContainer/CenterContainer/VBoxContainer/ContinueGameButton" to="MainEnum" method="NewGame"]
+[connection signal="pressed" from="MainEnum/TabContainer/CenterContainer/VBoxContainer/NewGameButton" to="MainEnum" method="NewGame"]
+[connection signal="pressed" from="MainEnum/TabContainer/CenterContainer/VBoxContainer/SettingButton" to="MainEnum" method="OpenPage" binds= [2]]
+[connection signal="pressed" from="MainEnum/TabContainer/CenterContainer/VBoxContainer/AboutButton" to="MainEnum" method="OpenPage" binds= [1]]
+[connection signal="pressed" from="MainEnum/TabContainer/CenterContainer/VBoxContainer/ExitButton" to="MainEnum" method="ExitGame"]
+[connection signal="PageClosed" from="MainEnum/TabContainer/AboutPage" to="MainEnum" method="ShowMainEnum"]
+[connection signal="PageClosed" from="MainEnum/TabContainer/SettingsPage" to="MainEnum" method="ShowMainEnum"]
