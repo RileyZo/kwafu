@@ -3,4 +3,5 @@
 /android/
 .vs/
 Properties/
+.idea/
 .vscode/
