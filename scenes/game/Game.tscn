@@ -42,3 +42,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_7qcb4")
 Camera = NodePath("../../World/Camera2D")
+
+[connection signal="PositionChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraPositionChanged"]
+[connection signal="RotationChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraRotationChanged"]
+[connection signal="ZoomChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraZoomChanged"]

@@ -68,14 +68,6 @@ namespace SunriseSunset
 
     public void OnCameraOffsetChanged(Vector2 offset) => CameraOffset = offset;
 
-    public override void _Ready()
-    {
-        _camera = GetNode<Camera>("../Camera2D");
-        _camera.Connect("PositionChanged", Callable.From<Vector2>(OnCameraPositionChanged));
-        _camera.Connect("ZoomChanged", Callable.From<Vector2>(OnCameraZoomChanged));
-        _camera.Connect("RotationChanged", Callable.From<float>(OnCameraRotationChanged));
-    }
-
     public override void _Draw()
     {
         Vector2 screenSize = GetViewportRect().Size / CameraZoom * 2;
