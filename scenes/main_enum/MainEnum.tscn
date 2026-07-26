@@ -195,7 +195,7 @@ visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
-[connection signal="pressed" from="MainEnum/TabContainer/CenterContainer/VBoxContainer/ContinueGameButton" to="MainEnum" method="NewGame"]
+[connection signal="pressed" from="MainEnum/TabContainer/CenterContainer/VBoxContainer/ContinueGameButton" to="MainEnum" method="ContinueGame"]
 [connection signal="pressed" from="MainEnum/TabContainer/CenterContainer/VBoxContainer/NewGameButton" to="MainEnum" method="NewGame"]
 [connection signal="pressed" from="MainEnum/TabContainer/CenterContainer/VBoxContainer/SettingButton" to="MainEnum" method="OpenPage" binds= [2]]
 [connection signal="pressed" from="MainEnum/TabContainer/CenterContainer/VBoxContainer/AboutButton" to="MainEnum" method="OpenPage" binds= [1]]
