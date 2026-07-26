@@ -2,7 +2,9 @@ using Godot;
 using System.Collections.Generic;
 using SunriseSunset;
 
-public partial class GridDrawer : Node2D
+namespace SunriseSunset
+{
+    public partial class GridDrawer : Node2D
 {
     [Export] public float GridWidth = 128.0f;
     [Export] public float LineWidth = 1.5f;
@@ -56,7 +58,7 @@ public partial class GridDrawer : Node2D
 
     private float _cameraRotation = 0.0f;
 
-    private SunriseSunset.Camera _camera;
+    private Camera _camera;
 
     public void OnCameraPositionChanged(Vector2 position) => CameraPosition = position;
 
@@ -68,30 +70,20 @@ public partial class GridDrawer : Node2D
 
     public override void _Ready()
     {
-        _camera = FindCameraInScene();
-        
-        if (_camera != null)
-        {
-            if (_camera.HasSignal("PositionChanged"))
-                _camera.Connect("PositionChanged", Callable.From<Vector2>(OnCameraPositionChanged));
-            
-            if (_camera.HasSignal("ZoomChanged"))
-                _camera.Connect("ZoomChanged", Callable.From<Vector2>(OnCameraZoomChanged));
-            
-            if (_camera.HasSignal("RotationChanged"))
-                _camera.Connect("RotationChanged", Callable.From<float>(OnCameraRotationChanged));
-        }
+        _camera = GetNode<Camera>("../Camera2D");
+        _camera.Connect("PositionChanged", Callable.From<Vector2>(OnCameraPositionChanged));
+        _camera.Connect("ZoomChanged", Callable.From<Vector2>(OnCameraZoomChanged));
+        _camera.Connect("RotationChanged", Callable.From<float>(OnCameraRotationChanged));
     }
 
     public override void _Draw()
     {
         Vector2 screenSize = GetViewportRect().Size / CameraZoom * 2;
-        Vector2 start = (CameraPosition + CameraOffset - screenSize / 2);
-        Vector2 end = (CameraPosition + CameraOffset + screenSize / 2);
+        Vector2 start = CameraPosition + CameraOffset - screenSize / 2;
+        Vector2 end = CameraPosition + CameraOffset + screenSize / 2;
 
         List<Vector2> points = new();
 
-        // 使用 Ceil，确保网格线从视野边界开始
         float minX = Mathf.Ceil(start.X / GridWidth) * GridWidth;
         for (float x = minX; x <= end.X; x += GridWidth)
         {
@@ -127,26 +119,6 @@ public partial class GridDrawer : Node2D
         DrawMultiline(points.ToArray(), LineColor, LineWidth / CameraZoom.X);
     }
 
-    private SunriseSunset.Camera FindCameraInScene()
-    {
-        return FindCameraRecursive(GetTree().Root);
-    }
-
-    private SunriseSunset.Camera FindCameraRecursive(Node node)
-    {
-        if (node is SunriseSunset.Camera camera)
-            return camera;
-
-        foreach (var child in node.GetChildren())
-        {
-            var result = FindCameraRecursive(child);
-            if (result != null)
-                return result;
-        }
-
-        return null;
-    }
-
     private Vector2 RotatePoint(Vector2 point, Vector2 center, float rotation)
     {
         Vector2 relative = point - center;
@@ -158,4 +130,5 @@ public partial class GridDrawer : Node2D
             relative.X * sin + relative.Y * cos + center.Y
         );
     }
+}
 }
