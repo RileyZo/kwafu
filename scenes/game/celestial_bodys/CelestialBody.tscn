@@ -63,3 +63,12 @@ Sun = NodePath("../../../../CentralCelestialBody/sun")
 [node name="Meridian" type="Line2D" parent="Planet/ThePlanet/Planet" unique_id=1313067834]
 width = 0.3
 default_color = Color(0, 0.79607844, 0.99215686, 0.36862746)
+
+[node name="Button" type="Button" parent="Planet/ThePlanet/Planet" unique_id=219247105]
+z_index = 10
+offset_left = -16.0
+offset_top = -8.0
+offset_right = 16.0
+offset_bottom = 8.0
+
+[connection signal="pressed" from="Planet/ThePlanet/Planet/Button" to="." method="GoNextCycle"]

@@ -5,7 +5,8 @@ using System.ComponentModel;
 
 public partial class CelestialBody : Node2D
 {
-	[Signal]public delegate void 信号名EventHandler(参数列表);
+	[Signal]public delegate void OnSimulationAccelerationEndedEventHandler();  //周期快进结束信号
+	[Signal]public delegate void OnMigrationTreeReachedCriticalEventHandler();  //周期结束信号
 	[Export] public float SunRadius = 10;
 	[Export] public float RailRadius = 800;
 	[Export] public float PlanetRadius = 10; 
@@ -17,13 +18,19 @@ public partial class CelestialBody : Node2D
 	private Line2D _Rail;
 	private Line2D _Meridian;
 	private Node2D _MigrationTrees;
-	private float _RevolutionAngle = 0; //公转角度
-	private float _RotationAngle = 0;   //自转角度
-	private float _CycleAngle = 0;      //周期单位角度
-	private ShaderMaterial _mat;		//星球光照着色器
+	private float _RevolutionAngle = 0; // 公转角度
+	private float _RotationAngle = 0;   // 自转角度
+	private bool FastForwardIng = false;
+	private float _CycleAngle = 0;                 // 周期单位角度
+	private float SimulationAddMagnification = 1f; // 模拟倍率提升速度(数字为参考，有实际作用，但无实际意义，公式：最高速度=基础*SimulationAddMagnification)
+	public int _CycleNumber = 0;                   // 结算周期计数 ( 初始为 0 ,结算加 1 ) , 外部可读取(不建议)。
+	private float a; // 已转动绝对值
+	private float b; // 下一节点的角度
+	private float c; // 中点
+	private ShaderMaterial _mat;		// 星球光照着色器
 	private Vector2 Rail;
-	
-	
+
+
 	public override void _Ready()
 	{
 		_Sun = GetNode<Sprite2D>("CentralCelestialBody/sun");
@@ -50,13 +57,33 @@ public partial class CelestialBody : Node2D
 		SetRevolutionAngle(delta); //行星公转
 		SetRotationAngle(delta);   //行星自转
 		SetLightAndShadow();       //光影变化
+		if(FastForwardIng){GoNextCycleProcess();} // 快进
     }
 
-	private void GoNextCycle()  // 周期快进
-	{
-		float rotationAngle;
-		rotationAngle = Mathf.Abs(_RotationAngle);
 
+
+	private void GoNextCycle()  // 周期快进初始化()  接受快进信号处 
+	{
+		FastForwardIng = true;
+		a = Mathf.Abs(_RotationAngle); // 已转动绝对值
+		b = (_CycleNumber + 1) % TreesQuantity * _CycleAngle; // 下一节点的角度
+		c = (b - a)/2; // 中点 (应该快进的中点)
+	}
+	private void GoNextCycleProcess() // 快进帧函数
+	{
+		if(Mathf.Abs(_RotationAngle) < a + c)
+		{
+			Engine.TimeScale = Mathf.Lerp(1, 3*SimulationAddMagnification, Mathf.Clamp( (Mathf.Abs(_RotationAngle)-a) / c, 0, 1));
+        }
+        else if(Mathf.Abs(_RotationAngle) >= a + c && Mathf.Abs(_RotationAngle) < b)
+		{
+			Engine.TimeScale = Mathf.Lerp(3*SimulationAddMagnification, 1, Mathf.Clamp( (Mathf.Abs(_RotationAngle)-a-c) / c, 0, 1));
+		}
+		if(Mathf.Abs(_RotationAngle) >= b)
+		{
+			FastForwardIng = false;
+			Engine.TimeScale = 1f;
+		}
 	}
 	private void SetRevolutionAngle(double delta) // 行星公转
 	{
@@ -70,7 +97,7 @@ public partial class CelestialBody : Node2D
 		_RotationAngle += PlanetRotation/100 * (float)delta;
 		_Planet.Rotation = _RotationAngle;
 
-		if(_RotationAngle >= 2 * Mathf.Pi){_RotationAngle -= 2 * Mathf.Pi;}//自转角度简化，为周期快进服务
+		if(_RotationAngle >= 2 * Mathf.Pi && !FastForwardIng){_RotationAngle -= 2 * Mathf.Pi;}//自转角度简化，为周期快进服务
 	}
 	private void SetLightAndShadow()              // 光影变化
 	{
