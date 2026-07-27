@@ -1,0 +1,463 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="第 1 页" id="SpczPas8BXI21BH6gU8E">
+    <mxGraphModel dx="797" dy="540" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" background="light-dark(#FFFFFF,#121212)" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="YrunCDS1B72lzu7wQEhS-114" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="120" x="90" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-115" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="60" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-116" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="结算上期任务" vertex="1">
+          <mxGeometry height="30" width="80" x="50" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-117" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="执行&lt;div&gt;生产任务&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="120" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-118" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="结算上期任务" vertex="1">
+          <mxGeometry height="30" width="80" x="170" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-119" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="选择迁徙物资" vertex="1">
+          <mxGeometry height="30" width="80" x="170" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-120" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="30" x="210" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-122" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="90" x="240" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-124" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="迁徙" vertex="1">
+          <mxGeometry height="30" width="60" x="195" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-125" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="建造房屋" vertex="1">
+          <mxGeometry height="30" width="60" x="255" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-126" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="120" x="330" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-127" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="房屋投入使用" vertex="1">
+          <mxGeometry height="30" width="80" x="290" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-128" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="300" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-129" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="420" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-130" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="结算上期任务" vertex="1">
+          <mxGeometry height="30" width="80" x="410" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-131" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="执行&lt;div&gt;生产任务&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="363" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-133" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="120" x="570" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-134" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="540" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-135" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="结算上期任务" vertex="1">
+          <mxGeometry height="30" width="80" x="530" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-136" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="执行&lt;div&gt;生产任务&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="600" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-137" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="结算上期任务" vertex="1">
+          <mxGeometry height="30" width="80" x="650" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-138" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="选择迁徙物资" vertex="1">
+          <mxGeometry height="30" width="80" x="650" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-139" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="30" x="690" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-140" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="90" x="720" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-141" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="迁徙" vertex="1">
+          <mxGeometry height="30" width="60" x="675" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-142" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="建造房屋" vertex="1">
+          <mxGeometry height="30" width="60" x="735" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-143" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="120" x="810" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-144" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="房屋投入使用" vertex="1">
+          <mxGeometry height="30" width="80" x="770" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-145" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="780" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-146" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="900" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-147" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="结算上期任务" vertex="1">
+          <mxGeometry height="30" width="80" x="890" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-148" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="执行&lt;div&gt;生产任务&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="843" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-149" edge="1" parent="1" source="YrunCDS1B72lzu7wQEhS-126" style="endArrow=none;dashed=1;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" target="YrunCDS1B72lzu7wQEhS-133" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="480" y="200" as="sourcePoint" />
+            <mxPoint x="530" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-150" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="120" x="210" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-151" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="180" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-152" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="结算上期任务" vertex="1">
+          <mxGeometry height="30" width="80" x="170" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-153" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="执行&lt;div&gt;生产任务&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="240" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-154" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="结算上期任务" vertex="1">
+          <mxGeometry height="30" width="80" x="290" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-155" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="选择迁徙物资" vertex="1">
+          <mxGeometry height="30" width="80" x="290" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-156" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="30" x="330" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-157" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="90" x="360" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-158" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="迁徙" vertex="1">
+          <mxGeometry height="30" width="60" x="315" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-159" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="建造房屋" vertex="1">
+          <mxGeometry height="30" width="60" x="375" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-160" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="120" x="450" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-161" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="房屋投入使用" vertex="1">
+          <mxGeometry height="30" width="80" x="410" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-162" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="420" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-163" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="540" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-164" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="结算上期任务" vertex="1">
+          <mxGeometry height="30" width="80" x="530" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-165" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="执行&lt;div&gt;生产任务&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="483" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-166" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="120" x="690" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-167" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="660" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-168" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="结算上期任务" vertex="1">
+          <mxGeometry height="30" width="80" x="650" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-169" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="执行&lt;div&gt;生产任务&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="720" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-170" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="结算上期任务" vertex="1">
+          <mxGeometry height="30" width="80" x="770" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-171" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="选择迁徙物资" vertex="1">
+          <mxGeometry height="30" width="80" x="770" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-172" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="30" x="810" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-173" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="90" x="840" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-174" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="迁徙" vertex="1">
+          <mxGeometry height="30" width="60" x="795" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-175" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="建造房屋" vertex="1">
+          <mxGeometry height="30" width="60" x="855" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-176" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="120" x="930" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-177" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="房屋投入使用" vertex="1">
+          <mxGeometry height="30" width="80" x="890" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-178" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="900" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-179" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="1020" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-180" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="结算上期任务" vertex="1">
+          <mxGeometry height="30" width="80" x="1010" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-181" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="执行&lt;div&gt;生产任务&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="963" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-182" edge="1" parent="1" source="YrunCDS1B72lzu7wQEhS-160" style="endArrow=none;dashed=1;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;fontColor=light-dark(#000000,#007FFF);" target="YrunCDS1B72lzu7wQEhS-166" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="600" y="320" as="sourcePoint" />
+            <mxPoint x="650" y="270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-183" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="120" x="330" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-184" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="300" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-185" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="结算上期任务" vertex="1">
+          <mxGeometry height="30" width="80" x="290" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-186" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="执行&lt;div&gt;生产任务&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="360" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-187" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="结算上期任务" vertex="1">
+          <mxGeometry height="30" width="80" x="410" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-188" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="选择迁徙物资" vertex="1">
+          <mxGeometry height="30" width="80" x="410" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-189" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="30" x="450" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-190" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="90" x="480" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-191" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="迁徙" vertex="1">
+          <mxGeometry height="30" width="60" x="435" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-192" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="建造房屋" vertex="1">
+          <mxGeometry height="30" width="60" x="495" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-193" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="120" x="570" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-194" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="房屋投入使用" vertex="1">
+          <mxGeometry height="30" width="80" x="530" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-195" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="540" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-196" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="660" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-197" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="结算上期任务" vertex="1">
+          <mxGeometry height="30" width="80" x="650" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-198" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="执行&lt;div&gt;生产任务&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="603" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-199" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="120" x="810" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-200" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="780" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-201" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="结算上期任务" vertex="1">
+          <mxGeometry height="30" width="80" x="770" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-202" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="执行&lt;div&gt;生产任务&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="840" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-203" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="结算上期任务" vertex="1">
+          <mxGeometry height="30" width="80" x="890" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-204" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="选择迁徙物资" vertex="1">
+          <mxGeometry height="30" width="80" x="890" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-205" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="30" x="930" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-206" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="90" x="960" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-207" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="迁徙" vertex="1">
+          <mxGeometry height="30" width="60" x="915" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-208" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="建造房屋" vertex="1">
+          <mxGeometry height="30" width="60" x="975" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-209" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="120" x="1050" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-210" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="房屋投入使用" vertex="1">
+          <mxGeometry height="30" width="80" x="1010" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-211" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="1020" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-212" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="1140" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-213" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="结算上期任务" vertex="1">
+          <mxGeometry height="30" width="80" x="1130" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-214" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="执行&lt;div&gt;生产任务&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="1083" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-215" edge="1" parent="1" source="YrunCDS1B72lzu7wQEhS-193" style="endArrow=none;dashed=1;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" target="YrunCDS1B72lzu7wQEhS-199" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="720" y="450" as="sourcePoint" />
+            <mxPoint x="770" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-216" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="120" x="1050" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-217" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="房屋投入使用" vertex="1">
+          <mxGeometry height="30" width="80" x="1010" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-218" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="1020" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-219" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="1140" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-220" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="结算上期任务" vertex="1">
+          <mxGeometry height="30" width="80" x="1130" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-221" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="执行&lt;div&gt;生产任务&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="1083" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-222" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="120" x="930" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-223" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="房屋投入使用" vertex="1">
+          <mxGeometry height="30" width="80" x="890" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-224" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="900" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-225" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="1020" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-226" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="结算上期任务" vertex="1">
+          <mxGeometry height="30" width="80" x="1010" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-227" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="执行&lt;div&gt;生产任务&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="963" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-228" parent="1" style="shape=crossbar;whiteSpace=wrap;html=1;rounded=1;" value="" vertex="1">
+          <mxGeometry height="20" width="120" x="1050" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-229" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="房屋投入使用" vertex="1">
+          <mxGeometry height="30" width="80" x="1010" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-230" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="1020" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-231" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="安排任务" vertex="1">
+          <mxGeometry height="30" width="60" x="1140" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-232" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="结算上期任务" vertex="1">
+          <mxGeometry height="30" width="80" x="1130" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-233" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="执行&lt;div&gt;生产任务&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="1083" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-234" edge="1" parent="1" source="YrunCDS1B72lzu7wQEhS-228" style="endArrow=none;dashed=1;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="1290" y="170" />
+            </Array>
+            <mxPoint x="1210" y="220" as="sourcePoint" />
+            <mxPoint x="1410" y="170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-235" edge="1" parent="1" source="YrunCDS1B72lzu7wQEhS-216" style="endArrow=none;dashed=1;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="1300" y="289.71000000000004" />
+            </Array>
+            <mxPoint x="1180" y="289.71000000000004" as="sourcePoint" />
+            <mxPoint x="1410" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-242" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="1300" y="419.71000000000004" />
+            </Array>
+            <mxPoint x="1170" y="420" as="sourcePoint" />
+            <mxPoint x="1410" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-243" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;fontColor=light-dark(#000000,#007FFF);" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="100" y="289.71000000000004" />
+            </Array>
+            <mxPoint x="90" y="290" as="sourcePoint" />
+            <mxPoint x="210" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-245" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" target="YrunCDS1B72lzu7wQEhS-183" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="100" y="419.71000000000004" />
+            </Array>
+            <mxPoint x="90" y="420" as="sourcePoint" />
+            <mxPoint x="210" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-246" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="区域A" vertex="1">
+          <mxGeometry height="30" width="60" x="20" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-247" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="区域B" vertex="1">
+          <mxGeometry height="30" width="60" x="20" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-248" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="区域C" vertex="1">
+          <mxGeometry height="30" width="60" x="20" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-250" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="A、B、C三个区域相邻" vertex="1">
+          <mxGeometry height="60" width="170" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-251" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;dashed=1;" value="" vertex="1">
+          <mxGeometry height="460" width="120" x="210" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-252" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="一个周期" vertex="1">
+          <mxGeometry height="30" width="60" x="270" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-253" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#FF9933);" value="迁徙树到达日出线一定距离" vertex="1">
+          <mxGeometry height="30" width="80" x="170" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-254" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#FF9933);" value="迁徙树到达日出线一定距离" vertex="1">
+          <mxGeometry height="30" width="80" x="290" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-255" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#FF9933);" value="迁徙树到达日出线一定距离" vertex="1">
+          <mxGeometry height="30" width="80" x="414" y="435" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-256" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#FF9933);" value="迁徙树到达日出线一定距离" vertex="1">
+          <mxGeometry height="30" width="80" x="650" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-257" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#FF9933);" value="迁徙树到达日出线一定距离" vertex="1">
+          <mxGeometry height="30" width="80" x="770" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-258" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#FF9933);" value="迁徙树到达日出线一定距离" vertex="1">
+          <mxGeometry height="30" width="80" x="890" y="435" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-260" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;fillColor=light-dark(#000000,#FF9933);" value="" vertex="1">
+          <mxGeometry height="15" width="15" x="360" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-261" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;fillColor=light-dark(#000000,#007FFF);" value="" vertex="1">
+          <mxGeometry height="15" width="15" x="360" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-263" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(0, 127, 255));&quot;&gt;文明事件&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="375" y="12.5" as="geometry" />
+        </mxCell>
+        <mxCell id="YrunCDS1B72lzu7wQEhS-264" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 153, 51));&quot;&gt;天体事件&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="375" y="42.5" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
