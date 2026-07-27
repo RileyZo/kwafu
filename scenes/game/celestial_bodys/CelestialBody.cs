@@ -6,12 +6,14 @@ using System.ComponentModel;
 public partial class CelestialBody : Node2D
 {
 	[Signal]public delegate void OnSimulationAccelerationEndedEventHandler();  //周期快进结束信号
-	[Signal]public delegate void OnMigrationTreeReachedCriticalEventHandler();  //周期结束信号
+	[Signal]public delegate void OnMigrationTreeReachedCriticalEventHandler(float _CycleNumber);  //周期结束信号
+	[Signal]public delegate void OnStartAddTreeEventHandler();  //开始生成迁徙树信号，只发往 MigrationTrees 脚本
 	[Export] public float SunRadius = 10;
 	[Export] public float RailRadius = 800;
 	[Export] public float PlanetRadius = 10; 
 	[Export] public float PlanetRevolution = 8f;  //公转速度
-	[Export] public float PlanetRotation = 4f;    //自转速度
+	[Export] public float PlanetRotation = 4f;    //自转速度(外设,未转化,不是直接速度)
+			public float _PlanetRotation;         //自转速度(可调用)
 	[Export] public int TreesQuantity = 12; //树的数量
 	private Sprite2D _Sun;
 	private Sprite2D _Planet;
@@ -22,7 +24,7 @@ public partial class CelestialBody : Node2D
 	private float _RotationAngle = 0;   // 自转角度
 	private bool FastForwardIng = false;
 	private float _CycleAngle = 0;                 // 周期单位角度
-	private float SimulationAddMagnification = 1f; // 模拟倍率提升速度(数字为参考，有实际作用，但无实际意义，公式：最高速度=基础*SimulationAddMagnification)
+	private float SimulationAddMagnification = 9f; // 模拟倍率提升速度(数字为参考，有实际作用，但无实际意义，公式：最高速度=基础*SimulationAddMagnification)
 	public int _CycleNumber = 0;                   // 结算周期计数 ( 初始为 0 ,结算加 1 ) , 外部可读取(不建议)。
 	private float a; // 已转动绝对值
 	private float b; // 下一节点的角度
@@ -46,10 +48,13 @@ public partial class CelestialBody : Node2D
 		_mat = _Planet.Material as ShaderMaterial;
 		_CycleAngle = 2 * Mathf.Pi / TreesQuantity;
 
+		_PlanetRotation = PlanetRotation/100;
+
 		RailDraw();         // 绘制轨道
 		GenerateMeridian(); // 经线和外圆绘制
 		LightAndShadow();   // 星球光影(基础设置)
-		
+		SetRevolutionAngle(0); // 初始绘制，用于取值计算
+		EmitSignal(SignalName.OnStartAddTree);
 	}
 	
     public override void _Process(double delta)
@@ -58,31 +63,36 @@ public partial class CelestialBody : Node2D
 		SetRotationAngle(delta);   //行星自转
 		SetLightAndShadow();       //光影变化
 		if(FastForwardIng){GoNextCycleProcess();} // 快进
+		if(Mathf.Abs(_RotationAngle) >= ((_CycleNumber % TreesQuantity) +1 ) * _CycleAngle ){CycleSettleUp();} // 周期结算
     }
-
-
-
+	private void CycleSettleUp() // 周期结算，以及信号发出
+    {
+		_CycleNumber++;
+        EmitSignal(SignalName.OnMigrationTreeReachedCritical,_CycleNumber);
+	}
 	private void GoNextCycle()  // 周期快进初始化()  接受快进信号处 
 	{
+		if(FastForwardIng)return;
 		FastForwardIng = true;
 		a = Mathf.Abs(_RotationAngle); // 已转动绝对值
-		b = (_CycleNumber + 1) % TreesQuantity * _CycleAngle; // 下一节点的角度
+		b = ((_CycleNumber % TreesQuantity) +1 ) * _CycleAngle; // 下一节点的角度
 		c = (b - a)/2; // 中点 (应该快进的中点)
 	}
 	private void GoNextCycleProcess() // 快进帧函数
 	{
 		if(Mathf.Abs(_RotationAngle) < a + c)
 		{
-			Engine.TimeScale = Mathf.Lerp(1, 3*SimulationAddMagnification, Mathf.Clamp( (Mathf.Abs(_RotationAngle)-a) / c, 0, 1));
+			Engine.TimeScale = Mathf.Lerp(2, 4*SimulationAddMagnification, Mathf.Clamp( (Mathf.Abs(_RotationAngle)-a) / c, 0, 1));
         }
         else if(Mathf.Abs(_RotationAngle) >= a + c && Mathf.Abs(_RotationAngle) < b)
 		{
-			Engine.TimeScale = Mathf.Lerp(3*SimulationAddMagnification, 1, Mathf.Clamp( (Mathf.Abs(_RotationAngle)-a-c) / c, 0, 1));
+			Engine.TimeScale = Mathf.Lerp(4*SimulationAddMagnification, 2, Mathf.Clamp( (Mathf.Abs(_RotationAngle)-a-c) / c, 0, 1));
 		}
 		if(Mathf.Abs(_RotationAngle) >= b)
 		{
 			FastForwardIng = false;
-			Engine.TimeScale = 1f;
+			EmitSignal(SignalName.OnSimulationAccelerationEnded); // 快进结束信号
+			Engine.TimeScale = 1;
 		}
 	}
 	private void SetRevolutionAngle(double delta) // 行星公转
@@ -94,7 +104,7 @@ public partial class CelestialBody : Node2D
 	}
 	private void SetRotationAngle(double delta)   // 行星自转
 	{
-		_RotationAngle += PlanetRotation/100 * (float)delta;
+		_RotationAngle += _PlanetRotation * (float)delta;
 		_Planet.Rotation = _RotationAngle;
 
 		if(_RotationAngle >= 2 * Mathf.Pi && !FastForwardIng){_RotationAngle -= 2 * Mathf.Pi;}//自转角度简化，为周期快进服务

@@ -9,7 +9,6 @@
 [node name="World" type="Node2D" parent="." unique_id=253829216]
 
 [node name="CelestialBody" parent="World" unique_id=857032683 instance=ExtResource("1_klkup")]
-PlanetRevolution = 1.0
 
 [node name="Camera2D" type="Camera2D" parent="World" unique_id=685013332]
 script = ExtResource("1_vrspl")
