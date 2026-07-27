@@ -28,3 +28,21 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_7qcb4")
 Camera = NodePath("../../World/Camera2D")
+
+[node name="MarginContainer" type="MarginContainer" parent="GUILayer/HUD" unique_id=794748723]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_bottom = 64
+
+[node name="NextCycleButton" type="Button" parent="GUILayer/HUD/MarginContainer" unique_id=1726993110]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "进入下一周期"
+
+[connection signal="pressed" from="GUILayer/HUD/MarginContainer/NextCycleButton" to="World/CelestialBody" method="GoNextCycle"]
