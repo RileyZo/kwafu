@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://4ex4i54lsapk"]
+
+[ext_resource type="Script" uid="uid://bm8ckjpy8thgo" path="res://scenes/game/celestial_bodies/CelestialBodyies.cs" id="1_ncjpe"]
+
+[sub_resource type="Gradient" id="Gradient_s8ova"]
+offsets = PackedFloat32Array(0, 0.528, 0.7)
+colors = PackedColorArray(1, 0, 0, 1, 1, 0.32410014, 0.25894427, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3e36h"]
+gradient = SubResource("Gradient_s8ova")
+width = 4096
+height = 4096
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="CelestialBodyies" type="Node2D" unique_id=828494314]
+script = ExtResource("1_ncjpe")
+
+[node name="Sun" type="Sprite2D" parent="." unique_id=393482680]
+texture = SubResource("GradientTexture2D_3e36h")
