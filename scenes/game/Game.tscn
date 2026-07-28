@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://ce15ecth3wl6o" path="res://scenes/game/celestial_bodys/CelestialBody.tscn" id="1_klkup"]
 [ext_resource type="Script" uid="uid://blixh8iu0v3ck" path="res://scenes/game/Camera.cs" id="1_vrspl"]
 [ext_resource type="Script" uid="uid://ck382cd3w3sdj" path="res://scenes/game/hud/Hud.cs" id="3_7qcb4"]
+[ext_resource type="Script" uid="uid://ce7a6wo6xj5m7" path="res://components/MouseDragComponent.cs" id="5_lyhax"]
+[ext_resource type="Script" uid="uid://dyvh8wudgal8v" path="res://components/WheelZoomComponent.cs" id="6_365ku"]
 
 [node name="Game" type="Node" unique_id=2146128999]
 
@@ -30,7 +32,7 @@ script = ExtResource("1_vrspl")
 
 [node name="GUILayer" type="CanvasLayer" parent="." unique_id=378049667]
 
-[node name="HUD" type="Control" parent="GUILayer" unique_id=457166809]
+[node name="HUD" type="Control" parent="GUILayer" unique_id=457166809 node_paths=PackedStringArray("MouseDragComponent", "WheelZoomComponent")]
 custom_minimum_size = Vector2(180, 48)
 layout_mode = 3
 anchors_preset = 15
@@ -39,14 +41,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_7qcb4")
-
-[connection signal="PositionChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraPositionChanged"]
-[connection signal="RotationChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraRotationChanged"]
-[connection signal="ZoomChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraZoomChanged"]
-[connection signal="DragEnd" from="GUILayer/HUD" to="World/Camera2D" method="DragEnd"]
-[connection signal="DragMove" from="GUILayer/HUD" to="World/Camera2D" method="DragMove"]
-[connection signal="DragStart" from="GUILayer/HUD" to="World/Camera2D" method="DragStart"]
-[connection signal="WheelInput" from="GUILayer/HUD" to="World/Camera2D" method="ChangeZoom"]
+MouseDragComponent = NodePath("MouseDragComponent")
+WheelZoomComponent = NodePath("WheelZoomComponent")
 
 [node name="MarginContainer" type="MarginContainer" parent="GUILayer/HUD" unique_id=794748723]
 layout_mode = 1
@@ -64,4 +60,19 @@ size_flags_horizontal = 0
 size_flags_vertical = 8
 text = "进入下一周期"
 
+[node name="MouseDragComponent" type="Node" parent="GUILayer/HUD" unique_id=2099306433]
+script = ExtResource("5_lyhax")
+metadata/_custom_type_script = "uid://ce7a6wo6xj5m7"
+
+[node name="WheelZoomComponent" type="Node" parent="GUILayer/HUD" unique_id=2059175340]
+script = ExtResource("6_365ku")
+metadata/_custom_type_script = "uid://dyvh8wudgal8v"
+
+[connection signal="PositionChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraPositionChanged"]
+[connection signal="RotationChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraRotationChanged"]
+[connection signal="ZoomChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraZoomChanged"]
 [connection signal="pressed" from="GUILayer/HUD/MarginContainer/NextCycleButton" to="World/CelestialBody" method="GoNextCycle"]
+[connection signal="DragEnd" from="GUILayer/HUD/MouseDragComponent" to="World/Camera2D" method="DragEnd"]
+[connection signal="DragMove" from="GUILayer/HUD/MouseDragComponent" to="World/Camera2D" method="DragMove"]
+[connection signal="DragStart" from="GUILayer/HUD/MouseDragComponent" to="World/Camera2D" method="DragStart"]
+[connection signal="MouseWheel" from="GUILayer/HUD/WheelZoomComponent" to="World/Camera2D" method="ChangeZoom"]
