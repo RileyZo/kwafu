@@ -80,8 +80,6 @@ namespace SunriseSunset
                     );
                 }
             }
-
-            EmitSignal(SignalName.ZoomChanged, Zoom);
         }
 
         /// <summary>
@@ -101,6 +99,7 @@ namespace SunriseSunset
             if ((Zoom - _aimZoom).Length() > ZoomLerpDeathZone)
             {
                 Zoom = Zoom.Lerp(_aimZoom, (float)delta * ZoomLerpFactor);
+                EmitSignal(SignalName.ZoomChanged, Zoom);
             }
         }
     }

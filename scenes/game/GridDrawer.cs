@@ -70,9 +70,13 @@ namespace SunriseSunset
 
     public override void _Draw()
     {
-        Vector2 screenSize = GetViewportRect().Size / CameraZoom * 2;
-        Vector2 start = CameraPosition + CameraOffset - screenSize / 2;
-        Vector2 end = CameraPosition + CameraOffset + screenSize / 2;
+        Vector2 screenSize = GetViewportRect().Size;
+
+        // 若屏幕大小小于单个单元格，则不绘制网格
+        if (screenSize / CameraZoom < new Vector2(GridWidth, GridWidth)) return;
+
+        Vector2 start = CameraPosition + (CameraOffset - screenSize / 2) / CameraZoom;
+        Vector2 end = CameraPosition + (CameraOffset + screenSize / 2) / CameraZoom;
 
         List<Vector2> points = new();
 
