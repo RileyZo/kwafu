@@ -28,8 +28,8 @@ namespace SunriseSunset
 			{
 				_currentAngle = value;
 				Position = new Vector2(
-					(float)Math.Sin(value) * Orbit.Radius,
-					(float)Math.Cos(value) * Orbit.Radius);
+					(float)Math.Cos(value) * Orbit.Radius,
+                    (float)Math.Sin(value) * Orbit.Radius);
 			}
 		}
 		private double _currentAngle;
@@ -49,6 +49,7 @@ namespace SunriseSunset
         public override void _Process(double delta)
         {
 			Rotation += RotateSpeed * (float)delta;
+			UpdatePosition(delta);
 			PlanetTexture.UpdateShaderAndLight(Star.Position, Position, Rotation);
         }
     }

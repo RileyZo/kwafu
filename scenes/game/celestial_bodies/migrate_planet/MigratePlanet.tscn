@@ -4,6 +4,8 @@
 [ext_resource type="Shader" uid="uid://tsmp8i304wpw" path="res://scenes/game/celestial_bodies/planet/PlanetShader.gdshader" id="2_fv31b"]
 [ext_resource type="Script" uid="uid://bjabed6bb3q8m" path="res://scenes/game/celestial_bodies/planet/PlanetTexture.cs" id="2_v2ub0"]
 [ext_resource type="Script" uid="uid://coxi7iojsrngj" path="res://scenes/game/celestial_bodies/planet/PlanetDrawer.cs" id="2_ymg56"]
+[ext_resource type="Script" uid="uid://bb8v273qbbtpj" path="res://scenes/game/celestial_bodies/migrate_planet/MigrateManager.cs" id="5_jh6mw"]
+[ext_resource type="PackedScene" uid="uid://dusosf4wpuq3x" path="res://scenes/game/celestial_bodies/migrate_planet/migrate_tree/MigrateTree.tscn" id="6_o2io1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v2ub0"]
 shader = ExtResource("2_fv31b")
@@ -28,10 +30,11 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.10693642, 0.88439304)
 
-[node name="MigratePlanet" type="Node2D" unique_id=525512515 node_paths=PackedStringArray("PlanetDrawer", "PlanetTexture")]
+[node name="MigratePlanet" type="Node2D" unique_id=525512515 node_paths=PackedStringArray("MigrateManager", "PlanetDrawer", "PlanetTexture")]
 script = ExtResource("1_b31y5")
+MigrateManager = NodePath("MigrateManager")
 Radius = 512.0
-RotateSpeed = 0.01
+RotateSpeed = -0.01
 PlanetDrawer = NodePath("PlanetDrawer")
 PlanetTexture = NodePath("PlanetTexture")
 
@@ -48,3 +51,7 @@ OutlineColor = Color(0.43529412, 0.7647059, 0.8745098, 1)
 MeridianCount = 12
 MeridianWidth = 1.0
 MeridianColor = Color(0.43529412, 0.7647059, 0.8745098, 1)
+
+[node name="MigrateManager" type="Node2D" parent="." unique_id=1470135665]
+script = ExtResource("5_jh6mw")
+MigrateTreeScene = ExtResource("6_o2io1")

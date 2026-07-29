@@ -48,16 +48,6 @@ namespace SunriseSunset
 			}
         }
 
-		/// <summary>
-		/// 每帧更新行星位置。
-		/// </summary>
-		/// <param name="delta"></param>
-		public override void _Process(double delta)
-		{
-			foreach (var planet in _planets)
-				planet.UpdatePosition(delta);
-        }
-
         // 释放时解绑信号
         public override void _ExitTree()
         {

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dusosf4wpuq3x"]
+
+[ext_resource type="Texture2D" uid="uid://dyeu1ab1q8cec" path="res://scenes/game/celestial_bodies/migrate_planet/migrate_tree/textures/tree_grow.png" id="1_fr0lp"]
+[ext_resource type="Script" uid="uid://irystrh6vxrd" path="res://scenes/game/celestial_bodies/migrate_planet/migrate_tree/MigrateTree.cs" id="1_mvk5n"]
+[ext_resource type="Texture2D" uid="uid://cssas6n1gcn6w" path="res://scenes/game/celestial_bodies/migrate_planet/migrate_tree/textures/tree_hibernate.png" id="3_pmbrf"]
+
+[sub_resource type="Curve" id="Curve_ejbi6"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.50187975, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="MigrateTree" type="Node2D" unique_id=1460040336 node_paths=PackedStringArray("AgeTimer", "Sprite")]
+script = ExtResource("1_mvk5n")
+MaxAge = 120
+MaxSpeed = 0.01
+SpeedCurve = SubResource("Curve_ejbi6")
+AgeTimer = NodePath("AgeTimer")
+Sprite = NodePath("Sprite2D")
+LightTexture = ExtResource("1_fr0lp")
+DarkTexture = ExtResource("3_pmbrf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1267976097]
+rotation = 1.5707964
+texture = ExtResource("1_fr0lp")
+offset = Vector2(0, -16)
+
+[node name="AgeTimer" type="Timer" parent="." unique_id=1525048992]
+
+[connection signal="timeout" from="AgeTimer" to="." method="AgeGrowth"]
