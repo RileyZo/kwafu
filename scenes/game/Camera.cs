@@ -8,6 +8,10 @@ namespace SunriseSunset
         [Signal] public delegate void PositionChangedEventHandler(Vector2 position);
         [Signal] public delegate void ZoomChangedEventHandler(Vector2 zoom);
         [Signal] public delegate void RotationChangedEventHandler(float rotation);
+        
+        
+        [Signal] public delegate void LockStartedEventHandler();//开始锁定
+        [Signal] public delegate void LockEndedEventHandler();//结束
 
         [Export] public Vector2 MaxZoom = Vector2.Zero;
         [Export] public Vector2 MinZoom = Vector2.Zero;
@@ -35,6 +39,12 @@ namespace SunriseSunset
 
         // 目标缩放倍率
         private Vector2 _aimZoom = Vector2.One;
+
+        
+        private Vector2 _lockTargetPosition = Vector2.Zero;//锁定目标位置
+        private Vector2 _lockOffset = Vector2.Zero;//锁定位置偏移量
+        private bool _isLockingPosition = false;//是否锁定位置
+        private bool _isLockingRotation = false;//是否锁定旋转
 
         public void DragStart()
         {
@@ -92,6 +102,55 @@ namespace SunriseSunset
             EmitSignal(SignalName.RotationChanged, Rotation);
         }
 
+        //获取行星位置
+        public void OnCelestialBodyPositionUpdated(Vector2 planetPosition)
+        {
+            if (_isLockingPosition)
+            {
+                _lockTargetPosition = planetPosition;
+            }
+        }
+
+        //获取行星旋转
+        public void OnCelestialBodyRotationUpdated(float planetRotation)
+        {
+            if (_isLockingRotation)
+            {
+                Rotation = planetRotation;
+                EmitSignal(SignalName.RotationChanged, Rotation);
+            }
+        }
+
+        //开始锁定位置
+        public void StartLockPosition(Vector2 offset = default)
+        {
+            
+                _isLockingPosition = true;
+                _lockOffset = offset;
+                EmitSignal(SignalName.LockStarted);
+            
+        }
+
+        //开始锁定旋转
+        public void StartLockRotation()
+        {
+            
+                _isLockingRotation = true;
+                EmitSignal(SignalName.LockStarted);
+            
+        }
+
+        //结束锁定
+        public void EndLock()
+        {
+            
+                _isLockingPosition = false;
+                _isLockingRotation = false;
+                _lockOffset = Vector2.Zero;
+                EmitSignal(SignalName.LockEnded);
+            
+        }
+
         // 摄像头将在每一帧对缩放变化进行线性插值
         public override void _Process(double delta)
         {
@@ -100,6 +159,22 @@ namespace SunriseSunset
             {
                 Zoom = Zoom.Lerp(_aimZoom, (float)delta * ZoomLerpFactor);
                 EmitSignal(SignalName.ZoomChanged, Zoom);
+            }
+
+            // 移动到锁定目标位置
+            if (_isLockingPosition)
+            {
+                Vector2 targetPosition = _lockTargetPosition + _lockOffset;
+                
+                GlobalPosition = GlobalPosition.Lerp(targetPosition, (float)delta * 5.0f);
+                
+                //如果接近，直接跳
+                if (GlobalPosition.DistanceTo(targetPosition) < 0.1f)
+                {
+                    GlobalPosition = targetPosition;
+                }
+                
+                EmitSignal(SignalName.PositionChanged, GlobalPosition);
             }
         }
     }
