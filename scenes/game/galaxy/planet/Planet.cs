@@ -11,16 +11,11 @@ namespace SunriseSunset
 		[Export] public PlanetDrawer PlanetDrawer;
 		[Export] public PlanetTexture PlanetTexture;
 
-		// 渲染缩放服务
-		public RenderZoomService RenderZoomService;
-
-		// 轨道数据
         public PlanetOrbit Orbit;
 
-		// 恒星
-		public Node2D Star;
-
-		// 当前运行角度
+		/// <summary>
+		/// 当前公转角度。该值会同步更新行星在轨道上的位置。
+		/// </summary>
 		public double CurrentAngle
 		{
 			get => _currentAngle;
@@ -34,23 +29,19 @@ namespace SunriseSunset
 		}
 		private double _currentAngle;
 
-		// 初始化
-        public override void _EnterTree()
-        {
-            PlanetDrawer.RenderZoomService = RenderZoomService;
-        }
-
-		// 根据轨道数据更新自身位置
-		public void UpdatePosition(double delta)
-		{
-			CurrentAngle += Orbit.Speed * delta;
-		}
+        // 安装渲染变化服务
+        public void SetupRenderZoomService(RenderZoomService service) => PlanetDrawer.RenderZoomService = service;
 
         public override void _Process(double delta)
         {
+			// 更新自转
 			Rotation += RotateSpeed * (float)delta;
-			UpdatePosition(delta);
-			PlanetTexture.UpdateShaderAndLight(Star.Position, Position, Rotation);
+
+			// 更新公转角度
+            CurrentAngle += Orbit.Speed * delta;
+
+			// 更新光影效果
+			PlanetTexture.UpdateLigting(Position, Rotation);
         }
     }
 }

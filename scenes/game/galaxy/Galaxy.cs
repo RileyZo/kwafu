@@ -4,41 +4,39 @@ using System.Collections.Generic;
 
 namespace SunriseSunset
 {
-	public partial class CelestialBodyies : Node2D
+	public partial class Galaxy : Node2D
 	{
 		[Export] public RenderZoomService RenderZoomService;
+		[Export] public Node2D Star;
 		[Export] public Godot.Collections.Array<PlanetOrbit> Orbits;
 
 		private List<Planet> _planets = new();
 
-		/// <summary>
-		/// 初始化行星实例。
-		/// </summary>
+		// 初始化行星实例
         public override void _Ready()
         {
-			// 订阅缩放变化信号
+			// 订阅和解绑缩放变化信号
 			RenderZoomService.ZoomUpdated += QueueRedraw;
+			TreeExiting += () => RenderZoomService.ZoomUpdated -= QueueRedraw;
 
+			// 实例化并初始化行星
             foreach (var orbit in Orbits)
 			{
 				var planet = orbit.PlanetScene.Instantiate<Planet>();
-                planet.RenderZoomService = RenderZoomService;
                 planet.Orbit = orbit;
-				planet.Star = this;
+                planet.SetupRenderZoomService(RenderZoomService);
                 _planets.Add(planet);
-				AddChild(planet);
-			}
+				Star.AddChild(planet);
+            }
         }
 
-		/// <summary>
-		/// 绘制行星轨道。
-		/// </summary>
+		// 绘制行星轨道
         public override void _Draw()
         {
             foreach (var orbit in Orbits)
 			{
 				DrawCircle(
-					position: Vector2.Zero,
+					position: Star.Position,
 					radius: orbit.Radius,
 					filled: false,
 					color: orbit.Color,
@@ -46,12 +44,6 @@ namespace SunriseSunset
 					antialiased: true
 				);
 			}
-        }
-
-        // 释放时解绑信号
-        public override void _ExitTree()
-        {
-			RenderZoomService.ZoomUpdated -= QueueRedraw;
         }
 	}
 }

@@ -1,9 +1,5 @@
 shader_type canvas_item;
 
-void vertex() {
-	// Called for every vertex the material is visible on.
-}
-uniform vec2 light_world_pos;
 uniform vec2 satellite_world_pos;
 
 uniform vec3 light_color : source_color = vec3(1.0, 1.0, 0.9); // 亮面颜色
@@ -16,7 +12,7 @@ uniform float planet_rotation = 0; //自转修复
 void fragment()
 {
     vec4 tex_color = texture(TEXTURE, UV);
-    vec2 light_dir = normalize(light_world_pos - satellite_world_pos);// 光源方向
+    vec2 light_dir = normalize(- satellite_world_pos);// 光源方向
     vec2 normal_2d = normalize(UV * 2.0 - 1.0);// 球体法线
 	float cos_rot = cos(-planet_rotation);
     float sin_rot = sin(-planet_rotation);
@@ -30,14 +26,3 @@ void fragment()
     vec3 final_color = tex_color.rgb * mixed_color * light_intensity;
     COLOR = vec4(final_color, tex_color.a);// 应用纹理
 }
-// 在 C# 中调整这些参数
-/*_mat.SetShaderParameter("light_color", new Color(1.0f, 0.9f, 0.8f));   // 暖色阳光
-_mat.SetShaderParameter("dark_color", new Color(0.1f, 0.1f, 0.3f));     // 冷色暗面
-_mat.SetShaderParameter("ambient_strength", 0.2f);                      // 暗面更亮
-_mat.SetShaderParameter("shadow_smoothness", 0.3f);                     // 更锐利的明暗交界
-_mat.SetShaderParameter("light_intensity", 1.2f);                       // 整体更亮
-*/
-//void light() {
-//	// Called for every pixel for every light affecting the CanvasItem.
-//	// Uncomment to replace the default light processing function with this one.
-//}

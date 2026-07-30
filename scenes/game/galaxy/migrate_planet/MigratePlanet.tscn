@@ -1,15 +1,14 @@
 [gd_scene format=3 uid="uid://cm0ir5derjwep"]
 
-[ext_resource type="Script" uid="uid://drwyok7oajmrq" path="res://scenes/game/celestial_bodies/migrate_planet/MigratePlanet.cs" id="1_b31y5"]
-[ext_resource type="Shader" uid="uid://tsmp8i304wpw" path="res://scenes/game/celestial_bodies/planet/PlanetShader.gdshader" id="2_fv31b"]
-[ext_resource type="Script" uid="uid://bjabed6bb3q8m" path="res://scenes/game/celestial_bodies/planet/PlanetTexture.cs" id="2_v2ub0"]
-[ext_resource type="Script" uid="uid://coxi7iojsrngj" path="res://scenes/game/celestial_bodies/planet/PlanetDrawer.cs" id="2_ymg56"]
-[ext_resource type="Script" uid="uid://bb8v273qbbtpj" path="res://scenes/game/celestial_bodies/migrate_planet/MigrateManager.cs" id="5_jh6mw"]
-[ext_resource type="PackedScene" uid="uid://dusosf4wpuq3x" path="res://scenes/game/celestial_bodies/migrate_planet/migrate_tree/MigrateTree.tscn" id="6_o2io1"]
+[ext_resource type="Script" uid="uid://drwyok7oajmrq" path="res://scenes/game/galaxy/migrate_planet/MigratePlanet.cs" id="1_b31y5"]
+[ext_resource type="Shader" uid="uid://tsmp8i304wpw" path="res://scenes/game/galaxy/planet/PlanetShader.gdshader" id="2_fv31b"]
+[ext_resource type="Script" uid="uid://bjabed6bb3q8m" path="res://scenes/game/galaxy/planet/PlanetTexture.cs" id="2_v2ub0"]
+[ext_resource type="Script" uid="uid://coxi7iojsrngj" path="res://scenes/game/galaxy/planet/PlanetDrawer.cs" id="2_ymg56"]
+[ext_resource type="Script" uid="uid://bb8v273qbbtpj" path="res://scenes/game/galaxy/migrate_planet/MigrateManager.cs" id="5_jh6mw"]
+[ext_resource type="PackedScene" uid="uid://dusosf4wpuq3x" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/MigrateTree.tscn" id="6_o2io1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v2ub0"]
 shader = ExtResource("2_fv31b")
-shader_parameter/light_world_pos = Vector2(0, 0)
 shader_parameter/satellite_world_pos = Vector2(0, 0)
 shader_parameter/light_color = Color(1, 1, 0.9, 1)
 shader_parameter/dark_color = Color(0.2, 0.2, 0.4, 1)

@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://dusosf4wpuq3x"]
 
-[ext_resource type="Texture2D" uid="uid://dyeu1ab1q8cec" path="res://scenes/game/celestial_bodies/migrate_planet/migrate_tree/textures/tree_grow.png" id="1_fr0lp"]
-[ext_resource type="Script" uid="uid://irystrh6vxrd" path="res://scenes/game/celestial_bodies/migrate_planet/migrate_tree/MigrateTree.cs" id="1_mvk5n"]
-[ext_resource type="Texture2D" uid="uid://cssas6n1gcn6w" path="res://scenes/game/celestial_bodies/migrate_planet/migrate_tree/textures/tree_hibernate.png" id="3_pmbrf"]
+[ext_resource type="Texture2D" uid="uid://dyeu1ab1q8cec" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/tree_grow.png" id="1_fr0lp"]
+[ext_resource type="Script" uid="uid://irystrh6vxrd" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/MigrateTree.cs" id="1_mvk5n"]
+[ext_resource type="Texture2D" uid="uid://cssas6n1gcn6w" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/tree_hibernate.png" id="3_pmbrf"]
 
 [sub_resource type="Curve" id="Curve_ejbi6"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.50187975, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.50187975, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [node name="MigrateTree" type="Node2D" unique_id=1460040336 node_paths=PackedStringArray("AgeTimer", "Sprite")]
 script = ExtResource("1_mvk5n")
-MaxAge = 120
+MaxAge = 20
 MaxSpeed = 0.01
 SpeedCurve = SubResource("Curve_ejbi6")
 AgeTimer = NodePath("AgeTimer")
