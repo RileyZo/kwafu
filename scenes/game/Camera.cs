@@ -48,6 +48,10 @@ namespace SunriseSunset
 
         public void DragStart()
         {
+            if (_isLockingPosition || _isLockingRotation)
+            {
+                EndLock();
+            }
             _isDragging = true;
             _startPosition = Position;
         }
@@ -134,10 +138,11 @@ namespace SunriseSunset
         //开始锁定旋转
         public void StartLockRotation()
         {
-            
+                if(_isLockingPosition)
+                {
                 _isLockingRotation = true;
                 EmitSignal(SignalName.LockStarted);
-            
+                }
         }
 
         //结束锁定
@@ -150,6 +155,8 @@ namespace SunriseSunset
                 EmitSignal(SignalName.LockEnded);
             
         }
+
+        public void OnRestScaleButtonPressed() => _aimZoom = Vector2.One;
 
         // 摄像头将在每一帧对缩放变化进行线性插值
         public override void _Process(double delta)
