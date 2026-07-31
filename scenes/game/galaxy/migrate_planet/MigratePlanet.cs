@@ -7,14 +7,10 @@ namespace SunriseSunset
 	{
 		[Export] public MigrateManager MigrateManager;
 
-        public override void _EnterTree()
+        public override void _PhysicsProcess(double delta)
         {
-            base._EnterTree();
-        }
-
-        public override void _Ready()
-        {
-            base._Ready();
+            MigrateManager.SunriseLineAngle = (float)PhaseAngle + Mathf.Pi / 2 - Rotation;
+            MigrateManager.QueueRedraw();
         }
 	}
 }

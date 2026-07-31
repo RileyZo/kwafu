@@ -54,3 +54,9 @@ MeridianColor = Color(0.43529412, 0.7647059, 0.8745098, 1)
 [node name="MigrateManager" type="Node2D" parent="." unique_id=1470135665]
 script = ExtResource("5_jh6mw")
 MigrateTreeScene = ExtResource("6_o2io1")
+SurfaceHeight = 500.0
+
+[node name="GrowTimer" type="Timer" parent="MigrateManager" unique_id=1082007606]
+autostart = true
+
+[connection signal="timeout" from="MigrateManager/GrowTimer" to="MigrateManager" method="UpdateAllTreesAge"]
