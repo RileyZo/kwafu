@@ -60,7 +60,23 @@ grow_vertical = 2
 theme_override_constants/margin_left = 64
 theme_override_constants/margin_bottom = 64
 
-[node name="IncreaseSpeed" type="Button" parent="GUILayer/HUD/MarginContainer" unique_id=1726993110]
+[node name="VBoxContainer" type="VBoxContainer" parent="GUILayer/HUD/MarginContainer" unique_id=239249471]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_constants/separation = 16
+
+[node name="SyncRotationButton" type="Button" parent="GUILayer/HUD/MarginContainer/VBoxContainer" unique_id=1599904510]
+layout_mode = 2
+toggle_mode = true
+text = "同步行星旋转"
+
+[node name="SyncPositionButton" type="Button" parent="GUILayer/HUD/MarginContainer/VBoxContainer" unique_id=287135057]
+layout_mode = 2
+toggle_mode = true
+text = "同步行星位置"
+
+[node name="IncreaseSpeed" type="Button" parent="GUILayer/HUD/MarginContainer/VBoxContainer" unique_id=1726993110]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
@@ -78,7 +94,7 @@ metadata/_custom_type_script = "uid://dyvh8wudgal8v"
 [connection signal="RotationChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraRotationChanged"]
 [connection signal="ZoomChanged" from="World/Camera2D" to="RenderZoomService" method="OnCameraZoomChanged"]
 [connection signal="ZoomChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraZoomChanged"]
-[connection signal="pressed" from="GUILayer/HUD/MarginContainer/IncreaseSpeed" to="World/Galaxy" method="IncreaseSimulationSpeed"]
+[connection signal="pressed" from="GUILayer/HUD/MarginContainer/VBoxContainer/IncreaseSpeed" to="World/Galaxy" method="IncreaseSimulationSpeed"]
 [connection signal="DragEnd" from="GUILayer/HUD/MouseDragComponent" to="World/Camera2D" method="DragEnd"]
 [connection signal="DragMove" from="GUILayer/HUD/MouseDragComponent" to="World/Camera2D" method="DragMove"]
 [connection signal="DragStart" from="GUILayer/HUD/MouseDragComponent" to="World/Camera2D" method="DragStart"]

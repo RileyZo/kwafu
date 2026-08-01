@@ -6,13 +6,16 @@ namespace SunriseSunset
 {
 	public partial class Galaxy : Node2D
 	{
-		[Export] public RenderZoomService RenderZoomService;
+		[Signal] public delegate void TargetStateUpdatedEventHandler(Vector2 position, float rotation);
+
+        [Export] public RenderZoomService RenderZoomService;
 		[Export] public Node2D Star;
 		[Export] public Godot.Collections.Array<PlanetOrbit> Orbits;
 
-		private List<Planet> _planets = new();
+		private List<Planet> _planets = [];
+		private bool _isLocked = false;
 
-		// 初始化行星实例
+        // 初始化行星实例
         public override void _Ready()
         {
 			// 订阅和解绑缩放变化信号
@@ -50,6 +53,18 @@ namespace SunriseSunset
 		public void IncreaseSimulationSpeed()
         {
 			Engine.TimeScale *= 2.0f;
+        }
+
+        // 改变锁定状态
+		public void ToggleLock(bool isLock) => _isLocked = isLock;
+
+        public override void _Process(double delta)
+        {
+			if (_isLocked)
+			{
+				var planet = _planets[0]; // 锁定第一个行星
+				EmitSignal(SignalName.TargetStateUpdated, planet.GlobalPosition, planet.GlobalRotation);
+            }
         }
     }
 }
