@@ -5,126 +5,119 @@ using SunriseSunset;
 namespace SunriseSunset
 {
     public partial class GridDrawer : Node2D
-{
-    [Export] public float GridWidth = 128.0f;
-    [Export] public float LineWidth = 1.5f;
-    [Export] public Color LineColor = new Color(0.1608f, 0.1608f, 0.1608f, 1.0f);
-
-    private Vector2 CameraPosition
     {
-        get => _cameraPosition;
-        set
+        [Export] public RenderZoomService RenderZoomService;
+        [Export] public float GridWidth = 128.0f;
+        [Export] public float LineWidth = 1.5f;
+        [Export] public Color LineColor = new Color(0.1608f, 0.1608f, 0.1608f, 1.0f);
+
+        private Vector2 CameraPosition
         {
-            _cameraPosition = value;
-            QueueRedraw();
-        }
-    }
-
-    private Vector2 _cameraPosition = new Vector2();
-
-    private Vector2 CameraZoom
-    {
-        get => _cameraZoom;
-        set
-        {
-            _cameraZoom = value;
-            QueueRedraw();
-        }
-    }
-
-    private Vector2 _cameraZoom = Vector2.One;
-
-    public Vector2 CameraOffset
-    {
-        get => _cameraOffset;
-        set
-        {
-            _cameraOffset = value;
-            QueueRedraw();
-        }
-    }
-
-    private Vector2 _cameraOffset = Vector2.Zero;
-
-    private float CameraRotation
-    {
-        get => _cameraRotation;
-        set
-        {
-            _cameraRotation = value;
-            QueueRedraw();
-        }
-    }
-
-    private float _cameraRotation = 0.0f;
-
-    private Camera _camera;
-
-    public void OnCameraPositionChanged(Vector2 position) => CameraPosition = position;
-
-    public void OnCameraZoomChanged(Vector2 zoom) => CameraZoom = zoom;
-
-    public void OnCameraRotationChanged(float rotation) => CameraRotation = rotation;
-
-    public void OnCameraOffsetChanged(Vector2 offset) => CameraOffset = offset;
-
-    public override void _Draw()
-    {
-        Vector2 screenSize = GetViewportRect().Size;
-
-        // 若屏幕大小小于单个单元格，则不绘制网格
-        if (screenSize / CameraZoom < new Vector2(GridWidth, GridWidth)) return;
-
-        Vector2 start = CameraPosition + (CameraOffset - screenSize / 2) / CameraZoom;
-        Vector2 end = CameraPosition + (CameraOffset + screenSize / 2) / CameraZoom;
-
-        List<Vector2> points = new();
-
-        float minX = Mathf.Ceil(start.X / GridWidth) * GridWidth;
-        for (float x = minX; x <= end.X; x += GridWidth)
-        {
-            Vector2 lineStart = new Vector2(x, start.Y);
-            Vector2 lineEnd = new Vector2(x, end.Y);
-            
-            if (Mathf.Abs(CameraRotation) > 0.001f)
+            get => _cameraPosition;
+            set
             {
-                lineStart = RotatePoint(lineStart, CameraPosition + CameraOffset, CameraRotation);
-                lineEnd = RotatePoint(lineEnd, CameraPosition + CameraOffset, CameraRotation);
+                _cameraPosition = value;
+                QueueRedraw();
+            }
+        }
+
+        private Vector2 _cameraPosition = new Vector2();
+
+        public Vector2 CameraOffset
+        {
+            get => _cameraOffset;
+            set
+            {
+                _cameraOffset = value;
+                QueueRedraw();
+            }
+        }
+
+        private Vector2 _cameraOffset = Vector2.Zero;
+
+        private float CameraRotation
+        {
+            get => _cameraRotation;
+            set
+            {
+                _cameraRotation = value;
+                QueueRedraw();
+            }
+        }
+
+        private float _cameraRotation = 0.0f;
+
+        private Camera _camera;
+
+        public void OnCameraPositionChanged(Vector2 position) => CameraPosition = position;
+
+        public void OnCameraRotationChanged(float rotation) => CameraRotation = rotation;
+
+        public void OnCameraOffsetChanged(Vector2 offset) => CameraOffset = offset;
+
+        public override void _Ready()
+        {
+            RenderZoomService.ZoomUpdated += QueueRedraw;
+            TreeExiting += () => RenderZoomService.ZoomUpdated -= QueueRedraw;
+        }
+
+        public override void _Draw()
+        {
+            Vector2 screenSize = GetViewportRect().Size;
+
+            // 若屏幕大小小于单个单元格，则不绘制网格
+            if (screenSize / RenderZoomService.Zoom < new Vector2(GridWidth, GridWidth)) return;
+
+            Vector2 start = CameraPosition + (CameraOffset - screenSize / 2) / RenderZoomService.Zoom;
+            Vector2 end = CameraPosition + (CameraOffset + screenSize / 2) / RenderZoomService.Zoom;
+
+            List<Vector2> points = new();
+
+            float minX = Mathf.Ceil(start.X / GridWidth) * GridWidth;
+            for (float x = minX; x <= end.X; x += GridWidth)
+            {
+                Vector2 lineStart = new Vector2(x, start.Y);
+                Vector2 lineEnd = new Vector2(x, end.Y);
+            
+                if (Mathf.Abs(CameraRotation) > 0.001f)
+                {
+                    lineStart = RotatePoint(lineStart, CameraPosition + CameraOffset, CameraRotation);
+                    lineEnd = RotatePoint(lineEnd, CameraPosition + CameraOffset, CameraRotation);
+                }
+
+                points.Add(lineStart);
+                points.Add(lineEnd);
             }
 
-            points.Add(lineStart);
-            points.Add(lineEnd);
-        }
-
-        float minY = Mathf.Ceil(start.Y / GridWidth) * GridWidth;
-        for (float y = minY; y <= end.Y; y += GridWidth)
-        {
-            Vector2 lineStart = new Vector2(start.X, y);
-            Vector2 lineEnd = new Vector2(end.X, y);
-            
-            if (Mathf.Abs(CameraRotation) > 0.001f)
+            float minY = Mathf.Ceil(start.Y / GridWidth) * GridWidth;
+            for (float y = minY; y <= end.Y; y += GridWidth)
             {
-                lineStart = RotatePoint(lineStart, CameraPosition + CameraOffset, CameraRotation);
-                lineEnd = RotatePoint(lineEnd, CameraPosition + CameraOffset, CameraRotation);
+                Vector2 lineStart = new Vector2(start.X, y);
+                Vector2 lineEnd = new Vector2(end.X, y);
+            
+                if (Mathf.Abs(CameraRotation) > 0.001f)
+                {
+                    lineStart = RotatePoint(lineStart, CameraPosition + CameraOffset, CameraRotation);
+                    lineEnd = RotatePoint(lineEnd, CameraPosition + CameraOffset, CameraRotation);
+                }
+
+                points.Add(lineStart);
+                points.Add(lineEnd);
             }
 
-            points.Add(lineStart);
-            points.Add(lineEnd);
+            DrawMultiline(points.ToArray(), LineColor, LineWidth / RenderZoomService.Zoom);
         }
 
-        DrawMultiline(points.ToArray(), LineColor, LineWidth / CameraZoom.X);
-    }
-
-    private Vector2 RotatePoint(Vector2 point, Vector2 center, float rotation)
-    {
-        Vector2 relative = point - center;
-        float cos = Mathf.Cos(rotation);
-        float sin = Mathf.Sin(rotation);
+        private Vector2 RotatePoint(Vector2 point, Vector2 center, float rotation)
+        {
+            Vector2 relative = point - center;
+            float cos = Mathf.Cos(rotation);
+            float sin = Mathf.Sin(rotation);
         
-        return new Vector2(
-            relative.X * cos - relative.Y * sin + center.X,
-            relative.X * sin + relative.Y * cos + center.Y
-        );
+            return new Vector2(
+                relative.X * cos - relative.Y * sin + center.X,
+                relative.X * sin + relative.Y * cos + center.Y
+            );
+        }
     }
-}
 }
