@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c2kakj4knokqc"]
+
+[ext_resource type="Script" uid="uid://dq5w8ru3x2lw" path="res://scenes/game/hud/technology/TechTreeManagement.cs" id="1_y3qby"]
+[ext_resource type="PackedScene" uid="uid://ba63d454uhg00" path="res://scenes/game/hud/technology/Tech.tscn" id="2_myouk"]
+
+[node name="TechTree" type="Control" unique_id=484192636]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_y3qby")
+
+[node name="Tech" parent="." unique_id=2002510810 instance=ExtResource("2_myouk")]
+layout_mode = 1
+offset_left = 960.0
+offset_top = 900.0
+offset_right = 960.0
+offset_bottom = 900.0
+scale = Vector2(2, 2)

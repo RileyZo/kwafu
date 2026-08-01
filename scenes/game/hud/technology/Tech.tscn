@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://ba63d454uhg00"]
+
+[ext_resource type="Script" uid="uid://cx2p3w87prwxn" path="res://scenes/game/hud/technology/Tech.cs" id="1_d3e4m"]
+[ext_resource type="Texture2D" uid="uid://dxomg7vtyvo8s" path="res://scenes/game/hud/technology/keji0.png" id="2_d3e4m"]
+
+[node name="Tech" type="Control" unique_id=484192636]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_d3e4m")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1295963319]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(16, 16)
+texture = ExtResource("2_d3e4m")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=134071232]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(16, 16)
