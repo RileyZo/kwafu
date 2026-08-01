@@ -1,5 +1,6 @@
 using Godot;
 using SunriseSunset;
+using System;
 using System.Collections.Generic;
 
 namespace SunriseSunset
@@ -8,63 +9,45 @@ namespace SunriseSunset
 	{
 		[Export] public PackedScene MigrateTreeScene;
 		[Export] public float SurfaceHeight;
-
-		public float SunriseLineAngle
-		{
-			get => _sunriseLineAngle;
-			set
-			{
-				_sunriseLineAngle = value;
-				_sunsetLineAngle = value - Mathf.Pi;
-			}
-		}
-		private float _sunriseLineAngle;
-		private float _sunsetLineAngle;
+		[Export] public int AutoGenerateCount;
 
 		private List<MigrateTree> _migrateTrees = [];
 
-		// 生长计时器超时时增加所有树的年龄
-		public void UpdateAllTreesAge()
+        /// <summary>
+        /// 更新树的光照状态
+        /// </summary>
+        /// <param name="lightDirection">光照角度</param>
+        /// <param name="rotationAngle">自转角度</param>
+        public void UpdateTreesLightState(Vector2 lightDirection, float rotationAngle)
 		{
 			foreach (var tree in _migrateTrees)
 			{
-				tree.Grow();
-			}
+				var dotProduct = Vector2.FromAngle((float)tree.Longitude + rotationAngle).Dot(lightDirection);
+				tree.IsAlive = dotProduct < 0; // 如果点积小于0，说明树不在光照面上
+            }
 		}
 
-		// 检查树是否进入死亡状态
-		public void CheckTreesDeath()
-		{
-			foreach (var tree in _migrateTrees)
-			{
-				if (tree.Longitude >= _sunriseLineAngle && tree.Longitude <= _sunsetLineAngle)
-				{
-					tree.Die();
-				}
-			}
-		}
-
-		// 生成树
+		/// <summary>
+		/// 随机生成迁徙树。
+		/// </summary>
+		/// <param name="count">生成数量</param>
 		public void GenerateTrees(int count)
 		{
+			var random = new Random();
 			for (int i = 0; i < count; i++)
 			{
 				var tree = MigrateTreeScene.Instantiate<MigrateTree>();
-                //tree.Longitude = GD.Randf() * Mathf.Pi * 2;
+				tree.Longitude = random.NextSingle() * float.Pi + float.Pi / 2;
 				tree.ApplySurfaceHeight(SurfaceHeight);
-                AddChild(tree);
-                _migrateTrees.Add(tree);
-            }
+				_migrateTrees.Add(tree);
+				AddChild(tree);
+			}
         }
 
+		// 初始时自动生成树
         public override void _Ready()
         {
-			GenerateTrees(1);
-        }
-
-        public override void _PhysicsProcess(double delta)
-        {
-			CheckTreesDeath();
+			GenerateTrees(AutoGenerateCount);
         }
 	}
 }

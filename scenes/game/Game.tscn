@@ -60,11 +60,11 @@ grow_vertical = 2
 theme_override_constants/margin_left = 64
 theme_override_constants/margin_bottom = 64
 
-[node name="NextCycleButton" type="Button" parent="GUILayer/HUD/MarginContainer" unique_id=1726993110]
+[node name="IncreaseSpeed" type="Button" parent="GUILayer/HUD/MarginContainer" unique_id=1726993110]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
-text = "进入下一周期"
+text = "加快模拟速度"
 
 [node name="MouseDragComponent" type="Node" parent="GUILayer/HUD" unique_id=2099306433]
 script = ExtResource("5_lyhax")
@@ -78,6 +78,7 @@ metadata/_custom_type_script = "uid://dyvh8wudgal8v"
 [connection signal="RotationChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraRotationChanged"]
 [connection signal="ZoomChanged" from="World/Camera2D" to="RenderZoomService" method="OnCameraZoomChanged"]
 [connection signal="ZoomChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraZoomChanged"]
+[connection signal="pressed" from="GUILayer/HUD/MarginContainer/IncreaseSpeed" to="World/Galaxy" method="IncreaseSimulationSpeed"]
 [connection signal="DragEnd" from="GUILayer/HUD/MouseDragComponent" to="World/Camera2D" method="DragEnd"]
 [connection signal="DragMove" from="GUILayer/HUD/MouseDragComponent" to="World/Camera2D" method="DragMove"]
 [connection signal="DragStart" from="GUILayer/HUD/MouseDragComponent" to="World/Camera2D" method="DragStart"]

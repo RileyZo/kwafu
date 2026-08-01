@@ -8,7 +8,7 @@
 script = ExtResource("3_g210h")
 PlanetScene = ExtResource("2_vtvnh")
 Radius = 8192.0
-Speed = 0.001
+Speed = -0.001
 Width = 3.0
 Color = Color(0.29803923, 0.29803923, 0.29803923, 1)
 metadata/_custom_type_script = "uid://dcbb280ocdnkd"

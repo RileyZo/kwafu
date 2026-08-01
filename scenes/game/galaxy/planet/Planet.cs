@@ -22,9 +22,7 @@ namespace SunriseSunset
 			private set
 			{
 				_phaseAngle = value;
-				Position = new Vector2(
-					(float)Math.Cos(value) * Orbit.Radius,
-                    (float)Math.Sin(value) * Orbit.Radius);
+                Position = Vector2.FromAngle((float)PhaseAngle) * Orbit.Radius;
 			}
 		}
 		private double _phaseAngle;
@@ -32,7 +30,8 @@ namespace SunriseSunset
         // 安装渲染变化服务
         public void SetupRenderZoomService(RenderZoomService service) => PlanetDrawer.RenderZoomService = service;
 
-        public override void _Process(double delta)
+        // 更新自转和相位角
+        public void UpdateRotationAndPhase(double delta)
         {
 			// 更新自转
 			Rotation += RotateSpeed * (float)delta;

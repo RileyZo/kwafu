@@ -45,5 +45,11 @@ namespace SunriseSunset
 				);
 			}
         }
-	}
+
+		// 加快模拟速度
+		public void IncreaseSimulationSpeed()
+        {
+			Engine.TimeScale *= 2.0f;
+        }
+    }
 }

@@ -1,5 +1,6 @@
 using Godot;
 using SunriseSunset;
+using System;
 
 namespace SunriseSunset
 {
@@ -7,10 +8,11 @@ namespace SunriseSunset
 	{
 		[Export] public MigrateManager MigrateManager;
 
+        // 每物理帧更新树的光照状态
         public override void _PhysicsProcess(double delta)
         {
-            MigrateManager.SunriseLineAngle = (float)PhaseAngle + Mathf.Pi / 2 - Rotation;
-            MigrateManager.QueueRedraw();
+            UpdateRotationAndPhase(delta);
+            MigrateManager.UpdateTreesLightState(-Position, Rotation);
         }
 	}
 }

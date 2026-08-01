@@ -1,67 +1,72 @@
 [gd_scene format=3 uid="uid://dusosf4wpuq3x"]
 
-[ext_resource type="Texture2D" uid="uid://dyeu1ab1q8cec" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/tree_grow.png" id="1_fr0lp"]
+[ext_resource type="Texture2D" uid="uid://dyeu1ab1q8cec" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/tree_adult.png" id="1_fr0lp"]
 [ext_resource type="Script" uid="uid://irystrh6vxrd" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/MigrateTree.cs" id="1_mvk5n"]
 [ext_resource type="Script" uid="uid://8vy3yukvjeq1" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/LifeStateData.cs" id="2_c1f87"]
-[ext_resource type="Texture2D" uid="uid://cssas6n1gcn6w" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/tree_hibernate.png" id="4_adpct"]
+[ext_resource type="Texture2D" uid="uid://bm812eq6svuox" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/tree_infant.png" id="3_2l7q7"]
+[ext_resource type="Texture2D" uid="uid://cssas6n1gcn6w" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/tree_dead.png" id="4_adpct"]
+[ext_resource type="Texture2D" uid="uid://dncl4qwuwje7y" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/tree_elder.png" id="5_xolso"]
 
 [sub_resource type="Curve" id="Curve_u20vx"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 2
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.92922384, 0.64184403), 1.7750747, 1.7750747, 0, 0, Vector2(1, 1), 9.70751, 0.0, 0, 0]
+point_count = 3
 
 [sub_resource type="Resource" id="Resource_2yo2n"]
 script = ExtResource("2_c1f87")
-Texture = ExtResource("1_fr0lp")
-MaxAge = 30
-MaxSpeed = 0.01
+Texture = ExtResource("3_2l7q7")
+MaxAge = 180
 SpeedCurve = SubResource("Curve_u20vx")
 metadata/_custom_type_script = "uid://8vy3yukvjeq1"
 
 [sub_resource type="Curve" id="Curve_vylbj"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.6992482), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Resource" id="Resource_tsepe"]
 script = ExtResource("2_c1f87")
 Texture = ExtResource("1_fr0lp")
-MaxAge = 30
-MaxSpeed = 0.01
+MaxAge = 640
 SpeedCurve = SubResource("Curve_vylbj")
 metadata/_custom_type_script = "uid://8vy3yukvjeq1"
 
 [sub_resource type="Curve" id="Curve_k7mli"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.021276593), 0.0, 0.0, 0, 0]
+_data = [Vector2(0.02739726, 0.6992482), 0.0, 0.0, 0, 0, Vector2(0.29680365, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Resource" id="Resource_jp3pa"]
 script = ExtResource("2_c1f87")
-Texture = ExtResource("1_fr0lp")
-MaxAge = 30
-MaxSpeed = 0.01
+Texture = ExtResource("5_xolso")
+MaxAge = 900
 SpeedCurve = SubResource("Curve_k7mli")
 metadata/_custom_type_script = "uid://8vy3yukvjeq1"
 
-[sub_resource type="Curve" id="Curve_1kc2d"]
+[sub_resource type="Curve" id="Curve_wnrko"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="Resource" id="Resource_6o7uw"]
+[sub_resource type="Resource" id="Resource_gg4pt"]
 script = ExtResource("2_c1f87")
 Texture = ExtResource("4_adpct")
-SpeedCurve = SubResource("Curve_1kc2d")
+SpeedCurve = SubResource("Curve_wnrko")
 metadata/_custom_type_script = "uid://8vy3yukvjeq1"
 
 [node name="MigrateTree" type="Node2D" unique_id=1460040336 node_paths=PackedStringArray("Sprite")]
 script = ExtResource("1_mvk5n")
+MaxSpeed = 0.009
 Sprite = NodePath("Sprite2D")
 LifeStateDatas = Dictionary[int, ExtResource("2_c1f87")]({
 0: SubResource("Resource_2yo2n"),
 1: SubResource("Resource_tsepe"),
 2: SubResource("Resource_jp3pa"),
-3: SubResource("Resource_6o7uw")
+3: SubResource("Resource_gg4pt")
 })
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1267976097]
 rotation = 1.5707964
-texture = ExtResource("1_fr0lp")
+texture = ExtResource("3_2l7q7")
 offset = Vector2(0, -16)
+
+[node name="GrowTimer" type="Timer" parent="." unique_id=753696860]
+autostart = true
+
+[connection signal="timeout" from="GrowTimer" to="." method="Grow"]
