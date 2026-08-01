@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://q637ul0anb8v"]
-
-[ext_resource type="Script" uid="uid://pdrc3w1da8u" path="res://scenes/game/migration_trees_management/MigrationTrees.cs" id="1_k8msn"]
-
-[node name="MigrationTrees" type="Node2D" unique_id=1388750771]
-script = ExtResource("1_k8msn")

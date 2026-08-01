@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cssas6n1gcn6w"
-path="res://.godot/imported/tree_hibernate.png-019eab50b97764a160d274078ba1d61e.ctex"
+uid="uid://bm812eq6svuox"
+path="res://.godot/imported/tree_infant.png-42c99a4ac423e8b9350b53e9c5eed733.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/game/migration_trees_management/tree_hibernate.png"
-dest_files=["res://.godot/imported/tree_hibernate.png-019eab50b97764a160d274078ba1d61e.ctex"]
+source_file="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/tree_infant.png"
+dest_files=["res://.godot/imported/tree_infant.png-42c99a4ac423e8b9350b53e9c5eed733.ctex"]
 
 [params]
 

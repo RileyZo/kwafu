@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://cm0ir5derjwep"]
+
+[ext_resource type="Script" uid="uid://drwyok7oajmrq" path="res://scenes/game/galaxy/migrate_planet/MigratePlanet.cs" id="1_b31y5"]
+[ext_resource type="Shader" uid="uid://tsmp8i304wpw" path="res://scenes/game/galaxy/planet/PlanetShader.gdshader" id="2_fv31b"]
+[ext_resource type="Script" uid="uid://bjabed6bb3q8m" path="res://scenes/game/galaxy/planet/PlanetTexture.cs" id="2_v2ub0"]
+[ext_resource type="Script" uid="uid://coxi7iojsrngj" path="res://scenes/game/galaxy/planet/PlanetDrawer.cs" id="2_ymg56"]
+[ext_resource type="Script" uid="uid://bb8v273qbbtpj" path="res://scenes/game/galaxy/migrate_planet/MigrateManager.cs" id="5_jh6mw"]
+[ext_resource type="PackedScene" uid="uid://dusosf4wpuq3x" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/MigrateTree.tscn" id="6_o2io1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v2ub0"]
+shader = ExtResource("2_fv31b")
+shader_parameter/satellite_world_pos = Vector2(0, 0)
+shader_parameter/light_color = Color(1, 1, 0.9, 1)
+shader_parameter/dark_color = Color(0.2, 0.2, 0.4, 1)
+shader_parameter/ambient_strength = 0.15
+shader_parameter/shadow_smoothness = 0.5
+shader_parameter/light_intensity = 1.0
+shader_parameter/planet_rotation = 0.0
+
+[sub_resource type="Gradient" id="Gradient_b31y5"]
+offsets = PackedFloat32Array(0.14, 0.5, 0.836, 0.872, 0.912, 1)
+colors = PackedColorArray(0.840145, 0.2703676, 0, 1, 0.73082924, 0.39144152, 9.62615e-07, 1, 0.76929355, 0.49296802, 0, 1, 0.85327196, 0.56089926, 0, 1, 0.627451, 0.79607844, 0.28627452, 0, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ymg56"]
+gradient = SubResource("Gradient_b31y5")
+width = 1024
+height = 1024
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.10693642, 0.88439304)
+
+[node name="MigratePlanet" type="Node2D" unique_id=525512515 node_paths=PackedStringArray("MigrateManager", "PlanetDrawer", "PlanetTexture")]
+script = ExtResource("1_b31y5")
+MigrateManager = NodePath("MigrateManager")
+Radius = 512.0
+RotateSpeed = -0.01
+PlanetDrawer = NodePath("PlanetDrawer")
+PlanetTexture = NodePath("PlanetTexture")
+
+[node name="PlanetTexture" type="Sprite2D" parent="." unique_id=1504679205]
+material = SubResource("ShaderMaterial_v2ub0")
+texture = SubResource("GradientTexture2D_ymg56")
+script = ExtResource("2_v2ub0")
+
+[node name="PlanetDrawer" type="Node2D" parent="." unique_id=977456998]
+script = ExtResource("2_ymg56")
+OutlineRadius = 500.0
+OutlineWidth = 5.0
+OutlineColor = Color(0.43529412, 0.7647059, 0.8745098, 1)
+MeridianCount = 12
+MeridianWidth = 1.0
+MeridianColor = Color(0.43529412, 0.7647059, 0.8745098, 1)
+
+[node name="MigrateManager" type="Node2D" parent="." unique_id=1470135665]
+script = ExtResource("5_jh6mw")
+MigrateTreeScene = ExtResource("6_o2io1")
+SurfaceHeight = 500.0
+AutoGenerateCount = 128
