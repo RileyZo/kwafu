@@ -31,6 +31,11 @@ namespace SunriseSunset
         /// </summary>
         [Export] public float ZoomLerpFactor = 10.0f;
 
+        /// <summary>
+        /// 旋转平滑过渡的速度。值越高，旋转跟随/回正速度越快。
+        /// </summary>
+        [Export] public float RotationSmoothSpeed = 0.15f;
+
         // 是否处于拖动状态
         private bool _isDragging = false;
 
@@ -40,7 +45,12 @@ namespace SunriseSunset
         // 目标缩放倍率
         private Vector2 _aimZoom = Vector2.One;
 
+        // 当前行星的旋转角度
+        private float _currentPlanetRotation = 0.0f;
         
+        // 是否正在回正旋转
+        private bool _isResettingRotation = false;
+
         private Vector2 _lockTargetPosition = Vector2.Zero;//锁定目标位置
         private Vector2 _lockOffset = Vector2.Zero;//锁定位置偏移量
         private bool _isLockingPosition = false;//是否锁定位置
@@ -48,11 +58,11 @@ namespace SunriseSunset
 
         public void DragStart()
         {
+             _isDragging = true;//拖拽标志
             if (_isLockingPosition || _isLockingRotation)
             {
                 EndLock();
             }
-            _isDragging = true;
             _startPosition = Position;
         }
 
@@ -112,17 +122,15 @@ namespace SunriseSunset
             if (_isLockingPosition)
             {
                 _lockTargetPosition = planetPosition;
+                EmitSignal(SignalName.PositionChanged, GlobalPosition);
             }
         }
 
         //获取行星旋转
         public void OnCelestialBodyRotationUpdated(float planetRotation)
         {
-            if (_isLockingRotation)
-            {
-                Rotation = planetRotation;
-                EmitSignal(SignalName.RotationChanged, Rotation);
-            }
+            // 始终更新行星的当前旋转角度
+            _currentPlanetRotation = planetRotation;
         }
 
         //开始锁定位置
@@ -138,33 +146,57 @@ namespace SunriseSunset
         //开始锁定旋转
         public void StartLockRotation()
         {
-                if(_isLockingPosition)
-                {
-                _isLockingRotation = true;
+                _isResettingRotation = false;
                 EmitSignal(SignalName.LockStarted);
-                }
+            
         }
 
         //结束锁定
         public void EndLock()
         {
-            
                 _isLockingPosition = false;
                 _isLockingRotation = false;
+                _isResettingRotation = true;
                 _lockOffset = Vector2.Zero;
                 EmitSignal(SignalName.LockEnded);
             
         }
+
+
+    public void OnTargetStateUpdated(Vector2 position, float rotation, bool isPositionLocked, bool isRotationLocked)
+    {
+        if(_isDragging) return;//拖拽时不锁定位置和旋转
+        _isLockingPosition = isPositionLocked;
+        _isLockingRotation = isRotationLocked;
+        
+        if (position != Vector2.Zero)
+        {
+            if (_isLockingPosition)
+            {
+                StartLockPosition(Vector2.Zero);
+                OnCelestialBodyPositionUpdated(position);
+            }
+        }       
+        if (_isLockingRotation)//按下锁定旋转，也会锁定位置
+        {
+            StartLockPosition(Vector2.Zero);
+            OnCelestialBodyPositionUpdated(position);
+            StartLockRotation();
+            OnCelestialBodyRotationUpdated(rotation);
+        }
+    }
 
         public void OnRestScaleButtonPressed() => _aimZoom = Vector2.One;
 
         // 摄像头将在每一帧对缩放变化进行线性插值
         public override void _Process(double delta)
         {
+            float deltaFloat = (float)delta;
+            
             // 只有差值大于死区时才会进行插值
             if ((Zoom - _aimZoom).Length() > ZoomLerpDeathZone)
             {
-                Zoom = Zoom.Lerp(_aimZoom, (float)delta * ZoomLerpFactor);
+                Zoom = Zoom.Lerp(_aimZoom, deltaFloat * ZoomLerpFactor);
                 EmitSignal(SignalName.ZoomChanged, Zoom);
             }
 
@@ -173,7 +205,7 @@ namespace SunriseSunset
             {
                 Vector2 targetPosition = _lockTargetPosition + _lockOffset;
                 
-                GlobalPosition = GlobalPosition.Lerp(targetPosition, (float)delta * 5.0f);
+                GlobalPosition = GlobalPosition.Lerp(targetPosition, deltaFloat * 2.0f);
                 
                 //如果接近，直接跳
                 if (GlobalPosition.DistanceTo(targetPosition) < 0.1f)
@@ -182,6 +214,49 @@ namespace SunriseSunset
                 }
                 
                 EmitSignal(SignalName.PositionChanged, GlobalPosition);
+            }
+
+            // 处理旋转跟随或回正
+            if (_isLockingRotation)
+            {
+                // 计算当前旋转到目标旋转的角度差
+                float angleDifference = Mathf.AngleDifference(Rotation, _currentPlanetRotation);
+                
+                // 如果角度差很小，直接设置为目标旋转
+                if (Mathf.Abs(angleDifference) < 0.005f)
+                {
+                    Rotation = _currentPlanetRotation;
+                }
+                else
+                {
+                    // 线性插值：每帧移动一定比例的角度差
+                    Rotation += angleDifference * deltaFloat * RotationSmoothSpeed;
+                }
+                
+                EmitSignal(SignalName.RotationChanged, Rotation);
+            }
+            else if (_isResettingRotation)
+            {
+                // 计算当前旋转到0度的角度差
+                float angleDifference = Mathf.AngleDifference(Rotation, 0.0f);
+                
+                // 如果角度差很小，直接设置为0并停止回正
+                if (Mathf.Abs(angleDifference) < 0.005f)
+                {
+                    Rotation = 0.0f;
+                    _isResettingRotation = false;
+                }
+                else
+                {
+                    // 线性插值：每帧移动一定比例的角度差
+                    Rotation += angleDifference * deltaFloat * RotationSmoothSpeed;
+                }
+                
+                EmitSignal(SignalName.RotationChanged, Rotation);
+            }
+            else if (!_isLockingRotation)
+            {
+                _isResettingRotation = true;
             }
         }
     }

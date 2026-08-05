@@ -13,7 +13,9 @@ namespace SunriseSunset
 		[Export] public Godot.Collections.Array<PlanetOrbit> Orbits;
 
 		private List<Planet> _planets = [];
-		private bool _isLocked = false;
+		private bool _isPositionLocked = false;
+		private bool _isRotationLocked = false;
+
 
         // 初始化行星实例
         public override void _Ready()
@@ -56,14 +58,15 @@ namespace SunriseSunset
         }
 
         // 改变锁定状态
-		public void ToggleLock(bool isLock) => _isLocked = isLock;
+		public void TogglePositionLock(bool isLock) => _isPositionLocked = isLock;
+		public void ToggleRotationLock(bool isLock) => _isRotationLocked = isLock;
 
         public override void _Process(double delta)
         {
-			if (_isLocked)
+			if (_isPositionLocked || _isRotationLocked)
 			{
 				var planet = _planets[0]; // 锁定第一个行星
-				EmitSignal(SignalName.TargetStateUpdated, planet.GlobalPosition, planet.GlobalRotation);
+				EmitSignal(SignalName.TargetStateUpdated, planet.GlobalPosition, planet.GlobalRotation,_isPositionLocked, _isRotationLocked);
             }
         }
     }

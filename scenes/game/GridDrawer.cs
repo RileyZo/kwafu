@@ -11,113 +11,69 @@ namespace SunriseSunset
         [Export] public float LineWidth = 1.5f;
         [Export] public Color LineColor = new Color(0.1608f, 0.1608f, 0.1608f, 1.0f);
 
-        private Vector2 CameraPosition
-        {
-            get => _cameraPosition;
-            set
-            {
-                _cameraPosition = value;
-                QueueRedraw();
-            }
-        }
-
         private Vector2 _cameraPosition = new Vector2();
-
-        public Vector2 CameraOffset
-        {
-            get => _cameraOffset;
-            set
-            {
-                _cameraOffset = value;
-                QueueRedraw();
-            }
-        }
-
         private Vector2 _cameraOffset = Vector2.Zero;
 
-        private float CameraRotation
+        public void OnCameraPositionChanged(Vector2 position)
         {
-            get => _cameraRotation;
-            set
-            {
-                _cameraRotation = value;
-                QueueRedraw();
-            }
+            _cameraPosition = position;
+            QueueRedraw();
         }
 
-        private float _cameraRotation = 0.0f;
-
-        private Camera _camera;
-
-        public void OnCameraPositionChanged(Vector2 position) => CameraPosition = position;
-
-        public void OnCameraRotationChanged(float rotation) => CameraRotation = rotation;
-
-        public void OnCameraOffsetChanged(Vector2 offset) => CameraOffset = offset;
+        public void OnCameraOffsetChanged(Vector2 offset)
+        {
+            _cameraOffset = offset;
+            QueueRedraw();
+        }
 
         public override void _Ready()
         {
-            RenderZoomService.ZoomUpdated += QueueRedraw;
-            TreeExiting += () => RenderZoomService.ZoomUpdated -= QueueRedraw;
+            if (RenderZoomService != null)
+            {
+                RenderZoomService.ZoomUpdated += QueueRedraw;
+                TreeExiting += () => RenderZoomService.ZoomUpdated -= QueueRedraw;
+            }
         }
 
         public override void _Draw()
         {
+            if (RenderZoomService == null) return;
+    
             Vector2 screenSize = GetViewportRect().Size;
 
             // 若屏幕大小小于单个单元格，则不绘制网格
             if (screenSize / RenderZoomService.Zoom < new Vector2(GridWidth, GridWidth)) return;
 
-            Vector2 start = CameraPosition + (CameraOffset - screenSize / 2) / RenderZoomService.Zoom;
-            Vector2 end = CameraPosition + (CameraOffset + screenSize / 2) / RenderZoomService.Zoom;
+            Vector2 center = _cameraPosition + _cameraOffset;
+            float zoom = RenderZoomService.Zoom;
+
+            // 计算对角线长度
+            float diagLength = Mathf.Sqrt(screenSize.X * screenSize.X + screenSize.Y * screenSize.Y);
+            float halfDiag = diagLength / 2 / zoom;
+    
+            // 使用对角线作为正方形边长，无论怎么旋转都能覆盖
+            Vector2 start = center - new Vector2(halfDiag, halfDiag);
+            Vector2 end = center + new Vector2(halfDiag, halfDiag);
 
             List<Vector2> points = new();
 
+            // 绘制垂直线
             float minX = Mathf.Ceil(start.X / GridWidth) * GridWidth;
             for (float x = minX; x <= end.X; x += GridWidth)
             {
-                Vector2 lineStart = new Vector2(x, start.Y);
-                Vector2 lineEnd = new Vector2(x, end.Y);
-            
-                if (Mathf.Abs(CameraRotation) > 0.001f)
-                {
-                    lineStart = RotatePoint(lineStart, CameraPosition + CameraOffset, CameraRotation);
-                    lineEnd = RotatePoint(lineEnd, CameraPosition + CameraOffset, CameraRotation);
-                }
-
-                points.Add(lineStart);
-                points.Add(lineEnd);
+                points.Add(new Vector2(x, start.Y));
+                points.Add(new Vector2(x, end.Y));
             }
 
+            // 绘制水平线
             float minY = Mathf.Ceil(start.Y / GridWidth) * GridWidth;
             for (float y = minY; y <= end.Y; y += GridWidth)
             {
-                Vector2 lineStart = new Vector2(start.X, y);
-                Vector2 lineEnd = new Vector2(end.X, y);
-            
-                if (Mathf.Abs(CameraRotation) > 0.001f)
-                {
-                    lineStart = RotatePoint(lineStart, CameraPosition + CameraOffset, CameraRotation);
-                    lineEnd = RotatePoint(lineEnd, CameraPosition + CameraOffset, CameraRotation);
-                }
-
-                points.Add(lineStart);
-                points.Add(lineEnd);
+                points.Add(new Vector2(start.X, y));
+                points.Add(new Vector2(end.X, y));
             }
 
-            DrawMultiline(points.ToArray(), LineColor, LineWidth / RenderZoomService.Zoom);
-        }
-
-        private Vector2 RotatePoint(Vector2 point, Vector2 center, float rotation)
-        {
-            Vector2 relative = point - center;
-            float cos = Mathf.Cos(rotation);
-            float sin = Mathf.Sin(rotation);
-        
-            return new Vector2(
-                relative.X * cos - relative.Y * sin + center.X,
-                relative.X * sin + relative.Y * cos + center.Y
-            );
+            DrawMultiline(points.ToArray(), LineColor, LineWidth / zoom);
         }
     }
 }
