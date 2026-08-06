@@ -24,8 +24,9 @@ height = 4096
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
-[node name="Galaxy" type="Node2D" unique_id=828494314 node_paths=PackedStringArray("Star")]
+[node name="Galaxy" type="Node2D" unique_id=828494314 node_paths=PackedStringArray("Services", "Star")]
 script = ExtResource("1_ncjpe")
+Services = []
 Star = NodePath("Sun")
 Orbits = Array[Object]([SubResource("Resource_gg4pt")])
 

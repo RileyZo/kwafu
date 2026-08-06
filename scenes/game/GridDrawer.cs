@@ -6,10 +6,11 @@ namespace SunriseSunset
 {
     public partial class GridDrawer : Node2D
     {
-        [Export] public RenderZoomService RenderZoomService;
         [Export] public float GridWidth = 128.0f;
         [Export] public float LineWidth = 1.5f;
         [Export] public Color LineColor = new Color(0.1608f, 0.1608f, 0.1608f, 1.0f);
+
+        public RenderZoomService RenderZoomService;
 
         private Vector2 _cameraPosition = new Vector2();
         private Vector2 _cameraOffset = Vector2.Zero;
@@ -28,6 +29,8 @@ namespace SunriseSunset
 
         public override void _Ready()
         {
+            RenderZoomService = ServiceFinder.FindService<RenderZoomService>(this);
+
             if (RenderZoomService != null)
             {
                 RenderZoomService.ZoomUpdated += QueueRedraw;

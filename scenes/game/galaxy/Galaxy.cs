@@ -4,22 +4,26 @@ using System.Collections.Generic;
 
 namespace SunriseSunset
 {
-	public partial class Galaxy : Node2D
+	public partial class Galaxy : Node2D, IServicesContainer
 	{
 		[Signal] public delegate void TargetStateUpdatedEventHandler(Vector2 position, float rotation);
 
-        [Export] public RenderZoomService RenderZoomService;
+		[Export] public Godot.Collections.Array<Node> Services { get; set; }
 		[Export] public Node2D Star;
 		[Export] public Godot.Collections.Array<PlanetOrbit> Orbits;
 
-		private List<Planet> _planets = [];
+        public RenderZoomService RenderZoomService;
+
+        private List<Planet> _planets = [];
 		private bool _isPositionLocked = false;
 		private bool _isRotationLocked = false;
-
 
         // 初始化行星实例
         public override void _Ready()
         {
+			// 查找服务
+			RenderZoomService = ServiceFinder.FindService<RenderZoomService>(this);
+
 			// 订阅和解绑缩放变化信号
 			RenderZoomService.ZoomUpdated += QueueRedraw;
 			TreeExiting += () => RenderZoomService.ZoomUpdated -= QueueRedraw;
@@ -29,7 +33,6 @@ namespace SunriseSunset
 			{
 				var planet = orbit.PlanetScene.Instantiate<Planet>();
                 planet.Orbit = orbit;
-                planet.SetupRenderZoomService(RenderZoomService);
                 _planets.Add(planet);
 				Star.AddChild(planet);
             }

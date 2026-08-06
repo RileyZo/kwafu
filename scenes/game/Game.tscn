@@ -3,12 +3,15 @@
 [ext_resource type="Script" uid="uid://bwxx4d17rmqgc" path="res://scenes/game/GridDrawer.cs" id="1_7qcb4"]
 [ext_resource type="Script" uid="uid://c8sqrmcx5pemw" path="res://scenes/game/services/RenderZoomService.cs" id="1_qf6a8"]
 [ext_resource type="Script" uid="uid://blixh8iu0v3ck" path="res://scenes/game/Camera.cs" id="1_vrspl"]
+[ext_resource type="Script" uid="uid://nqmfcp8hpp2h" path="res://scenes/game/Game.cs" id="1_wnrko"]
 [ext_resource type="PackedScene" uid="uid://4ex4i54lsapk" path="res://scenes/game/galaxy/Galaxy.tscn" id="3_365ku"]
 [ext_resource type="Script" uid="uid://ce7a6wo6xj5m7" path="res://components/MouseDragComponent.cs" id="5_lyhax"]
 [ext_resource type="Script" uid="uid://dyvh8wudgal8v" path="res://components/WheelZoomComponent.cs" id="6_365ku"]
 [ext_resource type="PackedScene" uid="uid://c5mpn5w7p1ili" path="res://scenes/game/hud/star_map/StarMap.tscn" id="7_gg4pt"]
 
-[node name="Game" type="Node" unique_id=2146128999]
+[node name="Game" type="Node" unique_id=2146128999 node_paths=PackedStringArray("Services")]
+script = ExtResource("1_wnrko")
+Services = [NodePath("RenderZoomService")]
 
 [node name="RenderZoomService" type="Node" parent="." unique_id=1770631079]
 script = ExtResource("1_qf6a8")
@@ -27,12 +30,10 @@ color = Color(0, 0, 0, 1)
 
 [node name="World" type="Node2D" parent="." unique_id=253829216]
 
-[node name="GridDrawer" type="Node2D" parent="World" unique_id=1295570380 node_paths=PackedStringArray("RenderZoomService")]
+[node name="GridDrawer" type="Node2D" parent="World" unique_id=1295570380]
 script = ExtResource("1_7qcb4")
-RenderZoomService = NodePath("../../RenderZoomService")
 
-[node name="Galaxy" parent="World" unique_id=828494314 node_paths=PackedStringArray("RenderZoomService") instance=ExtResource("3_365ku")]
-RenderZoomService = NodePath("../../RenderZoomService")
+[node name="Galaxy" parent="World" unique_id=828494314 instance=ExtResource("3_365ku")]
 
 [node name="Camera2D" type="Camera2D" parent="World" unique_id=685013332]
 ignore_rotation = false

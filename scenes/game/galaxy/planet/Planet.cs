@@ -27,9 +27,6 @@ namespace SunriseSunset
 		}
 		private double _phaseAngle;
 
-        // 安装渲染变化服务
-        public void SetupRenderZoomService(RenderZoomService service) => PlanetDrawer.RenderZoomService = service;
-
         // 更新自转和相位角
         public void UpdateRotationAndPhase(double delta)
         {

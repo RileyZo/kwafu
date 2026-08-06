@@ -23,6 +23,8 @@ namespace SunriseSunset
         // 初始化经线绘制点位置
         public override void _Ready()
         {
+            RenderZoomService = ServiceFinder.FindService<RenderZoomService>(this);
+
             // 连接渲染缩放服务信号
             RenderZoomService.ZoomUpdated += QueueRedraw;
 
