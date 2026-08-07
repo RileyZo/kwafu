@@ -8,40 +8,34 @@ namespace SunriseSunset
 	[GlobalClass]
 	public partial class LerpTaskVector2 : LerpTask
     {
-        private new Func<float> GetFrom
-        {
-            get => throw new InvalidOperationException("Use GetFromVector2 instead");
-            set => throw new InvalidOperationException("Use GetFromVector2 instead");
-        }
+        private new readonly Func<float> GetFrom;
 
-        private new Func<float> GetTo
-        {
-            get => throw new InvalidOperationException("Use GetToVector2 instead");
-            set => throw new InvalidOperationException("Use GetToVector2 instead");
-        }
+        private new readonly Func<float> GetTo;
 
-        private new Action<float> SetValue
-        {
-            get => throw new InvalidOperationException("Use SetValueVector2 instead");
-            set => throw new InvalidOperationException("Use SetValueVector2 instead");
-        }
+        private new readonly Action<float> SetValue;
 
+        /// <summary>
+        /// 获取起始值的委托函数。返回值为当前插值的起始值。
+        /// </summary>
         public Func<Vector2> GetFromVector2 { get; set; }
+
+        /// <summary>
+        /// 获取目标值的委托函数。返回值为当前插值的目标值。
+        /// </summary>
         public Func<Vector2> GetToVector2 { get; set; }
 
         /// <summary>
-        /// 每帧插值完成后调用，将 Vector2 结果传回调用方
+        /// 设置当前插值值的委托函数。传入参数为当前插值的值。
         /// </summary>
         public Action<Vector2> SetValueVector2 { get; set; }
 
         private Vector2 _currentVector2;
 
-        public Vector2 CurrentVector2
-        {
-            get => _currentVector2;
-            private set => _currentVector2 = value;
-        }
-
+        /// <summary>
+        /// 开始插值过程。必须在调用此方法之前设置 GetFromVector2、GetToVector2 和 SetValueVector2 委托函数。
+        /// </summary>
+        /// <param name="processType">插值进程类型</param>
+        /// <exception cref="InvalidOperationException"></exception>
         public new void Start(ProcessType processType)
         {
             if (GetFromVector2 == null)
@@ -55,6 +49,7 @@ namespace SunriseSunset
             EmitSignal(SignalName.LerpStarted);
         }
 
+        // 插值更新逻辑
         protected override void OnLerpUpdate(double delta)
         {
             float deltaFloat = (float)delta;
@@ -94,6 +89,7 @@ namespace SunriseSunset
             ElapsedTime += deltaFloat;
         }
 
+        // 检查是否达到停止条件。若当前值与目标值的距离小于等于阈值，则返回true，表示任务可以停止。
         protected override bool CheckStop()
         {
             if (GetToVector2 == null) return true;
