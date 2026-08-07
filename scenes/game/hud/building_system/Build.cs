@@ -1,0 +1,36 @@
+using Godot;
+using SunriseSunset;
+
+namespace SunriseSunset
+{
+	public partial class Build : Control
+	{
+		[Export] public Texture2D Texture;
+		[Export] public Godot.Collections.Array<Build> NeighborBuild;
+		//[Export] public Godot.Collections.Array<Load> NeighborLoad;
+
+		public float Weight = -1;
+
+		private TextureRect _Icon;
+		private Panel _Panel;
+		private float IconRadius = 0f;
+		public override void _Ready()
+		{
+			_Icon = GetNode<TextureRect>("Icon");
+			_Panel = GetNode<Panel>("Panel");
+			_Icon.Texture = Texture;
+			IconRadius = _Icon.Size.X * 0.5f;
+			_Panel.Visible = false;
+			_Panel.Size = _Icon.Size * 1.30f;
+			_Panel.Position = _Panel.Size * -0.5f;
+		}
+		public new void MouseEntered() // 鼠标悬停
+		{
+			_Panel.Visible = true;
+		}
+		public new void MouseExited() // 鼠标离开
+		{
+			_Panel.Visible = false;
+		}
+	}
+}

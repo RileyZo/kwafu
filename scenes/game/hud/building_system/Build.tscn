@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://c8nv8emetrgvn"]
+
+[ext_resource type="Script" uid="uid://d0cfwjm1xvgw5" path="res://scenes/game/hud/building_system/Build.cs" id="1_l8u4x"]
+[ext_resource type="Texture2D" uid="uid://kkhsky7644m" path="res://scenes/game/hud/building_system/jianzai0.png" id="1_vw0sn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l8u4x"]
+content_margin_left = 32.0
+content_margin_top = 32.0
+content_margin_right = 32.0
+content_margin_bottom = 32.0
+bg_color = Color(0.79, 0.79, 0.79, 0.3019608)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+
+[node name="Build" type="Control" unique_id=1369471429 node_paths=PackedStringArray("NextTech")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_l8u4x")
+NextTech = []
+
+[node name="Panel" type="Panel" parent="." unique_id=14422548]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_l8u4x")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1696062181]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_vw0sn")
+
+[connection signal="mouse_entered" from="." to="." method="MouseEntered"]
+[connection signal="mouse_exited" from="." to="." method="MouseExited"]

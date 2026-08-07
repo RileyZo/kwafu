@@ -174,12 +174,13 @@ Texture = ExtResource("5_ey52x")
 CompleteTime = 5
 CompleteResource = PackedInt32Array(200, 200, 200)
 TechFunctionText = "石材获取 + 5%"
-TechIntroductionText = "很明显，我们都对石头过敏"
+TechIntroductionText = "996的加班成果"
 
 [node name="TechDetails" type="MarginContainer" parent="." unique_id=790413250]
 layout_mode = 1
 offset_right = 564.0
 offset_bottom = 442.0
+mouse_filter = 0
 theme_override_constants/margin_left = 0
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 0
