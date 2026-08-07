@@ -41,6 +41,10 @@ layout_mode = 2
 toggle_mode = true
 text = "同步位置"
 
+[node name="ResetPosition" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=1489493977]
+layout_mode = 2
+text = "重置位置"
+
 [node name="Pause" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=565388091]
 layout_mode = 2
 toggle_mode = true
@@ -56,6 +60,7 @@ text = "减慢模拟"
 
 [connection signal="toggled" from="MarginContainer/PanelContainer/VBoxContainer/SyncRotation" to="." method="OnSyncRotationButtonPressed"]
 [connection signal="toggled" from="MarginContainer/PanelContainer/VBoxContainer/SyncPosition" to="." method="OnSyncPositionButtonPressed"]
+[connection signal="pressed" from="MarginContainer/PanelContainer/VBoxContainer/ResetPosition" to="." method="OnResetPositionButtonPressed"]
 [connection signal="toggled" from="MarginContainer/PanelContainer/VBoxContainer/Pause" to="." method="Pause"]
 [connection signal="pressed" from="MarginContainer/PanelContainer/VBoxContainer/FastForward" to="." method="FastForward"]
 [connection signal="pressed" from="MarginContainer/PanelContainer/VBoxContainer/Rewind" to="." method="Rewind"]
