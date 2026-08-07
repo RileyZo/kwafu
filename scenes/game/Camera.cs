@@ -45,46 +45,55 @@ namespace SunriseSunset
 
         public override void _Ready()
         {
-            // 初始化位置插值
-            _positionLerp = new LerpTaskVector2();
+            // 初始化位置插值 - GetTo在StartPositionLerp中动态设置
+            _positionLerp = (LerpTaskVector2)LerpTaskBuilder
+                .CreateVector2()
+                .WithFrom(() => GlobalPosition)
+                .WithSetValue(value =>
+                {
+                    GlobalPosition = value;
+                    EmitSignal(SignalName.PositionChanged, GlobalPosition);
+                })
+                .WithLerpFactor(PositionLerpFactor)
+                .WithThreshold(10.0f)
+                .Build();
+            
             _positionLerp.TaskCompleted += () => _positionLockActive = true;
-            _positionLerp.LerpFactor = PositionLerpFactor;
-            _positionLerp.GetFrom = () => GlobalPosition;
-            _positionLerp.SetValue = (value) =>
-            {
-                GlobalPosition = value;
-                EmitSignal(SignalName.PositionChanged, GlobalPosition);
-            };
-            _positionLerp.Threshold = 10.0f;
             AddChild(_positionLerp);
 
-            // 初始化缩放插值
-            _zoomLerp = new LerpTaskVector2();
-            _zoomLerp.LerpFactor = ZoomLerpFactor;
-            _zoomLerp.GetFrom = () => Zoom;
-            _zoomLerp.GetTo = () => _aimZoom;
-            _zoomLerp.SetValue = value =>
-            {
-                Zoom = value;
-                EmitSignal(SignalName.ZoomChanged, Zoom);
-            };
-            _zoomLerp.Threshold = ZoomLerpDeathZone;
+            // 初始化缩放插值 - GetTo在_Ready中设置（目标值已知）
+            _zoomLerp = (LerpTaskVector2)LerpTaskBuilder
+                .CreateVector2()
+                .WithFrom(() => Zoom)
+                .WithTo(() => _aimZoom)
+                .WithSetValue(value =>
+                {
+                    Zoom = value;
+                    EmitSignal(SignalName.ZoomChanged, Zoom);
+                })
+                .WithLerpFactor(ZoomLerpFactor)
+                .WithThreshold(ZoomLerpDeathZone)
+                .Build();
+            
             AddChild(_zoomLerp);
 
-            // 初始化旋转插值
-            _rotationLerp = new LerpTask();
+            // 初始化旋转插值 - GetTo在StartRotationLerp中动态设置
+            _rotationLerp = (LerpTask)LerpTaskBuilder
+                .CreateFloat()
+                .WithFrom(() => Rotation)
+                .WithSetValue(value =>
+                {
+                    Rotation = value;
+                    EmitSignal(SignalName.RotationChanged, Rotation);
+                })
+                .WithLerpFactor(RotationLerpFactor)
+                .WithThreshold(0.005f)
+                .Build();
+            
             _rotationLerp.TaskCompleted += () =>
             {
                 if (_isLockingRotation) _rotationLockActive = true;
             };
-            _rotationLerp.LerpFactor = RotationLerpFactor;
-            _rotationLerp.GetFrom = () => Rotation;
-            _rotationLerp.SetValue = value =>
-            {
-                Rotation = value;
-                EmitSignal(SignalName.RotationChanged, Rotation);
-            };
-            _rotationLerp.Threshold = 0.005f;
             AddChild(_rotationLerp);
         }
 
