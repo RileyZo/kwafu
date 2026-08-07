@@ -15,7 +15,7 @@ namespace SunriseSunset
         [Export] public float MeridianWidth;
         [Export] public Color MeridianColor;
 
-        public RenderZoomService RenderZoomService;
+        public CameraService CameraService;
 
         // 经线绘制点位置
         private List<Vector2> _meridianPoints = new();
@@ -23,10 +23,10 @@ namespace SunriseSunset
         // 初始化经线绘制点位置
         public override void _Ready()
         {
-            RenderZoomService = ServiceFinder.FindService<RenderZoomService>(this);
+            CameraService = ServiceFinder.FindService<CameraService>(this);
 
             // 连接渲染缩放服务信号
-            RenderZoomService.ZoomUpdated += QueueRedraw;
+            CameraService.ZoomUpdated += QueueRedraw;
 
             for (double angle = 0; angle <= 2 * Math.PI; angle += 2 * Math.PI / MeridianCount)
             {
@@ -53,7 +53,7 @@ namespace SunriseSunset
             DrawMultiline(
                 points: _meridianPoints.ToArray(),
                 color: MeridianColor,
-                width: MeridianWidth / RenderZoomService.Zoom,
+                width: MeridianWidth / CameraService.GetCameraZoom().X,
                 antialiased: false
             );
         }
@@ -61,7 +61,7 @@ namespace SunriseSunset
         // 销毁时解绑信号
         public override void _ExitTree()
         {
-            RenderZoomService.ZoomUpdated -= QueueRedraw;
+            CameraService.ZoomUpdated -= QueueRedraw;
         }
     }
 }

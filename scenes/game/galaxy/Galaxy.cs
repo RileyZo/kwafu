@@ -12,7 +12,7 @@ namespace SunriseSunset
 		[Export] public Node2D Star;
 		[Export] public Godot.Collections.Array<PlanetOrbit> Orbits;
 
-        public RenderZoomService RenderZoomService;
+		public CameraService CameraService;
 
         private List<Planet> _planets = [];
 		private bool _isPositionLocked = false;
@@ -22,11 +22,11 @@ namespace SunriseSunset
         public override void _Ready()
         {
 			// 查找服务
-			RenderZoomService = ServiceFinder.FindService<RenderZoomService>(this);
+			CameraService = ServiceFinder.FindService<CameraService>(this);
 
 			// 订阅和解绑缩放变化信号
-			RenderZoomService.ZoomUpdated += QueueRedraw;
-			TreeExiting += () => RenderZoomService.ZoomUpdated -= QueueRedraw;
+			CameraService.ZoomUpdated += QueueRedraw;
+			TreeExiting += () => CameraService.ZoomUpdated -= QueueRedraw;
 
 			// 实例化并初始化行星
             foreach (var orbit in Orbits)
@@ -36,6 +36,10 @@ namespace SunriseSunset
                 _planets.Add(planet);
 				Star.AddChild(planet);
             }
+
+			// 为相机服务提供锁定目标
+			CameraService.TargetPositionGetter = () => _planets[0].GlobalPosition;
+			CameraService.TargetRotationGetter = () => _planets[0].GlobalRotation;
         }
 
 		// 绘制行星轨道
@@ -48,7 +52,7 @@ namespace SunriseSunset
 					radius: orbit.Radius,
 					filled: false,
 					color: orbit.Color,
-					width: orbit.Width / RenderZoomService.Zoom,
+					width: orbit.Width / CameraService.GetCameraZoom().X,
 					antialiased: true
 				);
 			}

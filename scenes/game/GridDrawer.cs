@@ -10,7 +10,7 @@ namespace SunriseSunset
         [Export] public float LineWidth = 1.5f;
         [Export] public Color LineColor = new Color(0.1608f, 0.1608f, 0.1608f, 1.0f);
 
-        public RenderZoomService RenderZoomService;
+        public CameraService CameraService;
 
         private Vector2 _cameraPosition = new Vector2();
         private Vector2 _cameraOffset = Vector2.Zero;
@@ -29,26 +29,26 @@ namespace SunriseSunset
 
         public override void _Ready()
         {
-            RenderZoomService = ServiceFinder.FindService<RenderZoomService>(this);
+            CameraService = ServiceFinder.FindService<CameraService>(this);
 
-            if (RenderZoomService != null)
+            if (CameraService != null)
             {
-                RenderZoomService.ZoomUpdated += QueueRedraw;
-                TreeExiting += () => RenderZoomService.ZoomUpdated -= QueueRedraw;
+                CameraService.ZoomUpdated += QueueRedraw;
+                TreeExiting += () => CameraService.ZoomUpdated -= QueueRedraw;
             }
         }
 
         public override void _Draw()
         {
-            if (RenderZoomService == null) return;
+            if (CameraService == null) return;
     
             Vector2 screenSize = GetViewportRect().Size;
 
             // 若屏幕大小小于单个单元格，则不绘制网格
-            if (screenSize / RenderZoomService.Zoom < new Vector2(GridWidth, GridWidth)) return;
+            if (screenSize / CameraService.GetCameraZoom().X < new Vector2(GridWidth, GridWidth)) return;
 
             Vector2 center = _cameraPosition + _cameraOffset;
-            float zoom = RenderZoomService.Zoom;
+            float zoom = CameraService.GetCameraZoom().X;
 
             // 计算对角线长度
             float diagLength = Mathf.Sqrt(screenSize.X * screenSize.X + screenSize.Y * screenSize.Y);
@@ -76,7 +76,7 @@ namespace SunriseSunset
                 points.Add(new Vector2(end.X, y));
             }
 
-            DrawMultiline(points.ToArray(), LineColor, LineWidth / zoom);
+            if (points.Count > 0) DrawMultiline(points.ToArray(), LineColor, LineWidth / zoom);
         }
     }
 }

@@ -1,21 +1,22 @@
 [gd_scene format=3 uid="uid://l6l7f27u7711"]
 
 [ext_resource type="Script" uid="uid://bwxx4d17rmqgc" path="res://scenes/game/GridDrawer.cs" id="1_7qcb4"]
-[ext_resource type="Script" uid="uid://c8sqrmcx5pemw" path="res://scenes/game/services/RenderZoomService.cs" id="1_qf6a8"]
 [ext_resource type="Script" uid="uid://blixh8iu0v3ck" path="res://scenes/game/Camera.cs" id="1_vrspl"]
 [ext_resource type="Script" uid="uid://nqmfcp8hpp2h" path="res://scenes/game/Game.cs" id="1_wnrko"]
+[ext_resource type="Script" uid="uid://i6h2vj88yuq1" path="res://scenes/game/services/CameraService.cs" id="2_wnrko"]
 [ext_resource type="PackedScene" uid="uid://4ex4i54lsapk" path="res://scenes/game/galaxy/Galaxy.tscn" id="3_365ku"]
 [ext_resource type="Script" uid="uid://ce7a6wo6xj5m7" path="res://components/MouseDragComponent.cs" id="5_lyhax"]
 [ext_resource type="Script" uid="uid://dyvh8wudgal8v" path="res://components/WheelZoomComponent.cs" id="6_365ku"]
-[ext_resource type="PackedScene" uid="uid://c5mpn5w7p1ili" path="res://scenes/game/hud/star_map/StarMap.tscn" id="7_gg4pt"]
+[ext_resource type="PackedScene" uid="uid://ctih10rniasjc" path="res://scenes/game/hud/Hud.tscn" id="8_wnrko"]
 
 [node name="Game" type="Node" unique_id=2146128999 node_paths=PackedStringArray("Services")]
 script = ExtResource("1_wnrko")
-Services = [NodePath("RenderZoomService")]
+Services = [NodePath("CameraService")]
 
-[node name="RenderZoomService" type="Node" parent="." unique_id=1770631079]
-script = ExtResource("1_qf6a8")
-metadata/_custom_type_script = "uid://c8sqrmcx5pemw"
+[node name="CameraService" type="Node" parent="." unique_id=934341754 node_paths=PackedStringArray("Camera")]
+script = ExtResource("2_wnrko")
+Camera = NodePath("../World/Camera2D")
+metadata/_custom_type_script = "uid://i6h2vj88yuq1"
 
 [node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=1169152213]
 layer = -1
@@ -49,22 +50,11 @@ metadata/_custom_type_script = "uid://dyvh8wudgal8v"
 
 [node name="GUILayer" type="CanvasLayer" parent="." unique_id=378049667]
 
-[node name="Hud" type="Control" parent="GUILayer" unique_id=239003052]
-process_mode = 3
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="StarMap" parent="GUILayer/Hud" unique_id=2146634956 instance=ExtResource("7_gg4pt")]
-layout_mode = 1
+[node name="Hud" parent="GUILayer" unique_id=64361206 instance=ExtResource("8_wnrko")]
 
 [connection signal="TargetStateUpdated" from="World/Galaxy" to="World/Camera2D" method="OnTargetStateUpdated"]
 [connection signal="PositionChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraPositionChanged"]
 [connection signal="RotationChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraRotationChanged"]
-[connection signal="ZoomChanged" from="World/Camera2D" to="RenderZoomService" method="OnCameraZoomChanged"]
 [connection signal="ZoomChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraZoomChanged"]
 [connection signal="DragEnd" from="World/Camera2D/MouseDragComponent" to="World/Camera2D" method="DragEnd"]
 [connection signal="DragMove" from="World/Camera2D/MouseDragComponent" to="World/Camera2D" method="DragMove"]
@@ -72,5 +62,3 @@ layout_mode = 1
 [connection signal="MouseWheel" from="World/Camera2D/WheelZoomComponent" to="World/Camera2D" method="ChangeZoom"]
 [connection signal="gui_input" from="GUILayer/Hud" to="World/Camera2D/MouseDragComponent" method="HandleInput"]
 [connection signal="gui_input" from="GUILayer/Hud" to="World/Camera2D/WheelZoomComponent" method="HandleInput"]
-[connection signal="SyncPosition" from="GUILayer/Hud/StarMap" to="World/Galaxy" method="TogglePositionLock"]
-[connection signal="SyncRotation" from="GUILayer/Hud/StarMap" to="World/Galaxy" method="ToggleRotationLock"]

@@ -6,6 +6,9 @@ namespace SunriseSunset
 	[GlobalClass]
 	public partial class ProcessTask : Node
 	{
+        [Signal] public delegate void TaskStartedEventHandler();
+        [Signal] public delegate void TaskCompletedEventHandler();
+
         public delegate void TaskDelegate(double delta);
         public delegate bool StopConditionDelegate();
 
@@ -35,16 +38,19 @@ namespace SunriseSunset
         /// 开始任务。根据传入的<paramref name="processType"/>参数决定附加到哪个进程。
         /// </summary>
         /// <param name="processType"></param>
-        public void Start(ProcessType processType)
+        public virtual void Start(ProcessType processType)
         {
             if (processType == ProcessType.Process)
             {
                 SetProcess(true);
+                SetPhysicsProcess(false);
             }
             else if (processType == ProcessType.PhysicsProcess)
             {
+                SetProcess(false);
                 SetPhysicsProcess(true);
             }
+            EmitSignal(SignalName.TaskStarted);
         }
 
         /// <summary>
@@ -59,21 +65,23 @@ namespace SunriseSunset
         // 在渲染帧中执行任务
         public override void _Process(double delta)
         {
-            Task(delta);
             if (StopCondition())
             {
                 SetProcess(false);
+                EmitSignal(SignalName.TaskCompleted);
             }
+            Task(delta);
         }
 
         // 在物理帧中执行任务
         public override void _PhysicsProcess(double delta)
         {
-            Task(delta);
             if (StopCondition())
             {
                 SetPhysicsProcess(false);
+                EmitSignal(SignalName.TaskCompleted);
             }
+            Task(delta);
         }
     }
 }

@@ -1,5 +1,6 @@
 using Godot;
 using SunriseSunset;
+using System;
 
 namespace SunriseSunset
 {
@@ -8,256 +9,250 @@ namespace SunriseSunset
         [Signal] public delegate void PositionChangedEventHandler(Vector2 position);
         [Signal] public delegate void ZoomChangedEventHandler(Vector2 zoom);
         [Signal] public delegate void RotationChangedEventHandler(float rotation);
-        
-        
-        [Signal] public delegate void LockStartedEventHandler();//开始锁定
-        [Signal] public delegate void LockEndedEventHandler();//结束
+        [Signal] public delegate void LockPositionChangedEventHandler(bool isLocked);
+        [Signal] public delegate void LockRotationChangedEventHandler(bool isLocked);
 
         [Export] public Vector2 MaxZoom = Vector2.Zero;
         [Export] public Vector2 MinZoom = Vector2.Zero;
 
-        /// <summary>
-        /// 缩放倍率。缩放时，缩放值将乘以或除以这个倍率。
-        /// </summary>
         [Export] public float ZoomFactor = 0.95f;
-
-        /// <summary>
-        /// 缩放平滑过渡的线性插值死区，缩放差值低于这个值时将停止插值。
-        /// </summary>
         [Export] public float ZoomLerpDeathZone = 0.001f;
 
-        /// <summary>
-        /// 缩放平滑过渡的线性插值倍率。值越高，插值速度越快。
-        /// </summary>
         [Export] public float ZoomLerpFactor = 10.0f;
+        [Export] public float PositionLerpFactor = 5.0f;
+        [Export] public float RotationLerpFactor = 10.0f;
+
+        // 内部状态
+        private bool _isDragging;
+        private Vector2 _dragStartPos = Vector2.Zero;
+        private Vector2 _aimZoom = Vector2.One;
+        private Vector2 _lockOffset = Vector2.Zero;
+        private bool _isLockingPosition;
+        private bool _isLockingRotation;
+
+        // 插值任务节点
+        private LerpTaskVector2 _positionLerp;
+        private LerpTaskVector2 _zoomLerp;
+        private LerpTask _rotationLerp;
+
+        // 锁定值获取器
+        private Func<Vector2> _lockPositionGetter { get; set; }
+        private Func<float> _lockRotationGetter { get; set; }
+
+        // 锁定激活标记（表示已完成初始插值并进入直接同步阶段）
+        private bool _positionLockActive;
+        private bool _rotationLockActive;
+
+        public override void _Ready()
+        {
+            // 初始化位置插值
+            _positionLerp = new LerpTaskVector2();
+            _positionLerp.TaskCompleted += () => _positionLockActive = true;
+            _positionLerp.LerpFactor = PositionLerpFactor;
+            _positionLerp.GetFrom = () => GlobalPosition;
+            _positionLerp.SetValue = (value) =>
+            {
+                GlobalPosition = value;
+                EmitSignal(SignalName.PositionChanged, GlobalPosition);
+            };
+            _positionLerp.Threshold = 10.0f;
+            AddChild(_positionLerp);
+
+            // 初始化缩放插值
+            _zoomLerp = new LerpTaskVector2();
+            _zoomLerp.LerpFactor = ZoomLerpFactor;
+            _zoomLerp.GetFrom = () => Zoom;
+            _zoomLerp.GetTo = () => _aimZoom;
+            _zoomLerp.SetValue = value =>
+            {
+                Zoom = value;
+                EmitSignal(SignalName.ZoomChanged, Zoom);
+            };
+            _zoomLerp.Threshold = ZoomLerpDeathZone;
+            AddChild(_zoomLerp);
+
+            // 初始化旋转插值
+            _rotationLerp = new LerpTask();
+            _rotationLerp.TaskCompleted += () =>
+            {
+                if (_isLockingRotation) _rotationLockActive = true;
+            };
+            _rotationLerp.LerpFactor = RotationLerpFactor;
+            _rotationLerp.GetFrom = () => Rotation;
+            _rotationLerp.SetValue = value =>
+            {
+                Rotation = value;
+                EmitSignal(SignalName.RotationChanged, Rotation);
+            };
+            _rotationLerp.Threshold = 0.005f;
+            AddChild(_rotationLerp);
+        }
+
 
         /// <summary>
-        /// 旋转平滑过渡的速度。值越高，旋转跟随/回正速度越快。
+        /// 开始拖动。会打断锁定状态。
         /// </summary>
-        [Export] public float RotationSmoothSpeed = 0.15f;
-
-        // 是否处于拖动状态
-        private bool _isDragging = false;
-
-        // 摄像头开始拖动时的位置
-        private Vector2 _startPosition = Vector2.Zero;
-
-        // 目标缩放倍率
-        private Vector2 _aimZoom = Vector2.One;
-
-        // 当前行星的旋转角度
-        private float _currentPlanetRotation = 0.0f;
-        
-        // 是否正在回正旋转
-        private bool _isResettingRotation = false;
-
-        private Vector2 _lockTargetPosition = Vector2.Zero;//锁定目标位置
-        private Vector2 _lockOffset = Vector2.Zero;//锁定位置偏移量
-        private bool _isLockingPosition = false;//是否锁定位置
-        private bool _isLockingRotation = false;//是否锁定旋转
-
         public void DragStart()
         {
-             _isDragging = true;//拖拽标志
+            _isDragging = true;
             if (_isLockingPosition || _isLockingRotation)
             {
-                EndLock();
+                StopLockPosition();
             }
-            _startPosition = Position;
+            _dragStartPos = Position;
         }
 
-        public void DragEnd()
-        {
-            _isDragging = false;
-        }
+        /// <summary>
+        /// 拖动结束。
+        /// </summary>
+        public void DragEnd() => _isDragging = false;
 
+        /// <summary>
+        /// 拖动移动。根据偏移量改变位置。
+        /// </summary>
+        /// <param name="offset">偏移量</param>
         public void DragMove(Vector2 offset)
         {
-            if (_isDragging)
-            {
-                Position = _startPosition - offset / Zoom.X;
-                EmitSignal(SignalName.PositionChanged, GlobalPosition);
-            }
+            if (!_isDragging) return;
+            Position = _dragStartPos - offset / Zoom.X;
+            EmitSignal(SignalName.PositionChanged, GlobalPosition);
         }
 
+        /// <summary>
+        /// 根据方向放大或缩小=缩放值。
+        /// </summary>
+        /// <param name="isZoomIn">是否放大</param>
         public void ChangeZoom(bool isZoomIn)
         {
             if (isZoomIn)
             {
                 _aimZoom /= ZoomFactor;
                 if (MaxZoom != Vector2.Zero)
-                {
-                    _aimZoom = new Vector2(
-                        Mathf.Min(MaxZoom.X, _aimZoom.X),
-                        Mathf.Min(MaxZoom.Y, _aimZoom.Y)
-                    );
-                }
+                    _aimZoom = new Vector2(Mathf.Min(MaxZoom.X, _aimZoom.X), Mathf.Min(MaxZoom.Y, _aimZoom.Y));
             }
             else
             {
                 _aimZoom *= ZoomFactor;
                 if (MinZoom != Vector2.Zero)
-                {
-                    _aimZoom = new Vector2(
-                        Mathf.Max(MinZoom.X, _aimZoom.X),
-                        Mathf.Max(MinZoom.Y, _aimZoom.Y)
-                    );
-                }
+                    _aimZoom = new Vector2(Mathf.Max(MinZoom.X, _aimZoom.X), Mathf.Max(MinZoom.Y, _aimZoom.Y));
             }
+
+            StartZoomLerp();
         }
 
         /// <summary>
-        /// 改变摄像机的旋转并发出<see cref="RotationChanged"/>信号。直接修改摄像机的旋转值或调用Rotate()、LookAt()方法不会发出该信号。
+        /// 重置缩放。
         /// </summary>
-        /// <param name="rotation">旋转值</param>
+        public void ResetZoom()
+        {
+            _aimZoom = Vector2.One;
+            StartZoomLerp();
+        }
+
+        /// <summary>
+        /// 开始缩放插值。
+        /// </summary>
+        private void StartZoomLerp()
+        {
+            _zoomLerp.Start(ProcessTask.ProcessType.Process);
+        }
+
+        /// <summary>
+        /// 改变旋转值并发出<see cref="RotationChanged"/>信号。
+        /// </summary>
+        /// <param name="rotation">新的旋转值</param>
         public void ChangeRotation(float rotation)
         {
             Rotation = rotation;
             EmitSignal(SignalName.RotationChanged, Rotation);
         }
 
-        //获取行星位置
-        public void OnCelestialBodyPositionUpdated(Vector2 planetPosition)
+        /// <summary>
+        /// 开始锁定位置。
+        /// </summary>
+        /// <param name="positionGetter">获取锁定目标位置的方法</param>
+        /// <param name="offset">锁定偏移量</param>
+        public void StartLockPosition(Func<Vector2> positionGetter, Vector2 offset = default)
         {
-            if (_isLockingPosition)
+            _lockPositionGetter = positionGetter;
+            _isLockingPosition = true;
+            _lockOffset = offset;
+            _positionLockActive = false;
+            StartPositionLerp(() => _lockPositionGetter() + _lockOffset);
+            EmitSignal(SignalName.LockPositionChanged, true);
+        }
+
+        /// <summary>
+        /// 开始锁定旋转。必须要先锁定位置才能锁定旋转。
+        /// </summary>
+        /// <param name="rotationGetter">获取锁定目标旋转值的方法</param>
+        public void StartLockRotation(Func<float> rotationGetter)
+        {
+            if (!_isLockingPosition)
             {
-                _lockTargetPosition = planetPosition;
-                EmitSignal(SignalName.PositionChanged, GlobalPosition);
+                EmitSignal(SignalName.LockRotationChanged, false);
+                return;
             }
+
+            _lockRotationGetter = rotationGetter;
+            _isLockingRotation = true;
+            _rotationLockActive = false;
+            StartRotationLerp(rotationGetter);
+            EmitSignal(SignalName.LockRotationChanged, true);
         }
 
-        //获取行星旋转
-        public void OnCelestialBodyRotationUpdated(float planetRotation)
+        /// <summary>
+        /// 停止锁定旋转并将旋转值重置。
+        /// </summary>
+        public void StopLockRotation()
         {
-            // 始终更新行星的当前旋转角度
-            _currentPlanetRotation = planetRotation;
+            _rotationLerp.Stop();
+            _isLockingRotation = false;
+            _rotationLockActive = false;
+            if (Rotation != 0) StartRotationLerp(() => 0.0f);
+            EmitSignal(SignalName.LockRotationChanged, false);
         }
 
-        //开始锁定位置
-        public void StartLockPosition(Vector2 offset = default)
+        /// <summary>
+        /// 停止锁定位置和旋转。
+        /// </summary>
+        public void StopLockPosition()
         {
-            
-                _isLockingPosition = true;
-                _lockOffset = offset;
-                EmitSignal(SignalName.LockStarted);
-            
+            _positionLerp.Stop();
+            _isLockingPosition = false;
+            _positionLockActive = false;
+            StopLockRotation();
+            EmitSignal(SignalName.LockPositionChanged, false);
         }
 
-        //开始锁定旋转
-        public void StartLockRotation()
-        {
-                _isResettingRotation = false;
-                EmitSignal(SignalName.LockStarted);
-            
-        }
-
-        //结束锁定
-        public void EndLock()
-        {
-                _isLockingPosition = false;
-                _isLockingRotation = false;
-                _isResettingRotation = true;
-                _lockOffset = Vector2.Zero;
-                EmitSignal(SignalName.LockEnded);
-            
-        }
-
-
-    public void OnTargetStateUpdated(Vector2 position, float rotation, bool isPositionLocked, bool isRotationLocked)
-    {
-        if(_isDragging) return;//拖拽时不锁定位置和旋转
-        _isLockingPosition = isPositionLocked;
-        _isLockingRotation = isRotationLocked;
-        
-        if (position != Vector2.Zero)
-        {
-            if (_isLockingPosition)
-            {
-                StartLockPosition(Vector2.Zero);
-                OnCelestialBodyPositionUpdated(position);
-            }
-        }       
-        if (_isLockingRotation)//按下锁定旋转，也会锁定位置
-        {
-            StartLockPosition(Vector2.Zero);
-            OnCelestialBodyPositionUpdated(position);
-            StartLockRotation();
-            OnCelestialBodyRotationUpdated(rotation);
-        }
-    }
-
-        public void OnRestScaleButtonPressed() => _aimZoom = Vector2.One;
-
-        // 摄像头将在每一帧对缩放变化进行线性插值
+        // 激活锁定时直接同步位置或旋转。
         public override void _Process(double delta)
         {
-            float deltaFloat = (float)delta;
-            
-            // 只有差值大于死区时才会进行插值
-            if ((Zoom - _aimZoom).Length() > ZoomLerpDeathZone)
-            {
-                Zoom = Zoom.Lerp(_aimZoom, deltaFloat * ZoomLerpFactor);
-                EmitSignal(SignalName.ZoomChanged, Zoom);
-            }
+            if (_positionLockActive && _lockPositionGetter != null)
+                GlobalPosition = _lockPositionGetter() + _lockOffset;
 
-            // 移动到锁定目标位置
-            if (_isLockingPosition)
-            {
-                Vector2 targetPosition = _lockTargetPosition + _lockOffset;
-                
-                GlobalPosition = GlobalPosition.Lerp(targetPosition, deltaFloat * 2.0f);
-                
-                //如果接近，直接跳
-                if (GlobalPosition.DistanceTo(targetPosition) < 0.1f)
-                {
-                    GlobalPosition = targetPosition;
-                }
-                
-                EmitSignal(SignalName.PositionChanged, GlobalPosition);
-            }
+            if (_rotationLockActive && _lockRotationGetter != null)
+                Rotation = _lockRotationGetter();
+        }
 
-            // 处理旋转跟随或回正
-            if (_isLockingRotation)
-            {
-                // 计算当前旋转到目标旋转的角度差
-                float angleDifference = Mathf.AngleDifference(Rotation, _currentPlanetRotation);
-                
-                // 如果角度差很小，直接设置为目标旋转
-                if (Mathf.Abs(angleDifference) < 0.005f)
-                {
-                    Rotation = _currentPlanetRotation;
-                }
-                else
-                {
-                    // 线性插值：每帧移动一定比例的角度差
-                    Rotation += angleDifference * deltaFloat * RotationSmoothSpeed;
-                }
-                
-                EmitSignal(SignalName.RotationChanged, Rotation);
-            }
-            else if (_isResettingRotation)
-            {
-                // 计算当前旋转到0度的角度差
-                float angleDifference = Mathf.AngleDifference(Rotation, 0.0f);
-                
-                // 如果角度差很小，直接设置为0并停止回正
-                if (Mathf.Abs(angleDifference) < 0.005f)
-                {
-                    Rotation = 0.0f;
-                    _isResettingRotation = false;
-                }
-                else
-                {
-                    // 线性插值：每帧移动一定比例的角度差
-                    Rotation += angleDifference * deltaFloat * RotationSmoothSpeed;
-                }
-                
-                EmitSignal(SignalName.RotationChanged, Rotation);
-            }
-            else if (!_isLockingRotation)
-            {
-                _isResettingRotation = true;
-            }
+        /// <summary>
+        /// 开始位置插值。
+        /// </summary>
+        /// <param name="toGetter"> 目标位置获取方法</param>
+        private void StartPositionLerp(Func<Vector2> toGetter)
+        {
+            _positionLerp.GetTo = () => toGetter();
+            _positionLerp.Start(ProcessTask.ProcessType.Process);
+        }
+
+        /// <summary>
+        /// 开始旋转插值。
+        /// </summary>
+        /// <param name="toGetter">目标旋转获取方法</param>
+        private void StartRotationLerp(Func<float> toGetter)
+        {
+            _rotationLerp.GetTo = () => toGetter();
+            _rotationLerp.Start(ProcessTask.ProcessType.Process);
         }
     }
 }

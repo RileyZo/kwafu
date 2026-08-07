@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bf38q0woj6yg5" path="res://scenes/game/hud/star_map/StarMap.cs" id="1_tnwq0"]
 
-[node name="StarMap" type="Control" unique_id=2146634956]
+[node name="StarMap" type="Control" unique_id=2146634956 node_paths=PackedStringArray("LockPositionButton", "LockRotationButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,6 +11,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 script = ExtResource("1_tnwq0")
+LockPositionButton = NodePath("MarginContainer/PanelContainer/VBoxContainer/LockPosition")
+LockRotationButton = NodePath("MarginContainer/PanelContainer/VBoxContainer/LockRotation")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=850168221]
 layout_mode = 1
@@ -31,19 +33,15 @@ size_flags_horizontal = 8
 size_flags_vertical = 8
 theme_override_constants/separation = 16
 
-[node name="SyncRotation" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=2046101772]
+[node name="LockRotation" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=2046101772]
 layout_mode = 2
 toggle_mode = true
 text = "同步旋转"
 
-[node name="SyncPosition" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=213367316]
+[node name="LockPosition" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=213367316]
 layout_mode = 2
 toggle_mode = true
 text = "同步位置"
-
-[node name="ResetPosition" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=1489493977]
-layout_mode = 2
-text = "重置位置"
 
 [node name="Pause" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=565388091]
 layout_mode = 2
@@ -58,9 +56,6 @@ text = "加速模拟"
 layout_mode = 2
 text = "减慢模拟"
 
-[connection signal="toggled" from="MarginContainer/PanelContainer/VBoxContainer/SyncRotation" to="." method="OnSyncRotationButtonPressed"]
-[connection signal="toggled" from="MarginContainer/PanelContainer/VBoxContainer/SyncPosition" to="." method="OnSyncPositionButtonPressed"]
-[connection signal="pressed" from="MarginContainer/PanelContainer/VBoxContainer/ResetPosition" to="." method="OnResetPositionButtonPressed"]
 [connection signal="toggled" from="MarginContainer/PanelContainer/VBoxContainer/Pause" to="." method="Pause"]
 [connection signal="pressed" from="MarginContainer/PanelContainer/VBoxContainer/FastForward" to="." method="FastForward"]
 [connection signal="pressed" from="MarginContainer/PanelContainer/VBoxContainer/Rewind" to="." method="Rewind"]

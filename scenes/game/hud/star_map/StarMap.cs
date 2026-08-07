@@ -5,17 +5,47 @@ namespace SunriseSunset
 {
 	public partial class StarMap : Control
 	{
-		[Signal] public delegate void SyncPositionEventHandler(bool isEnabled);
-		[Signal] public delegate void SyncRotationEventHandler(bool isEnabled);
-		[Signal] public delegate void ResetPositionEventHandler();
+        [Export] public Button LockPositionButton;
+        [Export] public Button LockRotationButton;
 
-		public void OnSyncPositionButtonPressed(bool isEnabled) => EmitSignal(SignalName.SyncPosition, isEnabled);
-		public void OnSyncRotationButtonPressed(bool isEnabled) => EmitSignal(SignalName.SyncRotation, isEnabled);
-		public void OnResetPositionButtonPressed() => EmitSignal(SignalName.ResetPosition);
+		public CameraService CameraService;
 
+        public override void _Ready()
+        {
+            CameraService = ServiceFinder.FindService<CameraService>(this);
+
+            LockPositionButton.Toggled += (isPressed) =>
+            {
+                if (isPressed)
+                    CameraService.LockTargetPosition(Vector2.Zero);
+                else
+                    CameraService.UnlockTargetPosition();
+            };
+
+            LockRotationButton.Toggled += (isPressed) =>
+            {
+                if (isPressed)
+                    CameraService.LockTargetRotation();
+                else
+                    CameraService.UnlockTargetRotation();
+            };
+
+            CameraService.LockPositionChanged += (isLock) =>
+            {
+                LockPositionButton.SetPressedNoSignal(isLock);
+            };
+
+            CameraService.LockRotationChanged += (isLock) =>
+            {
+                LockRotationButton.SetPressedNoSignal(isLock);
+            };
+        }
+
+        // 暂停/恢复游戏
         public void Pause(bool isPressed) => GetTree().Paused = isPressed;
 
-		public void FastForward() => Engine.TimeScale *= 2.0f;
+        // 快进/倒退游戏
+        public void FastForward() => Engine.TimeScale *= 2.0f;
 		public void Rewind() => Engine.TimeScale *= 0.5f;
     }
 }

@@ -5,95 +5,67 @@ using static SunriseSunset.ProcessTask;
 
 namespace SunriseSunset
 {
-	[GlobalClass]
-	public partial class LerpTaskVector2 : LerpTask
+    [GlobalClass]
+    public partial class LerpTaskVector2 : ProcessTask
     {
-        private new readonly Func<float> GetFrom;
+        /// <summary>
+        /// 插值停止的阈值。当当前值与目标值的差值小于等于此阈值时，插值任务将停止。默认值为0.01。
+        /// </summary>
+        public float Threshold { get; set; } = 0.01f;
 
-        private new readonly Func<float> GetTo;
-
-        private new readonly Action<float> SetValue;
+        /// <summary>
+        /// 插值系数。
+        /// </summary>
+        public float LerpFactor { get; set; } = 1.0f;
 
         /// <summary>
         /// 获取起始值的委托函数。返回值为当前插值的起始值。
         /// </summary>
-        public Func<Vector2> GetFromVector2 { get; set; }
+        public Func<Vector2> GetFrom { get; set; }
 
         /// <summary>
         /// 获取目标值的委托函数。返回值为当前插值的目标值。
         /// </summary>
-        public Func<Vector2> GetToVector2 { get; set; }
+        public Func<Vector2> GetTo { get; set; }
 
         /// <summary>
         /// 设置当前插值值的委托函数。传入参数为当前插值的值。
         /// </summary>
-        public Action<Vector2> SetValueVector2 { get; set; }
+        public Action<Vector2> SetValue { get; set; }
 
-        private Vector2 _currentVector2;
+        public float ElapsedTime { get; private set; }
+
+        // 初始化时设置任务和停止条件委托
+        public override void _Ready()
+        {
+            base._Ready();
+            base.Task = OnLerpUpdate;
+            base.StopCondition = CheckStop;
+        }
 
         /// <summary>
-        /// 开始插值过程。必须在调用此方法之前设置 GetFromVector2、GetToVector2 和 SetValueVector2 委托函数。
+        /// 开始插值任务。必须在调用此方法前设置<see cref="GetFrom"/>, <see cref="GetTo"/>和<see cref="SetValue"/>委托函数。
         /// </summary>
         /// <param name="processType">插值进程类型</param>
-        /// <exception cref="InvalidOperationException"></exception>
-        public new void Start(ProcessType processType)
+        public override void Start(ProcessType processType)
         {
-            if (GetFromVector2 == null)
-                throw new InvalidOperationException("GetFromVector2 must be set before starting");
-
-            _currentVector2 = GetFromVector2();
-            SetValueVector2?.Invoke(_currentVector2);
             ElapsedTime = 0f;
-
-            ((ProcessTask)this).Start(processType);
-            EmitSignal(SignalName.LerpStarted);
+            base.Start(processType);
         }
 
-        // 插值更新逻辑
-        protected override void OnLerpUpdate(double delta)
+        // 更新插值任务。根据当前时间和目标值计算新的插值值，并调用<see cref="SetValue"/>回调函数设置新值。
+        private void OnLerpUpdate(double delta)
         {
-            float deltaFloat = (float)delta;
+            // 插值并重新赋值
+            SetValue(GetFrom().Lerp(GetTo(), (float)delta * LerpFactor));
 
-            if (GetToVector2 == null)
-            {
-                Stop();
-                return;
-            }
-
-            Vector2 to = GetToVector2();
-            float distance = _currentVector2.DistanceTo(to);
-
-            if (distance <= Threshold)
-            {
-                _currentVector2 = to;
-                SetValueVector2?.Invoke(_currentVector2);
-                Stop();
-                return;
-            }
-
-            const float decayFactor = 10.0f;
-            float t = 1.0f - Mathf.Exp(-deltaFloat * decayFactor / ExpectedTime);
-            t = Mathf.Min(t, 1.0f);
-
-            _currentVector2 = _currentVector2.Lerp(to, t);
-            SetValueVector2?.Invoke(_currentVector2);
-
-            if (_currentVector2.DistanceTo(to) <= Threshold)
-            {
-                _currentVector2 = to;
-                SetValueVector2?.Invoke(_currentVector2);
-                EmitSignal(SignalName.LerpCompleted);
-                Stop();
-            }
-
-            ElapsedTime += deltaFloat;
+            ElapsedTime += (float)delta;
         }
 
-        // 检查是否达到停止条件。若当前值与目标值的距离小于等于阈值，则返回true，表示任务可以停止。
-        protected override bool CheckStop()
+        // 检查是否达到停止条件。若当前值与目标值的差值小于等于阈值，则返回true，表示任务可以停止。
+        private bool CheckStop()
         {
-            if (GetToVector2 == null) return true;
-            return _currentVector2.DistanceTo(GetToVector2()) <= Threshold;
+            return GetFrom().DistanceTo(GetTo()) <= Threshold;
         }
     }
 }
