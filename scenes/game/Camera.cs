@@ -43,7 +43,7 @@ namespace SunriseSunset
         private bool _positionLockActive;
         private bool _rotationLockActive;
 
-        public override void _Ready()
+        public override void _EnterTree()
         {
             // 初始化位置插值 - GetTo在StartPositionLerp中动态设置
             _positionLerp = (LerpTaskVector2)LerpTaskBuilder
@@ -128,25 +128,30 @@ namespace SunriseSunset
         }
 
         /// <summary>
-        /// 根据方向放大或缩小=缩放值。
+        /// 根据方向放大或缩小缩放值。
         /// </summary>
         /// <param name="isZoomIn">是否放大</param>
         public void ChangeZoom(bool isZoomIn)
         {
             if (isZoomIn)
             {
-                _aimZoom /= ZoomFactor;
-                if (MaxZoom != Vector2.Zero)
-                    _aimZoom = new Vector2(Mathf.Min(MaxZoom.X, _aimZoom.X), Mathf.Min(MaxZoom.Y, _aimZoom.Y));
+                _aimZoom = ClampZoom(_aimZoom /= ZoomFactor);
             }
             else
             {
-                _aimZoom *= ZoomFactor;
-                if (MinZoom != Vector2.Zero)
-                    _aimZoom = new Vector2(Mathf.Max(MinZoom.X, _aimZoom.X), Mathf.Max(MinZoom.Y, _aimZoom.Y));
+                _aimZoom = ClampZoom(_aimZoom *= ZoomFactor);
             }
 
             StartZoomLerp();
+        }
+
+        /// <summary>
+        /// 设置缩放值。摄像机会通过插值接近设置的缩放值。会被<see cref="MaxZoom"/>和<see cref="MinZoom"/>钳制。
+        /// </summary>
+        /// <param name="value"></param>
+        public new void SetZoom(Vector2 value)
+        {
+            _aimZoom = ClampZoom(value);
         }
 
         /// <summary>
@@ -262,6 +267,20 @@ namespace SunriseSunset
         {
             _rotationLerp.GetTo = () => toGetter();
             _rotationLerp.Start(ProcessTask.ProcessType.Process);
+        }
+
+        /// <summary>
+        /// 根据<see cref="MaxZoom"/>和<see cref="MinZoom"/>钳制缩放值。
+        /// </summary>
+        /// <param name="value">缩放值</param>
+        /// <returns>钳制之后的值</returns>
+        private Vector2 ClampZoom(Vector2 value)
+        {
+            if (MaxZoom != Vector2.Zero)
+                value = new Vector2(Mathf.Min(MaxZoom.X, value.X), Mathf.Min(MaxZoom.Y, value.Y));
+            if (MinZoom != Vector2.Zero)
+                value = new Vector2(Mathf.Max(MinZoom.X, value.X), Mathf.Max(MinZoom.Y, value.Y));
+            return value;
         }
     }
 }

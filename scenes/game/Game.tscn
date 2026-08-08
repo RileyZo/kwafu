@@ -60,5 +60,5 @@ metadata/_custom_type_script = "uid://dyvh8wudgal8v"
 [connection signal="DragMove" from="World/Camera2D/MouseDragComponent" to="World/Camera2D" method="DragMove"]
 [connection signal="DragStart" from="World/Camera2D/MouseDragComponent" to="World/Camera2D" method="DragStart"]
 [connection signal="MouseWheel" from="World/Camera2D/WheelZoomComponent" to="World/Camera2D" method="ChangeZoom"]
-[connection signal="gui_input" from="GUILayer/Hud" to="World/Camera2D/MouseDragComponent" method="HandleInput"]
-[connection signal="gui_input" from="GUILayer/Hud" to="World/Camera2D/WheelZoomComponent" method="HandleInput"]
+[connection signal="StarMapInput" from="GUILayer/Hud" to="World/Camera2D/MouseDragComponent" method="HandleInput"]
+[connection signal="StarMapInput" from="GUILayer/Hud" to="World/Camera2D/WheelZoomComponent" method="HandleInput"]

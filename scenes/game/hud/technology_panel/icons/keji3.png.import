@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://y6bkmm7brdo8"
-path="res://.godot/imported/keji4.png-dbce97bc9d40a227889f7d84f6b8e702.ctex"
+uid="uid://vjyd5xw6baxk"
+path="res://.godot/imported/keji3.png-0eadf9587f14097625f891a60c91cc21.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/game/hud/technology/keji4.png"
-dest_files=["res://.godot/imported/keji4.png-dbce97bc9d40a227889f7d84f6b8e702.ctex"]
+source_file="res://scenes/game/hud/technology_panel/icons/keji3.png"
+dest_files=["res://.godot/imported/keji3.png-0eadf9587f14097625f891a60c91cc21.ctex"]
 
 [params]
 

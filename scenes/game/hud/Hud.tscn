@@ -1,8 +1,34 @@
 [gd_scene format=3 uid="uid://ctih10rniasjc"]
 
 [ext_resource type="PackedScene" uid="uid://c5mpn5w7p1ili" path="res://scenes/game/hud/star_map/StarMap.tscn" id="1_82pgo"]
+[ext_resource type="Script" uid="uid://ck382cd3w3sdj" path="res://scenes/game/hud/Hud.cs" id="1_qavvu"]
+[ext_resource type="PackedScene" uid="uid://bygnmp2cyxci" path="res://scenes/game/hud/manage_panel/ManagePanel.tscn" id="2_q8al8"]
+[ext_resource type="Texture2D" uid="uid://cs8euxtkr8i0n" path="res://scenes/game/hud/icons/Menu.svg" id="2_xqgml"]
+[ext_resource type="Theme" uid="uid://dn7p40ckwtuoj" path="res://scenes/game/hud/FloatBarTheme.tres" id="2_y80qm"]
+[ext_resource type="Texture2D" uid="uid://ihi2ivqv5unj" path="res://scenes/game/hud/icons/StarMap.svg" id="4_x2qqe"]
+[ext_resource type="Texture2D" uid="uid://2ouyod1c1weu" path="res://scenes/game/hud/icons/Manage.svg" id="5_q4hcu"]
+[ext_resource type="Texture2D" uid="uid://dqdlq87b0k4kh" path="res://scenes/game/hud/icons/Technology.svg" id="6_vn1cn"]
+[ext_resource type="PackedScene" uid="uid://djnydnao4q68c" path="res://scenes/game/hud/technology_panel/TechnologyPanel.tscn" id="9_8mr6c"]
 
-[node name="Hud" type="Control" unique_id=64361206]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xh7x7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xh7x7"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.43529412, 0.7647059, 0.8745098, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Hud" type="Control" unique_id=64361206 node_paths=PackedStringArray("PageConatiner")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -10,6 +36,77 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_qavvu")
+PageConatiner = NodePath("MainMargin/CorePages")
 
-[node name="StarMap" parent="." unique_id=2146634956 instance=ExtResource("1_82pgo")]
+[node name="MainMargin" type="MarginContainer" parent="." unique_id=1070202683]
 layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 64
+
+[node name="CorePages" type="TabContainer" parent="MainMargin" unique_id=514256828]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_xh7x7")
+current_tab = 0
+tabs_visible = false
+
+[node name="StarMap" parent="MainMargin/CorePages" unique_id=2146634956 instance=ExtResource("1_82pgo")]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="ManagePanel" parent="MainMargin/CorePages" unique_id=725741688 instance=ExtResource("2_q8al8")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="FloatBar" type="PanelContainer" parent="MainMargin" unique_id=1888051873]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xh7x7")
+
+[node name="FloatButtonLayer" type="HBoxContainer" parent="MainMargin/FloatBar" unique_id=524175099]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 12
+
+[node name="Menu" type="Button" parent="MainMargin/FloatBar/FloatButtonLayer" unique_id=1906782467]
+layout_mode = 2
+theme = ExtResource("2_y80qm")
+icon = ExtResource("2_xqgml")
+
+[node name="Technology" type="Button" parent="MainMargin/FloatBar/FloatButtonLayer" unique_id=1042323909]
+layout_mode = 2
+theme = ExtResource("2_y80qm")
+toggle_mode = true
+icon = ExtResource("6_vn1cn")
+
+[node name="VSeparator" type="VSeparator" parent="MainMargin/FloatBar/FloatButtonLayer" unique_id=40024636]
+layout_mode = 2
+
+[node name="TabBar" type="TabBar" parent="MainMargin/FloatBar/FloatButtonLayer" unique_id=356577289]
+layout_mode = 2
+theme = ExtResource("2_y80qm")
+current_tab = 0
+clip_tabs = false
+tab_count = 2
+tab_0/icon = ExtResource("4_x2qqe")
+tab_1/icon = ExtResource("5_q4hcu")
+
+[node name="TechnologyPanel" parent="MainMargin" unique_id=466653287 instance=ExtResource("9_8mr6c")]
+visible = false
+layout_mode = 2
+
+[connection signal="toggled" from="MainMargin/FloatBar/FloatButtonLayer/Technology" to="MainMargin/TechnologyPanel" method="set_visible"]
+[connection signal="tab_selected" from="MainMargin/FloatBar/FloatButtonLayer/TabBar" to="." method="SwitchPageTo"]
+[connection signal="hidden" from="MainMargin/TechnologyPanel" to="MainMargin/FloatBar/FloatButtonLayer/Technology" method="set_pressed_no_signal" binds= [false]]

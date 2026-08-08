@@ -2,60 +2,50 @@
 
 [ext_resource type="Script" uid="uid://bf38q0woj6yg5" path="res://scenes/game/hud/star_map/StarMap.cs" id="1_tnwq0"]
 
-[node name="StarMap" type="Control" unique_id=2146634956 node_paths=PackedStringArray("LockPositionButton", "LockRotationButton")]
-layout_mode = 3
+[node name="StarMap" type="MarginContainer" unique_id=850168221 node_paths=PackedStringArray("LockPositionButton", "LockRotationButton")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 1
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
 script = ExtResource("1_tnwq0")
-LockPositionButton = NodePath("MarginContainer/PanelContainer/VBoxContainer/LockPosition")
-LockRotationButton = NodePath("MarginContainer/PanelContainer/VBoxContainer/LockRotation")
+LockPositionButton = NodePath("PanelContainer/VBoxContainer/LockPosition")
+LockRotationButton = NodePath("PanelContainer/VBoxContainer/LockRotation")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=850168221]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=760521544]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=760521544]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer" unique_id=1443723900]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1443723900]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 theme_override_constants/separation = 16
 
-[node name="LockRotation" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=2046101772]
+[node name="LockRotation" type="Button" parent="PanelContainer/VBoxContainer" unique_id=2046101772]
 layout_mode = 2
 toggle_mode = true
 text = "同步旋转"
 
-[node name="LockPosition" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=213367316]
+[node name="LockPosition" type="Button" parent="PanelContainer/VBoxContainer" unique_id=213367316]
 layout_mode = 2
 toggle_mode = true
 text = "同步位置"
 
-[node name="Pause" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=565388091]
+[node name="Pause" type="Button" parent="PanelContainer/VBoxContainer" unique_id=565388091]
 layout_mode = 2
 toggle_mode = true
 text = "暂停模拟"
 
-[node name="FastForward" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=486466722]
+[node name="FastForward" type="Button" parent="PanelContainer/VBoxContainer" unique_id=486466722]
 layout_mode = 2
 text = "加速模拟"
 
-[node name="Rewind" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=269362708]
+[node name="Rewind" type="Button" parent="PanelContainer/VBoxContainer" unique_id=269362708]
 layout_mode = 2
 text = "减慢模拟"
-
-[connection signal="toggled" from="MarginContainer/PanelContainer/VBoxContainer/Pause" to="." method="Pause"]
-[connection signal="pressed" from="MarginContainer/PanelContainer/VBoxContainer/FastForward" to="." method="FastForward"]
-[connection signal="pressed" from="MarginContainer/PanelContainer/VBoxContainer/Rewind" to="." method="Rewind"]

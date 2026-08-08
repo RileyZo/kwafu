@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ba63d454uhg00"]
 
-[ext_resource type="Script" uid="uid://cx2p3w87prwxn" path="res://scenes/game/hud/technology/Tech.cs" id="1_d3e4m"]
-[ext_resource type="Texture2D" uid="uid://dxomg7vtyvo8s" path="res://scenes/game/hud/technology/keji0.png" id="2_d3e4m"]
+[ext_resource type="Script" uid="uid://cx2p3w87prwxn" path="res://scenes/game/hud/technology_panel/tech_tree/Tech.cs" id="1_hfrxt"]
+[ext_resource type="Texture2D" uid="uid://dxomg7vtyvo8s" path="res://scenes/game/hud/technology_panel/icons/keji0.png" id="2_21dyi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d3e4m"]
 content_margin_left = 32.0
@@ -14,11 +14,10 @@ corner_radius_top_right = 999
 corner_radius_bottom_right = 999
 corner_radius_bottom_left = 999
 
-[node name="Tech" type="Control" unique_id=484192636 node_paths=PackedStringArray("NextTech")]
+[node name="Tech" type="Control" unique_id=484192636]
 layout_mode = 3
 anchors_preset = 0
-script = ExtResource("1_d3e4m")
-NextTech = []
+script = ExtResource("1_hfrxt")
 
 [node name="Panel" type="Panel" parent="." unique_id=254830023]
 layout_mode = 1
@@ -49,7 +48,7 @@ offset_bottom = 32.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(32, 32)
-texture = ExtResource("2_d3e4m")
+texture = ExtResource("2_21dyi")
 
 [connection signal="focus_entered" from="." to="." method="ClickFocus"]
 [connection signal="mouse_entered" from="." to="." method="MouseEntered"]

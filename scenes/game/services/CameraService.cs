@@ -77,5 +77,22 @@ namespace SunriseSunset
         {
             Camera.StopLockRotation();
         }
+
+        /// <summary>
+        /// 重置相机缩放。
+        /// </summary>
+        public void ResetCameraZoom()
+        {
+            Camera.ResetZoom();
+        }
+
+        /// <summary>
+        /// 设置相机缩放。
+        /// </summary>
+        /// <param name="value"></param>
+        public void SetCameraZoom(Vector2 value)
+        {
+            Camera.SetZoom(value);
+        }
     }
 }

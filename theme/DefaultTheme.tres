@@ -130,6 +130,7 @@ content_margin_top = 16.0
 [resource]
 Button/colors/font_hover_pressed_color = Color(0.9529412, 0.52156866, 0.09411765, 1)
 Button/colors/font_pressed_color = Color(0.9529412, 0.52156866, 0.09411765, 1)
+Button/constants/icon_max_width = 24
 Button/font_sizes/font_size = 24
 Button/styles/disabled = SubResource("StyleBoxFlat_abrne")
 Button/styles/hover = SubResource("StyleBoxFlat_yd3fu")
@@ -166,6 +167,7 @@ PopupMenu/icons/unchecked = ExtResource("2_2yo2n")
 PopupMenu/icons/unchecked_disabled = ExtResource("2_2yo2n")
 PopupMenu/styles/hover = SubResource("StyleBoxFlat_yd3fu")
 PopupMenu/styles/panel = SubResource("StyleBoxFlat_tclyq")
+TabBar/constants/icon_max_width = 32
 TabBar/font_sizes/font_size = 32
 TabBar/styles/tab_selected = SubResource("StyleBoxFlat_abrne")
 TabBar/styles/tab_unselected = SubResource("StyleBoxEmpty_tsepe")

@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://c2kakj4knokqc"]
 
-[ext_resource type="Script" uid="uid://dq5w8ru3x2lw" path="res://scenes/game/hud/technology/TechTreeManagement.cs" id="1_y3qby"]
-[ext_resource type="Script" uid="uid://dq22k18dr1vq6" path="res://scenes/game/hud/technology/TechPool.cs" id="2_3dogw"]
-[ext_resource type="PackedScene" uid="uid://ba63d454uhg00" path="res://scenes/game/hud/technology/Tech.tscn" id="2_myouk"]
-[ext_resource type="Texture2D" uid="uid://dxomg7vtyvo8s" path="res://scenes/game/hud/technology/keji0.png" id="3_qnfqm"]
-[ext_resource type="Texture2D" uid="uid://cchdmkuq6jr1n" path="res://scenes/game/hud/technology/keji1.png" id="4_k21dh"]
-[ext_resource type="Texture2D" uid="uid://bmd0c1p8d17hs" path="res://scenes/game/hud/technology/keji2.png" id="5_ey52x"]
-[ext_resource type="Texture2D" uid="uid://vjyd5xw6baxk" path="res://scenes/game/hud/technology/keji3.png" id="6_ey52x"]
-[ext_resource type="Texture2D" uid="uid://y6bkmm7brdo8" path="res://scenes/game/hud/technology/keji4.png" id="7_7io0d"]
+[ext_resource type="Script" uid="uid://dq5w8ru3x2lw" path="res://scenes/game/hud/technology_panel/tech_tree/TechTreeManagement.cs" id="1_y3qby"]
+[ext_resource type="Script" uid="uid://dq22k18dr1vq6" path="res://scenes/game/hud/technology_panel/tech_tree/TechPool.cs" id="2_3dogw"]
+[ext_resource type="PackedScene" uid="uid://ba63d454uhg00" path="res://scenes/game/hud/technology_panel/tech_tree/Tech.tscn" id="2_myouk"]
+[ext_resource type="Texture2D" uid="uid://dxomg7vtyvo8s" path="res://scenes/game/hud/technology_panel/icons/keji0.png" id="3_qnfqm"]
+[ext_resource type="Texture2D" uid="uid://cchdmkuq6jr1n" path="res://scenes/game/hud/technology_panel/icons/keji1.png" id="4_k21dh"]
+[ext_resource type="Texture2D" uid="uid://bmd0c1p8d17hs" path="res://scenes/game/hud/technology_panel/icons/keji2.png" id="5_ey52x"]
+[ext_resource type="Texture2D" uid="uid://vjyd5xw6baxk" path="res://scenes/game/hud/technology_panel/icons/keji3.png" id="6_ey52x"]
+[ext_resource type="Texture2D" uid="uid://y6bkmm7brdo8" path="res://scenes/game/hud/technology_panel/icons/keji4.png" id="7_7io0d"]
 [ext_resource type="Script" uid="uid://ce7a6wo6xj5m7" path="res://components/MouseDragComponent.cs" id="9_7rlr6"]
-[ext_resource type="Script" uid="uid://270xxeck37ah" path="res://scenes/game/hud/technology/TechDetails.cs" id="9_10yqj"]
+[ext_resource type="Script" uid="uid://270xxeck37ah" path="res://scenes/game/hud/technology_panel/tech_tree/TechDetails.cs" id="9_10yqj"]
 [ext_resource type="Script" uid="uid://dyvh8wudgal8v" path="res://components/WheelZoomComponent.cs" id="10_2msvw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10yqj"]
@@ -64,7 +64,7 @@ offset_right = 2001.0
 offset_bottom = 4002.0
 TechName = "初始"
 Texture = ExtResource("3_qnfqm")
-NextTech = [NodePath("../Tech2")]
+NextTech = []
 Complete = true
 CompleteTime = 0
 TechFunctionText = "开始你的旅途"
@@ -79,7 +79,7 @@ offset_bottom = 3789.0
 TechName = "木材增产1"
 PreviousTech = NodePath("../Tech")
 Texture = ExtResource("4_k21dh")
-NextTech = [NodePath("../Tech3")]
+NextTech = []
 Complete = true
 CompleteTime = 5
 CompleteResource = PackedInt32Array(100, 50, 0)
@@ -95,7 +95,7 @@ offset_bottom = 3634.0
 TechName = "木材增产2"
 PreviousTech = NodePath("../Tech2")
 Texture = ExtResource("4_k21dh")
-NextTech = [NodePath("../Tech5")]
+NextTech = []
 Complete = true
 CompleteTime = 5
 CompleteResource = PackedInt32Array(100, 100, 0)
@@ -111,14 +111,14 @@ offset_bottom = 3631.0
 TechName = "石材增产1"
 PreviousTech = NodePath("../Tech2")
 Texture = ExtResource("5_ey52x")
-NextTech = [NodePath("../Tech6"), NodePath("../Tech7")]
+NextTech = []
 Complete = true
 CompleteTime = 5
 CompleteResource = PackedInt32Array(100, 100, 0)
 TechFunctionText = "石材获取 + 5%"
 TechIntroductionText = "我的手好痛啊~~"
 
-[node name="Tech5" parent="ScrollContainer/TechTreePool" unique_id=633804642 node_paths=PackedStringArray("PreviousTech") instance=ExtResource("2_myouk")]
+[node name="Tech5" parent="ScrollContainer/TechTreePool" unique_id=633804642 node_paths=PackedStringArray("PreviousTech", "NextTech") instance=ExtResource("2_myouk")]
 layout_mode = 0
 offset_left = 1874.0
 offset_top = 3387.0
@@ -127,12 +127,13 @@ offset_bottom = 3387.0
 TechName = "加速建造1"
 PreviousTech = NodePath("../Tech3")
 Texture = ExtResource("7_7io0d")
+NextTech = []
 CompleteTime = 5
 CompleteResource = PackedInt32Array(50, 50, 150)
 TechFunctionText = "建造加速 +10%"
 TechIntroductionText = "快，再快"
 
-[node name="Tech6" parent="ScrollContainer/TechTreePool" unique_id=1885524757 node_paths=PackedStringArray("PreviousTech") instance=ExtResource("2_myouk")]
+[node name="Tech6" parent="ScrollContainer/TechTreePool" unique_id=1885524757 node_paths=PackedStringArray("PreviousTech", "NextTech") instance=ExtResource("2_myouk")]
 layout_mode = 0
 offset_left = 2127.0
 offset_top = 3399.0
@@ -141,6 +142,7 @@ offset_bottom = 3399.0
 TechName = "食物增产1"
 PreviousTech = NodePath("../Tech4")
 Texture = ExtResource("6_ey52x")
+NextTech = []
 Complete = true
 CompleteTime = 5
 CompleteResource = PackedInt32Array(150, 200, 0)
@@ -156,13 +158,13 @@ offset_bottom = 3406.0
 TechName = "石材增产2"
 PreviousTech = NodePath("../Tech4")
 Texture = ExtResource("5_ey52x")
-NextTech = [NodePath("../Tech8")]
+NextTech = []
 CompleteTime = 5
 CompleteResource = PackedInt32Array(200, 100, 0)
 TechFunctionText = "石材获取 + 5%"
 TechIntroductionText = "工头~，稿子又坏了......"
 
-[node name="Tech8" parent="ScrollContainer/TechTreePool" unique_id=1708837759 node_paths=PackedStringArray("PreviousTech") instance=ExtResource("2_myouk")]
+[node name="Tech8" parent="ScrollContainer/TechTreePool" unique_id=1708837759 node_paths=PackedStringArray("PreviousTech", "NextTech") instance=ExtResource("2_myouk")]
 layout_mode = 0
 offset_left = 2294.0
 offset_top = 3193.0
@@ -171,6 +173,7 @@ offset_bottom = 3193.0
 TechName = "石材增产3"
 PreviousTech = NodePath("../Tech7")
 Texture = ExtResource("5_ey52x")
+NextTech = []
 CompleteTime = 5
 CompleteResource = PackedInt32Array(200, 200, 200)
 TechFunctionText = "石材获取 + 5%"

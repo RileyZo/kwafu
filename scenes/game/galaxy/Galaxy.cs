@@ -19,7 +19,7 @@ namespace SunriseSunset
 		private bool _isRotationLocked = false;
 
         // 初始化行星实例
-        public override void _Ready()
+        public override void _EnterTree()
         {
 			// 查找服务
 			CameraService = ServiceFinder.FindService<CameraService>(this);
