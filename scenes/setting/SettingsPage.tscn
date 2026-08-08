@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bafgclkt1h8oq" path="res://scenes/setting/SettingsPageController.cs" id="1_1j7rm"]
 
-[node name="SettingsPage" type="Control" unique_id=276643523 node_paths=PackedStringArray("DisplayModeOptionButton", "SettingsContainer", "BackButton")]
+[node name="SettingsPage" type="Control" unique_id=276643523 node_paths=PackedStringArray("DisplayModeOptionButton", "SettingsContainer", "BackButton", "SaveButton", "ApplyButton", "RecoverButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,7 +12,10 @@ grow_vertical = 2
 script = ExtResource("1_1j7rm")
 DisplayModeOptionButton = NodePath("MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer/SettingType1/SettingsContainer/SettingItem1/DisplayModeOptionButton")
 SettingsContainer = NodePath("MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer/SettingType1/SettingsContainer")
-BackButton = NodePath("MainMargin/PanelContainer/MainLayer/BackButton")
+BackButton = NodePath("MainMargin/PanelContainer/MainLayer/HBoxContainer/BackButton")
+SaveButton = NodePath("MainMargin/PanelContainer/MainLayer/HBoxContainer/SaveButton")
+ApplyButton = NodePath("MainMargin/PanelContainer/MainLayer/HBoxContainer/ApplyButton")
+RecoverButton = NodePath("MainMargin/PanelContainer/MainLayer/HBoxContainer/RecoverButton")
 
 [node name="MainMargin" type="MarginContainer" parent="." unique_id=2026774293]
 layout_mode = 1
@@ -39,8 +42,6 @@ layout_mode = 2
 size_flags_vertical = 3
 current_tab = 0
 tab_0/title = "显示设置"
-tab_1/title = "声音设置"
-tab_2/title = "游戏设置"
 
 [node name="PanelContainer" type="PanelContainer" parent="MainMargin/PanelContainer/MainLayer/TabContainer" unique_id=1522688276]
 layout_mode = 2
@@ -76,23 +77,33 @@ popup/item_0/id = 0
 popup/item_1/text = "窗口"
 popup/item_1/id = 1
 
-[node name="PanelContainer2" type="PanelContainer" parent="MainMargin/PanelContainer/MainLayer/TabContainer" unique_id=1216246877]
-visible = false
+[node name="HBoxContainer" type="HBoxContainer" parent="MainMargin/PanelContainer/MainLayer" unique_id=1155901785]
 layout_mode = 2
-metadata/_tab_index = 1
-metadata/_tab_name = "声音设置"
 
-[node name="PanelContainer3" type="PanelContainer" parent="MainMargin/PanelContainer/MainLayer/TabContainer" unique_id=89153634]
-visible = false
+[node name="RecoverButton" type="Button" parent="MainMargin/PanelContainer/MainLayer/HBoxContainer" unique_id=258596613]
+custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
-metadata/_tab_index = 2
-metadata/_tab_name = "游戏设置"
+text = "恢复默认"
 
-[node name="BackButton" type="Button" parent="MainMargin/PanelContainer/MainLayer" unique_id=1729359769]
+[node name="Label" type="Label" parent="MainMargin/PanelContainer/MainLayer/HBoxContainer" unique_id=1485872824]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SaveButton" type="Button" parent="MainMargin/PanelContainer/MainLayer/HBoxContainer" unique_id=1912751018]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+text = "保存"
+
+[node name="ApplyButton" type="Button" parent="MainMargin/PanelContainer/MainLayer/HBoxContainer" unique_id=1553653239]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+text = "应用"
+
+[node name="BackButton" type="Button" parent="MainMargin/PanelContainer/MainLayer/HBoxContainer" unique_id=1729359769]
 custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
-text = "返回"
+text = "取消"
 
-[connection signal="pressed" from="MainMargin/PanelContainer/MainLayer/BackButton" to="." method="OnBackButtonPressed"]
+[connection signal="pressed" from="MainMargin/PanelContainer/MainLayer/HBoxContainer/BackButton" to="." method="OnBackButtonPressed"]

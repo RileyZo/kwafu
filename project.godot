@@ -15,10 +15,6 @@ run/main_scene="uid://cnnbckuhnky85"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 
-[autoload]
-
-ConfigService="*uid://4bt5ku831ket"
-
 [display]
 
 window/size/viewport_width=1920

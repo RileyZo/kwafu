@@ -1,50 +1,80 @@
 using Godot;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace SunriseSunset
 {
-    public partial class ConfigService : Node
+    public static class ConfigService
     {
-        public static ConfigService Instance { get; private set; }
+        private static Dictionary<string, ConfigItem> _configItems = new();
+        private static Dictionary<string, Variant> _stagedValues = new();
+        private static Dictionary<string, Variant> _hardcodedDefaults = new();
+        private static bool _isInitialized = false;
+        private static string _configPath = "user://configs.json";
 
-        private Dictionary<string, ConfigItem> _configItems = new();
-        private bool _isInitialized = false;
+        // 静态事件
+        public static event System.Action<string, Variant> ConfigValueChanged;
+        public static event System.Action<string, Variant> ConfigStaged;
 
-        [Signal] public delegate void ConfigValueChangedEventHandler(string key, Variant newValue);
-
-        public override void _Ready()
+        // 初始化方法
+        public static void Initialize()
         {
-            Instance = this;
+            if (_isInitialized) return;
+
+            //先注册初始化配置项默认值
+            RegisterHardcodedDefaults();
+            
+            // 2. 初始化配置项
             InitializeDefaults();
+            
+            // 3. 备份初始化配置项默认值
+            foreach (var kvp in _configItems)
+            {
+                _hardcodedDefaults[kvp.Key] = kvp.Value.Value;
+            }
+            
+            // 4. 加载配置文件
             LoadConfigs();
+            
             _isInitialized = true;
-            //ApplyDisplayMode();
+
+            // 5. 应用显示模式
+            ApplyDisplayMode();
         }
 
-        public override void _Notification(int what)
+        private static void RegisterHardcodedDefaults()
         {
-            if (what == NotificationPredelete || what == NotificationExitTree)
+            // 所有配置项的默认值都在这里定义
+            _hardcodedDefaults["display_mode"] = Variant.From(0); // 0 = 窗口模式
+            // 可以添加更多默认值
+        }
+
+        private static void InitializeDefaults()
+        {
+            foreach (var kvp in _hardcodedDefaults)
             {
-                SaveConfigs();
+                string key = kvp.Key;
+                Variant defaultValue = kvp.Value;
+                
+                switch (key)
+                {
+                    case "display_mode":
+                        AddConfig<int>("display_mode", "显示模式", "窗口或全屏", defaultValue.As<int>());
+                        break;
+                    //可以添加更多配置项
+                }
             }
         }
 
-        private void InitializeDefaults()
-        {
-            //想加什么自己填
-            if (!_configItems.ContainsKey("display_mode"))
-                AddConfig<int>("display_mode", "显示模式", "窗口或全屏", 0); // 0=窗口, 1=全屏
-        }
-
         // 应用显示模式
-        public void ApplyDisplayMode()
+        public static void ApplyDisplayMode()
         {
             int mode = GetValue<int>("display_mode", 0);
             SetDisplayMode(mode);
         }
 
         // 设置显示模式
-        public void SetDisplayMode(int mode)
+        public static void SetDisplayMode(int mode)
         {
             switch (mode)
             {
@@ -61,7 +91,7 @@ namespace SunriseSunset
         }
 
         // 获取当前显示模式
-        public int GetCurrentDisplayMode()
+        public static int GetCurrentDisplayMode()
         {
             var currentMode = DisplayServer.WindowGetMode();
             switch (currentMode)
@@ -77,21 +107,17 @@ namespace SunriseSunset
             }
         }
 
-        private void OnConfigItemValueChanged(string key, Variant newValue)
+        private static void OnConfigItemValueChanged(string key, Variant newValue)
         {
-            EmitSignal(SignalName.ConfigValueChanged, key, newValue);
-            
-            // 如果显示模式改变，立即应用
+            ConfigValueChanged?.Invoke(key, newValue);
+
             if (key == "display_mode")
             {
                 SetDisplayMode(newValue.As<int>());
             }
-            
-            // 配置改变时自动保存
-            SaveConfigs();
         }
 
-        public void AddConfig<[MustBeVariant] T>(string key, string name, string description, T defaultValue, bool showInSettings = true)
+        public static void AddConfig<[MustBeVariant] T>(string key, string name, string description, T defaultValue, bool showInSettings = true)
         {
             if (_configItems.ContainsKey(key))
             {
@@ -110,67 +136,78 @@ namespace SunriseSunset
             _configItems[key] = item;
         }
 
-        public ConfigItem GetConfig(string key)
+        public static ConfigItem GetConfig(string key)
         {
             _configItems.TryGetValue(key, out var item);
             return item;
         }
 
-        public T GetValue<[MustBeVariant] T>(string key, T defaultValue = default)
+        public static T GetValue<[MustBeVariant] T>(string key, T defaultValue = default)
         {
             if (_configItems.TryGetValue(key, out var item))
                 return item.GetValue<T>();
             return defaultValue;
         }
 
-        public void SetValue<[MustBeVariant] T>(string key, T newValue)
+        public static void SetValue<[MustBeVariant] T>(string key, T newValue)
         {
             if (_configItems.TryGetValue(key, out var item))
-                item.SetValue(newValue);
-        }
-
-        public void SetValueFromObject(string key, object value)
-        {
-            if (_configItems.TryGetValue(key, out var item))
-                item.Value = Variant.From(value);
-        }
-
-        public IEnumerable<(string Key, ConfigItem Item)> GetDisplayableItems()
-        {
-            foreach (var kvp in _configItems)
-                if (kvp.Value.ShowInSettings)
-                    yield return (kvp.Key, kvp.Value);
-        }
-
-        public void SaveConfigs()
-        {
-
-            string path = "user://configs.json";
-            var data = new Godot.Collections.Dictionary<string, Variant>();
-
-            foreach (var kvp in _configItems)
             {
-                data[kvp.Key] = kvp.Value.Value;
+                var variantValue = Variant.From(newValue);
+                _stagedValues[key] = variantValue;
+                item.SetValue(newValue);
+                ConfigStaged?.Invoke(key, variantValue);
             }
-
-            string json = Json.Stringify(data);
-            
-            using var file = FileAccess.Open(path, FileAccess.ModeFlags.Write);
-            file.StoreString(json);
-
         }
 
-        public void LoadConfigs()
+        public static void SetValueFromObject(string key, object value)
         {
-            string path = "user://configs.json";
+            if (_configItems.TryGetValue(key, out var item))
+            {
+                var variantValue = Variant.From(value);
+                _stagedValues[key] = variantValue;
+                item.Value = variantValue;
+                ConfigStaged?.Invoke(key, variantValue);
+            }
+        }
 
-            using var file = FileAccess.Open(path, FileAccess.ModeFlags.Read);
+        public static void ApplyStagedChanges()//应用短暂的配置更改
+        {
+            ApplyDisplayMode();
+        }
+
+        public static void SaveConfigs()
+        {
+                var data = new Godot.Collections.Dictionary<string, Variant>();
+
+                foreach (var kvp in _configItems)
+                {
+                    data[kvp.Key] = kvp.Value.Value;
+                }
+
+                string json = Json.Stringify(data);
+
+                using var file = FileAccess.Open(_configPath, FileAccess.ModeFlags.Write);
+                file.StoreString(json);
+
+                _stagedValues.Clear();
+        }
+
+        public static void LoadConfigs()
+        {
+            if (!FileAccess.FileExists(_configPath))
+            {
+                return;
+            }
+            
+            using var file = FileAccess.Open(_configPath, FileAccess.ModeFlags.Read);
             string json = file.GetAsText();
+
             var data = Json.ParseString(json);
 
             var dict = data.AsGodotDictionary();
             int loadedCount = 0;
-                
+
             foreach (var key in dict.Keys)
             {
                 string strKey = key.AsString();
@@ -181,5 +218,51 @@ namespace SunriseSunset
                 }
             }
         }
+
+        //恢复默认值
+        public static void ResetAllToDefaults()
+        {
+            foreach (var kvp in _hardcodedDefaults)
+            {
+                if (_configItems.TryGetValue(kvp.Key, out var item))
+                {
+                    item.Value = kvp.Value;
+                }
+            }
+            _stagedValues.Clear();
+            ApplyDisplayMode();
+        }
+
+        // 重置单个配置为硬编码默认值
+        public static void ResetToDefault(string key)
+        {
+            if (_hardcodedDefaults.TryGetValue(key, out var defaultValue))
+            {
+                if (_configItems.TryGetValue(key, out var item))
+                {
+                    item.Value = defaultValue;
+                    _stagedValues.Remove(key);
+                }
+            }
+        }
+
+        public static bool HasStagedChanges()
+        {
+            return _stagedValues.Count > 0;
+        }
+
+        public static Dictionary<string, Variant> GetStagedChanges()
+        {
+            return new Dictionary<string, Variant>(_stagedValues);
+        }
+
+        public static IEnumerable<(string Key, ConfigItem Item)> GetDisplayableItems()
+        {
+            foreach (var kvp in _configItems)
+                if (kvp.Value.ShowInSettings)
+                    yield return (kvp.Key, kvp.Value);
+        }
+
+        public static bool IsInitialized => _isInitialized;
     }
 }

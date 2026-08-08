@@ -11,18 +11,20 @@ namespace SunriseSunset
 
         public override void _Ready()
         {
+            ConfigService.Initialize();
             ApplyLoadedConfigs();
         }
 
         private void ApplyLoadedConfigs()
         {
-            var config = ConfigService.Instance;
-
-            bool fullscreen = config.GetValue<bool>("fullscreen", false);
+            bool fullscreen = ConfigService.GetValue<bool>("fullscreen", false);
             if (fullscreen)
             {
                 DisplayServer.WindowSetMode(DisplayServer.WindowMode.Fullscreen);
             }
+            
+            // 应用显示模式
+            ConfigService.ApplyDisplayMode();
         }
 
         public void OpenPage(int pageIndex)
