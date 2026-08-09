@@ -2,10 +2,9 @@
 
 [ext_resource type="Script" uid="uid://ccl8k8amigs6b" path="res://scenes/game/hud/building_system/BuildAndRoadScene.cs" id="1_pelpn"]
 [ext_resource type="Script" uid="uid://c6q6h33f7nm3j" path="res://scenes/game/hud/building_system/BuildPool.cs" id="2_61gl6"]
-[ext_resource type="PackedScene" uid="uid://c8nv8emetrgvn" path="res://scenes/game/hud/building_system/Build.tscn" id="2_c7wrt"]
+[ext_resource type="Script" uid="uid://bv8stcnitcgkx" path="res://scenes/game/hud/building_system/BuildAndRoadManager.cs" id="2_fpnlf"]
 [ext_resource type="Script" uid="uid://ce7a6wo6xj5m7" path="res://components/MouseDragComponent.cs" id="2_uhunj"]
 [ext_resource type="Script" uid="uid://dyvh8wudgal8v" path="res://components/WheelZoomComponent.cs" id="3_c7wrt"]
-[ext_resource type="Texture2D" uid="uid://kkhsky7644m" path="res://scenes/game/hud/building_system/jianzai0.png" id="3_wowj0"]
 
 [node name="BuildAndRoadScene" type="Control" unique_id=17668231 node_paths=PackedStringArray("MouseDragComponent", "WheelZoomComponent")]
 layout_mode = 3
@@ -17,6 +16,7 @@ grow_vertical = 2
 script = ExtResource("1_pelpn")
 MouseDragComponent = NodePath("MouseDragComponent")
 WheelZoomComponent = NodePath("WheelZoomComponent")
+BuildNumb = 20
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=422782494]
 clip_contents = false
@@ -29,26 +29,18 @@ grow_vertical = 2
 horizontal_scroll_mode = 3
 vertical_scroll_mode = 3
 
-[node name="BuildAndRoadTree" type="Control" parent="ScrollContainer" unique_id=1040333274]
+[node name="BuildAndRoadManager" type="Control" parent="ScrollContainer" unique_id=1040333274]
 custom_minimum_size = Vector2(4000, 5000)
 layout_mode = 2
 mouse_filter = 1
+script = ExtResource("2_fpnlf")
 
-[node name="BuildPool" type="Control" parent="ScrollContainer/BuildAndRoadTree" unique_id=667677864]
+[node name="BuildPool" type="Control" parent="ScrollContainer/BuildAndRoadManager" unique_id=667677864]
 layout_mode = 1
 anchors_preset = 0
 script = ExtResource("2_61gl6")
 
-[node name="Build" parent="ScrollContainer/BuildAndRoadTree/BuildPool" unique_id=1369471429 node_paths=PackedStringArray("NeighborBuild") instance=ExtResource("2_c7wrt")]
-layout_mode = 1
-offset_left = 1287.0
-offset_top = 739.0
-offset_right = 1287.0
-offset_bottom = 739.0
-Texture = ExtResource("3_wowj0")
-NeighborBuild = []
-
-[node name="RoadPool" type="Control" parent="ScrollContainer/BuildAndRoadTree" unique_id=942757673]
+[node name="RoadPool" type="Control" parent="ScrollContainer/BuildAndRoadManager" unique_id=942757673]
 anchors_preset = 0
 
 [node name="MouseDragComponent" type="Node" parent="." unique_id=797699027]

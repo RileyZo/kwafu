@@ -10,14 +10,16 @@ namespace SunriseSunset
 		//[Export] public Godot.Collections.Array<Load> NeighborLoad;
 
 		public float Weight = -1;
-
 		private TextureRect _Icon;
 		private Panel _Panel;
-		private float IconRadius = 0f;
+		private TextureRect _TopRightIcon;
+		public float IconRadius = 0f;
 		public override void _Ready()
 		{
 			_Icon = GetNode<TextureRect>("Icon");
 			_Panel = GetNode<Panel>("Panel");
+			_TopRightIcon = GetNode<TextureRect>("TopRightIcon");
+
 			_Icon.Texture = Texture;
 			IconRadius = _Icon.Size.X * 0.5f;
 			_Panel.Visible = false;

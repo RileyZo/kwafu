@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d0cfwjm1xvgw5" path="res://scenes/game/hud/building_system/Build.cs" id="1_l8u4x"]
 [ext_resource type="Texture2D" uid="uid://kkhsky7644m" path="res://scenes/game/hud/building_system/jianzai0.png" id="1_vw0sn"]
+[ext_resource type="Texture2D" uid="uid://ceibfp86xw5cr" path="res://scenes/game/hud/building_system/chuiizi.png" id="3_5byb2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l8u4x"]
 content_margin_left = 32.0
@@ -14,11 +15,12 @@ corner_radius_top_right = 999
 corner_radius_bottom_right = 999
 corner_radius_bottom_left = 999
 
-[node name="Build" type="Control" unique_id=1369471429 node_paths=PackedStringArray("NextTech")]
+[node name="Build" type="Control" unique_id=1369471429 node_paths=PackedStringArray("NeighborBuild")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_l8u4x")
-NextTech = []
+Texture = ExtResource("1_vw0sn")
+NeighborBuild = []
 
 [node name="Panel" type="Panel" parent="." unique_id=14422548]
 layout_mode = 1
@@ -49,6 +51,15 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_vw0sn")
+
+[node name="TopRightIcon" type="TextureRect" parent="." unique_id=1722369838]
+layout_mode = 0
+offset_left = 8.0
+offset_top = -34.0
+offset_right = 33.0
+offset_bottom = -9.0
+texture = ExtResource("3_5byb2")
+expand_mode = 1
 
 [connection signal="mouse_entered" from="." to="." method="MouseEntered"]
 [connection signal="mouse_exited" from="." to="." method="MouseExited"]

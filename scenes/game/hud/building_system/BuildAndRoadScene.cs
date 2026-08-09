@@ -8,13 +8,22 @@ namespace SunriseSunset
 		[Export]public MouseDragComponent MouseDragComponent;
 		[Export]public WheelZoomComponent WheelZoomComponent;
 		[Export]public int BuildNumb = -1; // 想要生成的建造节点总数
+		private BuildAndRoadManager BuildAndRoadManagerNode;
 		private ScrollContainer _ScrollContainer;
 		private Vector2 MouseOffset = Vector2.Zero;
 		private Vector2 _ScrollContainerHV = Vector2.Zero;
+		private Vector2 _InitialBuildNodePosition = new Vector2(2000,4000);
 		public override void _Ready()
 		{
 			_ScrollContainer = GetNode<ScrollContainer>("ScrollContainer");
-
+			BuildAndRoadManagerNode = GetNode<BuildAndRoadManager>("ScrollContainer/BuildAndRoadManager");
+			CallDeferred(nameof(SetBuildNumbAndAdd));
+			_ScrollContainer.ScrollHorizontal = 2000-960;
+			_ScrollContainer.ScrollVertical = 4000-800;
+		}
+		public void SetBuildNumbAndAdd()
+		{
+			BuildAndRoadManagerNode.CreateBuild(BuildNumb,_InitialBuildNodePosition);
 		}
 		public override void _GuiInput(InputEvent @event)
 		{
