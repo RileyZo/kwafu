@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://djnydnao4q68c"]
 
+[ext_resource type="Script" uid="uid://dmuvixgaabw8e" path="res://scenes/game/hud/technology_panel/TechnologyPanel.cs" id="1_fsuek"]
 [ext_resource type="PackedScene" uid="uid://c2kakj4knokqc" path="res://scenes/game/hud/technology_panel/tech_tree/TechTree.tscn" id="1_n50ke"]
 
 [node name="TechnologyPanel" type="Control" unique_id=466653287]
@@ -9,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_fsuek")
 
 [node name="MainMargin" type="MarginContainer" parent="." unique_id=880032718]
 layout_mode = 1
@@ -35,4 +37,4 @@ layout_mode = 2
 size_flags_horizontal = 8
 text = "关闭"
 
-[connection signal="pressed" from="MainMargin/BackgroundPanel/MainLayer/Close" to="." method="hide"]
+[connection signal="pressed" from="MainMargin/BackgroundPanel/MainLayer/Close" to="." method="Close"]

@@ -12,38 +12,32 @@ namespace SunriseSunset
         [Signal] public delegate void LockPositionChangedEventHandler(bool isLocked);
         [Signal] public delegate void LockRotationChangedEventHandler(bool isLocked);
 
-        [Export] public Camera Camera;
+        [Export] private Camera _camera;
 
-        public Func<Vector2> TargetPositionGetter { private get; set; }
-        public Func<float> TargetRotationGetter { private get; set; }
+        public Func<Vector2> TargetPositionGetter { get; set; }
+        public Func<float> TargetRotationGetter { get; set; }
 
         public override void _Ready()
         {
             // 转发相机缩放值变化信号
-            Camera.ZoomChanged += (zoom) =>
+            _camera.ZoomChanged += (zoom) =>
             {
                 EmitSignal(SignalName.ZoomChanged, zoom);
                 EmitSignal(SignalName.ZoomUpdated);
             };
 
-            // 转发相机位置锁定变化信号
-            Camera.LockPositionChanged += (isLocked) =>
-            {
+            // 转发相机位置和旋转锁定变化信号
+            _camera.LockPositionChanged += (isLocked) =>
                 EmitSignal(SignalName.LockPositionChanged, isLocked);
-            };
-
-            // 转发相机旋转锁定变化信号
-            Camera.LockRotationChanged += (isLocked) =>
-            {
+            _camera.LockRotationChanged += (isLocked) =>
                 EmitSignal(SignalName.LockRotationChanged, isLocked);
-            };
         }
 
         /// <summary>
         /// 获取当前相机的缩放值
         /// </summary>
         /// <returns>相机缩放值</returns>
-        public Vector2 GetCameraZoom() => Camera.Zoom;
+        public Vector2 GetCameraZoom() => _camera.Zoom;
 
         /// <summary>
         /// 锁定相机位置
@@ -51,7 +45,7 @@ namespace SunriseSunset
         /// <param name="offset">锁定位置偏移量</param>
         public void LockTargetPosition(Vector2 offset)
         {
-            Camera.StartLockPosition(TargetPositionGetter, offset);
+            _camera.StartLockPosition(TargetPositionGetter, offset);
         }
 
         /// <summary>
@@ -59,7 +53,7 @@ namespace SunriseSunset
         /// </summary>
         public void UnlockTargetPosition()
         {
-            Camera.StopLockPosition();
+            _camera.StopLockPosition();
         }
 
         /// <summary>
@@ -67,7 +61,7 @@ namespace SunriseSunset
         /// </summary>
         public void LockTargetRotation()
         {
-            Camera.StartLockRotation(TargetRotationGetter);
+            _camera.StartLockRotation(TargetRotationGetter);
         }
 
         /// <summary>
@@ -75,7 +69,7 @@ namespace SunriseSunset
         /// </summary>
         public void UnlockTargetRotation()
         {
-            Camera.StopLockRotation();
+            _camera.StopLockRotation();
         }
 
         /// <summary>
@@ -83,7 +77,7 @@ namespace SunriseSunset
         /// </summary>
         public void ResetCameraZoom()
         {
-            Camera.ResetZoom();
+            _camera.ResetZoom();
         }
 
         /// <summary>
@@ -92,7 +86,7 @@ namespace SunriseSunset
         /// <param name="value"></param>
         public void SetCameraZoom(Vector2 value)
         {
-            Camera.SetZoom(value);
+            _camera.SetZoom(value);
         }
     }
 }

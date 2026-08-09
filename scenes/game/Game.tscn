@@ -13,9 +13,9 @@
 script = ExtResource("1_wnrko")
 Services = [NodePath("CameraService")]
 
-[node name="CameraService" type="Node" parent="." unique_id=934341754 node_paths=PackedStringArray("Camera")]
+[node name="CameraService" type="Node" parent="." unique_id=934341754 node_paths=PackedStringArray("_camera")]
 script = ExtResource("2_wnrko")
-Camera = NodePath("../World/Camera2D")
+_camera = NodePath("../World/Camera2D")
 metadata/_custom_type_script = "uid://i6h2vj88yuq1"
 
 [node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=1169152213]

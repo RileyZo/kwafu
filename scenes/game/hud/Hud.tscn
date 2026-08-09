@@ -1,12 +1,9 @@
 [gd_scene format=3 uid="uid://ctih10rniasjc"]
 
+[ext_resource type="PackedScene" uid="uid://c5mpn5w7p1ili" path="res://scenes/game/hud/star_map/StarMap.tscn" id="1_82pgo"]
 [ext_resource type="Script" uid="uid://ck382cd3w3sdj" path="res://scenes/game/hud/Hud.cs" id="1_qavvu"]
 [ext_resource type="PackedScene" uid="uid://bygnmp2cyxci" path="res://scenes/game/hud/manage_panel/ManagePanel.tscn" id="2_q8al8"]
-[ext_resource type="Texture2D" uid="uid://cs8euxtkr8i0n" path="res://scenes/game/hud/icons/Menu.svg" id="2_xqgml"]
-[ext_resource type="Theme" uid="uid://dn7p40ckwtuoj" path="res://scenes/game/hud/FloatBarTheme.tres" id="2_y80qm"]
-[ext_resource type="Texture2D" uid="uid://ihi2ivqv5unj" path="res://scenes/game/hud/icons/StarMap.svg" id="4_x2qqe"]
-[ext_resource type="Texture2D" uid="uid://2ouyod1c1weu" path="res://scenes/game/hud/icons/Manage.svg" id="5_q4hcu"]
-[ext_resource type="Texture2D" uid="uid://dqdlq87b0k4kh" path="res://scenes/game/hud/icons/Technology.svg" id="6_vn1cn"]
+[ext_resource type="PackedScene" uid="uid://cxpgr81vrjd6" path="res://scenes/game/hud/main_float_bar/main_float_bar.tscn" id="3_y80qm"]
 [ext_resource type="PackedScene" uid="uid://bqamiotlbi1ig" path="res://scenes/game/hud/star_map/StarMapFloatBar.tscn" id="9_1kudp"]
 [ext_resource type="PackedScene" uid="uid://djnydnao4q68c" path="res://scenes/game/hud/technology_panel/TechnologyPanel.tscn" id="9_8mr6c"]
 
@@ -43,8 +40,9 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_xh7x7")
 current_tab = 0
 tabs_visible = false
 
-[node name="StarMap" type="Control" parent="MainMargin/CorePages" unique_id=89241074]
+[node name="StarMap" parent="MainMargin/CorePages" unique_id=380675952 node_paths=PackedStringArray("_floatBar") instance=ExtResource("1_82pgo")]
 layout_mode = 2
+_floatBar = NodePath("../../FloatBarLayer/StarMapFloatBar")
 metadata/_tab_index = 0
 
 [node name="ManagePanel" parent="MainMargin/CorePages" unique_id=725741688 instance=ExtResource("2_q8al8")]
@@ -56,48 +54,17 @@ metadata/_tab_index = 1
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="MainFloatBar" type="PanelContainer" parent="MainMargin/FloatBarLayer" unique_id=1888051873]
+[node name="MainFloatBar" parent="MainMargin/FloatBarLayer" unique_id=2033954004 instance=ExtResource("3_y80qm")]
+layout_mode = 2
+
+[node name="StarMapFloatBar" parent="MainMargin/FloatBarLayer" unique_id=243725854 instance=ExtResource("9_1kudp")]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-theme = ExtResource("2_y80qm")
-
-[node name="FloatButtonLayer" type="HBoxContainer" parent="MainMargin/FloatBarLayer/MainFloatBar" unique_id=524175099]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-theme_override_constants/separation = 12
-
-[node name="Menu" type="Button" parent="MainMargin/FloatBarLayer/MainFloatBar/FloatButtonLayer" unique_id=1906782467]
-layout_mode = 2
-icon = ExtResource("2_xqgml")
-
-[node name="Technology" type="Button" parent="MainMargin/FloatBarLayer/MainFloatBar/FloatButtonLayer" unique_id=1042323909]
-layout_mode = 2
-toggle_mode = true
-icon = ExtResource("6_vn1cn")
-
-[node name="VSeparator" type="VSeparator" parent="MainMargin/FloatBarLayer/MainFloatBar/FloatButtonLayer" unique_id=40024636]
-layout_mode = 2
-
-[node name="TabBar" type="TabBar" parent="MainMargin/FloatBarLayer/MainFloatBar/FloatButtonLayer" unique_id=356577289]
-layout_mode = 2
-current_tab = 0
-clip_tabs = false
-tab_count = 2
-tab_0/icon = ExtResource("4_x2qqe")
-tab_1/icon = ExtResource("5_q4hcu")
-
-[node name="StarMapFloatBar" parent="MainMargin/FloatBarLayer" unique_id=243725854 node_paths=PackedStringArray("StarMapControl") instance=ExtResource("9_1kudp")]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-StarMapControl = NodePath("../../CorePages/StarMap")
 
 [node name="TechnologyPanel" parent="MainMargin" unique_id=466653287 instance=ExtResource("9_8mr6c")]
 visible = false
 layout_mode = 2
 
-[connection signal="toggled" from="MainMargin/FloatBarLayer/MainFloatBar/FloatButtonLayer/Technology" to="MainMargin/TechnologyPanel" method="set_visible"]
-[connection signal="tab_selected" from="MainMargin/FloatBarLayer/MainFloatBar/FloatButtonLayer/TabBar" to="." method="SwitchPageTo"]
-[connection signal="hidden" from="MainMargin/TechnologyPanel" to="MainMargin/FloatBarLayer/MainFloatBar/FloatButtonLayer/Technology" method="set_pressed_no_signal" binds= [false]]
+[connection signal="CorePageSelected" from="MainMargin/FloatBarLayer/MainFloatBar" to="." method="SwitchPageTo"]
+[connection signal="OpenTechnology" from="MainMargin/FloatBarLayer/MainFloatBar" to="MainMargin/TechnologyPanel" method="Open"]

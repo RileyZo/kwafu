@@ -8,11 +8,16 @@
 [ext_resource type="Texture2D" uid="uid://dychyxsi5i03h" path="res://scenes/game/hud/star_map/icons/Rewind.svg" id="6_jy7kf"]
 [ext_resource type="Texture2D" uid="uid://l2o23d7l46et" path="res://scenes/game/hud/star_map/icons/FastForward.svg" id="7_1clnv"]
 
-[node name="StarMapFloatBar" type="PanelContainer" unique_id=243725854]
+[node name="StarMapFloatBar" type="PanelContainer" unique_id=243725854 node_paths=PackedStringArray("LockPositionButton", "LockRotationButton", "PauseButton", "RewindButton", "FastForwardButton")]
 offset_right = 320.0
 offset_bottom = 80.0
 theme = ExtResource("1_y0hho")
 script = ExtResource("2_qpycx")
+LockPositionButton = NodePath("HBoxContainer/LockPosition")
+LockRotationButton = NodePath("HBoxContainer/LockRotation")
+PauseButton = NodePath("HBoxContainer/Pause")
+RewindButton = NodePath("HBoxContainer/Rewind")
+FastForwardButton = NodePath("HBoxContainer/FastForward")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=790461625]
 layout_mode = 2
@@ -44,11 +49,3 @@ icon = ExtResource("6_jy7kf")
 layout_mode = 2
 size_flags_horizontal = 3
 icon = ExtResource("7_1clnv")
-
-[connection signal="LockPositionStateChanged" from="." to="HBoxContainer/LockPosition" method="set_pressed_no_signal"]
-[connection signal="LockRotationStateChanged" from="." to="HBoxContainer/LockRotation" method="set_pressed_no_signal"]
-[connection signal="toggled" from="HBoxContainer/LockPosition" to="." method="LockPositionToggled"]
-[connection signal="toggled" from="HBoxContainer/LockRotation" to="." method="LockRotationToggled"]
-[connection signal="toggled" from="HBoxContainer/Pause" to="." method="Pause"]
-[connection signal="pressed" from="HBoxContainer/Rewind" to="." method="Rewind"]
-[connection signal="pressed" from="HBoxContainer/FastForward" to="." method="FastForward"]
