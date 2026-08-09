@@ -1,41 +1,44 @@
-using Godot;
+// services/ConfigItem.cs
+using System;
+using System.Collections.Generic;
 
 namespace SunriseSunset
 {
-    [GlobalClass]
-    public partial class ConfigItem : Resource
+    public class ConfigItem<T>
     {
-        [Export] public string Name { get; set; }
-        [Export] public string Description { get; set; }
-        [Export] public bool ShowInSettings { get; set; } = true;
+        public string Name { get; set; }
+        public string Description { get; set; }
+        public bool ShowInSettings { get; set; } = true;
+        public T DefaultValue { get; set; }
         
-        private Variant _value;
-
-        [Export]
-        public Variant Value
+        private T _value;
+        public T Value
         {
             get => _value;
             set
             {
-                // 修复：处理未初始化的情况
-                if (_value.VariantType == Variant.Type.Nil || !_value.Equals(value))
+                if (!EqualityComparer<T>.Default.Equals(_value, value))
                 {
                     _value = value;
-                    EmitSignal(SignalName.ValueChanged, value);
+                    OnValueChanged?.Invoke(value);
                 }
             }
         }
 
-        [Signal] public delegate void ValueChangedEventHandler(Variant newValue);
+        public event Action<T> OnValueChanged;
 
-        public T GetValue<[MustBeVariant] T>()
+        public ConfigItem(string name, string description, T defaultValue, bool showInSettings = true)
         {
-            return _value.As<T>();
+            Name = name;
+            Description = description;
+            ShowInSettings = showInSettings;
+            DefaultValue = defaultValue;
+            _value = defaultValue;
         }
 
-        public void SetValue<[MustBeVariant] T>(T newValue)
+        public void ResetToDefault()
         {
-            Value = Variant.From(newValue);
+            Value = DefaultValue;
         }
     }
 }

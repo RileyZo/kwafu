@@ -1,3 +1,4 @@
+// scenes/main_enum/MainEnum.cs
 using Godot;
 
 namespace SunriseSunset
@@ -11,20 +12,19 @@ namespace SunriseSunset
 
         public override void _Ready()
         {
-            ConfigService.Initialize();
+            if (!ConfigService.IsInitialized)
+            {
+                ConfigService.Initialize();
+            }
+            
             ApplyLoadedConfigs();
         }
 
         private void ApplyLoadedConfigs()
         {
-            bool fullscreen = ConfigService.GetValue<bool>("fullscreen", false);
-            if (fullscreen)
-            {
-                DisplayServer.WindowSetMode(DisplayServer.WindowMode.Fullscreen);
-            }
-            
-            // 应用显示模式
-            ConfigService.ApplyDisplayMode();
+            ConfigService.ApplyDisplayConfig();
+            ConfigService.ApplyFpsLimitConfig();
+            ConfigService.ApplyAudioConfig();
         }
 
         public void OpenPage(int pageIndex)
@@ -32,12 +32,24 @@ namespace SunriseSunset
             TabContainer.CurrentTab = pageIndex;
         }
 
-        public void ShowMainEnum() => TabContainer.CurrentTab = MAIN_ENUM_PAGE_INDEX;
+        public void ShowMainEnum() 
+        {
+            TabContainer.CurrentTab = MAIN_ENUM_PAGE_INDEX;
+        }
 
-        public void NewGame() => GetTree().ChangeSceneToPacked(GameScene);
+        public void NewGame() 
+        {
+            GetTree().ChangeSceneToPacked(GameScene);
+        }
 
-        public void ContinueGame() => GetTree().ChangeSceneToPacked(GameScene);
+        public void ContinueGame() 
+        {
+            GetTree().ChangeSceneToPacked(GameScene);
+        }
 
-        public void ExitGame() => GetTree().Quit();
+        public void ExitGame() 
+        {
+            GetTree().Quit();
+        }
     }
 }
