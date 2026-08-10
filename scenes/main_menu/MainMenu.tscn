@@ -1,32 +1,32 @@
 [gd_scene format=3 uid="uid://cnnbckuhnky85"]
 
-[ext_resource type="Texture2D" uid="uid://dt4dx43fuyn7s" path="res://scenes/main_enum/background_layers/Layer_0010_1.png" id="3_bietc"]
-[ext_resource type="Texture2D" uid="uid://ctw28boqsfuew" path="res://scenes/main_enum/background_layers/Layer_0009_2.png" id="4_ruref"]
-[ext_resource type="Texture2D" uid="uid://b4gwohy74rkpi" path="res://scenes/main_enum/background_layers/Layer_0008_3.png" id="5_x0ig6"]
-[ext_resource type="Texture2D" uid="uid://dcv6ans0o551f" path="res://scenes/main_enum/background_layers/Layer_0006_4.png" id="7_m2hbk"]
-[ext_resource type="Texture2D" uid="uid://c6sxk784jjx8o" path="res://scenes/main_enum/background_layers/Layer_0005_5.png" id="8_x6i2p"]
-[ext_resource type="Texture2D" uid="uid://bm1ny5slaq5bd" path="res://scenes/main_enum/background_layers/Layer_0003_6.png" id="10_d4pak"]
-[ext_resource type="Texture2D" uid="uid://cqopx8eeoyqai" path="res://scenes/main_enum/background_layers/Layer_0002_7.png" id="11_b8agb"]
-[ext_resource type="Texture2D" uid="uid://dlr08ovqoi60v" path="res://scenes/main_enum/background_layers/Layer_0001_8.png" id="12_f83la"]
-[ext_resource type="Texture2D" uid="uid://c4k6b7oernon3" path="res://scenes/main_enum/background_layers/Layer_0000_9.png" id="13_78vqh"]
-[ext_resource type="Script" uid="uid://t12ep2dkoeo0" path="res://scenes/main_enum/MainEnum.cs" id="14_bk1pu"]
-[ext_resource type="PackedScene" uid="uid://l6l7f27u7711" path="res://scenes/game/Game.tscn" id="15_wvwoa"]
-[ext_resource type="PackedScene" uid="uid://bwpmd1buwny6c" path="res://scenes/main_enum/about/AboutPage.tscn" id="16_bietc"]
-[ext_resource type="PackedScene" uid="uid://bur2u4u3ghc2e" path="res://scenes/setting/SettingsPage.tscn" id="17_ruref"]
+[ext_resource type="Script" uid="uid://t12ep2dkoeo0" path="res://scenes/main_menu/MainMenu.cs" id="1_tdscb"]
+[ext_resource type="PackedScene" uid="uid://l6l7f27u7711" path="res://scenes/game/Game.tscn" id="2_1enlb"]
+[ext_resource type="Texture2D" uid="uid://dt4dx43fuyn7s" path="res://scenes/main_menu/background_layers/Layer_0010_1.png" id="3_2c0k1"]
+[ext_resource type="Texture2D" uid="uid://ctw28boqsfuew" path="res://scenes/main_menu/background_layers/Layer_0009_2.png" id="4_ifx2v"]
+[ext_resource type="Texture2D" uid="uid://b4gwohy74rkpi" path="res://scenes/main_menu/background_layers/Layer_0008_3.png" id="5_4ei73"]
+[ext_resource type="Texture2D" uid="uid://dcv6ans0o551f" path="res://scenes/main_menu/background_layers/Layer_0006_4.png" id="6_bo2hs"]
+[ext_resource type="Texture2D" uid="uid://c6sxk784jjx8o" path="res://scenes/main_menu/background_layers/Layer_0005_5.png" id="7_ebnwy"]
+[ext_resource type="Texture2D" uid="uid://bm1ny5slaq5bd" path="res://scenes/main_menu/background_layers/Layer_0003_6.png" id="8_d7vcc"]
+[ext_resource type="Texture2D" uid="uid://cqopx8eeoyqai" path="res://scenes/main_menu/background_layers/Layer_0002_7.png" id="9_hpv8s"]
+[ext_resource type="Texture2D" uid="uid://dlr08ovqoi60v" path="res://scenes/main_menu/background_layers/Layer_0001_8.png" id="10_nsjqy"]
+[ext_resource type="Texture2D" uid="uid://c4k6b7oernon3" path="res://scenes/main_menu/background_layers/Layer_0000_9.png" id="11_e8ps1"]
+[ext_resource type="PackedScene" uid="uid://bwpmd1buwny6c" path="res://scenes/main_menu/about/AboutPage.tscn" id="12_ooi0t"]
+[ext_resource type="PackedScene" uid="uid://bur2u4u3ghc2e" path="res://scenes/setting/SettingsPage.tscn" id="13_4sekg"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_0mwj7"]
 viewport_path = NodePath("BackgroundLayer/TextureRect/SubViewport")
 
-[node name="MainEnum" type="Control" unique_id=739988298 node_paths=PackedStringArray("TabContainer")]
+[node name="MainMenu" type="Control" unique_id=739988298 node_paths=PackedStringArray("TabContainer")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("14_bk1pu")
+script = ExtResource("1_tdscb")
 TabContainer = NodePath("TabContainer")
-GameScene = ExtResource("15_wvwoa")
+GameScene = ExtResource("2_1enlb")
 TextureSize = Vector2(928, 793)
 metadata/_edit_group_ = true
 
@@ -57,7 +57,7 @@ repeat_size = Vector2(928, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="BackgroundLayer/TextureRect/SubViewport/Node2D/Parallax2D" unique_id=1395479693]
-texture = ExtResource("3_bietc")
+texture = ExtResource("3_2c0k1")
 offset = Vector2(464, 396.5)
 
 [node name="Parallax2D2" type="Parallax2D" parent="BackgroundLayer/TextureRect/SubViewport/Node2D" unique_id=1245591723]
@@ -66,7 +66,7 @@ autoscroll = Vector2(-4, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="BackgroundLayer/TextureRect/SubViewport/Node2D/Parallax2D2" unique_id=1022544174]
-texture = ExtResource("4_ruref")
+texture = ExtResource("4_ifx2v")
 offset = Vector2(464, 396.5)
 
 [node name="Parallax2D3" type="Parallax2D" parent="BackgroundLayer/TextureRect/SubViewport/Node2D" unique_id=1139701138]
@@ -75,7 +75,7 @@ autoscroll = Vector2(-8, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="BackgroundLayer/TextureRect/SubViewport/Node2D/Parallax2D3" unique_id=1111152728]
-texture = ExtResource("5_x0ig6")
+texture = ExtResource("5_4ei73")
 offset = Vector2(464, 396.5)
 
 [node name="Parallax2D4" type="Parallax2D" parent="BackgroundLayer/TextureRect/SubViewport/Node2D" unique_id=367369938]
@@ -84,7 +84,7 @@ autoscroll = Vector2(-12, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="BackgroundLayer/TextureRect/SubViewport/Node2D/Parallax2D4" unique_id=972496105]
-texture = ExtResource("7_m2hbk")
+texture = ExtResource("6_bo2hs")
 offset = Vector2(464, 396.5)
 
 [node name="Parallax2D5" type="Parallax2D" parent="BackgroundLayer/TextureRect/SubViewport/Node2D" unique_id=784297119]
@@ -93,7 +93,7 @@ autoscroll = Vector2(-16, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="BackgroundLayer/TextureRect/SubViewport/Node2D/Parallax2D5" unique_id=1881408542]
-texture = ExtResource("8_x6i2p")
+texture = ExtResource("7_ebnwy")
 offset = Vector2(464, 396.5)
 
 [node name="Parallax2D6" type="Parallax2D" parent="BackgroundLayer/TextureRect/SubViewport/Node2D" unique_id=1469483899]
@@ -102,7 +102,7 @@ autoscroll = Vector2(-20, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="BackgroundLayer/TextureRect/SubViewport/Node2D/Parallax2D6" unique_id=386446393]
-texture = ExtResource("10_d4pak")
+texture = ExtResource("8_d7vcc")
 offset = Vector2(464, 396.5)
 
 [node name="Parallax2D7" type="Parallax2D" parent="BackgroundLayer/TextureRect/SubViewport/Node2D" unique_id=1861103474]
@@ -111,7 +111,7 @@ autoscroll = Vector2(-24, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="BackgroundLayer/TextureRect/SubViewport/Node2D/Parallax2D7" unique_id=1828988626]
-texture = ExtResource("11_b8agb")
+texture = ExtResource("9_hpv8s")
 offset = Vector2(464, 396.5)
 
 [node name="Parallax2D8" type="Parallax2D" parent="BackgroundLayer/TextureRect/SubViewport/Node2D" unique_id=1099989202]
@@ -120,7 +120,7 @@ autoscroll = Vector2(-28, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="BackgroundLayer/TextureRect/SubViewport/Node2D/Parallax2D8" unique_id=509491286]
-texture = ExtResource("12_f83la")
+texture = ExtResource("10_nsjqy")
 offset = Vector2(464, 396.5)
 
 [node name="Parallax2D9" type="Parallax2D" parent="BackgroundLayer/TextureRect/SubViewport/Node2D" unique_id=483026759]
@@ -129,7 +129,7 @@ autoscroll = Vector2(-32, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="BackgroundLayer/TextureRect/SubViewport/Node2D/Parallax2D9" unique_id=1881934049]
-texture = ExtResource("13_78vqh")
+texture = ExtResource("11_e8ps1")
 offset = Vector2(464, 396.5)
 
 [node name="TabContainer" type="TabContainer" parent="." unique_id=1177837934]
@@ -184,12 +184,12 @@ text = "关于"
 layout_mode = 2
 text = "退出游戏"
 
-[node name="AboutPage" parent="TabContainer" unique_id=337642360 instance=ExtResource("16_bietc")]
+[node name="SettingsPage" parent="TabContainer" unique_id=276643523 instance=ExtResource("13_4sekg")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="SettingsPage" parent="TabContainer" unique_id=276643523 instance=ExtResource("17_ruref")]
+[node name="AboutPage" parent="TabContainer" unique_id=337642360 instance=ExtResource("12_ooi0t")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
@@ -206,8 +206,8 @@ metadata/_tab_index = 2
 [connection signal="ViewSizeChanged" from="." to="BackgroundLayer/TextureRect/SubViewport" method="set_size"]
 [connection signal="pressed" from="TabContainer/CenterContainer/VBoxContainer/ContinueGameButton" to="." method="ContinueGame"]
 [connection signal="pressed" from="TabContainer/CenterContainer/VBoxContainer/NewGameButton" to="." method="NewGame"]
-[connection signal="pressed" from="TabContainer/CenterContainer/VBoxContainer/SettingButton" to="." method="OpenPage" binds= [2]]
-[connection signal="pressed" from="TabContainer/CenterContainer/VBoxContainer/AboutButton" to="." method="OpenPage" binds= [1]]
+[connection signal="pressed" from="TabContainer/CenterContainer/VBoxContainer/SettingButton" to="." method="OpenPage" binds= [1]]
+[connection signal="pressed" from="TabContainer/CenterContainer/VBoxContainer/AboutButton" to="." method="OpenPage" binds= [2]]
 [connection signal="pressed" from="TabContainer/CenterContainer/VBoxContainer/ExitButton" to="." method="ExitGame"]
-[connection signal="PageClosed" from="TabContainer/AboutPage" to="." method="ShowMainEnum"]
-[connection signal="PageClosed" from="TabContainer/SettingsPage" to="." method="ShowMainEnum"]
+[connection signal="PageClosed" from="TabContainer/SettingsPage" to="." method="ShowMainMenu"]
+[connection signal="PageClosed" from="TabContainer/AboutPage" to="." method="ShowMainMenu"]

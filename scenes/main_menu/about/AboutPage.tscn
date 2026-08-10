@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bwpmd1buwny6c"]
 
-[ext_resource type="Script" uid="uid://yjov6p2ccxee" path="res://scenes/main_enum/about/AboutPageController.cs" id="1_er561"]
+[ext_resource type="Script" uid="uid://yjov6p2ccxee" path="res://scenes/main_menu/about/AboutPageController.cs" id="1_er561"]
 
 [node name="AboutPage" type="Control" unique_id=337642360]
 layout_mode = 3

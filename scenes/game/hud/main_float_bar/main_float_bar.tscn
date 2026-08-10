@@ -25,7 +25,6 @@ icon = ExtResource("2_qr1qv")
 
 [node name="Technology" type="Button" parent="FloatButtonLayer" unique_id=395500250]
 layout_mode = 2
-toggle_mode = true
 icon = ExtResource("3_khk26")
 
 [node name="VSeparator" type="VSeparator" parent="FloatButtonLayer" unique_id=241029542]

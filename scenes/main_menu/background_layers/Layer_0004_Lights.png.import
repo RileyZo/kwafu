@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6sxk784jjx8o"
-path="res://.godot/imported/Layer_0005_5.png-649be4f411f58c0c8dd495f864edcc50.ctex"
+uid="uid://dg2scgksnlv2t"
+path="res://.godot/imported/Layer_0004_Lights.png-7c03fbf3475372d7cb3594c612e568ef.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/main_enum/background_layers/Layer_0005_5.png"
-dest_files=["res://.godot/imported/Layer_0005_5.png-649be4f411f58c0c8dd495f864edcc50.ctex"]
+source_file="res://scenes/main_menu/background_layers/Layer_0004_Lights.png"
+dest_files=["res://.godot/imported/Layer_0004_Lights.png-7c03fbf3475372d7cb3594c612e568ef.ctex"]
 
 [params]
 

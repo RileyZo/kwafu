@@ -2,7 +2,7 @@ using Godot;
 
 namespace SunriseSunset
 {
-    public partial class MainEnum : Control
+    public partial class MainMenu : Control
     {
         [Signal] public delegate void RepeatCountChangedEventHandler(int count);
         [Signal] public delegate void ViewSizeChangedEventHandler(Vector2I size);
@@ -33,7 +33,7 @@ namespace SunriseSunset
             TabContainer.CurrentTab = pageIndex;
         }
 
-        public void ShowMainEnum() => TabContainer.CurrentTab = MAIN_ENUM_PAGE_INDEX;
+        public void ShowMainMenu() => TabContainer.CurrentTab = MAIN_ENUM_PAGE_INDEX;
 
         public void NewGame() => GetTree().ChangeSceneToPacked(GameScene);
 
