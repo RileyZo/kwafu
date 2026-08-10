@@ -22,32 +22,34 @@ namespace SunriseSunset
 
         private void ApplyLoadedConfigs()
         {
-            ConfigService.ApplyDisplayConfig();
-            ConfigService.ApplyFpsLimitConfig();
-            ConfigService.ApplyAudioConfig();
+            ConfigService.ApplyAllConfigs();
         }
 
         public void OpenPage(int pageIndex)
         {
-            TabContainer.CurrentTab = pageIndex;
+            if (TabContainer != null)
+                TabContainer.CurrentTab = pageIndex;
         }
 
-        public void ShowMainEnum() 
+        public void ShowMainEnum()
         {
-            TabContainer.CurrentTab = MAIN_ENUM_PAGE_INDEX;
+            if (TabContainer != null)
+                TabContainer.CurrentTab = MAIN_ENUM_PAGE_INDEX;
         }
 
-        public void NewGame() 
+        public void NewGame()
         {
-            GetTree().ChangeSceneToPacked(GameScene);
+            if (GameScene != null)
+                GetTree().ChangeSceneToPacked(GameScene);
         }
 
-        public void ContinueGame() 
+        public void ContinueGame()
         {
-            GetTree().ChangeSceneToPacked(GameScene);
+            if (GameScene != null)
+                GetTree().ChangeSceneToPacked(GameScene);
         }
 
-        public void ExitGame() 
+        public void ExitGame()
         {
             GetTree().Quit();
         }

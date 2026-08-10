@@ -51,7 +51,21 @@ namespace SunriseSunset
             ConfigStaged?.Invoke(key, newValue);
         }
 
-        public static T GetValue<[MustBeVariant] T>(string key, T defaultValue = default)
+        public static IEnumerable<(string Key, object Item, string SetName)> GetAllConfigItems()
+        {
+            foreach (var kvp in _configSets)
+            {
+                string setName = kvp.Key;
+                var set = kvp.Value;
+                
+                foreach (var item in set.GetConfigItems())
+                {
+                    yield return (item.Key, item.Item, setName);
+                }
+            }
+        }
+
+        public static T GetValue<T>(string key, T defaultValue = default)
         {
             foreach (var set in _configSets.Values)
             {
@@ -63,7 +77,7 @@ namespace SunriseSunset
             return defaultValue;
         }
 
-        public static void SetValue<[MustBeVariant] T>(string key, T value)
+        public static void SetValue<T>(string key, T value)
         {
             foreach (var set in _configSets.Values)
             {
@@ -83,14 +97,19 @@ namespace SunriseSunset
             return set;
         }
 
-        public static IEnumerable<(string Key, object Item)> GetDisplayableItems()
+        public static void ApplyConfigSet(string setName)
+        {
+            if (_configSets.TryGetValue(setName, out var set))
+            {
+                set.Apply();
+            }
+        }
+
+        public static void ApplyAllConfigs()
         {
             foreach (var set in _configSets.Values)
             {
-                foreach (var item in set.GetDisplayableItems())
-                {
-                    yield return (item.Key, item.Item);
-                }
+                set.Apply();
             }
         }
 
@@ -178,37 +197,6 @@ namespace SunriseSunset
             }
             _stagedValues.Clear();
             ApplyAllConfigs();
-        }
-
-        public static void ApplyAllConfigs()
-        {
-            ApplyDisplayConfig();
-            ApplyFpsLimitConfig();
-            ApplyAudioConfig();
-        }
-
-        public static void ApplyDisplayConfig()
-        {
-            if (_configSets.TryGetValue("display", out var set) && set is DisplayConfigSet displaySet)
-            {
-                displaySet.Apply();
-            }
-        }
-
-        public static void ApplyFpsLimitConfig()
-        {
-            if (_configSets.TryGetValue("fps", out var set) && set is FpsLimitConfigSet fpsSet)
-            {
-                fpsSet.Apply();
-            }
-        }
-
-        public static void ApplyAudioConfig()
-        {
-            if (_configSets.TryGetValue("audio", out var set) && set is AudioConfigSet audioSet)
-            {
-                audioSet.Apply();
-            }
         }
     }
 }

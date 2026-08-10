@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bafgclkt1h8oq" path="res://scenes/setting/SettingsPageController.cs" id="1_1j7rm"]
 
-[node name="SettingsPage" type="Control" unique_id=276643523 node_paths=PackedStringArray("DisplayModeOptionButton", "FpsLimitOptionButton", "SettingsContainer", "BackButton", "SaveButton", "ApplyButton", "RecoverButton")]
+[node name="SettingsPage" type="Control" unique_id=276643523 node_paths=PackedStringArray("SettingsContainer", "BackButton", "SaveButton", "ApplyButton", "RecoverButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -10,8 +10,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_1j7rm")
-DisplayModeOptionButton = NodePath("MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer/SettingType1/SettingsContainer/SettingItem1/DisplayModeOptionButton")
-FpsLimitOptionButton = NodePath("MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer/SettingType1/SettingsContainer/HBoxContainer/FpsLimitOptionButton")
 SettingsContainer = NodePath("MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer/SettingType1/SettingsContainer")
 BackButton = NodePath("MainMargin/PanelContainer/MainLayer/HBoxContainer/BackButton")
 SaveButton = NodePath("MainMargin/PanelContainer/MainLayer/HBoxContainer/SaveButton")
@@ -58,51 +56,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 24
-
-[node name="SettingItem1" type="HBoxContainer" parent="MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer/SettingType1/SettingsContainer" unique_id=446433762]
-layout_mode = 2
-
-[node name="ModeLabel" type="Label" parent="MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer/SettingType1/SettingsContainer/SettingItem1" unique_id=1241233000]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "显示模式"
-
-[node name="DisplayModeOptionButton" type="OptionButton" parent="MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer/SettingType1/SettingsContainer/SettingItem1" unique_id=1474538718]
-custom_minimum_size = Vector2(256, 0)
-layout_mode = 2
-size_flags_horizontal = 2
-size_flags_vertical = 4
-item_count = 4
-popup/item_0/text = "全屏"
-popup/item_0/id = 0
-popup/item_1/text = "窗口"
-popup/item_1/id = 1
-popup/item_2/text = "最大化"
-popup/item_2/id = 2
-popup/item_3/text = "无边框窗口"
-popup/item_3/id = 3
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer/SettingType1/SettingsContainer" unique_id=119343454]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer/SettingType1/SettingsContainer/HBoxContainer" unique_id=657635146]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "最大帧率"
-
-[node name="FpsLimitOptionButton" type="OptionButton" parent="MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer/SettingType1/SettingsContainer/HBoxContainer" unique_id=866070393]
-custom_minimum_size = Vector2(256, 0)
-layout_mode = 2
-size_flags_horizontal = 2
-item_count = 4
-popup/item_0/text = "无限制"
-popup/item_0/id = 0
-popup/item_1/text = "30"
-popup/item_1/id = 1
-popup/item_2/text = "60"
-popup/item_2/id = 2
-popup/item_3/text = "120"
-popup/item_3/id = 3
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MainMargin/PanelContainer/MainLayer" unique_id=1155901785]
 layout_mode = 2

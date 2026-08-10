@@ -1,4 +1,3 @@
-// scenes/setting/SettingsPageController.cs
 using Godot;
 using System;
 using System.Collections.Generic;
@@ -12,8 +11,6 @@ namespace SunriseSunset
         [Signal] public delegate void ApplyRequestedEventHandler();//应用请求信号
         [Signal] public delegate void ResetRequestedEventHandler();//重置请求信号
 
-        [Export] private OptionButton DisplayModeOptionButton;//显示模式
-        [Export] private OptionButton FpsLimitOptionButton;//帧率上限
         [Export] private VBoxContainer SettingsContainer;
         [Export] private Button BackButton;
         [Export] private Button SaveButton;
@@ -21,34 +18,31 @@ namespace SunriseSunset
         [Export] private Button RecoverButton;
 
         private Dictionary<string, Control> _controlMap = new();
-        private Dictionary<CheckBox, Action<bool>> _checkHandlers = new();
-        private Dictionary<SpinBox, Action<double>> _spinHandlers = new();
-        private Dictionary<HBoxContainer, Action<double>> _sliderHandlers = new();
-        private Dictionary<LineEdit, Action<string>> _lineEditHandlers = new();
+        private Dictionary<string, string> _itemToSetMap = new();
+        private Dictionary<Slider, Label> _sliderLabels = new();
 
-        private bool _isDisplayModeSetup = false;//判断是否已经设置了显示模式选项
-        private bool _isFpsLimitSetup = false;//判断是否已经设置了帧率上限选项
-        private bool _hasUnsavedChanges = false;//判断是否有未保存的更改
+        private bool _hasUnsavedChanges = false;
+        private bool _hasAppliedChanges = false;
         private ConfirmationDialog _currentDialog = null;
         private bool _isDialogOpen = false;
-
-        private Dictionary<Slider, Label> _sliderLabels = new();
+        
+        private Dictionary<string, object> _initialValues = new();
 
         public override void _Ready()
         {
             if (!ConfigService.IsInitialized)
             {
-                ConfigService.Initialize();//初始化
+                ConfigService.Initialize();//初始化配置
             }
 
             ConfigService.ConfigValueChanged += OnConfigValueChanged;
             ConfigService.ConfigStaged += OnConfigStaged;
 
-            BuildSettingsUI();//生成ui
-            SetupDisplayModeOptions();
-            SetupFpsLimitOptions();
-            RefreshCurrentDisplayMode();
-            RefreshCurrentFpsLimit();
+            BuildSettingsUI();//构建UI
+            
+            SaveInitialValues();//保存初始值
+            
+            ApplyButton.Visible = false;//应用按钮默认隐藏
 
             BackButton.Pressed += OnBackButtonPressed;
             SaveButton.Pressed += OnSaveButtonPressed;
@@ -56,216 +50,171 @@ namespace SunriseSunset
             RecoverButton.Pressed += OnRecoverButtonPressed;
         }
 
-        //显示模式相关
-        private void SetupDisplayModeOptions()
+        //保存初始配置值
+        private void SaveInitialValues()
         {
-            if (_isDisplayModeSetup)//如果之前设置过，先断联
+            _initialValues.Clear();
+            foreach (var (key, item, _) in ConfigService.GetAllConfigItems())
             {
-                DisplayModeOptionButton.ItemSelected -= OnDisplayModeSelected;
+                var value = item.GetType().GetProperty("Value").GetValue(item);
+                _initialValues[key] = value;
             }
-            DisplayModeOptionButton.Clear();
-            
-            DisplayModeOptionButton.AddItem("窗口", DisplayConfigSet.MODE_WINDOWED);
-            DisplayModeOptionButton.AddItem("全屏", DisplayConfigSet.MODE_FULLSCREEN);
-            DisplayModeOptionButton.AddItem("最大化", DisplayConfigSet.MODE_MAXIMIZED);
-            DisplayModeOptionButton.AddItem("无边框窗口", DisplayConfigSet.MODE_BORDERLESS);
-
-            DisplayModeOptionButton.ItemSelected += OnDisplayModeSelected;
-            _isDisplayModeSetup = true;
         }
 
-        private void RefreshCurrentDisplayMode()
+        //检查是否有修改
+        private bool HasChanges()
         {
-            int savedMode = ConfigService.GetValue<int>("display_mode", 0);
-            DisplayModeOptionButton.Select(savedMode);
-        }
-
-        private void OnDisplayModeSelected(long index)
-        {
-            ConfigService.SetValue<int>("display_mode", (int)index);
-            ConfigService.ApplyDisplayConfig();
-        }
-
-        //帧率上限相关
-        private void SetupFpsLimitOptions()
-        {
-            if (_isFpsLimitSetup)
+            foreach (var (key, item, _) in ConfigService.GetAllConfigItems())
             {
-                FpsLimitOptionButton.ItemSelected -= OnFpsLimitSelected;
+                var currentValue = item.GetType().GetProperty("Value").GetValue(item);
+                if (!Equals(currentValue, _initialValues[key]))
+                    return true;
             }
-            
-            FpsLimitOptionButton.Clear();
-            
-            FpsLimitOptionButton.AddItem("30 FPS", FpsLimitConfigSet.FPS_30);
-            FpsLimitOptionButton.AddItem("60 FPS", FpsLimitConfigSet.FPS_60);
-            FpsLimitOptionButton.AddItem("120 FPS", FpsLimitConfigSet.FPS_120);
-            FpsLimitOptionButton.AddItem("无限制", FpsLimitConfigSet.FPS_UNLIMITED);
-
-            FpsLimitOptionButton.ItemSelected += OnFpsLimitSelected;
-            _isFpsLimitSetup = true;
+            return false;
         }
 
-        private void RefreshCurrentFpsLimit()
+        //检查是否有未保存的修改
+        private bool HasUnsavedChanges()
         {
-            if (FpsLimitOptionButton == null) return;
-            int fpsLimit = ConfigService.GetValue<int>("fps_limit", 0);
-            FpsLimitOptionButton.Select(GetFpsOptionIndex(fpsLimit));
+            return _hasUnsavedChanges || HasChanges() || _hasAppliedChanges;
         }
 
-        private int GetFpsOptionIndex(int fps)
+        //更新应用按钮可见性
+        private void UpdateApplyButtonVisibility()
         {
-            return fps switch
-            {
-                
-                FpsLimitConfigSet.FPS_30 => 0,
-                FpsLimitConfigSet.FPS_60 => 1,
-                FpsLimitConfigSet.FPS_120 => 2,
-                FpsLimitConfigSet.FPS_UNLIMITED => 3,
-                _ => 3
-            };
+            ApplyButton.Visible = HasChanges() && !_hasAppliedChanges;
         }
 
-        private void OnFpsLimitSelected(long index)
+        //标记值已修改
+        private void MarkValueChanged()
         {
-            int fps = (int)index switch
-            {
-                0 => FpsLimitConfigSet.FPS_30,
-                1 => FpsLimitConfigSet.FPS_60,
-                2 => FpsLimitConfigSet.FPS_120,
-                3 => FpsLimitConfigSet.FPS_UNLIMITED,
-                _ => FpsLimitConfigSet.FPS_UNLIMITED
-            };
-            
-            ConfigService.SetValue<int>("fps_limit", fps);
-            ConfigService.ApplyFpsLimitConfig();
+            _hasAppliedChanges = false;
+            UpdateApplyButtonVisibility();
         }
 
-        // ============ UI构建相关 ============
+        //构建UI
         private void BuildSettingsUI()
         {
             if (SettingsContainer == null) return;
             ClearOldControls();
 
-            var items = ConfigService.GetDisplayableItems();
-            foreach (var (key, item) in items)
+            foreach (var (key, item, setName) in ConfigService.GetAllConfigItems())
             {
-                if (key == "display_mode" || key == "fps_limit") continue;
-                
-                var control = CreateControlForConfigItem(key, item);
+                var control = CreateControlForItem(key, item);
                 if (control != null)
                 {
                     SettingsContainer.AddChild(control);
                     _controlMap[key] = control;
-                    UpdateControlValueFromConfig(key, control);
+                    _itemToSetMap[key] = setName;
                 }
             }
         }
 
-        private void ClearOldControls()
+        //根据配置项数据自动生成控件
+        private Control CreateControlForItem(string key, object item)
         {
-            foreach (var kvp in _controlMap)
-            {
-                if (kvp.Value != null && kvp.Value.GetParent() == SettingsContainer)
-                {
-                    SettingsContainer.RemoveChild(kvp.Value);
-                    kvp.Value.QueueFree();
-                }
-            }
-            _controlMap.Clear();
-            _checkHandlers.Clear();
-            _spinHandlers.Clear();
-            _sliderHandlers.Clear();
-            _lineEditHandlers.Clear();
-            _sliderLabels.Clear();
-        }
-
-        private Control CreateControlForConfigItem(string key, object item)
-        {
-            if (item == null) return null;
-
             var type = item.GetType();
-            var valueProp = type.GetProperty("Value");
-            if (valueProp == null) return null;
             
-            var nameProp = type.GetProperty("Name");
-            var name = nameProp?.GetValue(item)?.ToString() ?? key;
-            
-            var value = valueProp.GetValue(item);
-            if (value == null) return null;
+            var name = (string)type.GetProperty("Name").GetValue(item);
+            var itemType = (string)type.GetProperty("ItemType").GetValue(item);
+            var value = type.GetProperty("Value").GetValue(item);
 
-            var valueType = value.GetType();
+            switch (itemType)//根据类型不同创建不同构建
+            {
+                case "dropdown":
+                    return CreateDropdownControl(key, name, item);
+                default:
+                    return CreateDefaultControl(key, name, item);
+            }
+        }
+
+        //下拉菜单控件
+        private Control CreateDropdownControl(string key, string name, object item)
+        {
+            var optionButton = new OptionButton();
+            
+            var options = (List<KeyValuePair<string, int>>)item.GetType().GetProperty("DropdownOptions").GetValue(item);
+            
+            foreach (var opt in options)
+            {
+                optionButton.AddItem(opt.Key, opt.Value);
+            }
+
+            int currentValue = ConfigService.GetValue<int>(key, 0);
+            int selectedIndex = GetOptionIndexByValue(options, currentValue);
+            optionButton.Select(selectedIndex);
+
+            optionButton.ItemSelected += (index) => {
+                int selectedValue = GetOptionValueByIndex(options, (int)index);
+                ConfigService.SetValue<int>(key, selectedValue);
+                NotifySetApply(key);
+                MarkValueChanged();
+            };
+
+            return CreateLabeledControl(name + ":", optionButton);
+        }
+
+        //默认控件
+        private Control CreateDefaultControl(string key, string name, object item)
+        {
+            var value = item.GetType().GetProperty("Value").GetValue(item);
+            Type valueType = value.GetType();
 
             if (valueType == typeof(bool))
             {
-                var check = new CheckBox
-                {
-                    Text = name,
-                    ButtonPressed = (bool)value
-                };
-                
-                Action<bool> handler = (pressed) => {
-                    ConfigService.SetValue(key, pressed);
-                };
-                
-                check.Toggled += (bool pressed) => handler(pressed);
-                _checkHandlers[check] = handler;
-                return check;
-            }
-            else if (valueType == typeof(int))
-            {
-                return CreateLabeledSpinBox(key, name, (int)value, 0, 100, 1);
+                return CreateCheckBoxControl(key, name, (bool)value);
             }
             else if (valueType == typeof(float) || valueType == typeof(double))
             {
-                float floatValue = valueType == typeof(float) ? (float)value : (float)(double)value;
-                return CreateLabeledSlider(key, name, floatValue, 0f, 1f, 0.01f);
+                float floatVal = valueType == typeof(float) ? (float)value : (float)(double)value;
+                return CreateSliderControl(key, name, floatVal);
             }
             else if (valueType == typeof(string))
             {
-                return CreateLabeledLineEdit(key, name, (string)value);
+                return CreateLineEditControl(key, name, (string)value);
             }
 
             return null;
         }
 
-        private Control CreateLabeledSpinBox(string key, string name, int value, int min, int max, int step)
+        //下拉选项值->索引映射
+        private int GetOptionIndexByValue(List<KeyValuePair<string, int>> options, int value)
         {
-            var container = new HBoxContainer
+            for (int i = 0; i < options.Count; i++)
             {
-                SizeFlagsHorizontal = Control.SizeFlags.ExpandFill
-            };
-
-            var label = new Label
-            {
-                Text = name + ":",
-                SizeFlagsHorizontal = Control.SizeFlags.Expand,
-                SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
-                CustomMinimumSize = new Vector2(120, 0)
-            };
-            container.AddChild(label);
-
-            var spin = new SpinBox
-            {
-                Value = value,
-                MinValue = min,
-                MaxValue = max,
-                Step = step,
-                SizeFlagsHorizontal = Control.SizeFlags.Expand,
-                CustomMinimumSize = new Vector2(100, 0)
-            };
-            
-            Action<double> handler = (val) => {
-                ConfigService.SetValue<int>(key, (int)val);
-            };
-            
-            spin.ValueChanged += (double val) => handler(val);
-            _spinHandlers[spin] = handler;
-            container.AddChild(spin);
-
-            return container;
+                if (options[i].Value == value)
+                    return i;
+            }
+            return 0;
         }
 
-        private Control CreateLabeledSlider(string key, string name, float value, float min, float max, float step)
+        //根据索引获取对应的值
+        private int GetOptionValueByIndex(List<KeyValuePair<string, int>> options, int index)
+        {
+            if (index >= 0 && index < options.Count)
+                return options[index].Value;
+            return options[0].Value;
+        }
+
+        //创建复选框
+        private Control CreateCheckBoxControl(string key, string name, bool value)
+        {
+            var check = new CheckBox
+            {
+                Text = name,
+                ButtonPressed = value
+            };
+            
+            check.Toggled += (pressed) => {
+                ConfigService.SetValue(key, pressed);
+                MarkValueChanged();
+            };
+            
+            return check;
+        }
+       
+        //创建滑块
+        private Control CreateSliderControl(string key, string name, float value)
         {
             var container = new HBoxContainer
             {
@@ -284,9 +233,9 @@ namespace SunriseSunset
 
             var slider = new HSlider
             {
-                MinValue = min,
-                MaxValue = max,
-                Step = step,
+                MinValue = 0f,
+                MaxValue = 1f,
+                Step = 0.01f,
                 Value = value,
                 SizeFlagsHorizontal = Control.SizeFlags.Expand,
                 CustomMinimumSize = new Vector2(150, 0)
@@ -305,19 +254,22 @@ namespace SunriseSunset
 
             _sliderLabels[slider] = percentLabel;
 
-            Action<double> handler = (val) => {
+            slider.ValueChanged += (val) => {
                 float floatVal = (float)val;
                 ConfigService.SetValue<float>(key, floatVal);
                 percentLabel.Text = $"{floatVal * 100:F0}%";
+                if (key == AudioConfigSet.KEY_MUSIC_VOLUME || key == AudioConfigSet.KEY_SFX_VOLUME)
+                {
+                    NotifySetApply(key);
+                }
+                MarkValueChanged();
             };
-            
-            slider.ValueChanged += (double val) => handler(val);
-            _sliderHandlers[container] = handler;
 
             return container;
         }
 
-        private Control CreateLabeledLineEdit(string key, string name, string value)
+        //创建文本输入框
+        private Control CreateLineEditControl(string key, string name, string value)
         {
             var container = new HBoxContainer
             {
@@ -341,100 +293,166 @@ namespace SunriseSunset
                 CustomMinimumSize = new Vector2(200, 0)
             };
             
-            Action<string> handler = (newText) => {
+            lineEdit.TextChanged += (newText) => {
                 ConfigService.SetValue<string>(key, newText);
+                MarkValueChanged();
             };
-            
-            lineEdit.TextChanged += (string newText) => handler(newText);
-            _lineEditHandlers[lineEdit] = handler;
             container.AddChild(lineEdit);
 
             return container;
         }
 
-        private void UpdateControlValueFromConfig(string key, Control control)
+        //创建带标签的控件
+        private Control CreateLabeledControl(string labelText, Control control)
         {
-            if (control == null) return;
+            var container = new HBoxContainer
+            {
+                SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+                Alignment = BoxContainer.AlignmentMode.Center
+            };
+            
+            var label = new Label
+            {
+                Text = labelText,
+                SizeFlagsHorizontal = Control.SizeFlags.Expand,
+                SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
+                CustomMinimumSize = new Vector2(120, 0)
+            };
+            container.AddChild(label);
+            container.AddChild(control);
+            
+            return container;
+        }
+
+        //通知配置集应用更改
+        private void NotifySetApply(string key)
+        {
+            if (_itemToSetMap.TryGetValue(key, out var setName))
+            {
+                ConfigService.ApplyConfigSet(setName);
+            }
+        }
+
+        //获取配置项对象
+        private object GetConfigItem(string key)
+        {
+            foreach (var (k, item, _) in ConfigService.GetAllConfigItems())
+            {
+                if (k == key) return item;
+            }
+            return null;
+        }
+
+        //更新单个UI控件
+        private void UpdateUI(string key)
+        {
+            if (!_controlMap.TryGetValue(key, out var control)) return;
+            
+            var item = GetConfigItem(key);
+            var value = item.GetType().GetProperty("Value").GetValue(item);
 
             if (control is CheckBox check)
             {
-                bool value = ConfigService.GetValue<bool>(key, false);
-                check.ButtonPressed = value;
-                return;
+                check.ButtonPressed = (bool)value;
             }
-
-            if (control is HBoxContainer container)
+            else if (control is HBoxContainer container)
             {
                 foreach (var child in container.GetChildren())
                 {
-                    if (child is SpinBox spin)
+                    if (child is OptionButton optionButton)
                     {
-                        int value = ConfigService.GetValue<int>(key, 0);
-                        spin.Value = value;
-                        return;
+                        int intValue = (int)value;
+                        var options = (List<KeyValuePair<string, int>>)item.GetType().GetProperty("DropdownOptions").GetValue(item);
+                        int selectedIndex = GetOptionIndexByValue(options, intValue);
+                        optionButton.Select(selectedIndex);
+                    }
+                    else if (child is SpinBox spin)
+                    {
+                        spin.Value = (int)value;
                     }
                     else if (child is HSlider slider)
                     {
-                        float value = ConfigService.GetValue<float>(key, 0f);
-                        slider.Value = value;
+                        float floatVal = (float)value;
+                        slider.Value = floatVal;
                         if (_sliderLabels.TryGetValue(slider, out var label))
                         {
-                            label.Text = $"{value * 100:F0}%";
+                            label.Text = $"{floatVal * 100:F0}%";
                         }
-                        return;
                     }
                     else if (child is LineEdit lineEdit)
                     {
-                        string value = ConfigService.GetValue<string>(key, string.Empty);
-                        lineEdit.Text = value;
-                        return;
+                        lineEdit.Text = (string)value;
                     }
                 }
             }
+            UpdateApplyButtonVisibility();
         }
 
-        // ============ 配置事件处理 ============
+        //刷新所有UI
+        private void RefreshAllUI()
+        {
+            foreach (var key in _controlMap.Keys)
+            {
+                UpdateUI(key);
+            }
+            UpdateApplyButtonVisibility();
+        }
+
+        //清除旧控件
+        private void ClearOldControls()
+        {
+            foreach (var kvp in _controlMap)
+            {
+                if (kvp.Value != null && kvp.Value.GetParent() == SettingsContainer)
+                {
+                    SettingsContainer.RemoveChild(kvp.Value);
+                    kvp.Value.QueueFree();
+                }
+            }
+            _controlMap.Clear();
+            _sliderLabels.Clear();
+            _itemToSetMap.Clear();
+        }
+
+        //配置值改变事件
         private void OnConfigValueChanged(string key, Variant newValue)
         {
-            if (key == "display_mode")
-            {
-                DisplayModeOptionButton?.Select(newValue.As<int>());
-            }
-            else if (key == "fps_limit")
-            {
-                int fps = newValue.As<int>();
-                FpsLimitOptionButton?.Select(GetFpsOptionIndex(fps));
-            }
-            
-            if (_controlMap.TryGetValue(key, out var control))
-            {
-                UpdateControlValueFromConfig(key, control);
-            }
+            UpdateUI(key);
         }
 
+        //配置暂存事件
         private void OnConfigStaged(string key, Variant newValue)
         {
             _hasUnsavedChanges = true;
+            MarkValueChanged();
         }
 
-        // ============ 按钮功能 ============
-        private void OnApplyButtonPressed()
+        //按钮功能
+        private void OnApplyButtonPressed()//应用按钮
         {
             ConfigService.ApplyStagedChanges();
             _hasUnsavedChanges = false;
+            _hasAppliedChanges = true;
+            
+            UpdateApplyButtonVisibility();
             EmitSignal(SignalName.ApplyRequested);
         }
 
-        private void OnSaveButtonPressed()
+        private void OnSaveButtonPressed()//保存按钮
         {
             ConfigService.ApplyStagedChanges();
             ConfigService.SaveConfigs();
             _hasUnsavedChanges = false;
+            _hasAppliedChanges = false;
+            
+            SaveInitialValues();
+            UpdateApplyButtonVisibility();
+            
             EmitSignal(SignalName.SaveRequested);
             ClosePage();
         }
 
-        private void OnRecoverButtonPressed()
+        private void OnRecoverButtonPressed()//恢复按钮
         {
             if (_isDialogOpen) return;
             CleanupDialog();
@@ -446,7 +464,10 @@ namespace SunriseSunset
                 () => {
                     ConfigService.ResetAllToDefaults();
                     _hasUnsavedChanges = false;
-                    RefreshUI();
+                    _hasAppliedChanges = false;
+                    RefreshAllUI();
+                    SaveInitialValues();
+                    UpdateApplyButtonVisibility();
                     EmitSignal(SignalName.ResetRequested);
                 }
             );
@@ -456,9 +477,9 @@ namespace SunriseSunset
             confirmDialog.PopupCentered();
         }
 
-        private void OnBackButtonPressed()
+        private void OnBackButtonPressed()//返回按钮
         {
-            if (_hasUnsavedChanges)
+            if (HasUnsavedChanges())
             {
                 if (_isDialogOpen) return;
                 CleanupDialog();
@@ -467,9 +488,7 @@ namespace SunriseSunset
                     "未保存的修改",
                     "您有未保存的修改，确定要退出吗？所有更改将丢失。",
                     "退出",
-                    () => {
-                        ClosePage();
-                    }
+                    ClosePage
                 );
                 
                 AddChild(confirmDialog);
@@ -482,6 +501,7 @@ namespace SunriseSunset
             }
         }
 
+        //创建确认对话框
         private ConfirmationDialog CreateConfirmationDialog(string title, string text, string okText, Action onConfirmed)
         {
             var dialog = new ConfirmationDialog
@@ -515,6 +535,7 @@ namespace SunriseSunset
             return dialog;
         }
 
+        //创建对话框主题
         private Theme CreateDialogTheme()
         {
             var theme = new Theme();
@@ -541,6 +562,7 @@ namespace SunriseSunset
             return theme;
         }
 
+        //清理对话框
         private void CleanupDialog()
         {
             if (_currentDialog != null && IsInstanceValid(_currentDialog))
@@ -554,27 +576,13 @@ namespace SunriseSunset
             }
         }
 
+        //关闭页面
         private void ClosePage()
         {
             EmitSignal(SignalName.PageClosed);
         }
 
-        private void RefreshUI()
-        {
-            RefreshCurrentDisplayMode();
-            RefreshCurrentFpsLimit();
-            
-            var items = ConfigService.GetDisplayableItems();
-            foreach (var (key, item) in items)
-            {
-                if (key == "display_mode" || key == "fps_limit") continue;
-                if (_controlMap.TryGetValue(key, out var control))
-                {
-                    UpdateControlValueFromConfig(key, control);
-                }
-            }
-        }
-
+        //清理资源
         public override void _ExitTree()
         {
             CleanupDialog();
@@ -582,29 +590,10 @@ namespace SunriseSunset
             ConfigService.ConfigValueChanged -= OnConfigValueChanged;
             ConfigService.ConfigStaged -= OnConfigStaged;
             
-            if (DisplayModeOptionButton != null)
-                DisplayModeOptionButton.ItemSelected -= OnDisplayModeSelected;
-            
-            if (FpsLimitOptionButton != null)
-                FpsLimitOptionButton.ItemSelected -= OnFpsLimitSelected;
-            
-            if (BackButton != null)
-                BackButton.Pressed -= OnBackButtonPressed;
-            
-            if (SaveButton != null)
-                SaveButton.Pressed -= OnSaveButtonPressed;
-            
-            if (ApplyButton != null)
-                ApplyButton.Pressed -= OnApplyButtonPressed;
-            
-            if (RecoverButton != null)
-                RecoverButton.Pressed -= OnRecoverButtonPressed;
-            
-            _checkHandlers.Clear();
-            _spinHandlers.Clear();
-            _sliderHandlers.Clear();
-            _lineEditHandlers.Clear();
-            _sliderLabels.Clear();
+            BackButton.Pressed -= OnBackButtonPressed;
+            SaveButton.Pressed -= OnSaveButtonPressed;
+            ApplyButton.Pressed -= OnApplyButtonPressed;
+            RecoverButton.Pressed -= OnRecoverButtonPressed;
             
             base._ExitTree();
         }
