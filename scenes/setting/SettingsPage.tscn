@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bafgclkt1h8oq" path="res://scenes/setting/SettingsPageController.cs" id="1_1j7rm"]
 
-[node name="SettingsPage" type="Control" unique_id=276643523 node_paths=PackedStringArray("SettingsContainer", "BackButton", "SaveButton", "ApplyButton", "RecoverButton")]
+[node name="SettingsPage" type="Control" unique_id=276643523]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -10,11 +10,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_1j7rm")
-SettingsContainer = NodePath("MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer/SettingType1/SettingsContainer")
-BackButton = NodePath("MainMargin/PanelContainer/MainLayer/HBoxContainer/BackButton")
-SaveButton = NodePath("MainMargin/PanelContainer/MainLayer/HBoxContainer/SaveButton")
-ApplyButton = NodePath("MainMargin/PanelContainer/MainLayer/HBoxContainer/ApplyButton")
-RecoverButton = NodePath("MainMargin/PanelContainer/MainLayer/HBoxContainer/RecoverButton")
 
 [node name="MainMargin" type="MarginContainer" parent="." unique_id=2026774293]
 layout_mode = 1
@@ -59,6 +54,7 @@ theme_override_constants/separation = 24
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MainMargin/PanelContainer/MainLayer" unique_id=1155901785]
 layout_mode = 2
+theme_override_constants/separation = 12
 
 [node name="RecoverButton" type="Button" parent="MainMargin/PanelContainer/MainLayer/HBoxContainer" unique_id=258596613]
 custom_minimum_size = Vector2(256, 0)
@@ -69,21 +65,23 @@ text = "恢复默认"
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="SaveButton" type="Button" parent="MainMargin/PanelContainer/MainLayer/HBoxContainer" unique_id=1912751018]
-custom_minimum_size = Vector2(256, 0)
-layout_mode = 2
-text = "保存"
-
 [node name="ApplyButton" type="Button" parent="MainMargin/PanelContainer/MainLayer/HBoxContainer" unique_id=1553653239]
-custom_minimum_size = Vector2(256, 0)
+custom_minimum_size = Vector2(196, 0)
 layout_mode = 2
 text = "应用"
 
+[node name="SaveButton" type="Button" parent="MainMargin/PanelContainer/MainLayer/HBoxContainer" unique_id=1912751018]
+custom_minimum_size = Vector2(196, 0)
+layout_mode = 2
+text = "保存"
+
 [node name="BackButton" type="Button" parent="MainMargin/PanelContainer/MainLayer/HBoxContainer" unique_id=1729359769]
-custom_minimum_size = Vector2(256, 0)
+custom_minimum_size = Vector2(196, 0)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "取消"
 
+[connection signal="pressed" from="MainMargin/PanelContainer/MainLayer/HBoxContainer/RecoverButton" to="." method="OnRecoverButtonPressed"]
+[connection signal="pressed" from="MainMargin/PanelContainer/MainLayer/HBoxContainer/SaveButton" to="." method="OnSaveButtonPressed"]
 [connection signal="pressed" from="MainMargin/PanelContainer/MainLayer/HBoxContainer/BackButton" to="." method="OnBackButtonPressed"]

@@ -12,10 +12,7 @@ namespace SunriseSunset
         [Signal] public delegate void ResetRequestedEventHandler();//重置请求信号
 
         [Export] private VBoxContainer SettingsContainer;
-        [Export] private Button BackButton;
-        [Export] private Button SaveButton;
         [Export] private Button ApplyButton;
-        [Export] private Button RecoverButton;
 
         private Dictionary<string, Control> _controlMap = new();
         private Dictionary<string, string> _itemToSetMap = new();
@@ -44,10 +41,7 @@ namespace SunriseSunset
             
             ApplyButton.Visible = false;//应用按钮默认隐藏
 
-            BackButton.Pressed += OnBackButtonPressed;
-            SaveButton.Pressed += OnSaveButtonPressed;
             ApplyButton.Pressed += OnApplyButtonPressed;
-            RecoverButton.Pressed += OnRecoverButtonPressed;
         }
 
         //保存初始配置值
@@ -589,13 +583,6 @@ namespace SunriseSunset
             
             ConfigService.ConfigValueChanged -= OnConfigValueChanged;
             ConfigService.ConfigStaged -= OnConfigStaged;
-            
-            BackButton.Pressed -= OnBackButtonPressed;
-            SaveButton.Pressed -= OnSaveButtonPressed;
-            ApplyButton.Pressed -= OnApplyButtonPressed;
-            RecoverButton.Pressed -= OnRecoverButtonPressed;
-            
-            base._ExitTree();
         }
     }
 }
