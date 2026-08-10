@@ -505,7 +505,7 @@ namespace SunriseSunset
                 OkButtonText = okText,
                 CancelButtonText = "取消",
                 Size = (Vector2I)new Vector2(400, 200),
-                Theme = CreateDialogTheme()
+                //Theme = CreateDialogTheme()
             };
             
             _isDialogOpen = true;
