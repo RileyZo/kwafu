@@ -11,21 +11,13 @@ namespace SunriseSunset
 		[Export] public float SurfaceHeight;
 		[Export] public int AutoGenerateCount;
 
-		public event Action<double, Vector2> UpdateMigrateTreeEvent;
-
 		private List<MigrateTree> _migrateTrees = [];
 
 		public void SpawnMigrateTree()
 		{
 			var tree = MigrateTreeScene.Instantiate<MigrateTree>();
-			UpdateMigrateTreeEvent += tree.UpdateState;
 			AddChild(tree);
 			tree.ApplySurfaceHeight(SurfaceHeight);
 		}
-
-        public void TriggerUpdate(double delta, Vector2 lightDirection)
-        {
-            UpdateMigrateTreeEvent?.Invoke(delta, lightDirection);
-        }
     }
 }

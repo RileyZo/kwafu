@@ -5,18 +5,23 @@
 [ext_resource type="Script" uid="uid://nqmfcp8hpp2h" path="res://scenes/game/Game.cs" id="1_wnrko"]
 [ext_resource type="Script" uid="uid://i6h2vj88yuq1" path="res://scenes/game/services/CameraService.cs" id="2_wnrko"]
 [ext_resource type="PackedScene" uid="uid://4ex4i54lsapk" path="res://scenes/game/galaxy/Galaxy.tscn" id="3_365ku"]
+[ext_resource type="Script" uid="uid://65h0xbxg8dk0" path="res://scenes/game/services/MigrationService.cs" id="3_qf6a8"]
 [ext_resource type="Script" uid="uid://ce7a6wo6xj5m7" path="res://components/MouseDragComponent.cs" id="5_lyhax"]
 [ext_resource type="Script" uid="uid://dyvh8wudgal8v" path="res://components/WheelZoomComponent.cs" id="6_365ku"]
 [ext_resource type="PackedScene" uid="uid://ctih10rniasjc" path="res://scenes/game/hud/Hud.tscn" id="8_wnrko"]
 
 [node name="Game" type="Node" unique_id=2146128999 node_paths=PackedStringArray("Services")]
 script = ExtResource("1_wnrko")
-Services = [NodePath("CameraService")]
+Services = [NodePath("CameraService"), NodePath("MigrationService")]
 
 [node name="CameraService" type="Node" parent="." unique_id=934341754 node_paths=PackedStringArray("_camera")]
 script = ExtResource("2_wnrko")
 _camera = NodePath("../World/Camera2D")
 metadata/_custom_type_script = "uid://i6h2vj88yuq1"
+
+[node name="MigrationService" type="Node" parent="." unique_id=49319801]
+script = ExtResource("3_qf6a8")
+metadata/_custom_type_script = "uid://65h0xbxg8dk0"
 
 [node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=1169152213]
 layer = -1

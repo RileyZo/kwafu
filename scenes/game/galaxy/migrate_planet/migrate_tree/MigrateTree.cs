@@ -13,6 +13,8 @@ namespace SunriseSunset
         [Export] public Curve SpeedCurve { get; private set; }
         [Export] public float MaxSpeed { get; private set; }
 
+        private static MigrationService _migrationService;
+
         public int Age
         {
             get => _age;
@@ -34,6 +36,9 @@ namespace SunriseSunset
 
         public override void _EnterTree()
         {
+            if (_migrationService == null)
+                _migrationService = ServiceFinder.FindService<MigrationService>(this);
+
             SpeedCurve.BakeResolution = MaxAge;
         }
 
@@ -44,7 +49,7 @@ namespace SunriseSunset
             Sprite.Position = new Vector2(height, 0);
         }
 
-        public void UpdateState(double delta, Vector2 lightDirection)
+        public override void _PhysicsProcess(double delta)
         {
             _speed = SpeedCurve.SampleBaked(Age / MaxAge) * MaxSpeed;
             Longitude += _speed * (float)delta;

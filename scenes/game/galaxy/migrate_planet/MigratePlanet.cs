@@ -8,16 +8,21 @@ namespace SunriseSunset
 	{
 		[Export] public MigrateManager MigrateManager;
 
+        private MigrationService _migrationService;
+
         public override void _Ready()
         {
+            _migrationService = ServiceFinder.FindService<MigrationService>(this);
+            _migrationService.GetLightDirection = () => LightDirection;
+            _migrationService.GetPlanetRotation = () => Rotation % (float.Pi * 2);
+
             MigrateManager.SpawnMigrateTree();
         }
 
-        // 每物理帧更新自己和树的光照状态
+        // 每物理帧更新状态
         public override void _PhysicsProcess(double delta)
         {
             UpdateState(delta);
-            MigrateManager.TriggerUpdate(delta, LightDirection);
         }
 	}
 }

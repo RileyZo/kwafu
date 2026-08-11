@@ -251,10 +251,16 @@ namespace SunriseSunset
         public override void _Process(double delta)
         {
             if (_positionLockActive && _lockPositionGetter != null)
+            {
                 GlobalPosition = _lockPositionGetter() + _lockOffset;
+                EmitSignal(SignalName.PositionChanged, GlobalPosition);
+            }
 
             if (_rotationLockActive && _lockRotationGetter != null)
+            {
                 Rotation = _lockRotationGetter();
+                EmitSignal(SignalName.RotationChanged, Rotation);
+            }
         }
 
         /// <summary>
