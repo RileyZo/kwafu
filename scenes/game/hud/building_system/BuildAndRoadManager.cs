@@ -33,7 +33,7 @@ namespace SunriseSunset
 			GetChildBuild();
 			QueueRedraw();
 		}
-		public void BuildBranch(int Numb,Vector2 Vec,Build Parent,int Generation,float GenerationOffset) //Numb不包括自己，代表子节点数。GenerationOffset左负右正
+		public void BuildBranch(int Numb,Vector2 Vec,Build Parent,int Generation,float GenerationOffset) //Numb不包括自己，代表子节点数。GenerationOffset左负右正，继承代偏移。
 		{
 			if(Numb<1)return;
 			Build _TheBuildNode;
@@ -45,10 +45,13 @@ namespace SunriseSunset
 			float _Distance = 0; // 下一节点的距离
 			float _Interval = Interval;
             float _roll = (float)GD.RandRange(0f, 1f);
-			if(Generation == 1){if (_roll < 0.5f){BranchNumb=2;}else {BranchNumb=2;}}// 规划分支个数
-			else if(Generation <= 3){if (_roll < 0.3f){BranchNumb=1;}else if (_roll < 0.7f){BranchNumb=2;}else{BranchNumb=3;}}
-			else{{if (_roll < 0.5f){BranchNumb=1;}else if (_roll < 0.8f){BranchNumb=2;}else{BranchNumb=3;}}}
-			 
+			// 规划分支个数
+			if     (Generation == 1) {if (_roll < 0.2f){BranchNumb=2;} else                    {BranchNumb=3;} }                   // 初代
+			else if(Generation == 2) {if (_roll < 0.7f){BranchNumb=1;} else if (_roll < 0.9f)  {BranchNumb=2;}else{BranchNumb=3;}} // 中代开始
+			else if(Generation <= 4) {if (_roll < 0.8f){BranchNumb=1;} else if (_roll < 0.92f) {BranchNumb=2;}else{BranchNumb=3;}} // 中代结束，末枝开始
+			else if(Generation <= 6) {if (_roll < 0.5f){BranchNumb=1;} else if (_roll < 0.9f)  {BranchNumb=2;}else{BranchNumb=3;}} // 末枝收尾
+			else if(Generation <= 8) {if (_roll < 0.3f){BranchNumb=1;} else if (_roll < 0.7f)  {BranchNumb=2;}else{BranchNumb=3;}} // 限长
+			else                     {if (_roll < 0.5f){BranchNumb=2;} else                    {BranchNumb=3;}} // 限长
 			if (BranchNumb>_RemainingNumb){BranchNumb=_RemainingNumb;} // 防止分支超出可用节点
 			_RemainingNumb -= BranchNumb; // 计算可分配
 			_Interval /= BranchNumb;
@@ -65,14 +68,14 @@ namespace SunriseSunset
 					case 2:
 						if (_RemainingNumb <= 4)
 						{
-							ChildNumb[0] = _RemainingNumb;
+							ChildNumb[0] = GD.RandRange(0,_RemainingNumb);
+							ChildNumb[1] = _RemainingNumb - ChildNumb[0];
 						}
 						else
 						{
 							ChildNumb[0] = GD.RandRange(_RemainingNumb/2 - _RemainingNumb/4,_RemainingNumb/2 + _RemainingNumb/4);
 							ChildNumb[1] = _RemainingNumb - ChildNumb[0];
 						}
-						
 						break;
 					case 3:
 						while (true)
@@ -90,7 +93,27 @@ namespace SunriseSunset
 
 			for (int i=1;i<=BranchNumb;i++)
 			{
-				_Angle = (float)GD.RandRange(str + _Interval*(i-1) - float.Pi/2 +float.Pi/8 +GenerationOffset*float.Pi/12*Separation, str + _Interval*i - float.Pi/2 -float.Pi/8 +GenerationOffset*float.Pi/12*Separation); // 分配偏移角度 （区间，定向，扩距）
+				switch (BranchNumb)
+				{
+					case 1:
+						_Angle = (float)GD.RandRange(
+							(-float.Pi/12) -float.Pi/2  +GenerationOffset*float.Pi/12*Separation,
+							(float.Pi/12) -float.Pi/2  +GenerationOffset*float.Pi/12*Separation); // 分配偏移角度 （区间，定向，扩距）
+						break;
+					case 2:
+						_Angle = (float)GD.RandRange(
+							(-float.Pi/12 * 3/2 +(i-1)*float.Pi/6)*(3/Generation+1) -float.Pi/2 +GenerationOffset*float.Pi/12*Separation,
+							(-float.Pi/12 * 1/2 +(i-1)*float.Pi/6)*(3/Generation+1) -float.Pi/2 +GenerationOffset*float.Pi/12*Separation); // 分配偏移角度 （区间，定向，扩距）
+						break;
+					case 3:
+						_Angle = (float)GD.RandRange(
+							(-float.Pi/18 * 5/2 +(i-1)*float.Pi/9)*(3/Generation+1) -float.Pi/2  +GenerationOffset*float.Pi/12*Separation,
+							(-float.Pi/18 * 3/2 +(i-1)*float.Pi/9)*(3/Generation+1) -float.Pi/2  +GenerationOffset*float.Pi/12*Separation); // 分配偏移角度 （区间，定向，扩距）
+						break;
+				}
+				//_Angle = (float)GD.RandRange(
+				//	str + _Interval*(i-1) - float.Pi/2 +float.Pi/8 +GenerationOffset*float.Pi/12*Separation,
+				//	str + _Interval*i - float.Pi/2 -float.Pi/8 +GenerationOffset*float.Pi/12*Separation); // 分配偏移角度 （区间，定向，扩距）
 				_Distance = GD.RandRange(200, 230); // 距离
 				_Vec = new Vector2(Mathf.Cos(_Angle), Mathf.Sin(_Angle)) * _Distance; // 计算子位置
 				_TheBuildNode = AddBuildToBuildPool(_Vec+Vec);
@@ -99,7 +122,7 @@ namespace SunriseSunset
 				float _TheBuildNodeOffset = GenerationOffset;
 				if(BranchNumb==2){if(i==1)_TheBuildNodeOffset-=0.5f;else _TheBuildNodeOffset+=0.5f;}
 				if(BranchNumb==3){if(i==1)_TheBuildNodeOffset-=1f;if(i==3)_TheBuildNodeOffset+=1f;}
-				BuildBranch(ChildNumb[i-1],_Vec+Vec,_TheBuildNode,Generation++,_TheBuildNodeOffset);
+				BuildBranch(ChildNumb[i-1],_Vec+Vec,_TheBuildNode,Generation+1,_TheBuildNodeOffset);
 			}
 		}
 		public Build AddBuildToBuildPool(Vector2 Vec)
