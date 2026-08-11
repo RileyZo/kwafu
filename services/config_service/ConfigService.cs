@@ -1,4 +1,3 @@
-// services/ConfigService.cs
 using Godot;
 using System;
 using System.Collections.Generic;
@@ -6,30 +5,36 @@ using System.Linq;
 
 namespace SunriseSunset
 {
-    public static class ConfigService
+    public partial class ConfigService : Node, IGlobalService<ConfigService>
     {
-        private static Dictionary<string, ConfigSet> _configSets = new();
-        private static Dictionary<string, Variant> _stagedValues = new();
-        private static string _configPath = "user://configs.json";
-        private static bool _isInitialized = false;
+        public static ConfigService Instance { get; private set; }
 
-        public static event Action<string, Variant> ConfigValueChanged;
-        public static event Action<string, Variant> ConfigStaged;
+        private Dictionary<string, ConfigSet> _configSets = new();
+        private Dictionary<string, Variant> _stagedValues = new();
+        private string _configPath = "user://configs.json";
+        private bool _isInitialized = false;
 
-        public static bool IsInitialized => _isInitialized;
+        public event Action<string, Variant> ConfigValueChanged;
+        public event Action<string, Variant> ConfigStaged;
 
-        public static void Initialize()
+        public bool IsInitialized => _isInitialized;
+
+        public override void _Ready()
         {
-            if (_isInitialized) return;
+            if (Instance != null)
+            {
+                QueueFree();
+                return;
+            }
+            Instance = this;
 
             RegisterConfigSets();
             LoadConfigs();
             ApplyAllConfigs();
-            
             _isInitialized = true;
         }
 
-        private static void RegisterConfigSets()
+        private void RegisterConfigSets()
         {
             var displaySet = new DisplayConfigSet();
             displaySet.ConfigItemChanged += OnConfigItemChanged;
@@ -44,14 +49,14 @@ namespace SunriseSunset
             _configSets["audio"] = audioSet;
         }
 
-        private static void OnConfigItemChanged(string key, Variant newValue)
+        private void OnConfigItemChanged(string key, Variant newValue)
         {
             _stagedValues[key] = newValue;
             ConfigValueChanged?.Invoke(key, newValue);
             ConfigStaged?.Invoke(key, newValue);
         }
 
-        public static IEnumerable<(string Key, object Item, string SetName)> GetAllConfigItems()
+        public IEnumerable<(string Key, ConfigItem Item, string SetName)> GetAllConfigItems()
         {
             foreach (var kvp in _configSets)
             {
@@ -65,7 +70,7 @@ namespace SunriseSunset
             }
         }
 
-        public static T GetValue<T>(string key, T defaultValue = default)
+        public T GetValue<[MustBeVariant] T>(string key, T defaultValue = default)
         {
             foreach (var set in _configSets.Values)
             {
@@ -77,7 +82,7 @@ namespace SunriseSunset
             return defaultValue;
         }
 
-        public static void SetValue<T>(string key, T value)
+        public void SetValue<[MustBeVariant] T>(string key, T value)
         {
             foreach (var set in _configSets.Values)
             {
@@ -91,13 +96,13 @@ namespace SunriseSunset
             }
         }
 
-        public static ConfigSet GetConfigSet(string setName)
+        public ConfigSet GetConfigSet(string setName)
         {
             _configSets.TryGetValue(setName, out var set);
             return set;
         }
 
-        public static void ApplyConfigSet(string setName)
+        public void ApplyConfigSet(string setName)
         {
             if (_configSets.TryGetValue(setName, out var set))
             {
@@ -105,7 +110,7 @@ namespace SunriseSunset
             }
         }
 
-        public static void ApplyAllConfigs()
+        public void ApplyAllConfigs()
         {
             foreach (var set in _configSets.Values)
             {
@@ -113,13 +118,13 @@ namespace SunriseSunset
             }
         }
 
-        public static void ApplyStagedChanges()
+        public void ApplyStagedChanges()
         {
             ApplyAllConfigs();
             _stagedValues.Clear();
         }
 
-        public static void SaveConfigs()
+        public void SaveConfigs()
         {
             var allData = new Godot.Collections.Dictionary<string, Variant>();
             
@@ -134,62 +139,49 @@ namespace SunriseSunset
                 allData[kvp.Key] = dataDict;
             }
 
-            try
+            string json = Json.Stringify(allData);
+            using var file = FileAccess.Open(_configPath, FileAccess.ModeFlags.Write);
+            if (file != null)
             {
-                string json = Json.Stringify(allData);
-                using var file = FileAccess.Open(_configPath, FileAccess.ModeFlags.Write);
-                if (file != null)
-                {
-                    file.StoreString(json);
-                }
-            }
-            catch (Exception e)
-            {
-                GD.PrintErr($"保存配置失败: {e.Message}");
+                file.StoreString(json);
             }
         }
 
-        public static void LoadConfigs()
+        public void LoadConfigs()
         {
             if (!FileAccess.FileExists(_configPath))
             {
                 return;
             }
             
-            try
+        using var file = FileAccess.Open(_configPath, FileAccess.ModeFlags.Read);
+        if (file == null) return;
+        
+        string json = file.GetAsText();
+        var data = Json.ParseString(json);
+        if (data.VariantType != Variant.Type.Nil)
+        {
+            var dict = data.AsGodotDictionary();
+            
+            foreach (var setKey in dict.Keys)
             {
-                using var file = FileAccess.Open(_configPath, FileAccess.ModeFlags.Read);
-                if (file == null) return;
-                
-                string json = file.GetAsText();
-                var data = Json.ParseString(json);
-                if (data.VariantType != Variant.Type.Nil)
+                string setKeyStr = setKey.AsString();
+                if (_configSets.TryGetValue(setKeyStr, out var set))
                 {
-                    var dict = data.AsGodotDictionary();
-                    
-                    foreach (var setKey in dict.Keys)
+                    var setData = dict[setKey].AsGodotDictionary();
+                    var deserializeDict = new Dictionary<string, Variant>();
+                    foreach (var item in setData)
                     {
-                        string setKeyStr = setKey.AsString();
-                        if (_configSets.TryGetValue(setKeyStr, out var set))
-                        {
-                            var setData = dict[setKey].AsGodotDictionary();
-                            var deserializeDict = new Dictionary<string, Variant>();
-                            foreach (var item in setData)
-                            {
-                                deserializeDict[item.Key.AsString()] = item.Value;
-                            }
-                            set.Deserialize(deserializeDict);
-                        }
+                        deserializeDict[item.Key.AsString()] = item.Value;
                     }
+                    set.Deserialize(deserializeDict);
                 }
-            }
-            catch (Exception e)
-            {
-                GD.PrintErr($"加载配置失败: {e.Message}");
             }
         }
 
-        public static void ResetAllToDefaults()
+        }
+
+        public void ResetAllToDefaults()
         {
             foreach (var set in _configSets.Values)
             {

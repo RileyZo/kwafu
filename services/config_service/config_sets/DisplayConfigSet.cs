@@ -1,3 +1,4 @@
+// services/config_sets/DisplayConfigSet.cs
 using Godot;
 using System;
 using System.Collections.Generic;
@@ -14,14 +15,15 @@ namespace SunriseSunset
         public const int MODE_BORDERLESS = 2;
         public const int MODE_EXCLUSIVE_FULLSCREEN = 3;
         
-        private Vector2I _windowedSize = new Vector2I(1280, 720);
-        private Vector2I _windowedPosition = new Vector2I(100, 100);
+        [Export] private Vector2I _windowedSize = new Vector2I(1280, 720);
+        [Export] private Vector2I _windowedPosition = new Vector2I(100, 100);
         private bool _hasSavedWindowState = false;
         
         public DisplayConfigSet()
         {
             ConfigSetName = "显示设置";
             ConfigSetDescription = "游戏显示相关配置";
+            SetKey = "display";
             
             AddDropdownConfigItem<int>(
                 KEY_DISPLAY_MODE, 

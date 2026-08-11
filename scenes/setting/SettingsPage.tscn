@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bur2u4u3ghc2e"]
 
 [ext_resource type="Script" uid="uid://bafgclkt1h8oq" path="res://scenes/setting/SettingsPageController.cs" id="1_1j7rm"]
+[ext_resource type="PackedScene" uid="uid://d4knormoifolw" path="res://scenes/setting/config_controls/drodown/DrodownControl.tscn" id="2_b5p1t"]
+[ext_resource type="PackedScene" uid="uid://dx3213i7ivhba" path="res://scenes/setting/config_controls/slider/SliderControl.tscn" id="3_liwlg"]
 
-[node name="SettingsPage" type="Control" unique_id=276643523 node_paths=PackedStringArray("SettingsContainer", "ApplyButton")]
+[node name="SettingsPage" type="Control" unique_id=276643523 node_paths=PackedStringArray("SettingsContainer", "ApplyButton", "SaveButton", "ResetButton", "BackButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,6 +14,11 @@ grow_vertical = 2
 script = ExtResource("1_1j7rm")
 SettingsContainer = NodePath("MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer/SettingType1/SettingsContainer")
 ApplyButton = NodePath("MainMargin/PanelContainer/MainLayer/HBoxContainer/ApplyButton")
+SaveButton = NodePath("MainMargin/PanelContainer/MainLayer/HBoxContainer/SaveButton")
+ResetButton = NodePath("MainMargin/PanelContainer/MainLayer/HBoxContainer/RecoverButton")
+BackButton = NodePath("MainMargin/PanelContainer/MainLayer/HBoxContainer/BackButton")
+DropdownControlScene = ExtResource("2_b5p1t")
+SliderControlScene = ExtResource("3_liwlg")
 
 [node name="MainMargin" type="MarginContainer" parent="." unique_id=2026774293]
 layout_mode = 1

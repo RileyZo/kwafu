@@ -1,9 +1,8 @@
-// services/ConfigSet.cs
+// services/ConfigService/ConfigSet.cs
 using Godot;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 
 namespace SunriseSunset
 {
@@ -12,108 +11,75 @@ namespace SunriseSunset
     {
         [Export] public string ConfigSetName { get; set; }
         [Export] public string ConfigSetDescription { get; set; }
+        [Export] public string SetKey { get; set; }
         
         public string DisplayName => ConfigSetName;
         public string DisplayDescription => ConfigSetDescription;
         
-        protected Dictionary<string, object> _configItems = new();
-        protected Dictionary<string, ConfigItemMetadata> _metadata = new();
+        protected Dictionary<string, ConfigItem> _configItems = new();
 
         [Signal] public delegate void ConfigItemChangedEventHandler(string key, Variant newValue);
 
-        public void AddConfigItem<[MustBeVariant] T>(string key, string name, string description, T defaultValue, bool showInSettings = true)
-        {
-            var item = new ConfigItem<T>(name, description, defaultValue, showInSettings);
-            item.OnValueChanged += (newValue) => OnConfigItemChanged(key, newValue);
-            
-            _configItems[key] = item;
-            _metadata[key] = new ConfigItemMetadata
-            {
-                Type = typeof(T).FullName,
-                Name = name,
-                Description = description,
-                ShowInSettings = showInSettings,
-                DefaultValue = defaultValue,
-                ItemType = "default"
-            };
-        }
-
-        public void AddConfigItem<[MustBeVariant] T>(string key, string name, string description, T defaultValue, string itemType, bool showInSettings = true)
-        {
-            var item = new ConfigItem<T>(name, description, defaultValue, itemType, showInSettings);
-            item.OnValueChanged += (newValue) => OnConfigItemChanged(key, newValue);
-            
-            _configItems[key] = item;
-            _metadata[key] = new ConfigItemMetadata
-            {
-                Type = typeof(T).FullName,
-                Name = name,
-                Description = description,
-                ShowInSettings = showInSettings,
-                DefaultValue = defaultValue,
-                ItemType = itemType
-            };
-        }
-
-        // ✅ 新增：带下拉选项的添加方法
         public void AddDropdownConfigItem<[MustBeVariant] T>(string key, string name, string description, 
             T defaultValue, List<KeyValuePair<string, T>> options, bool showInSettings = true)
         {
-            var item = new ConfigItem<T>(name, description, defaultValue, "dropdown", options, showInSettings);
+            var item = new DropdownConfigItem<T>(name, description, defaultValue, options, showInSettings);
             item.OnValueChanged += (newValue) => OnConfigItemChanged(key, newValue);
-            
             _configItems[key] = item;
-            _metadata[key] = new ConfigItemMetadata
-            {
-                Type = typeof(T).FullName,
-                Name = name,
-                Description = description,
-                ShowInSettings = showInSettings,
-                DefaultValue = defaultValue,
-                ItemType = "dropdown"
-            };
         }
 
-        public virtual IEnumerable<(string Key, object Item)> GetConfigItems()
+        public void AddSliderConfigItem(string key, string name, string description, float defaultValue,
+            float minValue = 0f, float maxValue = 1f, float step = 0.01f, bool showInSettings = true)
         {
-            foreach (var kvp in _metadata)
+            var item = new SliderConfigItem(name, description, defaultValue, minValue, maxValue, step, showInSettings);
+            item.OnValueChanged += (newValue) => OnConfigItemChanged(key, newValue);
+            _configItems[key] = item;
+        }
+
+        public void AddBoolConfigItem(string key, string name, string description, bool defaultValue, bool showInSettings = true)
+        {
+            var item = new BoolConfigItem(name, description, defaultValue, showInSettings);
+            item.OnValueChanged += (newValue) => OnConfigItemChanged(key, newValue);
+            _configItems[key] = item;
+        }
+
+        public void AddStringConfigItem(string key, string name, string description, string defaultValue, bool showInSettings = true)
+        {
+            var item = new StringConfigItem(name, description, defaultValue, showInSettings);
+            item.OnValueChanged += (newValue) => OnConfigItemChanged(key, newValue);
+            _configItems[key] = item;
+        }
+
+        public virtual IEnumerable<(string Key, ConfigItem Item)> GetConfigItems()
+        {
+            foreach (var kvp in _configItems)
             {
-                if (kvp.Value.ShowInSettings && _configItems.TryGetValue(kvp.Key, out var item))
+                if (kvp.Value.ShowInSettings)
                 {
-                    yield return (kvp.Key, item);
+                    yield return (kvp.Key, kvp.Value);
                 }
             }
         }
 
-        public virtual T GetValue<T>(string key)
-        {
-            var item = GetConfigItem<T>(key);
-            return item != null ? item.Value : default;
-        }
-
-        public virtual void SetValue<T>(string key, T value)
-        {
-            var item = GetConfigItem<T>(key);
-            if (item != null)
-                item.Value = value;
-        }
-
-        public IEnumerable<string> GetAllKeys() => _metadata.Keys;
-
-        private ConfigItem<T> GetConfigItem<T>(string key)
+        public virtual T GetValue<[MustBeVariant] T>(string key)
         {
             if (_configItems.TryGetValue(key, out var item) && item is ConfigItem<T> typedItem)
-                return typedItem;
-            return null;
+                return typedItem.Value;
+            return default;
         }
+
+        public virtual void SetValue<[MustBeVariant] T>(string key, T value)
+        {
+            if (_configItems.TryGetValue(key, out var item) && item is ConfigItem<T> typedItem)
+                typedItem.Value = value;
+        }
+
+        public IEnumerable<string> GetAllKeys() => _configItems.Keys;
 
         public virtual void ResetToDefault(string key)
         {
             if (_configItems.TryGetValue(key, out var item))
-            {
-                var resetMethod = item.GetType().GetMethod("ResetToDefault");
-                resetMethod?.Invoke(item, null);
-            }
+                item.ResetToDefault();
         }
 
         public virtual void ResetAllToDefaults()
@@ -124,47 +90,16 @@ namespace SunriseSunset
             }
         }
 
-        public virtual void Apply()
-        {
-            // 子类重写
-        }
+        public virtual void Apply() { }
 
         public virtual Dictionary<string, Variant> Serialize()
         {
             var data = new Dictionary<string, Variant>();
-            
             foreach (var kvp in _configItems)
             {
-                var item = kvp.Value;
-                var valueProperty = item.GetType().GetProperty("Value");
-                if (valueProperty != null)
-                {
-                    var value = valueProperty.GetValue(item);
-                    if (value != null)
-                    {
-                        var genericType = item.GetType().GetGenericArguments()[0];
-                        var result = CallToVariant(value, genericType);
-                        data[kvp.Key] = (Variant)result;
-                    }
-                }
+                data[kvp.Key] = kvp.Value.ToVariant();
             }
-            
             return data;
-        }
-
-        private Variant ToVariant<[MustBeVariant] T>(T value)
-        {
-            if (value == null)
-                return default;
-            return Variant.From(value);
-        }
-
-        private object CallToVariant(object value, Type genericType)
-        {
-            var method = typeof(ConfigSet).GetMethod("ToVariant", 
-                BindingFlags.NonPublic | BindingFlags.Instance);
-            var genericMethod = method.MakeGenericMethod(genericType);
-            return genericMethod.Invoke(this, new[] { value });
         }
 
         public virtual void Deserialize(Dictionary<string, Variant> data)
@@ -173,60 +108,21 @@ namespace SunriseSunset
             {
                 if (_configItems.TryGetValue(kvp.Key, out var item))
                 {
-                    var valueProperty = item.GetType().GetProperty("Value");
-                    if (valueProperty != null)
+                    try
                     {
-                        try
-                        {
-                            var genericType = item.GetType().GetGenericArguments()[0];
-                            var result = CallFromVariant(kvp.Value, genericType);
-                            valueProperty.SetValue(item, result);
-                        }
-                        catch (Exception e)
-                        {
-                            GD.PrintErr($"反序列化配置项 {kvp.Key} 失败: {e.Message}");
-                        }
+                        item.FromVariant(kvp.Value);
+                    }
+                    catch (Exception e)
+                    {
+                        GD.PrintErr($"反序列化配置项 {kvp.Key} 失败: {e.Message}");
                     }
                 }
             }
         }
 
-        private T FromVariant<[MustBeVariant] T>(Variant variant)
-        {
-            return variant.As<T>();
-        }
-
-        private object CallFromVariant(Variant variant, Type genericType)
-        {
-            var method = typeof(ConfigSet).GetMethod("FromVariant", 
-                BindingFlags.NonPublic | BindingFlags.Instance);
-            var genericMethod = method.MakeGenericMethod(genericType);
-            return genericMethod.Invoke(this, new object[] { variant });
-        }
-
         private void OnConfigItemChanged<[MustBeVariant] T>(string key, T newValue)
         {
-            if (newValue != null)
-            {
-                try
-                {
-                    EmitSignal(SignalName.ConfigItemChanged, key, ToVariant(newValue));
-                }
-                catch (Exception e)
-                {
-                    GD.PrintErr($"无法发送配置项改变事件 {key}: {e.Message}");
-                }
-            }
-        }
-
-        public class ConfigItemMetadata
-        {
-            public string Type { get; set; }
-            public string Name { get; set; }
-            public string Description { get; set; }
-            public bool ShowInSettings { get; set; }
-            public object DefaultValue { get; set; }
-            public string ItemType { get; set; } = "default";
+            EmitSignal(SignalName.ConfigItemChanged, key, Variant.From(newValue));
         }
     }
 }

@@ -1,4 +1,3 @@
-// scenes/main_enum/MainEnum.cs
 using Godot;
 
 namespace SunriseSunset
@@ -12,41 +11,32 @@ namespace SunriseSunset
 
         public override void _Ready()
         {
-            if (!ConfigService.IsInitialized)
-            {
-                ConfigService.Initialize();
-            }
-            
             ApplyLoadedConfigs();
         }
 
         private void ApplyLoadedConfigs()
         {
-            ConfigService.ApplyAllConfigs();
+            ConfigService.Instance.ApplyAllConfigs();
         }
 
         public void OpenPage(int pageIndex)
         {
-            if (TabContainer != null)
-                TabContainer.CurrentTab = pageIndex;
+            TabContainer.CurrentTab = pageIndex;
         }
 
         public void ShowMainEnum()
         {
-            if (TabContainer != null)
-                TabContainer.CurrentTab = MAIN_ENUM_PAGE_INDEX;
+            TabContainer.CurrentTab = MAIN_ENUM_PAGE_INDEX;
         }
 
         public void NewGame()
         {
-            if (GameScene != null)
-                GetTree().ChangeSceneToPacked(GameScene);
+            GetTree().ChangeSceneToPacked(GameScene);
         }
 
         public void ContinueGame()
         {
-            if (GameScene != null)
-                GetTree().ChangeSceneToPacked(GameScene);
+            GetTree().ChangeSceneToPacked(GameScene);
         }
 
         public void ExitGame()

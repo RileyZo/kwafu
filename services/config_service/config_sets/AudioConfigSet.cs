@@ -1,3 +1,4 @@
+// services/ConfigService/config_sets/AudioConfigSet.cs
 using Godot;
 
 namespace SunriseSunset
@@ -18,20 +19,23 @@ namespace SunriseSunset
         {
             ConfigSetName = "音频设置";
             ConfigSetDescription = "游戏音频相关配置";
+            SetKey = "audio";
             
-            AddConfigItem<float>(
+            AddSliderConfigItem(
                 KEY_MUSIC_VOLUME,
                 "音乐音量",
                 "音乐音量大小 (0.0 - 1.0)",
                 0.7f,
+                0f, 1f, 0.01f,
                 true
             );
             
-            AddConfigItem<float>(
+            AddSliderConfigItem(
                 KEY_SFX_VOLUME,
                 "音效音量",
                 "音效音量大小 (0.0 - 1.0)",
                 0.9f,
+                0f, 1f, 0.01f,
                 true
             );
         }
@@ -69,9 +73,9 @@ namespace SunriseSunset
         
         private void ApplyVolumeToBus(string busName, float volume)
         {
-			int busIndex = AudioServer.GetBusIndex(busName);
-			float dbVolume = Mathf.LinearToDb(volume);
-			AudioServer.SetBusVolumeDb(busIndex, dbVolume);
+            int busIndex = AudioServer.GetBusIndex(busName);
+            float dbVolume = Mathf.LinearToDb(volume);
+            AudioServer.SetBusVolumeDb(busIndex, dbVolume);
         }
         
         public override void ResetAllToDefaults()

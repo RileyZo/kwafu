@@ -1,5 +1,4 @@
 using Godot;
-using SunriseSunset;
 
 namespace SunriseSunset
 {
@@ -13,6 +12,13 @@ namespace SunriseSunset
 		{
 			ConfigName.Text = configName;
 			Slider.Value = currentValue;
+			UpdateCurrentValueLabel(currentValue);
 		}
+
+		private void UpdateCurrentValueLabel(float value)
+        {
+            CurrentValue.Text = $"{value * 100:F0}%";
+        }
+		
 	}
 }
