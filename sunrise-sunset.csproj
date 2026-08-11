@@ -7,8 +7,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="script_templates\Node\StandardTemplates.cs" />
+    <Compile Remove="script_templates\Object\StandardTemplates.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="script_templates\Node\StandardTemplates.cs" />
+    <None Include="script_templates\Object\StandardTemplates.cs" />
   </ItemGroup>
 </Project>
