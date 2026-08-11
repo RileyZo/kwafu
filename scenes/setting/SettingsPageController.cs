@@ -11,177 +11,176 @@ namespace SunriseSunset
         [Signal] public delegate void ApplyRequestedEventHandler();
         [Signal] public delegate void ResetRequestedEventHandler();
 
-        [Export] private VBoxContainer SettingsContainer;
         [Export] private Button ApplyButton;
-        [Export] private Button SaveButton;
-        [Export] private Button ResetButton;
-        [Export] private Button BackButton;
-        [Export] private PackedScene DropdownControlScene;
-        [Export] private PackedScene SliderControlScene;
 
-        private Dictionary<string, Control> _controlMap = new();
-        private Dictionary<string, string> _itemToSetMap = new();
-        private Dictionary<string, object> _initialValues = new();
+        [Export] private DrodownControl DisplayControl;
+        [Export] private  DrodownControl FpsControl;
+        [Export] private SliderControl MusicVolumeControl;
+        [Export] private SliderControl SoundVolumeControl;
+        
+
+        private readonly Dictionary<string, Control> _controlMap = new();
+        private readonly Dictionary<string, ConfigItem> _configItems = new();
+        private readonly Dictionary<string, object> _initialValues = new();
+
         private ConfirmationDialog _currentDialog;
 
-        private bool _hasUnappliedChanges = false; // 有修改但未应用
-        private bool _hasUnsavedChanges = false;   // 有修改但未保存
+        private bool _hasUnappliedChanges;
+        private bool _hasUnsavedChanges;
+        private bool _isUpdatingUI;
 
         public override void _Ready()
         {
-            ApplyButton.Pressed += OnApplyButtonPressed;
-            SaveButton.Pressed += OnSaveButtonPressed;
-            ResetButton.Pressed += OnResetButtonPressed;
-            BackButton.Pressed += OnBackButtonPressed;
-
             ConfigService.Instance.ConfigValueChanged += OnConfigValueChanged;
             ConfigService.Instance.ConfigStaged += OnConfigStaged;
 
-            BuildSettingsUI();
+            CacheConfigItems();
+            BindExistingControls();
             SaveInitialValues();
             UpdateButtonVisibility();
         }
 
-        private void SaveInitialValues()
+        private void CacheConfigItems()
         {
-            _initialValues.Clear();
+            _configItems.Clear();
 
-            foreach (var (key, item, _) in ConfigService.Instance.GetAllConfigItems())
+            foreach (var (key, item, _) in ConfigService.Instance.GetAllConfigItems())                  
             {
-                _initialValues[key] = item.GetValue();
+                _configItems[key] = item;
             }
         }
 
-        // 检查当前值是否与初始值不同
-        private bool HasChangesFromInitial()
+        private void BindExistingControls()
         {
-            foreach (var (key, item, _) in ConfigService.Instance.GetAllConfigItems())
+            BindDropdown("display_mode", DisplayControl);
+            BindDropdown("fps_limit", FpsControl);
+            BindSlider("music_volume", MusicVolumeControl);
+            BindSlider("sfx_volume", SoundVolumeControl);
+        }
+
+        private void BindDropdown(
+            string key,
+            DrodownControl control)
+        {
+            if (!TryGetConfigItem<DropdownConfigItem<int>>(key,out var item))         
             {
-                var currentValue = item.GetValue();
-                if (!Equals(currentValue, _initialValues[key]))
-                    return true;
+                return;
             }
-            return false;
-        }
 
-        // 是否有未保存的更改
-        private bool HasUnsavedChanges()
-        {
-            return _hasUnsavedChanges || HasChangesFromInitial();
-        }
-
-        // 更新应用按钮可见性
-        private void UpdateButtonVisibility()
-        {
-            // 应用按钮：有未应用的修改时显示
-            ApplyButton.Visible = _hasUnappliedChanges;
-        }
-
-        // 标记值已修改
-        private void MarkValueChanged()
-        {
-            _hasUnappliedChanges = true;
-            _hasUnsavedChanges = true;
-            UpdateButtonVisibility();
-        }
-
-        private void BuildSettingsUI()
-        {
-            ClearOldControls();
-
-            foreach (var (key, item, setName) in ConfigService.Instance.GetAllConfigItems())
+            var currentValue =ConfigService.Instance.GetValue<int>(key);
+                
+            var options = item.DropdownOptions.Select(option => option.Key).ToList();
+                
+            var selectedIndex = item.DropdownOptions.FindIndex(option => option.Value == currentValue);
+                
+            control.Apply(item.Name,options,selectedIndex >= 0 ? selectedIndex : 0);
+                
+            control.OptionButton.ItemSelected += index =>
             {
-                var control = CreateControlForItem(key, item);
-                SettingsContainer.AddChild(control);
-                _controlMap[key] = control;
-                _itemToSetMap[key] = setName;
-            }
-        }
+                if (_isUpdatingUI)
+                    return;
 
-        private Control CreateControlForItem(string key, ConfigItem item)
-        {
-            switch (item)
-            {
-                case DropdownConfigItem<int> dropdownItem:
-                    return CreateDropdownControl(key, dropdownItem);
-                case SliderConfigItem sliderItem:
-                    return CreateSliderControl(key, sliderItem);
-                default:
-                    return null;
-            }
-        }
+                var optionIndex = (int)index;
 
-        private Control CreateDropdownControl(string key, DropdownConfigItem<int> item)
-        {
-            var control = DropdownControlScene.Instantiate<DrodownControl>();
-            var currentValue = ConfigService.Instance.GetValue<int>(key);
-            
-            var options = item.DropdownOptions.Select(opt => opt.Key).ToList();
-            int selectedIndex = options.FindIndex(opt => 
-                item.DropdownOptions[options.IndexOf(opt)].Value == currentValue);
-            if (selectedIndex == -1) selectedIndex = 0;
-            
-            control.Apply(item.Name, options, selectedIndex);
-            
-            control.OptionButton.ItemSelected += (index) => {
-                int intIndex = (int)index;
-                if (intIndex >= 0 && intIndex < item.DropdownOptions.Count)
+                if (optionIndex < 0 || optionIndex >= item.DropdownOptions.Count)
                 {
-                    int value = item.DropdownOptions[intIndex].Value;
-                    ConfigService.Instance.SetValue(key, value);
-                    MarkValueChanged();
+                    return;
                 }
+
+                var value = item.DropdownOptions[optionIndex].Value;
+
+                ConfigService.Instance.SetValue(key, value);
             };
-            
-            return control;
+
+            _controlMap[key] = control;
         }
 
-        private Control CreateSliderControl(string key, SliderConfigItem item)
+        private void BindSlider(string key,SliderControl control)   
         {
-            var control = SliderControlScene.Instantiate<SliderControl>();
-            var currentValue = ConfigService.Instance.GetValue<float>(key);
+            if (!TryGetConfigItem<SliderConfigItem>(key,out var item))                                              
+                return;
             
+            var currentValue =ConfigService.Instance.GetValue<float>(key);
+                
             control.Apply(item.Name, currentValue);
-            
-            control.Slider.ValueChanged += (value) => {
-                float floatVal = (float)value;
-                ConfigService.Instance.SetValue(key, floatVal);
-                control.CurrentValue.Text = $"{floatVal * 100:F0}%";
-                MarkValueChanged();
+
+            control.Slider.ValueChanged += value =>
+            {
+                if (_isUpdatingUI)
+                    return;
+
+                var floatValue = (float)value;
+
+                ConfigService.Instance.SetValue(key,floatValue);
+                    
+                control.CurrentValue.Text = $"{floatValue * 100:F0}%";                 
             };
+
+            _controlMap[key] = control;
+        }
+
+        private bool TryGetConfigItem<T>(string key,out T item)where T : ConfigItem
             
-            return control;
+        {
+            if (_configItems.TryGetValue(key, out var configItem) &&configItem is T typedItem)
+            {
+                item = typedItem;
+                return true;
+            }
+
+            item = null;
+            return false;
         }
 
         private void UpdateUI(string key)
         {
-            if (!_controlMap.TryGetValue(key, out var control)) return;
+            if (!_controlMap.TryGetValue(key, out var control))
+                return;
 
-            var item = ConfigService.Instance.GetAllConfigItems()
-                .FirstOrDefault(x => x.Key == key).Item;
-            if (item == null) return;
+            if (!_configItems.TryGetValue(key, out var item))
+                return;
 
-            var value = item.GetValue();
+            _isUpdatingUI = true;
 
-            switch (control)
+            try
             {
-                case DrodownControl dropdown:
-                    if (item is DropdownConfigItem<int> dropdownItem)
+                switch (control)
+                {
+                    case DrodownControl dropdown
+                        when item is DropdownConfigItem<int> dropdownItem:
                     {
-                        int currentValue = (int)value;
-                        int selectedIndex = dropdownItem.DropdownOptions
-                            .FindIndex(opt => opt.Value == currentValue);
+                        var currentValue =
+                            ConfigService.Instance.GetValue<int>(key);
+
+                        var selectedIndex =
+                            dropdownItem.DropdownOptions.FindIndex(
+                                option =>
+                                    option.Value == currentValue);
+
                         if (selectedIndex >= 0)
                         {
-                            dropdown.OptionButton.Select(selectedIndex);
+                            dropdown.OptionButton.Select(
+                                selectedIndex);
                         }
+
+                        break;
                     }
-                    break;
-                case SliderControl slider:
-                    float floatVal = (float)value;
-                    slider.Slider.Value = floatVal;
-                    slider.CurrentValue.Text = $"{floatVal * 100:F0}%";
-                    break;
+
+                    case SliderControl slider:
+                    {
+                        var currentValue = ConfigService.Instance.GetValue<float>(key);
+                         
+                        slider.Slider.SetValueNoSignal(currentValue);
+                            
+                        slider.CurrentValue.Text = $"{currentValue * 100:F0}%";
+                            
+                        break;
+                    }
+                }
+            }
+            finally
+            {
+                _isUpdatingUI = false;
             }
         }
 
@@ -191,130 +190,160 @@ namespace SunriseSunset
             {
                 UpdateUI(key);
             }
+
             UpdateButtonVisibility();
         }
 
-        private void ClearOldControls()
+        private void SaveInitialValues()
         {
-            foreach (var kvp in _controlMap)
+            _initialValues.Clear();
+
+            foreach (var (key, item, _) in ConfigService.Instance.GetAllConfigItems())               
             {
-                if (kvp.Value.GetParent() == SettingsContainer)
-                {
-                    SettingsContainer.RemoveChild(kvp.Value);
-                    kvp.Value.QueueFree();
-                }
+                _initialValues[key] = item.GetValue();
             }
-            _controlMap.Clear();
-            _itemToSetMap.Clear();
         }
 
-        private void OnConfigValueChanged(string key, Variant newValue)
+        private bool HasChangesFromInitial()
+        {
+            foreach (var (key, item, _) in ConfigService.Instance.GetAllConfigItems())      
+            {
+                if (!_initialValues.TryGetValue(key,out var initialValue))     
+                {
+                    return true;
+                }
+                if (!Equals(item.GetValue(), initialValue))
+                    return true;
+            }
+            return false;
+        }
+
+        private bool HasUnsavedChanges()
+        {
+            return _hasUnsavedChanges || HasChangesFromInitial();
+        }
+
+        private void UpdateButtonVisibility()
+        {
+            ApplyButton.Visible = _hasUnappliedChanges;
+        }
+
+        private void MarkValueChanged()
+        {
+            _hasUnappliedChanges = true;
+            _hasUnsavedChanges = true;
+            UpdateButtonVisibility();
+        }
+
+        private void OnConfigValueChanged(string key,Variant newValue)
         {
             UpdateUI(key);
         }
 
-        private void OnConfigStaged(string key, Variant newValue)
+        private void OnConfigStaged(string key,Variant newValue)
         {
             MarkValueChanged();
         }
 
-        // 应用按钮：只应用配置，不清除未保存标记
         private void OnApplyButtonPressed()
         {
             ConfigService.Instance.ApplyStagedChanges();
-            _hasUnappliedChanges = false; // 已应用，清除未应用标记
+
+            _hasUnappliedChanges = false;
             UpdateButtonVisibility();
+
             EmitSignal(SignalName.ApplyRequested);
         }
 
-        // 保存按钮：应用并保存，清除所有标记
         private void OnSaveButtonPressed()
         {
             ConfigService.Instance.ApplyStagedChanges();
             ConfigService.Instance.SaveConfigs();
+
             _hasUnappliedChanges = false;
             _hasUnsavedChanges = false;
+
             SaveInitialValues();
             UpdateButtonVisibility();
+
             EmitSignal(SignalName.SaveRequested);
             ClosePage();
         }
 
         private void OnResetButtonPressed()
         {
-            if (_currentDialog != null) return;
+            if (_currentDialog != null)
+                return;
 
-            var confirmDialog = new ConfirmationDialog
+            var dialog = new ConfirmationDialog
             {
                 Title = "确认恢复",
                 DialogText = "确定要恢复所有设置为默认值吗？当前修改将丢失。",
                 OkButtonText = "恢复",
                 CancelButtonText = "取消"
             };
-            
-            confirmDialog.Confirmed += () => {
+
+            dialog.Confirmed += () =>
+            {
                 ConfigService.Instance.ResetAllToDefaults();
+
                 _hasUnappliedChanges = true;
                 _hasUnsavedChanges = true;
+
                 RefreshAllUI();
-                SaveInitialValues();
-                UpdateButtonVisibility();
+
                 EmitSignal(SignalName.ResetRequested);
-                CleanupDialog(confirmDialog);
+                CleanupDialog(dialog);
             };
-            
-            confirmDialog.Canceled += () => CleanupDialog(confirmDialog);
-            confirmDialog.CloseRequested += () => CleanupDialog(confirmDialog);
-            
-            _currentDialog = confirmDialog;
-            AddChild(confirmDialog);
-            confirmDialog.PopupCentered();
+
+            dialog.Canceled += () => CleanupDialog(dialog);
+            dialog.CloseRequested += () =>CleanupDialog(dialog);
+            _currentDialog = dialog;
+            AddChild(dialog);
+            dialog.PopupCentered();
         }
 
         private void OnBackButtonPressed()
         {
-            if (HasUnsavedChanges())
-            {
-                if (_currentDialog != null) return;
-
-                var confirmDialog = new ConfirmationDialog
-                {
-                    Title = "未保存的修改",
-                    DialogText = "您有未保存的修改，确定要退出吗？所有更改将丢失。",
-                    OkButtonText = "退出",
-                    CancelButtonText = "取消"
-                };
-                
-                confirmDialog.Confirmed += () => {
-                    CleanupDialog(confirmDialog);
-                    ClosePage();
-                };
-                
-                confirmDialog.Canceled += () => CleanupDialog(confirmDialog);
-                confirmDialog.CloseRequested += () => CleanupDialog(confirmDialog);
-                
-                _currentDialog = confirmDialog;
-                AddChild(confirmDialog);
-                confirmDialog.PopupCentered();
-            }
-            else
+            if (!HasUnsavedChanges())
             {
                 ClosePage();
+                return;
             }
+
+            if (_currentDialog != null)
+                return;
+
+            var dialog = new ConfirmationDialog
+            {
+                Title = "未保存的修改",
+                DialogText = "您有未保存的修改，确定要退出吗？所有更改将丢失。",
+                OkButtonText = "退出",
+                CancelButtonText = "取消"
+            };
+
+            dialog.Confirmed += () =>
+            {
+                CleanupDialog(dialog);
+                ClosePage();
+            };
+
+            dialog.Canceled += () => CleanupDialog(dialog);
+            dialog.CloseRequested += () =>CleanupDialog(dialog);
+            _currentDialog = dialog;
+            AddChild(dialog);
+            dialog.PopupCentered();
         }
 
         private void CleanupDialog(ConfirmationDialog dialog)
         {
-            if (dialog != null && IsInstanceValid(dialog))
-            {
-                if (dialog.GetParent() != null)
-                {
-                    dialog.GetParent().RemoveChild(dialog);
-                }
-                dialog.QueueFree();
-                if (_currentDialog == dialog)
-                    _currentDialog = null;
-            }
+            if (!IsInstanceValid(dialog))
+                return;
+
+            if (_currentDialog == dialog)
+                _currentDialog = null;
+
+            dialog.QueueFree();
         }
 
         private void ClosePage()
