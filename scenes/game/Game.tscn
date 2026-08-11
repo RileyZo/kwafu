@@ -52,7 +52,6 @@ metadata/_custom_type_script = "uid://dyvh8wudgal8v"
 
 [node name="Hud" parent="GUILayer" unique_id=64361206 instance=ExtResource("8_wnrko")]
 
-[connection signal="TargetStateUpdated" from="World/Galaxy" to="World/Camera2D" method="OnTargetStateUpdated"]
 [connection signal="PositionChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraPositionChanged"]
 [connection signal="RotationChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraRotationChanged"]
 [connection signal="ZoomChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraZoomChanged"]

@@ -10,8 +10,7 @@ namespace SunriseSunset
 		[Export] public float RotateSpeed;
 		[Export] public PlanetDrawer PlanetDrawer;
 		[Export] public PlanetTexture PlanetTexture;
-
-        public PlanetOrbit Orbit;
+        [Export] public PlanetOrbit Orbit;
 
 		/// <summary>
 		/// 当前公转角度。该值会同步更新行星在轨道上的位置。
@@ -27,8 +26,23 @@ namespace SunriseSunset
 		}
 		private double _phaseAngle;
 
+		/// <summary>
+		/// 光照角度。从恒星指向行星的向量。
+		/// </summary>
+		public Vector2 LightDirection
+		{
+			get => Position;
+		}
+
+		// 应用存档数据
+		public void ApplySaveData(PlanetData data)
+		{
+			PhaseAngle = data.OrbitPhase;
+			Rotation = data.Rotation;
+		}
+
         // 更新自转和相位角
-        public void UpdateRotationAndPhase(double delta)
+        public void UpdateState(double delta)
         {
 			// 更新自转
 			Rotation += RotateSpeed * (float)delta;
@@ -37,7 +51,7 @@ namespace SunriseSunset
             PhaseAngle += Orbit.Speed * delta;
 
 			// 更新光影效果
-			PlanetTexture.UpdateLigting(Position, Rotation);
+			PlanetTexture.UpdateLigting(LightDirection, Rotation);
         }
     }
 }

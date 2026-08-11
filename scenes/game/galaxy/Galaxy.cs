@@ -4,17 +4,14 @@ using System.Collections.Generic;
 
 namespace SunriseSunset
 {
-	public partial class Galaxy : Node2D, IServicesContainer
+	public partial class Galaxy : Node2D
 	{
-		[Signal] public delegate void TargetStateUpdatedEventHandler(Vector2 position, float rotation);
-
-		[Export] public Godot.Collections.Array<Node> Services { get; set; }
-		[Export] public Node2D Star;
-		[Export] public Godot.Collections.Array<PlanetOrbit> Orbits;
+		[Export] public Node2D Star { get; private set; }
+		[Export] public Godot.Collections.Array<PackedScene> PlanetScenes { get; private set; }
 
 		public CameraService CameraService;
 
-        private List<Planet> _planets = [];
+		private List<Planet> _planets = [];
 		private bool _isPositionLocked = false;
 		private bool _isRotationLocked = false;
 
@@ -24,18 +21,28 @@ namespace SunriseSunset
 			// 查找服务
 			CameraService = ServiceFinder.FindService<CameraService>(this);
 
+			// 获取存档数据
+			var data = new GalaxyData
+			{
+				MigratePlanet = new PlanetData
+				{
+					OrbitPhase = 0,
+					Rotation = 0,
+				}
+			};
+
 			// 订阅和解绑缩放变化信号
 			CameraService.ZoomUpdated += QueueRedraw;
 			TreeExiting += () => CameraService.ZoomUpdated -= QueueRedraw;
 
 			// 实例化并初始化行星
-            foreach (var orbit in Orbits)
+			foreach (var scene in PlanetScenes)
 			{
-				var planet = orbit.PlanetScene.Instantiate<Planet>();
-                planet.Orbit = orbit;
-                _planets.Add(planet);
-				Star.AddChild(planet);
-            }
+				var planet = scene.Instantiate<Planet>();
+				_planets.Add(planet);
+				AddChild(planet);
+				planet.ApplySaveData(data.MigratePlanet);
+			}
 
 			// 为相机服务提供锁定目标
 			CameraService.TargetPositionGetter = () => _planets[0].GlobalPosition;
@@ -45,36 +52,17 @@ namespace SunriseSunset
 		// 绘制行星轨道
         public override void _Draw()
         {
-            foreach (var orbit in Orbits)
+            foreach (var planet in _planets)
 			{
 				DrawCircle(
 					position: Star.Position,
-					radius: orbit.Radius,
+					radius: planet.Orbit.Radius,
 					filled: false,
-					color: orbit.Color,
-					width: orbit.Width / CameraService.GetCameraZoom().X,
+					color: planet.Orbit.Color,
+					width: planet.Orbit.Width / CameraService.GetCameraZoom().X,
 					antialiased: true
 				);
 			}
-        }
-
-		// 加快模拟速度
-		public void IncreaseSimulationSpeed()
-        {
-			Engine.TimeScale *= 2.0f;
-        }
-
-        // 改变锁定状态
-		public void TogglePositionLock(bool isLock) => _isPositionLocked = isLock;
-		public void ToggleRotationLock(bool isLock) => _isRotationLocked = isLock;
-
-        public override void _Process(double delta)
-        {
-			if (_isPositionLocked || _isRotationLocked)
-			{
-				var planet = _planets[0]; // 锁定第一个行星
-				EmitSignal(SignalName.TargetStateUpdated, planet.GlobalPosition, planet.GlobalRotation,_isPositionLocked, _isRotationLocked);
-            }
         }
     }
 }
