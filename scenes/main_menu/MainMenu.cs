@@ -24,10 +24,16 @@ namespace SunriseSunset
             };
         }
 
-        /// <summary>
-        /// 打开页面。页面的Index可以在<see cref="TabContainer"/>中通过TabIndex查询到。
-        /// </summary>
-        /// <param name="pageIndex">页面的下标</param>
+        public override void _Ready()
+        {
+            ApplyLoadedConfigs();
+        }
+
+        private void ApplyLoadedConfigs()
+        {
+            ConfigService.Instance.ApplyAllConfigs();
+        }
+
         public void OpenPage(int pageIndex)
         {
             TabContainer.CurrentTab = pageIndex;
@@ -35,11 +41,19 @@ namespace SunriseSunset
 
         public void ShowMainMenu() => TabContainer.CurrentTab = MAIN_ENUM_PAGE_INDEX;
 
-        public void NewGame() => GetTree().ChangeSceneToPacked(GameScene);
+        public void NewGame()
+        {
+            GetTree().ChangeSceneToPacked(GameScene);
+        }
 
-        // 存档系统做好前继续游戏当作新游戏处理
-        public void ContinueGame() => GetTree().ChangeSceneToPacked(GameScene);
+        public void ContinueGame()
+        {
+            GetTree().ChangeSceneToPacked(GameScene);
+        }
 
-        public void ExitGame() => GetTree().Quit();
+        public void ExitGame()
+        {
+            GetTree().Quit();
+        }
     }
 }

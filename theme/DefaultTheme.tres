@@ -5,6 +5,41 @@
 [ext_resource type="Texture2D" uid="uid://ckn20jvk2gn7f" path="res://theme/icons/toggle-on.png" id="3_u20vx"]
 [ext_resource type="Texture2D" uid="uid://btc0l7nipsgf7" path="res://theme/icons/toggle-off.png" id="4_tsepe"]
 [ext_resource type="Texture2D" uid="uid://qwpow3emsb10" path="res://theme/icons/expand.png" id="5_2yo2n"]
+[ext_resource type="Texture2D" uid="uid://cweetgm0gin80" path="res://theme/icons/grabber.svg" id="5_vylbj"]
+[ext_resource type="Texture2D" uid="uid://bjaakl2hu2fbm" path="res://theme/icons/grabber_disabled.svg" id="6_jp3pa"]
+[ext_resource type="Texture2D" uid="uid://c0pvy4hfqudxx" path="res://theme/icons/grabber_highlight.svg" id="7_k7mli"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vylbj"]
+content_margin_left = 32.0
+content_margin_top = 32.0
+content_margin_right = 32.0
+content_margin_bottom = 32.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.43529412, 0.7647059, 0.8745098, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_top = 36.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jp3pa"]
+content_margin_left = 32.0
+content_margin_top = 32.0
+content_margin_right = 32.0
+content_margin_bottom = 32.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.43529412, 0.7647059, 0.8745098, 1)
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_top = 36.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_abrne"]
 content_margin_left = 24.0
@@ -70,6 +105,35 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_liwlg"]
+bg_color = Color(0.43529412, 0.7647059, 0.8745098, 1)
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(0.43529412, 0.7647059, 0.8745098, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2yo2n"]
+bg_color = Color(0.9529412, 0.52156866, 0.09411765, 1)
+border_width_top = 2
+border_color = Color(0.9529412, 0.52156866, 0.09411765, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b5p1t"]
+bg_color = Color(1, 1, 1, 1)
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u20vx"]
 content_margin_left = 16.0
 content_margin_top = 8.0
@@ -102,7 +166,7 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2yo2n"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tsepe"]
 content_margin_left = 32.0
 content_margin_top = 32.0
 content_margin_right = 32.0
@@ -124,10 +188,15 @@ content_margin_top = 8.0
 content_margin_right = 24.0
 content_margin_bottom = 8.0
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jp3pa"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vylbj"]
 content_margin_top = 16.0
 
 [resource]
+AcceptDialog/constants/close_h_offset = 32
+AcceptDialog/font_sizes/title_font_size = 32
+AcceptDialog/styles/embedded_border = SubResource("StyleBoxFlat_vylbj")
+AcceptDialog/styles/embedded_unfocused_border = SubResource("StyleBoxFlat_vylbj")
+AcceptDialog/styles/panel = SubResource("StyleBoxFlat_jp3pa")
 Button/colors/font_hover_pressed_color = Color(0.9529412, 0.52156866, 0.09411765, 1)
 Button/colors/font_pressed_color = Color(0.9529412, 0.52156866, 0.09411765, 1)
 Button/constants/icon_max_width = 24
@@ -147,6 +216,13 @@ CheckButton/icons/checked = ExtResource("3_u20vx")
 CheckButton/icons/checked_disabled = ExtResource("3_u20vx")
 CheckButton/icons/unchecked = ExtResource("4_tsepe")
 CheckButton/icons/unchecked_disabled = ExtResource("4_tsepe")
+HBoxContainer/constants/separation = 12
+HSlider/icons/grabber = ExtResource("5_vylbj")
+HSlider/icons/grabber_disabled = ExtResource("6_jp3pa")
+HSlider/icons/grabber_highlight = ExtResource("7_k7mli")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_liwlg")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_2yo2n")
+HSlider/styles/slider = SubResource("StyleBoxFlat_b5p1t")
 Label/font_sizes/font_size = 24
 LineEdit/styles/focus = SubResource("StyleBoxFlat_u20vx")
 LineEdit/styles/normal = SubResource("StyleBoxFlat_tclyq")
@@ -157,8 +233,8 @@ MarginContainer/constants/margin_right = 32
 MarginContainer/constants/margin_top = 32
 OptionButton/constants/arrow_margin = 16
 OptionButton/icons/arrow = ExtResource("5_2yo2n")
-Panel/styles/panel = SubResource("StyleBoxFlat_2yo2n")
-PanelContainer/styles/panel = SubResource("StyleBoxFlat_2yo2n")
+Panel/styles/panel = SubResource("StyleBoxFlat_tsepe")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_tsepe")
 PopupMenu/constants/v_separation = 12
 PopupMenu/font_sizes/font_size = 24
 PopupMenu/icons/checked = ExtResource("1_tclyq")
@@ -174,7 +250,7 @@ TabBar/styles/tab_unselected = SubResource("StyleBoxEmpty_tsepe")
 TabContainer/constants/side_margin = 0
 TabContainer/constants/tab_separation = 8
 TabContainer/font_sizes/font_size = 32
-TabContainer/styles/panel = SubResource("StyleBoxEmpty_jp3pa")
+TabContainer/styles/panel = SubResource("StyleBoxEmpty_vylbj")
 TabContainer/styles/tab_disabled = SubResource("StyleBoxEmpty_tsepe")
 TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_abrne")
 TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_abrne")
@@ -182,3 +258,4 @@ TabContainer/styles/tab_unselected = SubResource("StyleBoxEmpty_tsepe")
 TextEdit/styles/focus = SubResource("StyleBoxFlat_u20vx")
 TextEdit/styles/normal = SubResource("StyleBoxFlat_tclyq")
 TextEdit/styles/read_only = SubResource("StyleBoxFlat_tclyq")
+VBoxContainer/constants/separation = 12

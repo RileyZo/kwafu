@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://d4knormoifolw"]
+
+[ext_resource type="Script" uid="uid://xn7nx2308ro8" path="res://scenes/setting/config_controls/drodown/DrodownControl.cs" id="1_yriwu"]
+
+[node name="DrodownControl" type="HBoxContainer" unique_id=1924695078 node_paths=PackedStringArray("NameLabel", "OptionButton")]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 40.0
+grow_horizontal = 2
+script = ExtResource("1_yriwu")
+NameLabel = NodePath("ConfigName")
+OptionButton = NodePath("OptionButton")
+
+[node name="ConfigName" type="Label" parent="." unique_id=2130380437]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "配置项名称"
+
+[node name="OptionButton" type="OptionButton" parent="." unique_id=1020119125]
+layout_mode = 2
+size_flags_horizontal = 2
