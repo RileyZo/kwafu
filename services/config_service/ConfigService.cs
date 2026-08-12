@@ -9,10 +9,12 @@ namespace SunriseSunset
     {
         public static ConfigService Instance { get; private set; }
 
-        private Dictionary<string, ConfigSet> _configSets = new();
-        private Dictionary<string, Variant> _stagedValues = new();
-        private string _configPath = "user://configs.json";
-        private bool _isInitialized = false;
+        private readonly Dictionary<string, ConfigSet> _configSets = new();
+        private readonly Dictionary<string, Variant> _stagedValues = new();
+
+        private readonly string _configPath = "user://configs.json";
+
+        private bool _isInitialized;
 
         public event Action<string, Variant> ConfigValueChanged;
         public event Action<string, Variant> ConfigStaged;
@@ -26,11 +28,13 @@ namespace SunriseSunset
                 QueueFree();
                 return;
             }
+
             Instance = this;
 
             RegisterConfigSets();
             LoadConfigs();
             ApplyAllConfigs();
+
             _isInitialized = true;
         }
 
@@ -39,11 +43,7 @@ namespace SunriseSunset
             var displaySet = new DisplayConfigSet();
             displaySet.ConfigItemChanged += OnConfigItemChanged;
             _configSets["display"] = displaySet;
-            
-            var fpsLimitSet = new FpsLimitConfigSet();
-            fpsLimitSet.ConfigItemChanged += OnConfigItemChanged;
-            _configSets["fps"] = fpsLimitSet;
-            
+
             var audioSet = new AudioConfigSet();
             audioSet.ConfigItemChanged += OnConfigItemChanged;
             _configSets["audio"] = audioSet;
@@ -52,45 +52,49 @@ namespace SunriseSunset
         private void OnConfigItemChanged(string key, Variant newValue)
         {
             _stagedValues[key] = newValue;
+
             ConfigValueChanged?.Invoke(key, newValue);
             ConfigStaged?.Invoke(key, newValue);
         }
 
         public IEnumerable<(string Key, ConfigItem Item, string SetName)> GetAllConfigItems()
         {
-            foreach (var kvp in _configSets)
+            foreach (var configSetEntry in _configSets)
             {
-                string setName = kvp.Key;
-                var set = kvp.Value;
-                
-                foreach (var item in set.GetConfigItems())
+                string setName = configSetEntry.Key;
+                ConfigSet configSet = configSetEntry.Value;
+
+                foreach (var configItemEntry in configSet.GetConfigItems())
                 {
-                    yield return (item.Key, item.Item, setName);
+                    yield return (
+                        configItemEntry.Key,
+                        configItemEntry.Item,
+                        setName
+                    );
                 }
             }
         }
 
         public T GetValue<[MustBeVariant] T>(string key, T defaultValue = default)
         {
-            foreach (var set in _configSets.Values)
+            foreach (ConfigSet configSet in _configSets.Values)
             {
-                if (set.GetAllKeys().Contains(key))
+                if (configSet.GetAllKeys().Contains(key))
                 {
-                    return set.GetValue<T>(key);
+                    return configSet.GetValue<T>(key);
                 }
             }
+
             return defaultValue;
         }
 
         public void SetValue<[MustBeVariant] T>(string key, T value)
         {
-            foreach (var set in _configSets.Values)
+            foreach (ConfigSet configSet in _configSets.Values)
             {
-                if (set.GetAllKeys().Contains(key))
+                if (configSet.GetAllKeys().Contains(key))
                 {
-                    set.SetValue(key, value);
-                    _stagedValues[key] = Variant.From(value);
-                    ConfigStaged?.Invoke(key, Variant.From(value));
+                    configSet.SetValue(key, value);
                     return;
                 }
             }
@@ -98,23 +102,23 @@ namespace SunriseSunset
 
         public ConfigSet GetConfigSet(string setName)
         {
-            _configSets.TryGetValue(setName, out var set);
-            return set;
+            _configSets.TryGetValue(setName, out ConfigSet configSet);
+            return configSet;
         }
 
         public void ApplyConfigSet(string setName)
         {
-            if (_configSets.TryGetValue(setName, out var set))
+            if (_configSets.TryGetValue(setName, out ConfigSet configSet))
             {
-                set.Apply();
+                configSet.Apply();
             }
         }
 
         public void ApplyAllConfigs()
         {
-            foreach (var set in _configSets.Values)
+            foreach (ConfigSet configSet in _configSets.Values)
             {
-                set.Apply();
+                configSet.Apply();
             }
         }
 
@@ -127,24 +131,24 @@ namespace SunriseSunset
         public void SaveConfigs()
         {
             var allData = new Godot.Collections.Dictionary<string, Variant>();
-            
-            foreach (var kvp in _configSets)
+
+            foreach (var configSetEntry in _configSets)
             {
-                var serialized = kvp.Value.Serialize();
-                var dataDict = new Godot.Collections.Dictionary<string, Variant>();
-                foreach (var item in serialized)
+                Dictionary<string, Variant> serialized = configSetEntry.Value.Serialize();
+                var data = new Godot.Collections.Dictionary<string, Variant>();
+
+                foreach (var configItemEntry in serialized)
                 {
-                    dataDict[item.Key] = item.Value;
+                    data[configItemEntry.Key] = configItemEntry.Value;
                 }
-                allData[kvp.Key] = dataDict;
+
+                allData[configSetEntry.Key] = data;
             }
 
             string json = Json.Stringify(allData);
+
             using var file = FileAccess.Open(_configPath, FileAccess.ModeFlags.Write);
-            if (file != null)
-            {
-                file.StoreString(json);
-            }
+            file.StoreString(json);
         }
 
         public void LoadConfigs()
@@ -153,42 +157,64 @@ namespace SunriseSunset
             {
                 return;
             }
-            
-        using var file = FileAccess.Open(_configPath, FileAccess.ModeFlags.Read);
-        if (file == null) return;
-        
-        string json = file.GetAsText();
-        var data = Json.ParseString(json);
-        if (data.VariantType != Variant.Type.Nil)
-        {
-            var dict = data.AsGodotDictionary();
-            
-            foreach (var setKey in dict.Keys)
-            {
-                string setKeyStr = setKey.AsString();
-                if (_configSets.TryGetValue(setKeyStr, out var set))
-                {
-                    var setData = dict[setKey].AsGodotDictionary();
-                    var deserializeDict = new Dictionary<string, Variant>();
-                    foreach (var item in setData)
-                    {
-                        deserializeDict[item.Key.AsString()] = item.Value;
-                    }
-                    set.Deserialize(deserializeDict);
-                }
-            }
-        }
 
+            using var file = FileAccess.Open(_configPath, FileAccess.ModeFlags.Read);
+
+            string json = file.GetAsText();
+            Variant parsedData = Json.ParseString(json);
+
+            if (parsedData.VariantType == Variant.Type.Nil)
+            {
+                return;
+            }
+
+            Godot.Collections.Dictionary configData = parsedData.AsGodotDictionary();
+
+            foreach (Variant setKey in configData.Keys)
+            {
+                string setName = setKey.AsString();
+
+                if (!_configSets.TryGetValue(setName, out ConfigSet configSet))
+                {
+                    continue;
+                }
+
+                Godot.Collections.Dictionary serializedSet = configData[setKey].AsGodotDictionary();
+                var deserializedSet = new Dictionary<string, Variant>();
+
+                foreach (var configItemEntry in serializedSet)
+                {
+                    deserializedSet[configItemEntry.Key.AsString()] = configItemEntry.Value;
+                }
+
+                configSet.Deserialize(deserializedSet);
+            }
         }
 
         public void ResetAllToDefaults()
         {
-            foreach (var set in _configSets.Values)
+            foreach (ConfigSet configSet in _configSets.Values)
             {
-                set.ResetAllToDefaults();
+                configSet.ResetAllToDefaults();
             }
+
             _stagedValues.Clear();
             ApplyAllConfigs();
+        }
+
+        public override void _ExitTree()
+        {
+            if (Instance != this)
+            {
+                return;
+            }
+
+            foreach (ConfigSet configSet in _configSets.Values)
+            {
+                configSet.ConfigItemChanged -= OnConfigItemChanged;
+            }
+
+            Instance = null;
         }
     }
 }

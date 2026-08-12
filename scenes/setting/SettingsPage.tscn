@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://d4knormoifolw" path="res://scenes/setting/config_controls/drodown/DrodownControl.tscn" id="2_b5p1t"]
 [ext_resource type="PackedScene" uid="uid://dx3213i7ivhba" path="res://scenes/setting/config_controls/slider/SliderControl.tscn" id="3_liwlg"]
 
-[node name="SettingsPage" type="Control" unique_id=276643523]
+[node name="SettingsPage" type="Control" unique_id=276643523 node_paths=PackedStringArray("ApplyButton", "SettingsContainer")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,6 +12,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_1j7rm")
+ApplyButton = NodePath("MainMargin/PanelContainer/MainLayer/HBoxContainer/ApplyButton")
+SettingsContainer = NodePath("MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer/SettingType1/SettingsContainer")
+DropdownControlScene = ExtResource("2_b5p1t")
+SliderControlScene = ExtResource("3_liwlg")
 
 [node name="MainMargin" type="MarginContainer" parent="." unique_id=2026774293]
 layout_mode = 1
@@ -53,18 +57,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 24
-
-[node name="Display" parent="MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer/SettingType1/SettingsContainer" unique_id=1924695078 instance=ExtResource("2_b5p1t")]
-layout_mode = 2
-
-[node name="fps" parent="MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer/SettingType1/SettingsContainer" unique_id=249895839 instance=ExtResource("2_b5p1t")]
-layout_mode = 2
-
-[node name="MusicVolume" parent="MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer/SettingType1/SettingsContainer" unique_id=589398469 instance=ExtResource("3_liwlg")]
-layout_mode = 2
-
-[node name="SoundVolume" parent="MainMargin/PanelContainer/MainLayer/TabContainer/PanelContainer/SettingType1/SettingsContainer" unique_id=577643031 instance=ExtResource("3_liwlg")]
-layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MainMargin/PanelContainer/MainLayer" unique_id=1155901785]
 layout_mode = 2

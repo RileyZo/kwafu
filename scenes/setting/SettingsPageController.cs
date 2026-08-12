@@ -12,12 +12,10 @@ namespace SunriseSunset
         [Signal] public delegate void ResetRequestedEventHandler();
 
         [Export] private Button ApplyButton;
+        [Export] private VBoxContainer SettingsContainer;
 
-        [Export] private DrodownControl DisplayControl;
-        [Export] private  DrodownControl FpsControl;
-        [Export] private SliderControl MusicVolumeControl;
-        [Export] private SliderControl SoundVolumeControl;
-        
+        [Export] private PackedScene DropdownControlScene;
+        [Export] private PackedScene SliderControlScene;
 
         private readonly Dictionary<string, Control> _controlMap = new();
         private readonly Dictionary<string, ConfigItem> _configItems = new();
@@ -35,7 +33,7 @@ namespace SunriseSunset
             ConfigService.Instance.ConfigStaged += OnConfigStaged;
 
             CacheConfigItems();
-            BindExistingControls();
+            GenerateControls();
             SaveInitialValues();
             UpdateButtonVisibility();
         }
@@ -44,145 +42,112 @@ namespace SunriseSunset
         {
             _configItems.Clear();
 
-            foreach (var (key, item, _) in ConfigService.Instance.GetAllConfigItems())                  
+            foreach (var (key, item, _) in ConfigService.Instance.GetAllConfigItems())
             {
                 _configItems[key] = item;
             }
         }
 
-        private void BindExistingControls()
+        private void GenerateControls()
         {
-            BindDropdown("display_mode", DisplayControl);
-            BindDropdown("fps_limit", FpsControl);
-            BindSlider("music_volume", MusicVolumeControl);
-            BindSlider("sfx_volume", SoundVolumeControl);
+            foreach (var (key, item, _) in ConfigService.Instance.GetAllConfigItems())
+            {
+                switch (item)
+                {
+                    case DropdownConfigItem<int> dropdownItem:
+                        CreateDropdown(key, dropdownItem);
+                        break;
+
+                    case SliderConfigItem sliderItem:
+                        CreateSlider(key, sliderItem);
+                        break;
+                }
+            }
         }
 
-        private void BindDropdown(
-            string key,
-            DrodownControl control)
+        private void CreateDropdown(string key, DropdownConfigItem<int> item)
         {
-            TryGetConfigItem<DropdownConfigItem<int>>(key,out var item);      
-            var currentValue =ConfigService.Instance.GetValue<int>(key);
-                
-            var options = item.DropdownOptions.Select(option => option.Key).ToList();
-                
-            var selectedIndex = item.DropdownOptions.FindIndex(option => option.Value == currentValue);
-                
-            control.Apply(item.Name,options,selectedIndex >= 0 ? selectedIndex : 0);
-                
+            var control = DropdownControlScene.Instantiate<DrodownControl>();
+            SettingsContainer.AddChild(control);
+
+            int currentValue = ConfigService.Instance.GetValue<int>(key);
+            List<string> optionNames = item.DropdownOptions.Select(option => option.Key).ToList();
+
+            int selectedIndex = item.DropdownOptions.FindIndex(option => option.Value == currentValue);
+
+            control.Apply(item.Name, optionNames, selectedIndex);
+
             control.OptionButton.ItemSelected += index =>
             {
-                if (_isUpdatingUI)
-                    return;
+                if (_isUpdatingUI) return;
 
-                var optionIndex = (int)index;
-
-                if (optionIndex < 0 || optionIndex >= item.DropdownOptions.Count)
-                {
-                    return;
-                }
-
-                var value = item.DropdownOptions[optionIndex].Value;
-
+                int value = item.DropdownOptions[(int)index].Value;
                 ConfigService.Instance.SetValue(key, value);
             };
 
             _controlMap[key] = control;
         }
 
-        private void BindSlider(string key,SliderControl control)   
+        private void CreateSlider(string key, SliderConfigItem item)
         {
-            if (!TryGetConfigItem<SliderConfigItem>(key,out var item))                                              
-                return;
-            
-            var currentValue =ConfigService.Instance.GetValue<float>(key);
-                
+            var control = SliderControlScene.Instantiate<SliderControl>();
+            SettingsContainer.AddChild(control);
+
+            float currentValue = ConfigService.Instance.GetValue<float>(key);
             control.Apply(item.Name, currentValue);
 
             control.Slider.ValueChanged += value =>
             {
-                if (_isUpdatingUI)
-                    return;
+                if (_isUpdatingUI) return;
 
-                var floatValue = (float)value;
+                float floatValue = (float)value;
 
-                ConfigService.Instance.SetValue(key,floatValue);
-                    
-                control.CurrentValue.Text = $"{floatValue * 100:F0}%";                 
+                ConfigService.Instance.SetValue(key, floatValue);
+                control.UpdateCurrentValueLabel(floatValue);
             };
 
             _controlMap[key] = control;
         }
 
-        private bool TryGetConfigItem<T>(string key,out T item)where T : ConfigItem
-            
-        {
-            if (_configItems.TryGetValue(key, out var configItem) &&configItem is T typedItem)
-            {
-                item = typedItem;
-                return true;
-            }
-
-            item = null;
-            return false;
-        }
-
         private void UpdateUI(string key)
         {
-            if (!_controlMap.TryGetValue(key, out var control))
+            if (!_controlMap.TryGetValue(key, out Control control))
+            {
                 return;
+            }
 
-            if (!_configItems.TryGetValue(key, out var item))
-                return;
-
+            ConfigItem item = _configItems[key];
             _isUpdatingUI = true;
 
-            try
+            switch (control)
             {
-                switch (control)
+                case DrodownControl dropdown:
                 {
-                    case DrodownControl dropdown
-                        when item is DropdownConfigItem<int> dropdownItem:
-                    {
-                        var currentValue =
-                            ConfigService.Instance.GetValue<int>(key);
+                    var dropdownItem = (DropdownConfigItem<int>)item;
+                    int currentValue = ConfigService.Instance.GetValue<int>(key);
+                    int selectedIndex = dropdownItem.DropdownOptions.FindIndex
+                    (
+                        option => option.Value == currentValue
+                    );
 
-                        var selectedIndex =
-                            dropdownItem.DropdownOptions.FindIndex(
-                                option =>
-                                    option.Value == currentValue);
+                    dropdown.OptionButton.Select(selectedIndex);
+                    break;
+                }
 
-                        if (selectedIndex >= 0)
-                        {
-                            dropdown.OptionButton.Select(
-                                selectedIndex);
-                        }
-
-                        break;
-                    }
-
-                    case SliderControl slider:
-                    {
-                        var currentValue = ConfigService.Instance.GetValue<float>(key);
-                         
-                        slider.Slider.SetValueNoSignal(currentValue);
-                            
-                        slider.CurrentValue.Text = $"{currentValue * 100:F0}%";
-                            
-                        break;
-                    }
+                case SliderControl slider:
+                {
+                    float currentValue = ConfigService.Instance.GetValue<float>(key);
+                    slider.SetValueWithoutSignal(currentValue);
+                    break;
                 }
             }
-            finally
-            {
-                _isUpdatingUI = false;
-            }
+
+            _isUpdatingUI = false;
         }
 
         private void RefreshAllUI()
         {
-            foreach (var key in _controlMap.Keys)
+            foreach (string key in _controlMap.Keys)
             {
                 UpdateUI(key);
             }
@@ -194,7 +159,7 @@ namespace SunriseSunset
         {
             _initialValues.Clear();
 
-            foreach (var (key, item, _) in ConfigService.Instance.GetAllConfigItems())               
+            foreach (var (key, item, _) in ConfigService.Instance.GetAllConfigItems())
             {
                 _initialValues[key] = item.GetValue();
             }
@@ -202,15 +167,19 @@ namespace SunriseSunset
 
         private bool HasChangesFromInitial()
         {
-            foreach (var (key, item, _) in ConfigService.Instance.GetAllConfigItems())      
+            foreach (var (key, item, _) in ConfigService.Instance.GetAllConfigItems())
             {
-                if (!_initialValues.TryGetValue(key,out var initialValue))     
+                if (!_initialValues.TryGetValue(key, out object initialValue))
                 {
                     return true;
                 }
+
                 if (!Equals(item.GetValue(), initialValue))
+                {
                     return true;
+                }
             }
+
             return false;
         }
 
@@ -228,15 +197,16 @@ namespace SunriseSunset
         {
             _hasUnappliedChanges = true;
             _hasUnsavedChanges = true;
+
             UpdateButtonVisibility();
         }
 
-        private void OnConfigValueChanged(string key,Variant newValue)
+        private void OnConfigValueChanged(string key, Variant newValue)
         {
             UpdateUI(key);
         }
 
-        private void OnConfigStaged(string key,Variant newValue)
+        private void OnConfigStaged(string key, Variant newValue)
         {
             MarkValueChanged();
         }
@@ -269,7 +239,9 @@ namespace SunriseSunset
         private void OnResetButtonPressed()
         {
             if (_currentDialog != null)
+            {
                 return;
+            }
 
             var dialog = new ConfirmationDialog
             {
@@ -293,8 +265,10 @@ namespace SunriseSunset
             };
 
             dialog.Canceled += () => CleanupDialog(dialog);
-            dialog.CloseRequested += () =>CleanupDialog(dialog);
+            dialog.CloseRequested += () => CleanupDialog(dialog);
+
             _currentDialog = dialog;
+
             AddChild(dialog);
             dialog.PopupCentered();
         }
@@ -308,12 +282,14 @@ namespace SunriseSunset
             }
 
             if (_currentDialog != null)
+            {
                 return;
+            }
 
             var dialog = new ConfirmationDialog
             {
                 Title = "未保存的修改",
-                DialogText = "您有未保存的修改，确定要退出吗？所有更改将丢失。",
+                DialogText = "您有未保存的修改，确定要退出吗？",
                 OkButtonText = "退出",
                 CancelButtonText = "取消"
             };
@@ -325,19 +301,20 @@ namespace SunriseSunset
             };
 
             dialog.Canceled += () => CleanupDialog(dialog);
-            dialog.CloseRequested += () =>CleanupDialog(dialog);
+            dialog.CloseRequested += () => CleanupDialog(dialog);
+
             _currentDialog = dialog;
+
             AddChild(dialog);
             dialog.PopupCentered();
         }
 
         private void CleanupDialog(ConfirmationDialog dialog)
         {
-            if (!IsInstanceValid(dialog))
-                return;
-
             if (_currentDialog == dialog)
+            {
                 _currentDialog = null;
+            }
 
             dialog.QueueFree();
         }
@@ -349,6 +326,11 @@ namespace SunriseSunset
 
         public override void _ExitTree()
         {
+            if (ConfigService.Instance == null)
+            {
+                return;
+            }
+
             ConfigService.Instance.ConfigValueChanged -= OnConfigValueChanged;
             ConfigService.Instance.ConfigStaged -= OnConfigStaged;
         }

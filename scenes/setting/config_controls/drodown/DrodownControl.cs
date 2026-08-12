@@ -3,21 +3,25 @@ using System.Collections.Generic;
 
 namespace SunriseSunset
 {
-	public partial class DrodownControl : HBoxContainer
-	{
-		[Signal] public delegate void SelectedEventHandler(int index);
+    public partial class DrodownControl : HBoxContainer
+    {
+        [Export] public Label NameLabel;
+        [Export] public OptionButton OptionButton;
 
-		[Export] public Label NameLabel;
-		[Export] public OptionButton OptionButton;
+        public void Apply(
+            string configName,
+            List<string> options,
+            int selectedIndex)
+        {
+            NameLabel.Text = configName;
+            OptionButton.Clear();
 
-		public void Apply(string configName, List<string> options, int selected)
-		{
-			NameLabel.Text = configName;
-			foreach (var option in options)
-			{
-				OptionButton.AddItem(option);
-			}
-			OptionButton.Select(selected);
-		}
-	}
+            foreach (var option in options)
+            {
+                OptionButton.AddItem(option);
+            }
+
+            OptionButton.Select(selectedIndex);
+        }
+    }
 }
