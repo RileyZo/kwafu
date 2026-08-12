@@ -1,4 +1,3 @@
-// services/config_sets/DisplayConfigSet.cs
 using Godot;
 using System;
 using System.Collections.Generic;
@@ -9,124 +8,219 @@ namespace SunriseSunset
     public partial class DisplayConfigSet : ConfigSet
     {
         public const string KEY_DISPLAY_MODE = "display_mode";
-        
+
         public const int MODE_WINDOWED = 0;
         public const int MODE_MAXIMIZED = 1;
         public const int MODE_BORDERLESS = 2;
         public const int MODE_EXCLUSIVE_FULLSCREEN = 3;
-        
+
+        private static readonly Vector2I PreferredWindowSize = new Vector2I(1920, 1080);
+
+        private const int WindowMargin = 32;
+
         [Export] private Vector2I _windowedSize = new Vector2I(1280, 720);
         [Export] private Vector2I _windowedPosition = new Vector2I(100, 100);
+
         private bool _hasSavedWindowState = false;
-        
+
         public DisplayConfigSet()
         {
             ConfigSetName = "显示设置";
             ConfigSetDescription = "游戏显示相关配置";
             SetKey = "display";
-            
+
             AddDropdownConfigItem<int>(
-                KEY_DISPLAY_MODE, 
-                "显示模式", 
-                "选择游戏窗口显示模式", 
+                KEY_DISPLAY_MODE,
+                "显示模式",
+                "选择游戏窗口显示模式",
                 MODE_MAXIMIZED,
                 GetDisplayModeOptions(),
                 true
             );
         }
 
-        public int GetDisplayMode() => GetValue<int>(KEY_DISPLAY_MODE);
-        public void SetDisplayMode(int mode) => SetValue(KEY_DISPLAY_MODE, mode);
-        public void ResetDisplayMode() => ResetToDefault(KEY_DISPLAY_MODE);
-        
+        public int GetDisplayMode()
+        {
+            return GetValue<int>(KEY_DISPLAY_MODE);
+        }
+
+        public void SetDisplayMode(int mode)
+        {
+            SetValue(KEY_DISPLAY_MODE, mode);
+        }
+
+        public void ResetDisplayMode()
+        {
+            ResetToDefault(KEY_DISPLAY_MODE);
+        }
+
         public static List<KeyValuePair<string, int>> GetDisplayModeOptions()
         {
             return new List<KeyValuePair<string, int>>
             {
-                new KeyValuePair<string, int>("窗口", MODE_WINDOWED),
-                new KeyValuePair<string, int>("最大化", MODE_MAXIMIZED),
-                new KeyValuePair<string, int>("无边框窗口", MODE_BORDERLESS),
-                new KeyValuePair<string, int>("独占全屏", MODE_EXCLUSIVE_FULLSCREEN)
+                new KeyValuePair<string, int>(
+                    "窗口",
+                    MODE_WINDOWED
+                ),
+                new KeyValuePair<string, int>(
+                    "最大化",
+                    MODE_MAXIMIZED
+                ),
+                new KeyValuePair<string, int>(
+                    "无边框窗口",
+                    MODE_BORDERLESS
+                ),
+                new KeyValuePair<string, int>(
+                    "独占全屏",
+                    MODE_EXCLUSIVE_FULLSCREEN
+                )
             };
         }
-        
+
         public override void Apply()
         {
             int targetMode = GetDisplayMode();
             ApplyDisplayMode(targetMode);
         }
-        
-        private Vector2I GetCenteredPosition(Vector2I windowSize)
+
+        private Rect2I GetCurrentScreenUsableRect()
         {
-            Vector2I screenSize = DisplayServer.ScreenGetSize();
-            int x = (screenSize.X - windowSize.X) / 2;
-            int y = (screenSize.Y - windowSize.Y) / 2;
-            return new Vector2I(Math.Max(0, x), Math.Max(0, y));
+            int screen = DisplayServer.WindowGetCurrentScreen();
+            Rect2I usableRect = DisplayServer.ScreenGetUsableRect(screen);
+
+            if (usableRect.Size.X <= 0 || usableRect.Size.Y <= 0)
+            {
+                usableRect = new Rect2I(DisplayServer.ScreenGetPosition(screen),DisplayServer.ScreenGetSize(screen));
+            }
+
+            return usableRect;
         }
-        
+
+        private Vector2I GetMaximumWindowSize(Rect2I usableRect)
+        {
+            int maximumWidth = Math.Max(1,usableRect.Size.X - WindowMargin * 2 );
+            int maximumHeight = Math.Max(1,usableRect.Size.Y - WindowMargin * 2 );
+               
+            return new Vector2I(maximumWidth, maximumHeight);
+        }
+
+        private Vector2I FitWindowSizeToScreen(Vector2I requestedSize, Rect2I usableRect,bool preserveAspectRatio)
+
+        {
+            Vector2I maximumSize = GetMaximumWindowSize(usableRect);
+
+            int requestedWidth = Math.Max(1, requestedSize.X);
+            int requestedHeight = Math.Max(1, requestedSize.Y);
+
+            if (!preserveAspectRatio)
+            {
+                return new Vector2I(Math.Min(requestedWidth, maximumSize.X),Math.Min(requestedHeight, maximumSize.Y)); 
+            }
+
+            float widthScale = (float)maximumSize.X / requestedWidth;
+            float heightScale = (float)maximumSize.Y / requestedHeight;
+            float scale = Math.Min(1.0f,Math.Min(widthScale, heightScale));
+
+            return new Vector2I
+            (
+                Math.Max(1,Mathf.FloorToInt(requestedWidth * scale)),Math.Max(1,Mathf.FloorToInt(requestedHeight * scale))             
+            );
+            
+        }
+
+        private Vector2I GetCenteredPosition(Vector2I windowSize,Rect2I usableRect)
+        {
+            return usableRect.Position + (usableRect.Size - windowSize) / 2;
+        }
+
+        private Vector2I ClampWindowPosition(Vector2I position,Vector2I windowSize,Rect2I usableRect)
+        {
+            int minimumX = usableRect.Position.X;
+            int minimumY = usableRect.Position.Y;
+
+            int maximumX = usableRect.Position.X + usableRect.Size.X - windowSize.X;
+            int maximumY = usableRect.Position.Y + usableRect.Size.Y - windowSize.Y;
+
+            maximumX = Math.Max(minimumX, maximumX);
+            maximumY = Math.Max(minimumY, maximumY);
+
+            return new Vector2I
+            (
+                Math.Clamp(position.X, minimumX, maximumX),Math.Clamp(position.Y, minimumY, maximumY)
+            );
+        }
+
+        private void SaveCurrentWindowState()
+        {
+            if (DisplayServer.WindowGetMode() != DisplayServer.WindowMode.Windowed)
+            {
+                return;
+            }
+
+            _windowedSize = DisplayServer.WindowGetSize();
+            _windowedPosition = DisplayServer.WindowGetPosition();
+            _hasSavedWindowState = true;
+        }
+
+        private void ApplyWindowedMode()
+        {
+            DisplayServer.WindowSetMode(DisplayServer.WindowMode.Windowed);
+            DisplayServer.WindowSetFlag(DisplayServer.WindowFlags.Borderless,false);
+                
+            Rect2I usableRect = GetCurrentScreenUsableRect();
+
+            Vector2I targetSize;
+            Vector2I targetPosition;
+
+            if (_hasSavedWindowState)
+            {
+                targetSize = FitWindowSizeToScreen(_windowedSize,usableRect, false); 
+                targetPosition = ClampWindowPosition(_windowedPosition,targetSize,usableRect);
+            }
+            else
+            {
+                targetSize = FitWindowSizeToScreen(PreferredWindowSize,usableRect,true);
+                targetPosition = GetCenteredPosition(targetSize,usableRect);
+            }
+
+            DisplayServer.WindowSetSize(targetSize);
+            DisplayServer.WindowSetPosition(targetPosition);
+
+            _windowedSize = targetSize;
+            _windowedPosition = targetPosition;
+            _hasSavedWindowState = true;
+        }
+
         private void ApplyDisplayMode(int mode)
         {
             switch (mode)
             {
                 case MODE_WINDOWED:
-                    DisplayServer.WindowSetMode(DisplayServer.WindowMode.Windowed);
-                    DisplayServer.WindowSetFlag(DisplayServer.WindowFlags.Borderless, false);
-                    
-                    if (_hasSavedWindowState)
-                    {
-                        DisplayServer.WindowSetSize(_windowedSize);
-                        DisplayServer.WindowSetPosition(_windowedPosition);
-                    }
-                    else
-                    {
-                        Vector2I defaultSize = new Vector2I(1280, 720);
-                        Vector2I centeredPos = GetCenteredPosition(defaultSize);
-                        DisplayServer.WindowSetSize(defaultSize);
-                        DisplayServer.WindowSetPosition(centeredPos);
-                        _windowedSize = defaultSize;
-                        _windowedPosition = centeredPos;
-                        _hasSavedWindowState = true;
-                    }
+                    ApplyWindowedMode();
                     break;
-                    
+
                 case MODE_MAXIMIZED:
-                    if (DisplayServer.WindowGetMode() == DisplayServer.WindowMode.Windowed)
-                    {
-                        _windowedSize = DisplayServer.WindowGetSize();
-                        _windowedPosition = DisplayServer.WindowGetPosition();
-                        _hasSavedWindowState = true;
-                    }
+                    SaveCurrentWindowState();
+                    DisplayServer.WindowSetFlag(DisplayServer.WindowFlags.Borderless,false);
                     DisplayServer.WindowSetMode(DisplayServer.WindowMode.Maximized);
-                    DisplayServer.WindowSetFlag(DisplayServer.WindowFlags.Borderless, false);
                     break;
-                    
+
                 case MODE_BORDERLESS:
-                    if (DisplayServer.WindowGetMode() == DisplayServer.WindowMode.Windowed)
-                    {
-                        _windowedSize = DisplayServer.WindowGetSize();
-                        _windowedPosition = DisplayServer.WindowGetPosition();
-                        _hasSavedWindowState = true;
-                    }
+                    SaveCurrentWindowState();
                     DisplayServer.WindowSetMode(DisplayServer.WindowMode.Fullscreen);
                     break;
-                    
+
                 case MODE_EXCLUSIVE_FULLSCREEN:
-                    if (DisplayServer.WindowGetMode() == DisplayServer.WindowMode.Windowed)
-                    {
-                        _windowedSize = DisplayServer.WindowGetSize();
-                        _windowedPosition = DisplayServer.WindowGetPosition();
-                        _hasSavedWindowState = true;
-                    }
+                    SaveCurrentWindowState();
                     DisplayServer.WindowSetMode(DisplayServer.WindowMode.ExclusiveFullscreen);
                     break;
-                    
+
                 default:
-                    DisplayServer.WindowSetMode(DisplayServer.WindowMode.Windowed);
-                    DisplayServer.WindowSetFlag(DisplayServer.WindowFlags.Borderless, false);
+                    ApplyWindowedMode();
                     break;
             }
         }
-        
+
         public override void ResetAllToDefaults()
         {
             ResetDisplayMode();

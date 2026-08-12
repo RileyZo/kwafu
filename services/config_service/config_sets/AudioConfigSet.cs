@@ -1,4 +1,3 @@
-// services/ConfigService/config_sets/AudioConfigSet.cs
 using Godot;
 
 namespace SunriseSunset

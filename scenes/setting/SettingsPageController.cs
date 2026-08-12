@@ -62,11 +62,7 @@ namespace SunriseSunset
             string key,
             DrodownControl control)
         {
-            if (!TryGetConfigItem<DropdownConfigItem<int>>(key,out var item))         
-            {
-                return;
-            }
-
+            TryGetConfigItem<DropdownConfigItem<int>>(key,out var item);      
             var currentValue =ConfigService.Instance.GetValue<int>(key);
                 
             var options = item.DropdownOptions.Select(option => option.Key).ToList();
