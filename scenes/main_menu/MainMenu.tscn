@@ -28,7 +28,6 @@ script = ExtResource("1_tdscb")
 TabContainer = NodePath("TabContainer")
 GameScene = ExtResource("2_1enlb")
 TextureSize = Vector2(928, 793)
-metadata/_edit_group_ = true
 
 [node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=325963654]
 layer = -1

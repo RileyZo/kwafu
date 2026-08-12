@@ -24,16 +24,6 @@ namespace SunriseSunset
             };
         }
 
-        public override void _Ready()
-        {
-            ApplyLoadedConfigs();
-        }
-
-        private void ApplyLoadedConfigs()
-        {
-            ConfigService.Instance.ApplyAllConfigs();
-        }
-
         public void OpenPage(int pageIndex)
         {
             TabContainer.CurrentTab = pageIndex;
