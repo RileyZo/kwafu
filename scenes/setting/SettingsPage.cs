@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace SunriseSunset
 {
-    public partial class SettingsPageController : Control
+    public partial class SettingsPage : Control
     {
         [Signal] public delegate void PageClosedEventHandler();
         [Signal] public delegate void SaveRequestedEventHandler();
@@ -29,9 +29,18 @@ namespace SunriseSunset
 
         public override void _Ready()
         {
+            // 绑定配置服务信号
             ConfigService.Instance.ConfigValueChanged += OnConfigValueChanged;
             ConfigService.Instance.ConfigStaged += OnConfigStaged;
 
+            // 退出树时自动解绑信号
+            TreeExiting += () =>
+            {
+                ConfigService.Instance.ConfigValueChanged -= OnConfigValueChanged;
+                ConfigService.Instance.ConfigStaged -= OnConfigStaged;
+            };
+
+            // 根据配置项生成并初始化UI
             CacheConfigItems();
             GenerateControls();
             SaveInitialValues();
@@ -319,20 +328,6 @@ namespace SunriseSunset
             dialog.QueueFree();
         }
 
-        private void ClosePage()
-        {
-            EmitSignal(SignalName.PageClosed);
-        }
-
-        public override void _ExitTree()
-        {
-            if (ConfigService.Instance == null)
-            {
-                return;
-            }
-
-            ConfigService.Instance.ConfigValueChanged -= OnConfigValueChanged;
-            ConfigService.Instance.ConfigStaged -= OnConfigStaged;
-        }
+        private void ClosePage() => EmitSignal(SignalName.PageClosed);
     }
 }

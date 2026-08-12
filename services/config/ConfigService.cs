@@ -7,6 +7,9 @@ namespace SunriseSunset
 {
     public partial class ConfigService : Node, IGlobalService<ConfigService>
     {
+        [Signal] public delegate void ConfigValueChangedEventHandler(string key, Variant newValue);
+        [Signal] public delegate void ConfigStagedEventHandler(string key, Variant staged);
+
         public static ConfigService Instance { get; private set; }
 
         private readonly Dictionary<string, ConfigSet> _configSets = new();
@@ -15,9 +18,6 @@ namespace SunriseSunset
         private readonly string _configPath = "user://configs.json";
 
         private bool _isInitialized;
-
-        public event Action<string, Variant> ConfigValueChanged;
-        public event Action<string, Variant> ConfigStaged;
 
         public bool IsInitialized => _isInitialized;
 
@@ -53,8 +53,8 @@ namespace SunriseSunset
         {
             _stagedValues[key] = newValue;
 
-            ConfigValueChanged?.Invoke(key, newValue);
-            ConfigStaged?.Invoke(key, newValue);
+            EmitSignal(SignalName.ConfigValueChanged, key, newValue);
+            EmitSignal(SignalName.ConfigStaged, key, newValue);
         }
 
         public IEnumerable<(string Key, ConfigItem Item, string SetName)> GetAllConfigItems()

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bur2u4u3ghc2e"]
 
-[ext_resource type="Script" uid="uid://bafgclkt1h8oq" path="res://scenes/setting/SettingsPageController.cs" id="1_1j7rm"]
+[ext_resource type="Script" uid="uid://bafgclkt1h8oq" path="res://scenes/setting/SettingsPage.cs" id="1_1j7rm"]
 [ext_resource type="PackedScene" uid="uid://d4knormoifolw" path="res://scenes/setting/config_controls/drodown/DrodownControl.tscn" id="2_b5p1t"]
 [ext_resource type="PackedScene" uid="uid://dx3213i7ivhba" path="res://scenes/setting/config_controls/slider/SliderControl.tscn" id="3_liwlg"]
 
