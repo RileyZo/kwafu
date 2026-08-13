@@ -10,7 +10,7 @@ namespace SunriseSunset
 		private int _BuildNodeNumb = 0;
 		private PackedScene _BuildScene = GD.Load<PackedScene>("res://scenes/game/hud/building_system/Build.tscn");
 
-		public Build AddBuildNode(Vector2 _Vec)
+		public Build AddBuildNode(Vector2 _Vec,int x,int y)
 		{
 			_BuildNodeNumb++;
 			Build NewBuild = _BuildScene.Instantiate<Build>();

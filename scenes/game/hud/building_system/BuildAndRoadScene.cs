@@ -12,7 +12,7 @@ namespace SunriseSunset
 		private ScrollContainer _ScrollContainer;
 		private Vector2 MouseOffset = Vector2.Zero;
 		private Vector2 _ScrollContainerHV = Vector2.Zero;
-		private Vector2 _InitialBuildNodePosition = new Vector2(2000,4000);
+		private Vector2 _InitialBuildNodePosition = new Vector2(2000-960,4000-800);
 		public override void _Ready()
 		{
 			_ScrollContainer = GetNode<ScrollContainer>("ScrollContainer");

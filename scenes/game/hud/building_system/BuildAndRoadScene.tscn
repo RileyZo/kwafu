@@ -16,7 +16,7 @@ grow_vertical = 2
 script = ExtResource("1_pelpn")
 MouseDragComponent = NodePath("MouseDragComponent")
 WheelZoomComponent = NodePath("WheelZoomComponent")
-BuildNumb = 70
+BuildNumb = 20
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=422782494]
 clip_contents = false

@@ -14,6 +14,7 @@ namespace SunriseSunset
 		private Panel _Panel;
 		private TextureRect _TopRightIcon;
 		public float IconRadius = 0f;
+		private Vector2I Coordinates = Vector2I.Zero;
 		public override void _Ready()
 		{
 			_Icon = GetNode<TextureRect>("Icon");
@@ -25,6 +26,14 @@ namespace SunriseSunset
 			_Panel.Visible = false;
 			_Panel.Size = _Icon.Size * 1.30f;
 			_Panel.Position = _Panel.Size * -0.5f;
+		}
+		public void GetCoordinates(Vector2I _Vec) // 设置坐标
+		{
+			Coordinates = _Vec;
+		}
+		public Vector2I SearchCoordinates() // 提供坐标查询
+		{
+			return Coordinates;
 		}
 		public new void MouseEntered() // 鼠标悬停
 		{
