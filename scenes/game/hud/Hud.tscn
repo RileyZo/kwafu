@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://ck382cd3w3sdj" path="res://scenes/game/hud/Hud.cs" id="1_qavvu"]
 [ext_resource type="PackedScene" uid="uid://bygnmp2cyxci" path="res://scenes/game/hud/manage_panel/ManagePanel.tscn" id="2_q8al8"]
 [ext_resource type="PackedScene" uid="uid://cxpgr81vrjd6" path="res://scenes/game/hud/main_float_bar/main_float_bar.tscn" id="3_y80qm"]
+[ext_resource type="PackedScene" uid="uid://bfkdfa041ct84" path="res://scenes/game/hud/menu/Menu.tscn" id="7_q4hcu"]
 [ext_resource type="PackedScene" uid="uid://bqamiotlbi1ig" path="res://scenes/game/hud/star_map/StarMapFloatBar.tscn" id="9_1kudp"]
 [ext_resource type="PackedScene" uid="uid://djnydnao4q68c" path="res://scenes/game/hud/technology_panel/TechnologyPanel.tscn" id="9_8mr6c"]
 
@@ -66,5 +67,10 @@ size_flags_vertical = 0
 visible = false
 layout_mode = 2
 
+[node name="Menu" parent="." unique_id=143134872 instance=ExtResource("7_q4hcu")]
+visible = false
+layout_mode = 1
+
 [connection signal="CorePageSelected" from="MainMargin/FloatBarLayer/MainFloatBar" to="." method="SwitchPageTo"]
+[connection signal="OpenMenu" from="MainMargin/FloatBarLayer/MainFloatBar" to="Menu" method="Open"]
 [connection signal="OpenTechnology" from="MainMargin/FloatBarLayer/MainFloatBar" to="MainMargin/TechnologyPanel" method="Open"]

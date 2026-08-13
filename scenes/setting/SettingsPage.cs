@@ -328,6 +328,10 @@ namespace SunriseSunset
             dialog.QueueFree();
         }
 
-        private void ClosePage() => EmitSignal(SignalName.PageClosed);
+        private void ClosePage()
+        {
+            Hide();
+            EmitSignal(SignalName.PageClosed);
+        }
     }
 }

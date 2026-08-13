@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://bfkdfa041ct84"]
+
+[ext_resource type="Script" uid="uid://batkenk42t5lg" path="res://scenes/game/hud/menu/Menu.cs" id="1_ub8xm"]
+[ext_resource type="PackedScene" uid="uid://bur2u4u3ghc2e" path="res://scenes/setting/SettingsPage.tscn" id="2_6olun"]
+
+[node name="Menu" type="Control" unique_id=143134872]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_force_pass_scroll_events = false
+script = ExtResource("1_ub8xm")
+SettingScene = ExtResource("2_6olun")
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=65353748]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.5019608)
+
+[node name="PanelContainer" type="PanelContainer" parent="Overlay" unique_id=1601960734]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -212.0
+offset_top = -266.0
+offset_right = 212.0
+offset_bottom = 266.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Overlay/PanelContainer" unique_id=729930299]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="Overlay/PanelContainer/VBoxContainer" unique_id=2002509261]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 90
+text = "日出日落"
+
+[node name="SubtitleLabel" type="Label" parent="Overlay/PanelContainer/VBoxContainer" unique_id=164467716]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 30
+text = "游戏已暂停"
+
+[node name="Separator" type="HSeparator" parent="Overlay/PanelContainer/VBoxContainer" unique_id=11068639]
+layout_mode = 2
+
+[node name="ContinueButton" type="Button" parent="Overlay/PanelContainer/VBoxContainer" unique_id=991430299]
+layout_mode = 2
+text = "继续游戏"
+
+[node name="SaveButton" type="Button" parent="Overlay/PanelContainer/VBoxContainer" unique_id=1315377508]
+layout_mode = 2
+text = "保存游戏"
+
+[node name="LoadButton" type="Button" parent="Overlay/PanelContainer/VBoxContainer" unique_id=1676092250]
+layout_mode = 2
+text = "加载游戏"
+
+[node name="SettingsButton" type="Button" parent="Overlay/PanelContainer/VBoxContainer" unique_id=729525001]
+layout_mode = 2
+text = "设置"
+
+[node name="MainMenuButton" type="Button" parent="Overlay/PanelContainer/VBoxContainer" unique_id=1023932352]
+layout_mode = 2
+text = "返回主菜单"
+
+[node name="QuitButton" type="Button" parent="Overlay/PanelContainer/VBoxContainer" unique_id=1892054976]
+layout_mode = 2
+text = "退出至桌面"
+
+[connection signal="pressed" from="Overlay/PanelContainer/VBoxContainer/ContinueButton" to="." method="OnContinueButtonPressed"]
+[connection signal="pressed" from="Overlay/PanelContainer/VBoxContainer/SettingsButton" to="." method="OnSettingsButtonPressed"]
+[connection signal="pressed" from="Overlay/PanelContainer/VBoxContainer/MainMenuButton" to="." method="OnMainMenuButtonPressed"]
+[connection signal="pressed" from="Overlay/PanelContainer/VBoxContainer/QuitButton" to="." method="OnExitDesktopButtonPressed"]
