@@ -6,6 +6,8 @@ namespace SunriseSunset
     {
 		[Export] private PackedScene SettingScene;
         private Control _settingsInstance;
+        private const string MainMenuScenePath = "res://scenes/main_menu/MainMenu.tscn";
+            
         public override void _Ready()
         {
             ProcessMode = ProcessModeEnum.Always;
@@ -37,7 +39,7 @@ namespace SunriseSunset
 
         public void OnMainMenuButtonPressed()
 		{
-			
+			 GetTree().ChangeSceneToFile(MainMenuScenePath);
 		}
 
         public void OnExitDesktopButtonPressed()
