@@ -84,7 +84,11 @@ namespace SunriseSunset
 			return stream;
 		}
 
-		public void PlaySfx(AudioID audioID, float pitchScale)//播放音效
+		/// <summary>
+		/// 播放音效。
+		/// </summary>
+		/// <param name="audioID">要播放的音频ID。</param>
+		public void PlaySfx(AudioID audioID)//播放音效
 		{
 			AudioStream stream = GetStream(audioID);
 
@@ -100,6 +104,11 @@ namespace SunriseSunset
 			player.Play();
 		}
 
+		/// <summary>
+		/// 播放音乐。
+		/// </summary>
+		/// <param name="audioID">要播放的音频ID。</param>
+		/// <param name="loop">是否循环播放。</param>
 		public void PlayMusic(AudioID audioID, bool loop)//播放音乐
 		{
 			AudioStream stream = GetStream(audioID);
@@ -110,17 +119,28 @@ namespace SunriseSunset
 			_musicPlayer.Play();
 		}
 
+		/// <summary>
+		/// 停止播放当前音乐。
+		/// </summary>
 		public void StopMusic()//停止播放音乐
 		{
 			_isMusicLooping = false;
 			_musicPlayer.Stop();
 		}
 
+		/// <summary>
+		/// 暂停或继续当前音乐。
+		/// </summary>
+		/// <param name="paused">true 暂停音乐，false 继续播放。</param>
 		public void SetMusicPaused(bool paused)//暂停或继续音乐
 		{
 			_musicPlayer.StreamPaused = paused;
 		}
 
+		/// <summary>
+		/// 检查音乐是否正在播放。
+		/// </summary>
+		/// <returns>如果音乐正在播放则返回 true，否则返回 false。</returns>
 		public bool IsMusicPlaying()//检查音乐是否在播放
 		{
 			return _musicPlayer.Playing;
