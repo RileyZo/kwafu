@@ -1,7 +1,5 @@
 using Godot;
 using Godot.Collections;
-using SunriseSunset;
-using System;
 
 namespace SunriseSunset
 {

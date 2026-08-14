@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 ConfigService="*uid://4bt5ku831ket"
+AudioService="*uid://o16p78kcjr6i"
 
 [display]
 
