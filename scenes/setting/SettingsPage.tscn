@@ -86,7 +86,7 @@ custom_minimum_size = Vector2(196, 0)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
-text = "取消"
+text = "返回"
 
 [connection signal="pressed" from="MainMargin/PanelContainer/MainLayer/HBoxContainer/RecoverButton" to="." method="OnResetButtonPressed"]
 [connection signal="pressed" from="MainMargin/PanelContainer/MainLayer/HBoxContainer/ApplyButton" to="." method="OnApplyButtonPressed"]

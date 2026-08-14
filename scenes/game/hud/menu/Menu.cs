@@ -4,48 +4,39 @@ namespace SunriseSunset
 {
     public partial class Menu : Control
     {
-		[Export] private PackedScene SettingScene;
-        private Control _settingsInstance;
-        private const string MainMenuScenePath = "res://scenes/main_menu/MainMenu.tscn";
-            
-        public override void _Ready()
-        {
-            ProcessMode = ProcessModeEnum.Always;
-            
-        }
+        [Signal] public delegate void ShowSettingButtonPressedEventHandler();
 
+		[Export] private PackedScene SettingScene;
+        [Export] private string MainMenuScenePath;
+
+        // 打开菜单时暂停游戏
         public void Open()
         {
             Show();
             GetTree().Paused = true;
         }
 
+        // 按下继续游戏按钮时关闭菜单并取消暂停
         public void OnContinueButtonPressed()
         {
 			Hide();
             GetTree().Paused = false;
         }
 
+        // 按下设置按钮时显示设置页面
         public void OnSettingsButtonPressed()
         {
-            if (_settingsInstance == null)
-            {
-                _settingsInstance = SettingScene.Instantiate<Control>();
-                AddChild(_settingsInstance);
-                _settingsInstance.Hide();
-            }
-            if (_settingsInstance.Visible)
-                _settingsInstance.Hide();
-            else
-                _settingsInstance.Show();
+            EmitSignal(SignalName.ShowSettingButtonPressed);
         }
 
+        // 按下返回主菜单游戏时恢复暂停并切换到主菜单
         public void OnMainMenuButtonPressed()
 		{
             GetTree().Paused = false;
-			 GetTree().ChangeSceneToFile(MainMenuScenePath);
+			GetTree().ChangeSceneToFile(MainMenuScenePath);
 		}
 
+        // 按下退出到桌面按钮时取消暂停并退出游戏
         public void OnExitDesktopButtonPressed()
         {
             GetTree().Paused = false;
