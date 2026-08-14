@@ -11,16 +11,19 @@ namespace SunriseSunset
         public override void _Ready()
         {
             ProcessMode = ProcessModeEnum.Always;
+            
         }
 
         public void Open()
         {
             Show();
+            GetTree().Paused = true;
         }
 
         public void OnContinueButtonPressed()
         {
 			Hide();
+            GetTree().Paused = false;
         }
 
         public void OnSettingsButtonPressed()
@@ -39,11 +42,13 @@ namespace SunriseSunset
 
         public void OnMainMenuButtonPressed()
 		{
+            GetTree().Paused = false;
 			 GetTree().ChangeSceneToFile(MainMenuScenePath);
 		}
 
         public void OnExitDesktopButtonPressed()
         {
+            GetTree().Paused = false;
             GetTree().Quit();
         }
     }
