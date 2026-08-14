@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bv8stcnitcgkx" path="res://scenes/game/hud/building_system/BuildAndRoadManager.cs" id="2_fpnlf"]
 [ext_resource type="Script" uid="uid://ce7a6wo6xj5m7" path="res://components/MouseDragComponent.cs" id="2_uhunj"]
 [ext_resource type="Script" uid="uid://dyvh8wudgal8v" path="res://components/WheelZoomComponent.cs" id="3_c7wrt"]
+[ext_resource type="Script" uid="uid://bfu4rf6jfew67" path="res://scenes/game/hud/building_system/RoadPool.cs" id="4_61gl6"]
 
 [node name="BuildAndRoadScene" type="Control" unique_id=17668231 node_paths=PackedStringArray("MouseDragComponent", "WheelZoomComponent")]
 layout_mode = 3
@@ -42,6 +43,7 @@ script = ExtResource("2_61gl6")
 
 [node name="RoadPool" type="Control" parent="ScrollContainer/BuildAndRoadManager" unique_id=942757673]
 anchors_preset = 0
+script = ExtResource("4_61gl6")
 
 [node name="MouseDragComponent" type="Node" parent="." unique_id=797699027]
 script = ExtResource("2_uhunj")

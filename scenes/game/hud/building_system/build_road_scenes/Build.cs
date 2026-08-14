@@ -6,8 +6,8 @@ namespace SunriseSunset
 	public partial class Build : Control
 	{
 		[Export] public Texture2D Texture;
-		[Export] public Godot.Collections.Array<Build> NeighborBuild;
-		//[Export] public Godot.Collections.Array<Load> NeighborLoad;
+		[Export] public Godot.Collections.Array<Build> NeighborBuild = [];
+		[Export] public Godot.Collections.Array<Road> NeighborLoad = [];
 
 		public float Weight = -1;
 		private TextureRect _Icon;
@@ -27,7 +27,12 @@ namespace SunriseSunset
 			_Panel.Size = _Icon.Size * 1.30f;
 			_Panel.Position = _Panel.Size * -0.5f;
 		}
-		public void GetCoordinates(Vector2I _Vec) // 设置坐标
+		public void AddRoadToBuild(Road _Road,Build _Build) // 新增路径
+		{
+			NeighborLoad.Add(_Road);
+			NeighborBuild.Add(_Build);
+		}
+		public void GetCoordinates(Vector2I _Vec) // 设置坐标（总体）
 		{
 			Coordinates = _Vec;
 		}

@@ -11,7 +11,7 @@ namespace SunriseSunset
 		private int _Column = 1; // 列(先增)
 		private int Remainder = 0; // 余数
 		private int KeepRemainder = 0; // 保留余数，最少拥有的游离节点
-		private readonly Dictionary<Vector2I, Build> PositionToBuild = []; // 只储存游离节点（大量节省计算开支）
+		private readonly List<Vector2I> PositionToBuild = []; // 只储存游离节点（大量节省计算开支）
 		public void GeneratesBd(int BuildNumb,BuildAndRoadManager ParentNode)
 		{
 			_BuildNumb = BuildNumb;
@@ -23,8 +23,6 @@ namespace SunriseSunset
 				if(_Row < _Column){_Row++;}else{_Column++;}
 				Remainder = _BuildNumb-(_Row*_Column);
 			}
-
-			
 			for(int i = 0; i < _Row; i++)
 			{
 				for(int j = 0; j < _Column; j++)
@@ -115,12 +113,96 @@ namespace SunriseSunset
 							break;
 					}
 				}
+				
 				BuildArr[x,y]+=1;
 				ParentNode.AddBuildToBuildPool(x-1+Offset_x,y-1+Offset_y);
+				PositionToBuild.Add(new Vector2I(x-1+Offset_x,y-1+Offset_y));
 			}
 		}
 		public void GeneratesRd(BuildAndRoadManager ParentNode)
 		{
+			int[,] BuildArr = new int[_Column,_Row-1]; //暂存状态，0=无右斜线，1=右斜线
+			// 右和下线绘制
+			for(int i = 0; i < _Row -1; i++) // 实际坐标
+			{
+				for(int j = 0; j < _Column -1; j++)
+				{
+					Build _Build = ParentNode.GivePositionToBuild(j,i);
+					float Range = GD.Randf();
+					if(Range>0.5){
+						Build RBuild = ParentNode.GivePositionToBuild(j+1,i);
+						ParentNode.AddRoadToRoadPool(_Build,RBuild);
+					}
+					Range = GD.Randf();
+					if(Range>0.5){
+						Build DBuild = ParentNode.GivePositionToBuild(j,i+1);
+						ParentNode.AddRoadToRoadPool(_Build,DBuild);
+					}
+					if (j == 0)
+					{
+						Range = GD.Randf();
+						if(Range>0.65){
+							Build RDBuild = ParentNode.GivePositionToBuild(j+1,i+1);
+							ParentNode.AddRoadToRoadPool(_Build,RDBuild);
+							BuildArr[j,i]=1;
+						}
+					}
+					else
+					{
+						Range = GD.Randf();
+						if(Range>0.5 && BuildArr[j-1,i]==0){
+							Build LDBuild = ParentNode.GivePositionToBuild(j-1,i+1);
+							ParentNode.AddRoadToRoadPool(_Build,LDBuild);
+						}
+						Range = GD.Randf();
+						if(Range>0.65){
+							Build RDBuild = ParentNode.GivePositionToBuild(j+1,i+1);
+							ParentNode.AddRoadToRoadPool(_Build,RDBuild);
+							BuildArr[j,i]=1;
+						}
+					}
+				}// && BuildArr[j-1,i]!=1
+			}
+			for(int i = 0; i < _Row -1; i++) // 最右层
+			{
+				int j = _Column -1;
+				Build _Build = ParentNode.GivePositionToBuild(j,i);
+				float Range = GD.Randf();
+				if(Range>0.5){
+					Build DBuild = ParentNode.GivePositionToBuild(j,i+1);
+					ParentNode.AddRoadToRoadPool(_Build,DBuild);
+				}
+			}
+			for(int j = 0; j < _Column -1; j++) // 最下层
+			{
+				int i = _Row -1;
+				Build _Build = ParentNode.GivePositionToBuild(j,i);
+				float Range = GD.Randf();
+				if(Range>0.5){
+					Build RBuild = ParentNode.GivePositionToBuild(j+1,i);
+					ParentNode.AddRoadToRoadPool(_Build,RBuild);
+				}
+			}
+			foreach (Vector2I pos in PositionToBuild)
+			{
+				if (pos.X < 0) // 左
+				{
+					//if(pos.Y < 0)
+				}
+				if (pos.X > _Column-1) // 右
+				{
+					
+				}
+				if (pos.Y < 0) // 上
+				{
+					
+				}
+				if (pos.Y > _Row-1) // 下
+				{
+					
+				}
+			}
+
 			
 		}
 	}
