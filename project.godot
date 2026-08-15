@@ -15,6 +15,10 @@ run/main_scene="uid://cnnbckuhnky85"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="res://BusLayout.tres"
+
 [autoload]
 
 ConfigService="*uid://4bt5ku831ket"

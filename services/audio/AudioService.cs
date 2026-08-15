@@ -5,42 +5,34 @@ namespace SunriseSunset
 {
 	public partial class AudioService : Node, IGlobalService<AudioService>
 	{
-		private const string AudioRegistryResourcePath = "res://services/audio/AudioRegistry.tres";
+        public static AudioService Instance { get; private set; }
 
-		private const string MusicBusName = "Music";//音乐总线
-		private const string SfxBusName = "SFX";//音效总线
+        private const string AudioRegistryResourcePath = "res://services/audio/AudioRegistry.tres";
+		private const string MusicBusName = "Music";
+		private const string SfxBusName = "SFX";
 
-		private const int SfxPlayerCount = 16;//音效播放器池大小
+		// 音效播放器池大小
+		private const int SfxPlayerCount = 16;
 
-		public static AudioService Instance { get; private set; }
+		// 音频流字典
+		private Dictionary<AudioID, AudioStream> _streamMap;
 
-		private Dictionary<AudioID, AudioStream> _streamMap;//音频id到音频流的映射字典
-		private ObjectPool<AudioStreamPlayer> _sfxPlayerPool;//音效对象池
-		private AudioStreamPlayer _musicPlayer;//音乐播放器
-		private bool _isMusicLooping;//是否要循环播放
+		private ObjectPool<AudioStreamPlayer> _sfxPlayerPool;
+		private AudioStreamPlayer _musicPlayer;
 
+		private bool _isMusicLooping;
+
+		// 初始化
 		public override void _Ready()
 		{
 			Instance = this;
 
-			LoadAudioRegistry();//加载音频注册表
-			CreateSfxPlayerPool();//创建音效播放池
-			CreateMusicPlayer();//创建音乐播放器
+			LoadAudioRegistry();
+			CreateSfxPlayerPool();
+			CreateMusicPlayer();
 		}
 
-		public override void _ExitTree()
-		{
-			if (_musicPlayer != null)
-			{
-				_musicPlayer.Finished -= OnMusicFinished;
-			}
-
-			if (Instance == this)
-			{
-				Instance = null;
-			}
-		}
-
+		// 加载音频库
 		private void LoadAudioRegistry()
 		{
 			AudioRegistry registry = GD.Load<AudioRegistry>(AudioRegistryResourcePath);
@@ -48,7 +40,8 @@ namespace SunriseSunset
 			_streamMap = registry.Streams;
 		}
 
-		private void CreateSfxPlayerPool()//创建音效对象池
+		// 创建音效初始化对象池
+		private void CreateSfxPlayerPool()
 		{
 			_sfxPlayerPool = new ObjectPool<AudioStreamPlayer>(
 				SfxPlayerCount,
@@ -58,12 +51,14 @@ namespace SunriseSunset
 					{
 						Bus = SfxBusName,
 					};
+					player.Finished += () => _sfxPlayerPool.Return(player);			// 播放完成后自动回归对象池
 					AddChild(player);
 					return player;
 				}
 			);
 		}
 
+		// 创建音乐播放器节点
 		private void CreateMusicPlayer()
 		{
 			_musicPlayer = new AudioStreamPlayer
@@ -73,10 +68,14 @@ namespace SunriseSunset
 			};
 
 			AddChild(_musicPlayer);
-			_musicPlayer.Finished += OnMusicFinished;
+			_musicPlayer.Finished += () =>
+			{
+				if (_isMusicLooping) _musicPlayer.Play();
+			};
 		}
 
-		private AudioStream GetStream(AudioID audioID)//根据id获取音频流
+		// 根据ID获取音频流
+		private AudioStream GetStream(AudioID audioID)
 		{
 			_streamMap.TryGetValue(audioID, out AudioStream stream);
 			return stream;
@@ -89,21 +88,9 @@ namespace SunriseSunset
 		public async void PlaySfx(AudioID audioID)//播放音效
 		{
 			AudioStream stream = GetStream(audioID);
-			// 从对象池租借播放器
 			AudioStreamPlayer player = await _sfxPlayerPool.RentAsync();
-
-			try
-			{
-				player.Stream = stream;
-				player.Play();
-				await ToSignal(player, AudioStreamPlayer.SignalName.Finished);
-			}
-			finally
-			{
-				player.Stop();
-				// 播放完成后归还播放器
-				_sfxPlayerPool.Return(player);
-			}
+			player.Stream = stream;
+			player.Play();
 		}
 
 		/// <summary>
@@ -146,14 +133,6 @@ namespace SunriseSunset
 		public bool IsMusicPlaying()//检查音乐是否在播放
 		{
 			return _musicPlayer.Playing;
-		}
-
-		private void OnMusicFinished()
-		{
-			if (_isMusicLooping)
-			{
-				_musicPlayer.Play();
-			}
 		}
 	}
 }

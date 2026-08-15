@@ -1,27 +1,11 @@
 [gd_scene format=3 uid="uid://dusosf4wpuq3x"]
 
-[ext_resource type="Texture2D" uid="uid://dyeu1ab1q8cec" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/tree_adult.png" id="1_fr0lp"]
 [ext_resource type="Script" uid="uid://irystrh6vxrd" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/MigrateTree.cs" id="1_mvk5n"]
 [ext_resource type="Texture2D" uid="uid://bm812eq6svuox" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/tree_infant.png" id="3_2l7q7"]
-[ext_resource type="Texture2D" uid="uid://cssas6n1gcn6w" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/tree_dead.png" id="4_adpct"]
-[ext_resource type="Texture2D" uid="uid://dncl4qwuwje7y" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/tree_elder.png" id="5_xolso"]
-
-[sub_resource type="Curve" id="Curve_f8c18"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 2
 
 [node name="MigrateTree" type="Node2D" unique_id=1460040336 node_paths=PackedStringArray("Sprite")]
 script = ExtResource("1_mvk5n")
 Sprite = NodePath("Sprite2D")
-MaxAge = 1000
-AgeToTextureMap = Dictionary[int, Texture2D]({
-0: ExtResource("3_2l7q7"),
-50: ExtResource("1_fr0lp"),
-100: ExtResource("5_xolso"),
-150: ExtResource("4_adpct")
-})
-SpeedCurve = SubResource("Curve_f8c18")
-MaxSpeed = 0.01
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1267976097]
 rotation = 1.5707964
