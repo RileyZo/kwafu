@@ -15,8 +15,7 @@ namespace SunriseSunset
 		public static AudioService Instance { get; private set; }
 
 		private Dictionary<AudioID, AudioStream> _streamMap;//音频id到音频流的映射字典
-		private AudioStreamPlayer[] _sfxPlayers;//音效对象池数组
-		private int _nextSfxPlayerIndex;//下一个要使用的音效播放器索引
+		private ObjectPool<AudioStreamPlayer> _sfxPlayerPool;//音效对象池
 		private AudioStreamPlayer _musicPlayer;//音乐播放器
 		private bool _isMusicLooping;//是否要循环播放
 
@@ -25,7 +24,7 @@ namespace SunriseSunset
 			Instance = this;
 
 			LoadAudioRegistry();//加载音频注册表
-			CreateSfxPlayerPool();//创建音效播放吃
+			CreateSfxPlayerPool();//创建音效播放池
 			CreateMusicPlayer();//创建音乐播放器
 		}
 
@@ -49,21 +48,20 @@ namespace SunriseSunset
 			_streamMap = registry.Streams;
 		}
 
-		private void CreateSfxPlayerPool()
+		private void CreateSfxPlayerPool()//创建音效对象池
 		{
-			_sfxPlayers = new AudioStreamPlayer[SfxPlayerCount];//SfxPlayerCount是16
-
-			for (int i = 0; i < SfxPlayerCount; i++)//创建音效播放器
-			{
-				AudioStreamPlayer player = new()
+			_sfxPlayerPool = new ObjectPool<AudioStreamPlayer>(
+				SfxPlayerCount,
+				() =>
 				{
-					Name = $"SfxPlayer_{i}",
-					Bus = SfxBusName,
-				};
-
-				AddChild(player);
-				_sfxPlayers[i] = player;
-			}
+					var player = new AudioStreamPlayer
+					{
+						Bus = SfxBusName,
+					};
+					AddChild(player);
+					return player;
+				}
+			);
 		}
 
 		private void CreateMusicPlayer()
@@ -88,20 +86,24 @@ namespace SunriseSunset
 		/// 播放音效。
 		/// </summary>
 		/// <param name="audioID">要播放的音频ID。</param>
-		public void PlaySfx(AudioID audioID)//播放音效
+		public async void PlaySfx(AudioID audioID)//播放音效
 		{
 			AudioStream stream = GetStream(audioID);
+			// 从对象池租借播放器
+			AudioStreamPlayer player = await _sfxPlayerPool.RentAsync();
 
-			AudioStreamPlayer player = _sfxPlayers[_nextSfxPlayerIndex];
-			_nextSfxPlayerIndex = (_nextSfxPlayerIndex + 1) % SfxPlayerCount;
-
-			if (player.Playing)
+			try
+			{
+				player.Stream = stream;
+				player.Play();
+				await ToSignal(player, AudioStreamPlayer.SignalName.Finished);
+			}
+			finally
 			{
 				player.Stop();
+				// 播放完成后归还播放器
+				_sfxPlayerPool.Return(player);
 			}
-
-			player.Stream = stream;
-			player.Play();
 		}
 
 		/// <summary>
