@@ -15,12 +15,11 @@ corner_radius_top_right = 999
 corner_radius_bottom_right = 999
 corner_radius_bottom_left = 999
 
-[node name="Build" type="Control" unique_id=1369471429 node_paths=PackedStringArray("NeighborBuild")]
+[node name="Build" type="Control" unique_id=1369471429]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_dgwrn")
 Texture = ExtResource("2_l4d5n")
-NeighborBuild = []
 
 [node name="Panel" type="Panel" parent="." unique_id=14422548]
 layout_mode = 1
@@ -44,13 +43,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(16, 16)
 texture = ExtResource("2_l4d5n")
+expand_mode = 1
 
 [node name="TopRightIcon" type="TextureRect" parent="." unique_id=1722369838]
 layout_mode = 0

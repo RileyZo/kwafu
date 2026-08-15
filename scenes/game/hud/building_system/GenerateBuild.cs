@@ -12,6 +12,7 @@ namespace SunriseSunset
 		private int Remainder = 0; // 余数
 		private int KeepRemainder = 0; // 保留余数，最少拥有的游离节点
 		private readonly List<Vector2I> PositionToBuild = []; // 只储存游离节点（大量节省计算开支）
+		private Dictionary<Build, int> BuildConnect = [];
 		public void GeneratesBd(int BuildNumb,BuildAndRoadManager ParentNode)
 		{
 			_BuildNumb = BuildNumb;
@@ -27,7 +28,8 @@ namespace SunriseSunset
 			{
 				for(int j = 0; j < _Column; j++)
 				{
-					ParentNode.AddBuildToBuildPool(j,i);
+					Build _Build = ParentNode.AddBuildToBuildPool(j,i);
+					BuildConnect.Add(_Build, 1);
 				}
 			}
 			int[,] BuildArr = new int[_Column+2,_Row+2];
@@ -122,13 +124,14 @@ namespace SunriseSunset
 		public void GeneratesRd(BuildAndRoadManager ParentNode)
 		{
 			int[,] BuildArr = new int[_Column,_Row-1]; //暂存状态，0=无右斜线，1=右斜线
+			float Range;
 			// 右和下线绘制
 			for(int i = 0; i < _Row -1; i++) // 实际坐标
 			{
 				for(int j = 0; j < _Column -1; j++)
 				{
 					Build _Build = ParentNode.GivePositionToBuild(j,i);
-					float Range = GD.Randf();
+					Range = GD.Randf();
 					if(Range>0.5){
 						Build RBuild = ParentNode.GivePositionToBuild(j+1,i);
 						ParentNode.AddRoadToRoadPool(_Build,RBuild);
@@ -167,7 +170,7 @@ namespace SunriseSunset
 			{
 				int j = _Column -1;
 				Build _Build = ParentNode.GivePositionToBuild(j,i);
-				float Range = GD.Randf();
+				Range = GD.Randf();
 				if(Range>0.5){
 					Build DBuild = ParentNode.GivePositionToBuild(j,i+1);
 					ParentNode.AddRoadToRoadPool(_Build,DBuild);
@@ -177,33 +180,155 @@ namespace SunriseSunset
 			{
 				int i = _Row -1;
 				Build _Build = ParentNode.GivePositionToBuild(j,i);
-				float Range = GD.Randf();
+				Range = GD.Randf();
 				if(Range>0.5){
 					Build RBuild = ParentNode.GivePositionToBuild(j+1,i);
 					ParentNode.AddRoadToRoadPool(_Build,RBuild);
 				}
 			}
+			// 游离 
 			foreach (Vector2I pos in PositionToBuild)
 			{
+				Build _Build = ParentNode.GivePositionToBuild(pos.X,pos.Y);
+				Build Build;
 				if (pos.X < 0) // 左
 				{
-					//if(pos.Y < 0)
+					if(pos.Y < 0)
+					{
+						if(pos.Y == -1)
+						{
+							if(pos.X == -1){Build = ParentNode.GivePositionToBuild(pos.X+1,pos.Y+1);}
+							else{Build = ParentNode.GivePositionToBuild(pos.X+1,pos.Y);}
+						}
+						else
+						{
+							Build = ParentNode.GivePositionToBuild(pos.X,pos.Y+1);
+						}
+					}
+					else if(pos.Y > _Row - 1 )
+					{
+						if(pos.Y == _Row)
+						{
+							if(pos.X == -1){Build = ParentNode.GivePositionToBuild(pos.X+1,pos.Y-1);}
+							else{Build = ParentNode.GivePositionToBuild(pos.X+1,pos.Y);}
+						}
+						else
+						{
+							Build = ParentNode.GivePositionToBuild(pos.X,pos.Y-1);
+						}
+					}
+					else{Build = ParentNode.GivePositionToBuild(pos.X+1,pos.Y);}
+                    ParentNode.AddRoadToRoadPool(_Build, Build);
+					continue;
 				}
 				if (pos.X > _Column-1) // 右
 				{
-					
+					if(pos.Y < 0)
+					{
+						if(pos.Y == -1)
+						{
+							if(pos.X == _Column){Build = ParentNode.GivePositionToBuild(pos.X-1,pos.Y+1);}
+							else{Build = ParentNode.GivePositionToBuild(pos.X-1,pos.Y);}
+						}
+						else
+						{
+							Build = ParentNode.GivePositionToBuild(pos.X,pos.Y+1);
+						}
+					}
+					else if(pos.Y > _Row - 1 )
+					{
+						if(pos.Y == _Row)
+						{
+							if(pos.X == _Column){Build = ParentNode.GivePositionToBuild(pos.X-1,pos.Y-1);}
+							else{Build = ParentNode.GivePositionToBuild(pos.X-1,pos.Y);}
+						}
+						else
+						{
+							Build = ParentNode.GivePositionToBuild(pos.X,pos.Y-1);
+						}
+					}
+					else{Build = ParentNode.GivePositionToBuild(pos.X-1,pos.Y);}
+					ParentNode.AddRoadToRoadPool(_Build,Build);
+					continue;
 				}
 				if (pos.Y < 0) // 上
 				{
-					
+					Build = ParentNode.GivePositionToBuild(pos.X,pos.Y+1);
+					ParentNode.AddRoadToRoadPool(_Build,Build);
+					continue;
 				}
 				if (pos.Y > _Row-1) // 下
 				{
-					
+					Build = ParentNode.GivePositionToBuild(pos.X,pos.Y-1);
+					ParentNode.AddRoadToRoadPool(_Build,Build);
+					continue;
 				}
 			}
-
+		}
+		public void PollingConnectAsync(BuildAndRoadManager ParentNode)
+		{
+			bool Pass = false;
+			bool AddARoad = false;
+			Build _Build = ParentNode.GivePositionToBuild(0,0);
+			BuildConnect[_Build] = 0;
+			while (!Pass)
+			{
+				foreach (var kv in BuildConnect)
+				{
+					BuildConnect[kv.Key] = 1;
+				}
+				BuildConnect[_Build] = 0;
+				CheckConnect(_Build);
+				Pass = true;
+				AddARoad = false;
+				foreach (var kv in BuildConnect) // 取自BuildConnect一定在方阵范围内
+				{
+					int _Key = kv.Value;
+					if (_Key != 0) // 不连结
+					{
+						Pass = false;
+						Build Build = kv.Key;
+						for(int i = Build.Coordinates.X-1; i <= Build.Coordinates.X+1; i++) // 四周取线
+						{
+							for(int j = Build.Coordinates.Y-1; j <= Build.Coordinates.Y+1; j++)
+							{
+								if(i==Build.Coordinates.X && j==Build.Coordinates.Y){continue;} // 不为自己
+								if (ParentNode.IsPositionToBuild(i,j)) // 当点存在
+								{
+									Build build = ParentNode.GivePositionToBuild(i,j);
+									if(PhalanxRestrictions(build) && BuildConnect[build] == 0) //判断该点是否在方阵内且为已连结点
+									{
+										ParentNode.AddRoadToRoadPool(build,Build); // 与之连结
+										AddARoad = true;
+									}
+								}
+								if(AddARoad)break;
+							}
+							if(AddARoad)break;
+						}
+					}
+    				if(AddARoad)break;
+		    	}
+			}
 			
+		}
+		private void CheckConnect(Build _Build)
+		{
+			int k = _Build.NeighborBuild.Count;
+			foreach (Build build in _Build.NeighborBuild)
+			{
+				if(PhalanxRestrictions(build))
+				{
+					if(BuildConnect[build] == 0)continue;
+					BuildConnect[build] = 0;
+					CheckConnect(build);
+				}
+			}
+		}
+		private bool PhalanxRestrictions(Build Build)
+		{
+			if(Build.Coordinates.X>=0 && Build.Coordinates.X<=_Column-1 && Build.Coordinates.Y>=0 && Build.Coordinates.Y<=_Row-1)return true;
+			return false;
 		}
 	}
 }

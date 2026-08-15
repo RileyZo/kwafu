@@ -23,7 +23,7 @@ namespace SunriseSunset
 		}
 		public void SetBuildNumbAndAdd()
 		{
-			BuildAndRoadManagerNode.CreateBuild(BuildNumb,_InitialBuildNodePosition);
+            _ = BuildAndRoadManagerNode.CreateBuildAsync(BuildNumb, _InitialBuildNodePosition);
 		}
 		public override void _GuiInput(InputEvent @event)
 		{

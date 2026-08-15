@@ -6,15 +6,15 @@ namespace SunriseSunset
 	public partial class Build : Control
 	{
 		[Export] public Texture2D Texture;
-		[Export] public Godot.Collections.Array<Build> NeighborBuild = [];
-		[Export] public Godot.Collections.Array<Road> NeighborLoad = [];
+		public Godot.Collections.Array<Build> NeighborBuild = [];
+		public Godot.Collections.Array<Road> NeighborLoad = [];
 
 		public float Weight = -1;
 		private TextureRect _Icon;
 		private Panel _Panel;
 		private TextureRect _TopRightIcon;
 		public float IconRadius = 0f;
-		private Vector2I Coordinates = Vector2I.Zero;
+		public Vector2I Coordinates = Vector2I.Zero;
 		public override void _Ready()
 		{
 			_Icon = GetNode<TextureRect>("Icon");
