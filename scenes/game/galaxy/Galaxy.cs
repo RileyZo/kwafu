@@ -6,8 +6,8 @@ namespace SunriseSunset
 {
 	public partial class Galaxy : Node2D
 	{
-		[Export] public Node2D Star { get; private set; }
-		[Export] public Godot.Collections.Array<PackedScene> PlanetScenes { get; private set; }
+		[Export] private Node2D Star;
+		[Export] private Godot.Collections.Array<PackedScene> PlanetScenes;
 
 		public CameraService CameraService;
 
@@ -22,13 +22,15 @@ namespace SunriseSunset
 			CameraService = ServiceFinder.FindService<CameraService>(this);
 
 			// 获取存档数据
-			var data = new GalaxyData
+			var saveData = new GalaxyData
 			{
-				MigratePlanet = new PlanetData
-				{
-					OrbitPhase = 0,
-					Rotation = 0,
-				}
+				PlanetDatas = [
+					new PlanetData
+					{
+						OrbitPhase = 0,
+						Rotation = 0,
+					}
+				]
 			};
 
 			// 订阅和解绑缩放变化信号
@@ -36,12 +38,14 @@ namespace SunriseSunset
 			TreeExiting += () => CameraService.ZoomUpdated -= QueueRedraw;
 
 			// 实例化并初始化行星
-			foreach (var scene in PlanetScenes)
+			for (int i = 0; i < PlanetScenes.Count; i++)
 			{
+				var scene = PlanetScenes[i];
+				var data = saveData.PlanetDatas[i];
 				var planet = scene.Instantiate<Planet>();
 				_planets.Add(planet);
 				AddChild(planet);
-				planet.ApplySaveData(data.MigratePlanet);
+				planet.ApplySaveData(data);
 			}
 
 			// 为相机服务提供锁定目标
