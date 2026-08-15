@@ -9,8 +9,6 @@ namespace SunriseSunset
 	{
 		[Export] public MigrateManager MigrateManager;
 
-        private MigrationService _migrationService;
-
         public override void _Ready()
         {
             var data = new MigrationPlanet
@@ -20,12 +18,6 @@ namespace SunriseSunset
             };
 
             ApplySaveData(data);
-
-            _migrationService = ServiceFinder.FindService<MigrationService>(this);
-            _migrationService.GetLightDirection = () => LightDirection;
-            _migrationService.GetPlanetRotation = () => Rotation % (float.Pi * 2);
-
-            MigrateManager.SpawnMigrateTree();
         }
 
         // 每物理帧更新状态

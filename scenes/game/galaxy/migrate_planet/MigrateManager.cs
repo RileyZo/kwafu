@@ -9,15 +9,5 @@ namespace SunriseSunset
 	{
 		[Export] public PackedScene MigrateTreeScene;
 		[Export] public float SurfaceHeight;
-		[Export] public int AutoGenerateCount;
-
-		private List<MigrateTree> _migrateTrees = [];
-
-		public void SpawnMigrateTree()
-		{
-			var tree = MigrateTreeScene.Instantiate<MigrateTree>();
-			AddChild(tree);
-			tree.ApplySurfaceHeight(SurfaceHeight);
-		}
     }
 }
