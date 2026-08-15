@@ -132,19 +132,19 @@ namespace SunriseSunset
 				{
 					Build _Build = ParentNode.GivePositionToBuild(j,i);
 					Range = GD.Randf();
-					if(Range>0.5){
+					if(Range < 0.6){
 						Build RBuild = ParentNode.GivePositionToBuild(j+1,i);
 						ParentNode.AddRoadToRoadPool(_Build,RBuild);
 					}
 					Range = GD.Randf();
-					if(Range>0.5){
+					if(Range < 0.6){
 						Build DBuild = ParentNode.GivePositionToBuild(j,i+1);
 						ParentNode.AddRoadToRoadPool(_Build,DBuild);
 					}
 					if (j == 0)
 					{
 						Range = GD.Randf();
-						if(Range>0.65){
+						if(Range < 0.35){
 							Build RDBuild = ParentNode.GivePositionToBuild(j+1,i+1);
 							ParentNode.AddRoadToRoadPool(_Build,RDBuild);
 							BuildArr[j,i]=1;
@@ -153,12 +153,12 @@ namespace SunriseSunset
 					else
 					{
 						Range = GD.Randf();
-						if(Range>0.5 && BuildArr[j-1,i]==0){
+						if(Range < 0.5 && BuildArr[j-1,i]==0){
 							Build LDBuild = ParentNode.GivePositionToBuild(j-1,i+1);
 							ParentNode.AddRoadToRoadPool(_Build,LDBuild);
 						}
 						Range = GD.Randf();
-						if(Range>0.65){
+						if(Range < 0.35){
 							Build RDBuild = ParentNode.GivePositionToBuild(j+1,i+1);
 							ParentNode.AddRoadToRoadPool(_Build,RDBuild);
 							BuildArr[j,i]=1;
