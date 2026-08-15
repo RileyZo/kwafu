@@ -21,31 +21,16 @@ namespace SunriseSunset
 			// 查找服务
 			CameraService = ServiceFinder.FindService<CameraService>(this);
 
-			// 获取存档数据
-			var saveData = new GalaxyData
-			{
-				PlanetDatas = [
-					new PlanetData
-					{
-						OrbitPhase = 0,
-						Rotation = 0,
-					}
-				]
-			};
-
 			// 订阅和解绑缩放变化信号
 			CameraService.ZoomUpdated += QueueRedraw;
 			TreeExiting += () => CameraService.ZoomUpdated -= QueueRedraw;
 
 			// 实例化并初始化行星
-			for (int i = 0; i < PlanetScenes.Count; i++)
+			foreach (var scene in PlanetScenes)
 			{
-				var scene = PlanetScenes[i];
-				var data = saveData.PlanetDatas[i];
 				var planet = scene.Instantiate<Planet>();
 				_planets.Add(planet);
 				AddChild(planet);
-				planet.ApplySaveData(data);
 			}
 
 			// 为相机服务提供锁定目标

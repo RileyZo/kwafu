@@ -1,5 +1,6 @@
 using Godot;
 using SunriseSunset;
+using SunriseSunset.Data;
 using System;
 
 namespace SunriseSunset
@@ -35,7 +36,7 @@ namespace SunriseSunset
 		}
 
 		// 应用存档数据
-		public void ApplySaveData(PlanetData data)
+		public void ApplySaveData(MigrationPlanet data)
 		{
 			PhaseAngle = data.OrbitPhase;
 			Rotation = data.Rotation;

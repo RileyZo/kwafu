@@ -21,7 +21,7 @@ namespace SunriseSunset.Data
         public int Population;
 
         /// <summary>
-        /// 区域所位于的迁徙树。
+        /// 区域所在的迁徙树。
         /// </summary>
         public MigrationTree Tree;
 

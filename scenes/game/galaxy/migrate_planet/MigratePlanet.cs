@@ -1,5 +1,6 @@
 using Godot;
 using SunriseSunset;
+using SunriseSunset.Data;
 using System;
 
 namespace SunriseSunset
@@ -12,6 +13,14 @@ namespace SunriseSunset
 
         public override void _Ready()
         {
+            var data = new MigrationPlanet
+            {
+                OrbitPhase = 0,
+                Rotation = 0
+            };
+
+            ApplySaveData(data);
+
             _migrationService = ServiceFinder.FindService<MigrationService>(this);
             _migrationService.GetLightDirection = () => LightDirection;
             _migrationService.GetPlanetRotation = () => Rotation % (float.Pi * 2);
