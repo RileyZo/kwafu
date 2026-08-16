@@ -21,6 +21,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="BackgroundPanel" type="PanelContainer" parent="MainMargin" unique_id=397733245]
+clip_contents = true
 layout_mode = 2
 
 [node name="MainLayer" type="VBoxContainer" parent="MainMargin/BackgroundPanel" unique_id=1231796983]
