@@ -21,10 +21,12 @@ theme_override_constants/separation = 12
 
 [node name="Menu" type="Button" parent="FloatButtonLayer" unique_id=1007559442]
 layout_mode = 2
+text = "菜单"
 icon = ExtResource("2_qr1qv")
 
 [node name="Technology" type="Button" parent="FloatButtonLayer" unique_id=395500250]
 layout_mode = 2
+text = "科技"
 icon = ExtResource("3_khk26")
 
 [node name="VSeparator" type="VSeparator" parent="FloatButtonLayer" unique_id=241029542]
@@ -35,7 +37,9 @@ layout_mode = 2
 current_tab = 0
 clip_tabs = false
 tab_count = 2
+tab_0/title = "星图"
 tab_0/icon = ExtResource("4_7vxtv")
+tab_1/title = "管理"
 tab_1/icon = ExtResource("5_fmv3a")
 
 [connection signal="pressed" from="FloatButtonLayer/Menu" to="." method="OnMenuButtonPressed"]

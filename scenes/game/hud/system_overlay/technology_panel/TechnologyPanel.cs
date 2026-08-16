@@ -14,7 +14,6 @@ namespace SunriseSunset
 
 		public void Close()
 		{
-			Hide();
 			EmitSignal(SignalName.Closed);
 		}
 	}

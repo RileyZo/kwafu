@@ -2,57 +2,179 @@
 
 [ext_resource type="Script" uid="uid://dtqx158wux1sy" path="res://scenes/game/hud/manage_panel/ManagePanel.cs" id="1_kfctc"]
 
-[node name="ManagePanel" type="MarginContainer" unique_id=1961816958]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kfctc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d2kkt"]
+
+[node name="ManagePanel" type="HBoxContainer" unique_id=366021249]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 720
-theme_override_constants/margin_top = 0
-theme_override_constants/margin_right = 0
-theme_override_constants/margin_bottom = 0
+theme_override_constants/separation = 32
 script = ExtResource("1_kfctc")
 ViewOffset = Vector2(1024, 0)
 ViewZoom = Vector2(0.5, 0.5)
 
-[node name="MainLayer" type="HBoxContainer" parent="." unique_id=1499086639]
+[node name="PopoutTab" type="TabContainer" parent="." unique_id=1271304241]
+custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_styles/panel = SubResource("StyleBoxEmpty_kfctc")
+current_tab = 0
+tabs_visible = false
 
-[node name="PanelContainer" type="PanelContainer" parent="MainLayer" unique_id=18139366]
-custom_minimum_size = Vector2(256, 0)
+[node name="Empty" type="Control" parent="PopoutTab" unique_id=1942886432]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="BuildingSelect" type="PanelContainer" parent="PopoutTab" unique_id=694181750]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Layout" type="VBoxContainer" parent="PopoutTab/BuildingSelect" unique_id=1996030074]
+visible = false
 layout_mode = 2
 
-[node name="Button" type="Button" parent="MainLayer/PanelContainer" unique_id=1655184661]
+[node name="TitlePanel" type="PanelContainer" parent="PopoutTab/BuildingSelect/Layout" unique_id=1144705297]
 layout_mode = 2
-size_flags_vertical = 0
-text = "区域1"
 
-[node name="PanelContainer2" type="PanelContainer" parent="MainLayer" unique_id=1231549252]
+[node name="VBoxContainer" type="VBoxContainer" parent="PopoutTab/BuildingSelect/Layout/TitlePanel" unique_id=1945034827]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="PopoutTab/BuildingSelect/Layout/TitlePanel/VBoxContainer" unique_id=1402968807]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "建筑选择"
+
+[node name="SubTitle" type="Label" parent="PopoutTab/BuildingSelect/Layout/TitlePanel/VBoxContainer" unique_id=1012000578]
+layout_mode = 2
+text = "太好了是建筑选择！我们有救了！"
+
+[node name="ContentPanel" type="PanelContainer" parent="PopoutTab/BuildingSelect/Layout" unique_id=394148616]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BuildingInfo" type="PanelContainer" parent="PopoutTab" unique_id=15850211]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="Layout" type="VBoxContainer" parent="PopoutTab/BuildingInfo" unique_id=1278738783]
+visible = false
+layout_mode = 2
+
+[node name="TitlePanel" type="PanelContainer" parent="PopoutTab/BuildingInfo/Layout" unique_id=1588970654]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/TitlePanel" unique_id=451595923]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="PopoutTab/BuildingInfo/Layout/TitlePanel/VBoxContainer" unique_id=696453657]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "建筑信息"
+
+[node name="SubTitle" type="Label" parent="PopoutTab/BuildingInfo/Layout/TitlePanel/VBoxContainer" unique_id=532795405]
+layout_mode = 2
+text = "去码头整点建筑吧！"
+
+[node name="ContentPanel" type="PanelContainer" parent="PopoutTab/BuildingInfo/Layout" unique_id=479365983]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RoadBuild" type="PanelContainer" parent="PopoutTab" unique_id=1369998226]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="Layout" type="VBoxContainer" parent="PopoutTab/RoadBuild" unique_id=414197120]
+visible = false
+layout_mode = 2
+
+[node name="TitlePanel" type="PanelContainer" parent="PopoutTab/RoadBuild/Layout" unique_id=1881626478]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PopoutTab/RoadBuild/Layout/TitlePanel" unique_id=1702507796]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="PopoutTab/RoadBuild/Layout/TitlePanel/VBoxContainer" unique_id=25506809]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "道路建造"
+
+[node name="SubTitle" type="Label" parent="PopoutTab/RoadBuild/Layout/TitlePanel/VBoxContainer" unique_id=1466791580]
+layout_mode = 2
+text = "要支付，先修路！"
+
+[node name="ContentPanel" type="PanelContainer" parent="PopoutTab/RoadBuild/Layout" unique_id=1580629214]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MainOperationPanel" type="PanelContainer" parent="." unique_id=1231549252]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TabContainer" type="TabContainer" parent="MainLayer/PanelContainer2" unique_id=607605039]
+[node name="RegionTab" type="TabContainer" parent="MainOperationPanel" unique_id=909005655]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_d2kkt")
 current_tab = 0
-tab_0/title = "页面1"
-tab_1/title = "页面2"
-tab_2/title = "页面3"
+tabs_visible = false
 
-[node name="PanelContainer" type="PanelContainer" parent="MainLayer/PanelContainer2/TabContainer" unique_id=1064568386]
+[node name="RegionsSelect" type="VBoxContainer" parent="MainOperationPanel/RegionTab" unique_id=1830222492]
 layout_mode = 2
 metadata/_tab_index = 0
-metadata/_tab_name = "页面1"
 
-[node name="PanelContainer2" type="PanelContainer" parent="MainLayer/PanelContainer2/TabContainer" unique_id=1108939660]
+[node name="TitlePanel" type="PanelContainer" parent="MainOperationPanel/RegionTab/RegionsSelect" unique_id=921198022]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainOperationPanel/RegionTab/RegionsSelect/TitlePanel" unique_id=627953661]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "选择区域"
+
+[node name="RegionsListPanel" type="PanelContainer" parent="MainOperationPanel/RegionTab/RegionsSelect" unique_id=274800295]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MainOperationPanel/RegionTab/RegionsSelect/RegionsListPanel" unique_id=937057795]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainOperationPanel/RegionTab/RegionsSelect/RegionsListPanel/ScrollContainer" unique_id=1130513611]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Button" type="Button" parent="MainOperationPanel/RegionTab/RegionsSelect/RegionsListPanel/ScrollContainer/VBoxContainer" unique_id=1807619225]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "测试区域"
+
+[node name="RegionsManager" type="TabContainer" parent="MainOperationPanel/RegionTab" unique_id=607605039]
+visible = false
+layout_mode = 2
+current_tab = 0
+tab_0/title = "建筑图"
+tab_1/title = "页面2"
+tab_2/title = "页面3"
+metadata/_tab_index = 1
+
+[node name="BuildingGraph" type="PanelContainer" parent="MainOperationPanel/RegionTab/RegionsManager" unique_id=1064568386]
+layout_mode = 2
+metadata/_tab_index = 0
+metadata/_tab_name = "建筑图"
+
+[node name="PanelContainer2" type="PanelContainer" parent="MainOperationPanel/RegionTab/RegionsManager" unique_id=1108939660]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 metadata/_tab_name = "页面2"
 
-[node name="PanelContainer3" type="PanelContainer" parent="MainLayer/PanelContainer2/TabContainer" unique_id=1255687633]
+[node name="PanelContainer3" type="PanelContainer" parent="MainOperationPanel/RegionTab/RegionsManager" unique_id=1255687633]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 metadata/_tab_name = "页面3"
+
+[connection signal="pressed" from="MainOperationPanel/RegionTab/RegionsSelect/RegionsListPanel/ScrollContainer/VBoxContainer/Button" to="MainOperationPanel/RegionTab" method="set_current_tab" binds= [1]]

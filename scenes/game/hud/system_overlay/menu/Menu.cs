@@ -4,29 +4,22 @@ namespace SunriseSunset
 {
     public partial class Menu : Control
     {
-        [Signal] public delegate void ShowSettingButtonPressedEventHandler();
+        [Signal] public delegate void ClosedEventHandler();
 
-		[Export] private PackedScene SettingScene;
+		[Export] private Control SettingPage;
         [Export] private string MainMenuScenePath;
-
-        // 打开菜单时暂停游戏
-        public void Open()
-        {
-            Show();
-            GetTree().Paused = true;
-        }
 
         // 按下继续游戏按钮时关闭菜单并取消暂停
         public void OnContinueButtonPressed()
         {
-			Hide();
             GetTree().Paused = false;
+            EmitSignal(SignalName.Closed);
         }
 
         // 按下设置按钮时显示设置页面
         public void OnSettingsButtonPressed()
         {
-            EmitSignal(SignalName.ShowSettingButtonPressed);
+            SettingPage.Show();
         }
 
         // 按下返回主菜单游戏时恢复暂停并切换到主菜单

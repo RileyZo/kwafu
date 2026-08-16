@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b7smdeuj1osha"]
+
+[ext_resource type="Script" uid="uid://cpoj8ijpjuy8f" path="res://scenes/game/hud/system_overlay/SystemOverlay.cs" id="1_e54dy"]
+[ext_resource type="PackedScene" uid="uid://bfkdfa041ct84" path="res://scenes/game/hud/system_overlay/menu/Menu.tscn" id="1_r63vb"]
+[ext_resource type="PackedScene" uid="uid://djnydnao4q68c" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologyPanel.tscn" id="2_ime78"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vn1cn"]
+
+[node name="SystemOverlay" type="TabContainer" unique_id=246298879]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_vn1cn")
+current_tab = 0
+tabs_visible = false
+script = ExtResource("1_e54dy")
+
+[node name="Menu" parent="." unique_id=143134872 instance=ExtResource("1_r63vb")]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="TechnologyPanel" parent="." unique_id=466653287 instance=ExtResource("2_ime78")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[connection signal="Closed" from="Menu" to="." method="OnPageClose"]
+[connection signal="Closed" from="TechnologyPanel" to="." method="OnPageClose"]

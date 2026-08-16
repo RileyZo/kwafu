@@ -5,12 +5,11 @@ namespace SunriseSunset
 {
 	public partial class MainFloatBar : PanelContainer
 	{
-		[Signal] public delegate void OpenMenuEventHandler();
-		[Signal] public delegate void OpenTechnologyEventHandler();
+		[Signal] public delegate void OpenSystemOverlayEventHandler(int pageIndex);
 		[Signal] public delegate void CorePageSelectedEventHandler(int pageIndex);
 
-		public void OnMenuButtonPressed() => EmitSignal(SignalName.OpenMenu);
-		public void OnTechnologyButtonPressed() => EmitSignal(SignalName.OpenTechnology);
+		public void OnMenuButtonPressed() => EmitSignal(SignalName.OpenSystemOverlay, (int)SystemOverlay.Page.Menu);
+		public void OnTechnologyButtonPressed() => EmitSignal(SignalName.OpenSystemOverlay, (int)SystemOverlay.Page.Techology);
 		public void OnCorePageSelected(int pageIndex) => EmitSignal(SignalName.CorePageSelected, pageIndex);
     }
 }

@@ -11,7 +11,7 @@
 
 [node name="Game" type="Node" unique_id=2146128999 node_paths=PackedStringArray("Services")]
 script = ExtResource("1_wnrko")
-Services = [NodePath("CameraService"), NodePath("")]
+Services = [NodePath("CameraService"), null]
 
 [node name="CameraService" type="Node" parent="." unique_id=934341754 node_paths=PackedStringArray("_camera")]
 script = ExtResource("2_wnrko")

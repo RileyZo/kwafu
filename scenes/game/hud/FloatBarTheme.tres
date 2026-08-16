@@ -65,14 +65,17 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
 [resource]
-Button/constants/icon_max_width = 32
+Button/constants/icon_max_width = 24
+Button/font_sizes/font_size = 24
 Button/styles/hover = SubResource("StyleBoxFlat_7bdtj")
 Button/styles/hover_pressed = SubResource("StyleBoxFlat_7bdtj")
 Button/styles/normal = SubResource("StyleBoxFlat_tauli")
 Button/styles/pressed = SubResource("StyleBoxFlat_t4jcu")
 HBoxContainer/constants/separation = 8
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_hj0wo")
+TabBar/constants/icon_max_width = 24
 TabBar/constants/tab_separation = 12
+TabBar/font_sizes/font_size = 24
 TabBar/styles/tab_hovered = SubResource("StyleBoxFlat_7bdtj")
 TabBar/styles/tab_selected = SubResource("StyleBoxFlat_t4jcu")
 TabBar/styles/tab_unselected = SubResource("StyleBoxFlat_tauli")

@@ -63,7 +63,7 @@ namespace SunriseSunset
                         GlobalPosition = value;
                         EmitSignal(SignalName.PositionChanged, GlobalPosition);
                     },
-                Threshold = 10.0f
+                Threshold = PositionLerpThreshold
             };
             _positionLerp.TaskCompleted += () => _positionLockActive = true;
             AddChild(_positionLerp);

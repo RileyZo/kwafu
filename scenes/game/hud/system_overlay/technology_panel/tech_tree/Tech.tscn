@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ba63d454uhg00"]
 
-[ext_resource type="Script" uid="uid://cx2p3w87prwxn" path="res://scenes/game/hud/technology_panel/tech_tree/Tech.cs" id="1_hfrxt"]
-[ext_resource type="Texture2D" uid="uid://dxomg7vtyvo8s" path="res://scenes/game/hud/technology_panel/icons/keji0.png" id="2_21dyi"]
+[ext_resource type="Script" uid="uid://cx2p3w87prwxn" path="res://scenes/game/hud/system_overlay/technology_panel/tech_tree/Tech.cs" id="1_hfrxt"]
+[ext_resource type="Texture2D" uid="uid://dxomg7vtyvo8s" path="res://scenes/game/hud/system_overlay/technology_panel/icons/keji0.png" id="2_21dyi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d3e4m"]
 content_margin_left = 32.0
