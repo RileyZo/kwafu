@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://ev8d6023cv8h"]
+
+[ext_resource type="Script" uid="uid://ccl8k8amigs6b" path="res://scenes/game/hud/building_system/BuildAndRoadScene.cs" id="1_pelpn"]
+[ext_resource type="Script" uid="uid://c6q6h33f7nm3j" path="res://scenes/game/hud/building_system/BuildPool.cs" id="2_61gl6"]
+[ext_resource type="Script" uid="uid://bv8stcnitcgkx" path="res://scenes/game/hud/building_system/BuildAndRoadManager.cs" id="2_fpnlf"]
+[ext_resource type="Script" uid="uid://ce7a6wo6xj5m7" path="res://components/MouseDragComponent.cs" id="2_uhunj"]
+[ext_resource type="Script" uid="uid://dyvh8wudgal8v" path="res://components/WheelZoomComponent.cs" id="3_c7wrt"]
+[ext_resource type="Script" uid="uid://bfu4rf6jfew67" path="res://scenes/game/hud/building_system/RoadPool.cs" id="4_61gl6"]
+
+[node name="BuildAndRoadScene" type="Control" unique_id=17668231 node_paths=PackedStringArray("MouseDragComponent", "WheelZoomComponent")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pelpn")
+MouseDragComponent = NodePath("MouseDragComponent")
+WheelZoomComponent = NodePath("WheelZoomComponent")
+BuildNumb = 20
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=422782494]
+clip_contents = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 3
+
+[node name="BuildAndRoadManager" type="Control" parent="ScrollContainer" unique_id=1040333274]
+custom_minimum_size = Vector2(4000, 5000)
+layout_mode = 2
+mouse_filter = 1
+script = ExtResource("2_fpnlf")
+
+[node name="BuildPool" type="Control" parent="ScrollContainer/BuildAndRoadManager" unique_id=667677864]
+layout_mode = 1
+anchors_preset = 0
+script = ExtResource("2_61gl6")
+
+[node name="RoadPool" type="Control" parent="ScrollContainer/BuildAndRoadManager" unique_id=942757673]
+anchors_preset = 0
+script = ExtResource("4_61gl6")
+
+[node name="MouseDragComponent" type="Node" parent="." unique_id=797699027]
+script = ExtResource("2_uhunj")
+metadata/_custom_type_script = "uid://ce7a6wo6xj5m7"
+
+[node name="WheelZoomComponent" type="Node" parent="." unique_id=895038983]
+script = ExtResource("3_c7wrt")
+metadata/_custom_type_script = "uid://dyvh8wudgal8v"
+
+[connection signal="DragEnd" from="MouseDragComponent" to="." method="MuseDragEnd"]
+[connection signal="DragMove" from="MouseDragComponent" to="." method="MouseDragMove"]
+[connection signal="DragStart" from="MouseDragComponent" to="." method="MuseDragStart"]

@@ -1,0 +1,68 @@
+using Godot;
+using SunriseSunset;
+
+namespace SunriseSunset
+{
+	public partial class Build : Control
+	{
+		[Export] public Texture2D Texture;
+		public Godot.Collections.Array<Build> NeighborBuild = [];
+		public Godot.Collections.Array<Road> NeighborLoad = [];
+
+		public int BearWeight = 100;
+		private TextureRect _Icon;
+		private Panel _Panel;
+		private TextureRect _TopRightIcon;
+		private float _BuildRadius = 0f; // 对外半径
+		public Vector2I Coordinates = Vector2I.Zero;
+		public override void _Ready()
+		{
+			_Icon = GetNode<TextureRect>("Icon");
+			_Panel = GetNode<Panel>("Panel");
+			_TopRightIcon = GetNode<TextureRect>("TopRightIcon");
+
+			if(Texture!=null)_Icon.Texture = Texture;
+			_Icon.Size = new Vector2(32,32);
+			_Icon.Position = _Icon.Size * -0.5f;
+			_Panel.Visible = false;
+			_Panel.Size = _Icon.Size * 1.41f;
+			_Panel.Position = _Panel.Size * -0.5f;
+
+			_BuildRadius = _Icon.Size.X * 0.5f * 1.41f;
+		}
+		public void AddRoadToBuild(Road _Road,Build _Build) // 新增路径
+		{
+			NeighborLoad.Add(_Road);
+			NeighborBuild.Add(_Build);
+		}
+		public void GetCoordinates(Vector2I _Vec) // 设置坐标（总体）
+		{
+			Coordinates = _Vec;
+		}
+		public Vector2I SearchCoordinates() // 提供坐标查询
+		{
+			return Coordinates;
+		}
+		public float SearchRadius() // 提供外圈半径查询
+		{
+			return _BuildRadius;
+		}
+		public void GetBearWeight(int k) // 设置承重
+		{
+			BearWeight += k;
+			_BuildRadius *= 1+((float)k/100f)*0.5f;
+			_Icon.Size *= 1+((float)k/100f)*0.5f;
+			_Icon.Position = _Icon.Size * -0.5f;
+			_Panel.Size *= 1+((float)k/100f)*0.5f;
+			_Panel.Position = _Panel.Size * -0.5f;
+		}
+		public new void MouseEntered() // 鼠标悬停
+		{
+			_Panel.Visible = true;
+		}
+		public new void MouseExited() // 鼠标离开
+		{
+			_Panel.Visible = false;
+		}
+	}
+}
