@@ -9,7 +9,7 @@ namespace SunriseSunset
 		private Panel _Panel;
 		private Build NeighborBuildStart; // 无先后
 		private Build NeighborBuildEnd;
-		public Vector2 BuildCoordinatesStart = Vector2.Zero; // 此处代表绝对坐标，用于绘线
+		public Vector2 BuildCoordinatesStart = Vector2.Zero; // 此处代表绝对坐标，用于绘线（也代表节点间路程的绝对长度）
 		public Vector2 BuildCoordinatesEnd = Vector2.Zero;
 		public override void _Ready()
 		{
@@ -26,10 +26,13 @@ namespace SunriseSunset
 			SetBuildCoordinates();
 			Position = (BuildCoordinatesStart+BuildCoordinatesEnd)/2;
 		}
-		public void SetBuildCoordinates() // 提取坐标
+		public void SetBuildCoordinates() // 提取绘线坐标
 		{
-			BuildCoordinatesStart = NeighborBuildStart.Position;
-			BuildCoordinatesEnd = NeighborBuildEnd.Position;
+			Vector2 _StartPos = NeighborBuildStart.Position;
+			Vector2 _EndPos = NeighborBuildEnd.Position;
+			Vector2 _RoadPos = _EndPos - _StartPos;
+			BuildCoordinatesStart = _StartPos + NeighborBuildStart.SearchRadius() * _RoadPos.Normalized();
+			BuildCoordinatesEnd = _EndPos - NeighborBuildEnd.SearchRadius() * _RoadPos.Normalized();
 		}
 		public Vector2 SearchCoordinates(int k) // 提供两端坐标查询  0 -> 1
 		{

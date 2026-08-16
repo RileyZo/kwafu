@@ -35,6 +35,7 @@ namespace SunriseSunset
 			await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
 			_GenerateBuild.GeneratesRd(this); // 生成线
 			_GenerateBuild.PollingConnectAsync(this); // 补充线
+			_GenerateBuild.SetBearWeight(this); // 承重构建
 
 			GetChildBuild(); // 同步建筑节点
 			QueueRedraw();
@@ -74,7 +75,7 @@ namespace SunriseSunset
 			{
     			Build build = kv.Value;
     			if (build == null) continue;
-				DrawCircle(build.Position, build.IconRadius*1.41f , new Color(1,1,1,1), false, 1.5f, true);// 圆心 半径 颜色 填充 线条宽度 抗锯齿
+				DrawCircle(build.Position, build.SearchRadius() , new Color(1,1,1,1), false, 1.5f, true);// 圆心 半径 颜色 填充 线条宽度 抗锯齿
 		        //if (child.Focus){DrawCircle(child.Position, child.IconRadius*1.71f , new Color(0.314f, 0.655f, 1.0f,1), false, 3f, true);}
 		    }
 			foreach (Road road in ChildRoad)

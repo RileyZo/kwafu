@@ -35,7 +35,7 @@ namespace SunriseSunset
 			int[,] BuildArr = new int[_Column+2,_Row+2];
 			for(int k = 0; k < Remainder; k++)
 			{
-				float Range = GD.Randf(); //GD.RandRange(f,f);
+				float Range = GD.Randf();
 				int x=0,y=0; // 建造节点坐标（不可直接传）
 				int Offset = 0; // 偏移
 				float _LRange = GD.Randf(); // 选位随机数
@@ -288,21 +288,31 @@ namespace SunriseSunset
 					{
 						Pass = false;
 						Build Build = kv.Key;
-						for(int i = Build.Coordinates.X-1; i <= Build.Coordinates.X+1; i++) // 四周取线
+						for(int i = Build.Coordinates.X-1; i <= Build.Coordinates.X+1; i+=2) // 左右取线
 						{
-							for(int j = Build.Coordinates.Y-1; j <= Build.Coordinates.Y+1; j++)
+							int j=Build.Coordinates.Y;
+							if (ParentNode.IsPositionToBuild(i,j)) // 当点存在
 							{
-								if(i==Build.Coordinates.X && j==Build.Coordinates.Y){continue;} // 不为自己
-								if (ParentNode.IsPositionToBuild(i,j)) // 当点存在
+								Build build = ParentNode.GivePositionToBuild(i,j);
+								if(PhalanxRestrictions(build) && BuildConnect[build] == 0) //判断该点是否在方阵内且为已连结点
 								{
-									Build build = ParentNode.GivePositionToBuild(i,j);
-									if(PhalanxRestrictions(build) && BuildConnect[build] == 0) //判断该点是否在方阵内且为已连结点
-									{
-										ParentNode.AddRoadToRoadPool(build,Build); // 与之连结
-										AddARoad = true;
-									}
+									ParentNode.AddRoadToRoadPool(build,Build); // 与之连结
+									AddARoad = true;
 								}
-								if(AddARoad)break;
+							}
+							if(AddARoad)break;
+						}
+						for(int j = Build.Coordinates.Y-1; j <= Build.Coordinates.Y+1; j+=2) // 上下取线
+						{
+							int i=Build.Coordinates.X;
+							if (ParentNode.IsPositionToBuild(i,j)) // 当点存在
+							{
+								Build build = ParentNode.GivePositionToBuild(i,j);
+								if(PhalanxRestrictions(build) && BuildConnect[build] == 0) //判断该点是否在方阵内且为已连结点
+								{
+									ParentNode.AddRoadToRoadPool(build,Build); // 与之连结
+									AddARoad = true;
+								}
 							}
 							if(AddARoad)break;
 						}
@@ -330,5 +340,46 @@ namespace SunriseSunset
 			if(Build.Coordinates.X>=0 && Build.Coordinates.X<=_Column-1 && Build.Coordinates.Y>=0 && Build.Coordinates.Y<=_Row-1)return true;
 			return false;
 		}
+		public void SetBearWeight(BuildAndRoadManager ParentNode)
+		{
+			int Range;
+			float HalfColumn;
+			float Disturbance;
+			if(_Column%2==1){
+				HalfColumn=_Column/2+1;
+				for(int i = 0; i < _Row; i++)
+				{
+					for(int j = 0; j < _Column; j++)
+					{
+						Build _Build = ParentNode.GivePositionToBuild(i,j);
+						Disturbance = (15*i/_Row)+(15*(HalfColumn-Mathf.Abs(j-HalfColumn))/HalfColumn);
+						Range = (int)GD.RandRange(0+Disturbance,70+Disturbance+1); // 0~70，30~100
+						_Build.GetBearWeight(Range);
+					}
+				}
+			}
+			else
+			{
+				for(int i = 0; i < _Row; i++)
+				{
+					for(int j = 0; j < _Column; j++)
+					{
+						Build _Build = ParentNode.GivePositionToBuild(i,j);
+						if(j<_Column/2){HalfColumn=_Column/2-1;}else{HalfColumn=_Column/2;}
+						Disturbance = (15*i/_Row)+(15*(HalfColumn-Mathf.Abs(j-HalfColumn))/HalfColumn);
+						Range = (int)GD.RandRange(0+Disturbance,70+Disturbance+1); // 0~70，30~100
+						_Build.GetBearWeight(Range);
+					}
+				}
+			}
+			foreach (Vector2I pos in PositionToBuild)
+			{
+				Build _Build = ParentNode.GivePositionToBuild(pos.X,pos.Y);
+				Range = (int)GD.RandRange(0f,60f);
+				_Build.GetBearWeight(Range);
+			}
+		}
+	
+
 	}
 }
