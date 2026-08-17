@@ -11,6 +11,7 @@ namespace SunriseSunset.Building
 		[Export] public Texture2D Icon;
 		[Export] public string Name;
 		[Export] public string Description;
+		[Export] public float Weight;
 		[Export] public Dictionary<Matter, int> Materials;
 	}
 }

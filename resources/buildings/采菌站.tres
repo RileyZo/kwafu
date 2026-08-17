@@ -7,6 +7,7 @@
 script = ExtResource("1_xf17s")
 Name = "采菌站"
 Description = "一种采集菌类的站点"
+Weight = 100.0
 Materials = Dictionary[Object, int]({
 ExtResource("1_q20k8"): 100
 })
