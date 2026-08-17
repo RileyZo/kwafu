@@ -11,6 +11,7 @@ namespace SunriseSunset
         [Signal] public delegate void RotationChangedEventHandler(float rotation);
         [Signal] public delegate void LockPositionChangedEventHandler(bool isLocked);
         [Signal] public delegate void LockRotationChangedEventHandler(bool isLocked);
+        [Signal] public delegate void LockShadowChangedEventHandler(bool isLocked);
 
         // 缩放配置
         [ExportGroup("Zoom Settings")]
@@ -37,6 +38,8 @@ namespace SunriseSunset
         private Vector2 _lockOffset = Vector2.Zero;
         private bool _isLockingPosition;
         private bool _isLockingRotation;
+        private bool _isLockingShadow;
+        private bool _rotationLockedByShadow;// 标记旋转锁定是否由阴影引起
 
         // 插值任务节点
         private LerpTaskVector2 _positionLerp;
@@ -46,6 +49,7 @@ namespace SunriseSunset
         // 锁定值获取器
         private Func<Vector2> _lockPositionGetter { get; set; }
         private Func<float> _lockRotationGetter { get; set; }
+        private Func<float> _lockShadowRotationGetter { get; set; }
 
         // 锁定激活标记（表示已完成初始插值并进入直接同步阶段）
         private bool _positionLockActive;
@@ -112,7 +116,7 @@ namespace SunriseSunset
         public void DragStart()
         {
             _isDragging = true;
-            if (_isLockingPosition || _isLockingRotation)
+            if (_isLockingPosition || _isLockingRotation || _isLockingShadow)
             {
                 StopLockPosition();
             }
@@ -219,10 +223,40 @@ namespace SunriseSunset
             _lockRotationGetter = rotationGetter;
             _isLockingRotation = true;
             _rotationLockActive = false;
+            _rotationLockedByShadow = false;
             StartRotationLerp(rotationGetter);
             EmitSignal(SignalName.LockRotationChanged, true);
         }
 
+        /// <summary>
+        /// 开始锁定阴影。必须先锁定位置。
+        /// </summary>
+        /// <param name="shadowRotationGetter">获取背阳面角度的方法</param>
+        public void StartLockShadow(Func<float> shadowRotationGetter)
+        {
+            if (!_isLockingPosition)
+            {
+                EmitSignal(SignalName.LockShadowChanged, false);
+                return;
+            }
+
+            _lockShadowRotationGetter = shadowRotationGetter;
+            _isLockingShadow = true;
+            // 锁定阴影时也激活旋转锁定
+
+                _lockRotationGetter = shadowRotationGetter;
+                _isLockingShadow = true;
+                _rotationLockedByShadow = true;
+                if (!_isLockingRotation)
+                {
+                    _isLockingRotation = true;
+                }
+                _rotationLockActive = false;
+                StartLockRotation(shadowRotationGetter);
+                EmitSignal(SignalName.LockRotationChanged, true);
+                EmitSignal(SignalName.LockShadowChanged, true);
+        }
+        
         /// <summary>
         /// 停止锁定旋转并将旋转值重置。
         /// </summary>
@@ -231,6 +265,12 @@ namespace SunriseSunset
             _rotationLerp.Stop();
             _isLockingRotation = false;
             _rotationLockActive = false;
+            _rotationLockedByShadow = false;
+
+            if (_isLockingShadow)
+            {
+                StopLockShadow();
+            }
             if (Rotation != 0) StartRotationLerp(() => 0.0f);
             EmitSignal(SignalName.LockRotationChanged, false);
         }
@@ -243,8 +283,29 @@ namespace SunriseSunset
             _positionLerp.Stop();
             _isLockingPosition = false;
             _positionLockActive = false;
+            StopLockShadow();
             StopLockRotation();
             EmitSignal(SignalName.LockPositionChanged, false);
+        }
+
+        /// <summary>
+        /// 停止锁定阴影。
+        /// </summary>
+        public void StopLockShadow()
+        {
+            _isLockingShadow = false;
+            EmitSignal(SignalName.LockShadowChanged, false);
+            if (_rotationLockedByShadow)
+            {
+                _rotationLockedByShadow = false;
+
+                if (_isLockingRotation && _lockPositionGetter != null)
+                {
+                    _rotationLockActive = false;
+                    StartRotationLerp(_lockRotationGetter);
+                    EmitSignal(SignalName.LockRotationChanged, true);
+                }
+            }
         }
 
         // 激活锁定时直接同步位置或旋转。

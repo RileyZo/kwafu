@@ -4,16 +4,18 @@
 [ext_resource type="Script" uid="uid://c3jnabjm8ty5i" path="res://scenes/game/hud/star_map/StarMapFloatBar.cs" id="2_qpycx"]
 [ext_resource type="Texture2D" uid="uid://bofacbdiwha6u" path="res://scenes/game/hud/star_map/icons/LockRotate.svg" id="3_4naqe"]
 [ext_resource type="Texture2D" uid="uid://smu4j02n50c0" path="res://scenes/game/hud/star_map/icons/LockPlanet.svg" id="3_imtvy"]
+[ext_resource type="Texture2D" uid="uid://dg55w5vj3qv4n" path="res://scenes/game/hud/star_map/icons/LockShadow.svg" id="4_jy7kf"]
 [ext_resource type="Texture2D" uid="uid://b77pgbmknb0gw" path="res://scenes/game/hud/star_map/icons/Pause.svg" id="5_048du"]
 [ext_resource type="Texture2D" uid="uid://dychyxsi5i03h" path="res://scenes/game/hud/star_map/icons/Rewind.svg" id="6_jy7kf"]
 [ext_resource type="Texture2D" uid="uid://l2o23d7l46et" path="res://scenes/game/hud/star_map/icons/FastForward.svg" id="7_1clnv"]
 
-[node name="StarMapFloatBar" type="PanelContainer" unique_id=243725854 node_paths=PackedStringArray("LockPositionButton", "LockRotationButton", "PauseButton", "RewindButton", "FastForwardButton")]
+[node name="StarMapFloatBar" type="PanelContainer" unique_id=243725854 node_paths=PackedStringArray("LockPositionButton", "LockShadowButton", "LockRotationButton", "PauseButton", "RewindButton", "FastForwardButton")]
 offset_right = 320.0
 offset_bottom = 80.0
 theme = ExtResource("1_y0hho")
 script = ExtResource("2_qpycx")
 LockPositionButton = NodePath("HBoxContainer/LockPosition")
+LockShadowButton = NodePath("HBoxContainer/LockShadow")
 LockRotationButton = NodePath("HBoxContainer/LockRotation")
 PauseButton = NodePath("HBoxContainer/Pause")
 RewindButton = NodePath("HBoxContainer/Rewind")
@@ -33,6 +35,12 @@ layout_mode = 2
 size_flags_horizontal = 3
 toggle_mode = true
 icon = ExtResource("3_4naqe")
+
+[node name="LockShadow" type="Button" parent="HBoxContainer" unique_id=2052150789]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+icon = ExtResource("4_jy7kf")
 
 [node name="Pause" type="Button" parent="HBoxContainer" unique_id=1040608998]
 layout_mode = 2
