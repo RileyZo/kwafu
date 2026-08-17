@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_lnpfx")
-GoodName = "稻菇"
+Name = "稻菇"
 Description = "一种食物"
 metadata/_custom_type_script = "uid://bsuk34427ut42"

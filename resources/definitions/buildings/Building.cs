@@ -9,6 +9,7 @@ namespace SunriseSunset.Building
 	public partial class Building : Resource
 	{
 		[Export] public Texture2D Icon;
+		[Export] public Texture2D Texture;
 		[Export] public string Name;
 		[Export] public string Description;
 		[Export] public float Weight;

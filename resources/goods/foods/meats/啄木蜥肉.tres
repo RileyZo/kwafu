@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_idoko")
-GoodName = "啄木蜥肉"
+Name = "啄木蜥肉"
 Description = "一种肉类"
 metadata/_custom_type_script = "uid://hjcqsdl03m6j"

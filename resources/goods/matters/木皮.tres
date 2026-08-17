@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Matter" format=3 uid="uid://cexndxobq0f8d"]
+
+[ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_54ybk"]
+
+[resource]
+script = ExtResource("1_54ybk")
+Name = "木皮"
+Description = "一种皮"
+metadata/_custom_type_script = "uid://i7f4jumm3yid"
