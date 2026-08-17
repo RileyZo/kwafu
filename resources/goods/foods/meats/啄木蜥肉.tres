@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Meat" format=3 uid="uid://ccuo6by24mtow"]
+
+[ext_resource type="Script" uid="uid://hjcqsdl03m6j" path="res://resources/definitions/foods/Meat.cs" id="1_idoko"]
+
+[resource]
+script = ExtResource("1_idoko")
+GoodName = "啄木蜥肉"
+Description = "一种肉类"
+metadata/_custom_type_script = "uid://hjcqsdl03m6j"

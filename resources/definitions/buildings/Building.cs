@@ -1,0 +1,16 @@
+using Godot;
+using Godot.Collections;
+using SunriseSunset;
+using SunriseSunset.Goods;
+
+namespace SunriseSunset.Building
+{
+	[GlobalClass]
+	public partial class Building : Resource
+	{
+		[Export] public Texture2D Icon;
+		[Export] public string Name;
+		[Export] public string Description;
+		[Export] public Dictionary<Matter, int> Materials;
+	}
+}

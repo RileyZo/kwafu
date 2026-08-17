@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Fungi" format=3 uid="uid://wkuxno688j5"]
+
+[ext_resource type="Script" uid="uid://bsuk34427ut42" path="res://resources/definitions/foods/Fungi.cs" id="1_lnpfx"]
+
+[resource]
+script = ExtResource("1_lnpfx")
+GoodName = "稻菇"
+Description = "一种食物"
+metadata/_custom_type_script = "uid://bsuk34427ut42"

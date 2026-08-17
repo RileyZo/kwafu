@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Matter" format=3 uid="uid://wwf0rqf36a00"]
+
+[ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_bqif7"]
+
+[resource]
+script = ExtResource("1_bqif7")
+GoodName = "木枝"
+Description = "一种材料"
+metadata/_custom_type_script = "uid://i7f4jumm3yid"
