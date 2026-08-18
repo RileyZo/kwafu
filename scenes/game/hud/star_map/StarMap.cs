@@ -10,6 +10,7 @@ namespace SunriseSunset
         [Export] private Label _lockPositionPrompt;
         [Export] private Label _lockPositionInfo;
         [Export] private Label _lockRotationPrompt;
+        [Export] private Label _lockShadowPrompt;
         [Export] private Label _lockRotationInfo;
         [Export] private float _infoUpdateTime;
 
@@ -30,6 +31,7 @@ namespace SunriseSunset
             _cameraService.ZoomChanged += (value) => _currentZoomLabel.Text = $"缩放：{value.X:F2}";
             _cameraService.LockPositionChanged += OnLockPositionStateChanged;
             _cameraService.LockRotationChanged += OnLockRotationStateChanged;
+            _cameraService.LockShadowChanged += OnLockShadowStateChanged;
 
             // 初始化位置更新计时器
             _lockPositionUpdateTimer = new Timer();
@@ -53,6 +55,7 @@ namespace SunriseSunset
             // 连接悬浮栏按钮信号
             _floatBar.LockPositionButton.Toggled += LockPositionToggled;
             _floatBar.LockRotationButton.Toggled += LockRotationToggled;
+            _floatBar.LockShadowButton.Toggled += LockShadowToggled;
             _floatBar.PauseButton.Toggled += Pause;
             _floatBar.FastForwardButton.Pressed += FastForward;
             _floatBar.RewindButton.Pressed += Rewind;
@@ -74,6 +77,15 @@ namespace SunriseSunset
                 _cameraService.LockTargetRotation();
             else
                 _cameraService.UnlockTargetRotation();
+        }
+
+        // 锁定阴影按钮处理方法
+        private void LockShadowToggled(bool isPressed)
+        {
+            if (isPressed)
+                _cameraService.LockTargetShadow();
+            else
+                _cameraService.UnlockTargetShadow();
         }
 
         // 暂停/恢复游戏
@@ -105,6 +117,12 @@ namespace SunriseSunset
                 _lockRotationUpdateTimer.Start();
             else
                 _lockRotationUpdateTimer.Stop();
+        }
+        // 当阴影锁定状态改变时
+        private void OnLockShadowStateChanged(bool isPressed)
+        {
+            _floatBar.LockShadowButton.SetPressedNoSignal(isPressed);
+            _lockShadowPrompt.Visible = isPressed;
         }
     }
 }

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bf38q0woj6yg5" path="res://scenes/game/hud/star_map/StarMap.cs" id="1_tnwq0"]
 
-[node name="StarMap" type="VBoxContainer" unique_id=380675952 node_paths=PackedStringArray("_currentZoomLabel", "_lockPositionPrompt", "_lockPositionInfo", "_lockRotationPrompt", "_lockRotationInfo")]
+[node name="StarMap" type="VBoxContainer" unique_id=380675952 node_paths=PackedStringArray("_currentZoomLabel", "_lockPositionPrompt", "_lockPositionInfo", "_lockRotationPrompt", "_lockShadowPrompt", "_lockRotationInfo")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -15,6 +15,7 @@ _currentZoomLabel = NodePath("ZoomValue")
 _lockPositionPrompt = NodePath("LockPositionPrompt")
 _lockPositionInfo = NodePath("LockPositionInfo")
 _lockRotationPrompt = NodePath("LockRotationPrompt")
+_lockShadowPrompt = NodePath("LockShadowPrompt")
 _lockRotationInfo = NodePath("LockRotationInfo")
 _infoUpdateTime = 0.1
 
@@ -39,6 +40,12 @@ horizontal_alignment = 2
 visible = false
 layout_mode = 2
 text = "已锁定行星位置"
+horizontal_alignment = 2
+
+[node name="LockShadowPrompt" type="Label" parent="." unique_id=1882663856]
+visible = false
+layout_mode = 2
+text = "已锁定行星阴影"
 horizontal_alignment = 2
 
 [node name="LockPositionInfo" type="Label" parent="." unique_id=1133769959]

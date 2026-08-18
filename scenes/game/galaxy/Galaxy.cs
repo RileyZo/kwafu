@@ -14,6 +14,7 @@ namespace SunriseSunset
 		private List<Planet> _planets = [];
 		private bool _isPositionLocked = false;
 		private bool _isRotationLocked = false;
+		private bool _isShadowLocked = false;
 
         // 初始化行星实例
         public override void _EnterTree()
@@ -36,6 +37,7 @@ namespace SunriseSunset
 			// 为相机服务提供锁定目标
 			CameraService.TargetPositionGetter = () => _planets[0].GlobalPosition;
 			CameraService.TargetRotationGetter = () => _planets[0].GlobalRotation;
+			CameraService.TargetShadowRotationGetter = () => _planets[0].LightDirection.Angle() + float.Pi / 2;
         }
 
 		// 绘制行星轨道

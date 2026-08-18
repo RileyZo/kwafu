@@ -11,11 +11,13 @@ namespace SunriseSunset
         [Signal] public delegate void ZoomUpdatedEventHandler();
         [Signal] public delegate void LockPositionChangedEventHandler(bool isLocked);
         [Signal] public delegate void LockRotationChangedEventHandler(bool isLocked);
+        [Signal] public delegate void LockShadowChangedEventHandler(bool isLocked);
 
         [Export] private Camera _camera;
 
         public Func<Vector2> TargetPositionGetter { get; set; }
         public Func<float> TargetRotationGetter { get; set; }
+        public Func<float> TargetShadowRotationGetter { get; set; }
 
         public override void _Ready()
         {
@@ -31,6 +33,8 @@ namespace SunriseSunset
                 EmitSignal(SignalName.LockPositionChanged, isLocked);
             _camera.LockRotationChanged += (isLocked) =>
                 EmitSignal(SignalName.LockRotationChanged, isLocked);
+            _camera.LockShadowChanged += (isLocked) =>
+                EmitSignal(SignalName.LockShadowChanged, isLocked);
         }
 
         /// <summary>
@@ -72,6 +76,22 @@ namespace SunriseSunset
             _camera.StopLockRotation();
         }
 
+        /// <summary>
+        /// 锁定相机阴影（背阳面朝上）
+        /// </summary>
+        public void LockTargetShadow()
+        {
+            _camera.StartLockShadow(TargetShadowRotationGetter);
+        }
+
+        /// <summary>
+        /// 解锁相机阴影锁定
+        /// </summary>
+        public void UnlockTargetShadow()
+        {
+            _camera.StopLockShadow();
+        }
+        
         /// <summary>
         /// 重置相机缩放。
         /// </summary>
