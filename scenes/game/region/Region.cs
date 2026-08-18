@@ -9,6 +9,8 @@ namespace SunriseSunset
 	{
 		[Signal] public delegate void AliveTimeEndedEventHandler();
 
+		[Export] private Timer AliveTimer;
+
 		/// <summary>
 		/// 区域的ID号。在整个存档中唯一。
 		/// </summary>
@@ -30,7 +32,7 @@ namespace SunriseSunset
 				_currentAliveTime = value;
 				if (_currentAliveTime >= MaxAliveTime)
 				{
-					_aliveTimer.Stop();
+					AliveTimer.Stop();
 					EmitSignal(SignalName.AliveTimeEnded);
 				}
 			}
@@ -47,7 +49,6 @@ namespace SunriseSunset
 		public int StabilityWindow { get; set; }
 
 		private int _currentAliveTime = 0;
-		private Timer _aliveTimer;
 
 		/// <summary>
 		/// 实现比较接口方法，用于支持按照生命时长进行排序。
@@ -59,15 +60,12 @@ namespace SunriseSunset
             return CurrentAliveTime.CompareTo(other.CurrentAliveTime);
         }
 
-        // 初始化
-        public override void _EnterTree()
-        {
-			// 初始化并启动存活时间计时器
-            _aliveTimer = new Timer();
-            AddChild(_aliveTimer);
-            _aliveTimer.WaitTime = 1.0f;
-            _aliveTimer.Timeout += () => CurrentAliveTime++;
-			_aliveTimer.Start();
-        }
+		/// <summary>
+		/// 状态更新。由区域自带的更新计时器触发。
+		/// </summary>
+		public void UpdateState()
+		{
+			CurrentAliveTime++;
+		}
     }
 }

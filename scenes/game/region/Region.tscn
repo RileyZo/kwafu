@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://gllwgcj6gfos"]
+
+[ext_resource type="Script" uid="uid://81gu2gracmhf" path="res://scenes/game/region/Region.cs" id="1_315ce"]
+
+[node name="Region" type="Node" unique_id=1644781035]
+script = ExtResource("1_315ce")
+
+[node name="UpdateTimer" type="Timer" parent="." unique_id=344436103]
+
+[connection signal="timeout" from="UpdateTimer" to="." method="UpdateState"]

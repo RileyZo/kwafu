@@ -23,13 +23,13 @@ namespace SunriseSunset
         /// </summary>
         public void UpdateRegionList()
         {
-            var regionList = _regionsService.Regions;
+            var idList = _regionsService.GetRegionsIds();
             var currentRegionIndex = _regionsService.CurrentRegionIndex;
 
             OptionButton.Clear();
 
-            foreach (var region in regionList)
-                OptionButton.AddItem($"区域{region.Id}");
+            foreach (var id in idList)
+                OptionButton.AddItem($"区域{id}");
 
             OptionButton.Select(currentRegionIndex);
         }
