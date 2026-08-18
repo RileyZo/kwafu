@@ -4,8 +4,6 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kfctc"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d2kkt"]
-
 [node name="ManagePanel" type="HBoxContainer" unique_id=366021249]
 anchors_preset = 15
 anchor_right = 1.0
@@ -116,65 +114,26 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="RegionTab" type="TabContainer" parent="MainOperationPanel" unique_id=909005655]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_d2kkt")
-current_tab = 0
-tabs_visible = false
-
-[node name="RegionsSelect" type="VBoxContainer" parent="MainOperationPanel/RegionTab" unique_id=1830222492]
-layout_mode = 2
-metadata/_tab_index = 0
-
-[node name="TitlePanel" type="PanelContainer" parent="MainOperationPanel/RegionTab/RegionsSelect" unique_id=921198022]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="MainOperationPanel/RegionTab/RegionsSelect/TitlePanel" unique_id=627953661]
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "选择区域"
-
-[node name="RegionsListPanel" type="PanelContainer" parent="MainOperationPanel/RegionTab/RegionsSelect" unique_id=274800295]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="ScrollContainer" type="ScrollContainer" parent="MainOperationPanel/RegionTab/RegionsSelect/RegionsListPanel" unique_id=937057795]
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MainOperationPanel/RegionTab/RegionsSelect/RegionsListPanel/ScrollContainer" unique_id=1130513611]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Button" type="Button" parent="MainOperationPanel/RegionTab/RegionsSelect/RegionsListPanel/ScrollContainer/VBoxContainer" unique_id=1807619225]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "测试区域"
-
-[node name="RegionsManager" type="TabContainer" parent="MainOperationPanel/RegionTab" unique_id=607605039]
-visible = false
+[node name="RegionsManager" type="TabContainer" parent="MainOperationPanel" unique_id=607605039]
 layout_mode = 2
 current_tab = 0
 tab_0/title = "建筑图"
 tab_1/title = "页面2"
 tab_2/title = "页面3"
-metadata/_tab_index = 1
 
-[node name="BuildingGraph" type="PanelContainer" parent="MainOperationPanel/RegionTab/RegionsManager" unique_id=1064568386]
+[node name="BuildingGraph" type="PanelContainer" parent="MainOperationPanel/RegionsManager" unique_id=1064568386]
 layout_mode = 2
 metadata/_tab_index = 0
 metadata/_tab_name = "建筑图"
 
-[node name="PanelContainer2" type="PanelContainer" parent="MainOperationPanel/RegionTab/RegionsManager" unique_id=1108939660]
+[node name="PanelContainer2" type="PanelContainer" parent="MainOperationPanel/RegionsManager" unique_id=1108939660]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 metadata/_tab_name = "页面2"
 
-[node name="PanelContainer3" type="PanelContainer" parent="MainOperationPanel/RegionTab/RegionsManager" unique_id=1255687633]
+[node name="PanelContainer3" type="PanelContainer" parent="MainOperationPanel/RegionsManager" unique_id=1255687633]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 metadata/_tab_name = "页面3"
-
-[connection signal="pressed" from="MainOperationPanel/RegionTab/RegionsSelect/RegionsListPanel/ScrollContainer/VBoxContainer/Button" to="MainOperationPanel/RegionTab" method="set_current_tab" binds= [1]]
