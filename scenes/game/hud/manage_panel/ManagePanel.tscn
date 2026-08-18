@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bygnmp2cyxci"]
 
 [ext_resource type="Script" uid="uid://dtqx158wux1sy" path="res://scenes/game/hud/manage_panel/ManagePanel.cs" id="1_kfctc"]
+[ext_resource type="PackedScene" uid="uid://cns5yqi4kbc6e" path="res://scenes/game/hud/manage_panel/BuildingListSingleton.tscn" id="2_d2kkt"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kfctc"]
 
@@ -19,48 +20,19 @@ ViewZoom = Vector2(0.5, 0.5)
 custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_kfctc")
-current_tab = 0
+current_tab = 1
 tabs_visible = false
 
 [node name="Empty" type="Control" parent="PopoutTab" unique_id=1942886432]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="BuildingSelect" type="PanelContainer" parent="PopoutTab" unique_id=694181750]
-visible = false
+[node name="BuildingInfo" type="PanelContainer" parent="PopoutTab" unique_id=15850211]
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="Layout" type="VBoxContainer" parent="PopoutTab/BuildingSelect" unique_id=1996030074]
-visible = false
-layout_mode = 2
-
-[node name="TitlePanel" type="PanelContainer" parent="PopoutTab/BuildingSelect/Layout" unique_id=1144705297]
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="PopoutTab/BuildingSelect/Layout/TitlePanel" unique_id=1945034827]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="PopoutTab/BuildingSelect/Layout/TitlePanel/VBoxContainer" unique_id=1402968807]
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "建筑选择"
-
-[node name="SubTitle" type="Label" parent="PopoutTab/BuildingSelect/Layout/TitlePanel/VBoxContainer" unique_id=1012000578]
-layout_mode = 2
-text = "太好了是建筑选择！我们有救了！"
-
-[node name="ContentPanel" type="PanelContainer" parent="PopoutTab/BuildingSelect/Layout" unique_id=394148616]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="BuildingInfo" type="PanelContainer" parent="PopoutTab" unique_id=15850211]
-visible = false
-layout_mode = 2
-metadata/_tab_index = 2
-
 [node name="Layout" type="VBoxContainer" parent="PopoutTab/BuildingInfo" unique_id=1278738783]
-visible = false
 layout_mode = 2
 
 [node name="TitlePanel" type="PanelContainer" parent="PopoutTab/BuildingInfo/Layout" unique_id=1588970654]
@@ -82,33 +54,48 @@ text = "去码头整点建筑吧！"
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="RoadBuild" type="PanelContainer" parent="PopoutTab" unique_id=1369998226]
-visible = false
-layout_mode = 2
-metadata/_tab_index = 3
-
-[node name="Layout" type="VBoxContainer" parent="PopoutTab/RoadBuild" unique_id=414197120]
-visible = false
-layout_mode = 2
-
-[node name="TitlePanel" type="PanelContainer" parent="PopoutTab/RoadBuild/Layout" unique_id=1881626478]
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="PopoutTab/RoadBuild/Layout/TitlePanel" unique_id=1702507796]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="PopoutTab/RoadBuild/Layout/TitlePanel/VBoxContainer" unique_id=25506809]
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "道路建造"
-
-[node name="SubTitle" type="Label" parent="PopoutTab/RoadBuild/Layout/TitlePanel/VBoxContainer" unique_id=1466791580]
-layout_mode = 2
-text = "要支付，先修路！"
-
-[node name="ContentPanel" type="PanelContainer" parent="PopoutTab/RoadBuild/Layout" unique_id=1580629214]
+[node name="TabContainer" type="TabContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel" unique_id=2117706448]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_kfctc")
+current_tab = 0
+tabs_visible = false
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer" unique_id=84920619]
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+metadata/_tab_index = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/ScrollContainer" unique_id=17360528]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BuildingListSingleton" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/ScrollContainer/VBoxContainer" unique_id=409019727 instance=ExtResource("2_d2kkt")]
+layout_mode = 2
+
+[node name="BuildingListSingleton2" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/ScrollContainer/VBoxContainer" unique_id=491157944 instance=ExtResource("2_d2kkt")]
+layout_mode = 2
+
+[node name="BuildingListSingleton3" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/ScrollContainer/VBoxContainer" unique_id=1643626374 instance=ExtResource("2_d2kkt")]
+layout_mode = 2
+
+[node name="BuildingListSingleton4" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/ScrollContainer/VBoxContainer" unique_id=49898950 instance=ExtResource("2_d2kkt")]
+layout_mode = 2
+
+[node name="BuildingListSingleton5" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/ScrollContainer/VBoxContainer" unique_id=1925950299 instance=ExtResource("2_d2kkt")]
+layout_mode = 2
+
+[node name="BuildingListSingleton6" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/ScrollContainer/VBoxContainer" unique_id=774123470 instance=ExtResource("2_d2kkt")]
+layout_mode = 2
+
+[node name="BuildingListSingleton7" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/ScrollContainer/VBoxContainer" unique_id=680085746 instance=ExtResource("2_d2kkt")]
+layout_mode = 2
+
+[node name="BuildingListSingleton8" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/ScrollContainer/VBoxContainer" unique_id=1789304994 instance=ExtResource("2_d2kkt")]
+layout_mode = 2
 
 [node name="MainOperationPanel" type="PanelContainer" parent="." unique_id=1231549252]
 layout_mode = 2

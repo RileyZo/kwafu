@@ -9,6 +9,7 @@ script = ExtResource("1_2jub3")
 Name = "树棚"
 Description = "可以住人……吗"
 Weight = 80.0
+MaxLevel = 3
 Materials = Dictionary[Object, int]({
 ExtResource("1_bgfx8"): 5,
 ExtResource("2_hnbxj"): 5
