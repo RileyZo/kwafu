@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://cxpgr81vrjd6"]
 
-[ext_resource type="Theme" uid="uid://dn7p40ckwtuoj" path="res://scenes/game/hud/FloatBarTheme.tres" id="1_5e6hx"]
 [ext_resource type="Script" uid="uid://c8s11difobl67" path="res://scenes/game/hud/main_float_bar/MainFloatBar.cs" id="2_khk26"]
 [ext_resource type="Texture2D" uid="uid://cs8euxtkr8i0n" path="res://scenes/game/hud/main_float_bar/icons/Menu.svg" id="2_qr1qv"]
 [ext_resource type="Texture2D" uid="uid://dqdlq87b0k4kh" path="res://scenes/game/hud/main_float_bar/icons/Technology.svg" id="3_khk26"]
@@ -10,7 +9,6 @@
 [node name="MainFloatBar" type="PanelContainer" unique_id=2033954004]
 size_flags_horizontal = 0
 size_flags_vertical = 0
-theme = ExtResource("1_5e6hx")
 script = ExtResource("2_khk26")
 
 [node name="FloatButtonLayer" type="HBoxContainer" parent="." unique_id=886696732]

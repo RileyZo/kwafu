@@ -7,25 +7,24 @@ namespace SunriseSunset
 	[GlobalClass]
 	public partial class RegionsService : Node
 	{
-		[Signal] public delegate void RegionIncreasedEventHandler(Region region);
-		[Signal] public delegate void RegionRemovedEventHandler(Region region);
-		[Signal] public delegate void CurrentRegionChangedEventHandler(Region region);
+		[Signal] public delegate void RegionsListUpdatedEventHandler();
+		[Signal] public delegate void CurrentRegionIndexChangedEventHandler(int index);
 
 		/// <summary>
 		/// 所有区域的引用。添加和移除区域时必须对区域进行排序。
 		/// </summary>
 		public readonly List<Region> Regions = [];
-		public Region CurrentRegion
+		public int CurrentRegionIndex
 		{
-			get => _currentRegion;
+			get => _currentRegionIndex;
 			set
 			{
-				_currentRegion = value;
-				EmitSignal(SignalName.CurrentRegionChanged, _currentRegion);
+				_currentRegionIndex = value;
+				EmitSignal(SignalName.CurrentRegionIndexChanged, _currentRegionIndex);
 			}
 		}
 
-		private Region _currentRegion = null;
+		private int _currentRegionIndex = -1;
 
 		/// <summary>
 		/// 在服务中注册区域。
@@ -35,7 +34,7 @@ namespace SunriseSunset
 		{
 			Regions.Add(region);
 			Regions.Sort();
-			EmitSignal(SignalName.RegionIncreased, region);
+			EmitSignal(SignalName.RegionsListUpdated);
 		}
 	}
 }

@@ -1,12 +1,18 @@
 using Godot;
 using SunriseSunset;
 using System;
+using System.Collections.Generic;
 
 namespace SunriseSunset
 {
 	public partial class Region : Node, IComparable<Region>
 	{
 		[Signal] public delegate void AliveTimeEndedEventHandler();
+
+		/// <summary>
+		/// 区域的ID号。在整个存档中唯一。
+		/// </summary>
+		public int Id { get; set; }
 
 		/// <summary>
 		/// 区域的最大生命时长。

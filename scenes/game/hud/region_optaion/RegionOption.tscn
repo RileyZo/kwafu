@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cantfo6plv1if"]
+
+[ext_resource type="Script" uid="uid://bqic3i718365p" path="res://scenes/game/hud/RegionOption.cs" id="1_okgco"]
+
+[node name="RegionOption" type="PanelContainer" unique_id=1627302670 node_paths=PackedStringArray("OptionButton")]
+script = ExtResource("1_okgco")
+OptionButton = NodePath("HBoxContainer/OptionButton")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1447347792]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=988430970]
+layout_mode = 2
+text = "当前区域"
+
+[node name="OptionButton" type="OptionButton" parent="HBoxContainer" unique_id=1603421813]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+selected = 0
+item_count = 1
+popup/item_0/text = "区域0"
+popup/item_0/id = 0

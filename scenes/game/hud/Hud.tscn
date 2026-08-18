@@ -3,7 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://c5mpn5w7p1ili" path="res://scenes/game/hud/star_map/StarMap.tscn" id="1_82pgo"]
 [ext_resource type="Script" uid="uid://ck382cd3w3sdj" path="res://scenes/game/hud/Hud.cs" id="1_qavvu"]
 [ext_resource type="PackedScene" uid="uid://bygnmp2cyxci" path="res://scenes/game/hud/manage_panel/ManagePanel.tscn" id="2_q8al8"]
+[ext_resource type="Theme" uid="uid://dn7p40ckwtuoj" path="res://scenes/game/hud/FloatBarTheme.tres" id="2_vn1cn"]
 [ext_resource type="PackedScene" uid="uid://cxpgr81vrjd6" path="res://scenes/game/hud/main_float_bar/main_float_bar.tscn" id="3_y80qm"]
+[ext_resource type="PackedScene" uid="uid://cantfo6plv1if" path="res://scenes/game/hud/region_optaion/RegionOption.tscn" id="4_q4hcu"]
 [ext_resource type="PackedScene" uid="uid://b7smdeuj1osha" path="res://scenes/game/hud/system_overlay/SystemOverlay.tscn" id="6_x2qqe"]
 [ext_resource type="PackedScene" uid="uid://bqamiotlbi1ig" path="res://scenes/game/hud/star_map/StarMapFloatBar.tscn" id="9_1kudp"]
 
@@ -38,33 +40,20 @@ theme_override_constants/separation = 32
 
 [node name="FloatBarLayer" type="HBoxContainer" parent="MainMargin/VBoxContainer" unique_id=1148724896]
 layout_mode = 2
+theme = ExtResource("2_vn1cn")
 theme_override_constants/separation = 16
 
 [node name="MainFloatBar" parent="MainMargin/VBoxContainer/FloatBarLayer" unique_id=2033954004 instance=ExtResource("3_y80qm")]
 layout_mode = 2
+size_flags_horizontal = 2
 
 [node name="StarMapFloatBar" parent="MainMargin/VBoxContainer/FloatBarLayer" unique_id=243725854 instance=ExtResource("9_1kudp")]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 
-[node name="InfoLayout" type="HBoxContainer" parent="MainMargin/VBoxContainer/FloatBarLayer" unique_id=14771661]
+[node name="RegionOption" parent="MainMargin/VBoxContainer/FloatBarLayer" unique_id=1627302670 instance=ExtResource("4_q4hcu")]
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 32
-alignment = 2
-
-[node name="Population" type="Label" parent="MainMargin/VBoxContainer/FloatBarLayer/InfoLayout" unique_id=1504849278]
-layout_mode = 2
-text = "总人口：4"
-
-[node name="Technology" type="Label" parent="MainMargin/VBoxContainer/FloatBarLayer/InfoLayout" unique_id=620049851]
-layout_mode = 2
-text = "科技水平：招笑时代"
-
-[node name="Time" type="Label" parent="MainMargin/VBoxContainer/FloatBarLayer/InfoLayout" unique_id=1661919461]
-layout_mode = 2
-text = "游戏时长：两年半"
 
 [node name="CorePages" type="TabContainer" parent="MainMargin/VBoxContainer" unique_id=514256828]
 layout_mode = 2
