@@ -123,15 +123,6 @@ namespace SunriseSunset
         {
             _floatBar.LockShadowButton.SetPressedNoSignal(isPressed);
             _lockShadowPrompt.Visible = isPressed;
-            
-            if(isPressed)
-            {
-                _lockRotationPrompt.Visible = isPressed;
-                _lockRotationInfo.Visible = isPressed;
-                _lockRotationUpdateTimer.Start();
-            }
-            else
-                _lockRotationUpdateTimer.Stop();
         }
     }
 }
