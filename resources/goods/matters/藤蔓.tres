@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Matter" format=3 uid="uid://chfs05ydssg6v"]
+
+[ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_3s23b"]
+
+[resource]
+script = ExtResource("1_3s23b")
+Description = "缠绕在迁徙树枝干上的绳状植物，迁徙星人每过一段时间时间就会清理。如果放任不管，藤蔓将会缠绕迁徙树的枝干直到勒破树皮，让迁徙树死亡。藤蔓可以用于捆版各种东西，是常用的材料。"
+metadata/_custom_type_script = "uid://i7f4jumm3yid"

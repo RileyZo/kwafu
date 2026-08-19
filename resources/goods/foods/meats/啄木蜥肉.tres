@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("1_idoko")
 Name = "啄木蜥肉"
-Description = "一种肉类"
+Description = "啄木蜥有四足，特殊的足部构造让它们可以吸在迁徙树树干的表面。细长而坚硬的喙让它能够啄穿木皮，捕食藏在木皮下的虫子。"
 metadata/_custom_type_script = "uid://hjcqsdl03m6j"

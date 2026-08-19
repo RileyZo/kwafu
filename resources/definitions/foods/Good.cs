@@ -8,6 +8,6 @@ namespace SunriseSunset.Goods
     {
         [Export] public Texture2D Icon;
         [Export] public string Name;
-        [Export] public string Description;
+        [Export(PropertyHint.MultilineText)] public string Description;
     }
 }

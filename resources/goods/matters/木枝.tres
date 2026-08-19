@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("1_bqif7")
 Name = "木枝"
-Description = "一种材料"
+Description = "从迁徙树枝干上砍下的细小树枝。说是细小，实则每个树枝都有半米粗、数米长。利用木枝天然的分形结构，可以搭建最基本的木质结构。"
 metadata/_custom_type_script = "uid://i7f4jumm3yid"

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Matter" format=3 uid="uid://cfeqbo4uohfl5"]
+
+[ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_tuyi5"]
+
+[resource]
+script = ExtResource("1_tuyi5")
+Name = "磁芯"
+Description = "迁徙树迁徙时根部会翻动迁徙星的大地。有些物质就会因此附着在迁徙树的树根上。这些物质随着迁徙树一同维持在背阳面。在垂直磁通量最高的区域会被磁化形成磁芯。"
+metadata/_custom_type_script = "uid://i7f4jumm3yid"

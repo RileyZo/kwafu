@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Fungi" format=3 uid="uid://c5l4y5at73exp"]
+
+[ext_resource type="Script" uid="uid://bsuk34427ut42" path="res://resources/definitions/foods/Fungi.cs" id="1_u5xeq"]
+
+[resource]
+script = ExtResource("1_u5xeq")
+Name = "国酵"
+Description = "在人工构造的密闭环境下，如果条件合适，真菌就会出现同时生长和发酵的奇特现象。这样种出来的真菌拥有更好的口感和更高的热量。"
+metadata/_custom_type_script = "uid://bsuk34427ut42"

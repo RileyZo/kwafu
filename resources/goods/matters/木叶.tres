@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Matter" format=3 uid="uid://di8nndoqd18dm"]
+
+[ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_n6ny1"]
+
+[resource]
+script = ExtResource("1_n6ny1")
+Name = "木叶"
+Description = "从迁徙树的枝干上摘下的树叶，覆有贯穿整篇叶子的叶脉。相传部分迁徙星人可以从叶脉听见从迁徙树木心传来的呼喊。被撕碎后再缝合具有不错的柔韧性和舒适度，常被用于制衣。"
+metadata/_custom_type_script = "uid://i7f4jumm3yid"

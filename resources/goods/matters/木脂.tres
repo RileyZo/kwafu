@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Matter" format=3 uid="uid://b2v0cjpfksgt"]
+
+[ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_e2xr0"]
+
+[resource]
+script = ExtResource("1_e2xr0")
+Name = "木脂"
+Description = "凿穿迁徙树树干的表皮后，由木质分泌的用于愈合伤口的木脂。热值极高，一经点燃可以燃烧很长一段时间。据说迁徙星人遇到的第一团火就是某棵迁徙树上永恒燃烧着的火焰。"
+metadata/_custom_type_script = "uid://i7f4jumm3yid"

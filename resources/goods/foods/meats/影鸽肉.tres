@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Meat" format=3 uid="uid://c04xpnpe1a8jf"]
+
+[ext_resource type="Script" uid="uid://hjcqsdl03m6j" path="res://resources/definitions/foods/Meat.cs" id="1_k1gx0"]
+
+[resource]
+script = ExtResource("1_k1gx0")
+Name = "影鸽肉"
+Description = "影鸽是迁徙星上最常见的鸟类，其表面覆盖着银色的高反射率羽毛，在迁徙树树冠之上逆风飞行。在迁徙星文明的漫长历史中，影鸽在相当长的一段时间内都是一种神秘的物种。因为大部分目击者都无法看清和靠近它。"
+metadata/_custom_type_script = "uid://hjcqsdl03m6j"

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Matter" format=3 uid="uid://qs7vh21v4qgk"]
+
+[ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_f8sf1"]
+
+[resource]
+script = ExtResource("1_f8sf1")
+Name = "合金"
+Description = "银与其它金属经过高温熔炼制成的合金，虽然强度变高了，但是熔点变低了。"
+metadata/_custom_type_script = "uid://i7f4jumm3yid"
