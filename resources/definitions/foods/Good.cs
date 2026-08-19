@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-namespace SunriseSunset.Goods
+namespace SunriseSunset.Definitions
 {
     [GlobalClass]
     public partial class Good : Resource

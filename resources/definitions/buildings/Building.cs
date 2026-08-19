@@ -3,7 +3,7 @@ using Godot.Collections;
 using SunriseSunset;
 using SunriseSunset.Goods;
 
-namespace SunriseSunset.Building
+namespace SunriseSunset.Definitions
 {
 	[GlobalClass]
 	public partial class Building : Resource

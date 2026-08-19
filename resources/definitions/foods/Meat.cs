@@ -1,7 +1,7 @@
 using Godot;
 using SunriseSunset;
 
-namespace SunriseSunset.Goods
+namespace SunriseSunset.Definitions
 {
 	[GlobalClass]
 	public partial class Meat : Food
