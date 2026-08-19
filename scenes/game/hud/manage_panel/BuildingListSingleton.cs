@@ -1,44 +1,73 @@
+using Godot.Collections;
 using Godot;
 using SunriseSunset;
+using SunriseSunset.Goods;
 
 namespace SunriseSunset
 {
 	public partial class BuildingListSingleton : PanelContainer
 	{
-		[Signal]public delegate void BuildingListSingletonChangeFocusEventHandler(BuildingListSingleton _BuildingListSingleton); // 展开改变
-		[Export] public RichTextLabel _RichTextLabel;
+		[Export] private TextureRect BuildIcon;
+		[Export] private Label BuildName;
+		[Export] private Label BuildSummary;
+		[Export] private Button BuildButton;
+		[Export] private RichTextLabel BuildText;
+
 		private bool Focus = false;
 		private StyleBoxFlat BGBase;
+		private Texture2D _Icon;
+		private string _Name;
+		private float _Weight; // 需要承重
+		private int _Time; // 用时
+		private string _Summary; // 简介
+		private string _Description; // 功能描述
+		private string _ExtraDescription; // 额外描述
+		private Dictionary<Matter, int> _Materials; // 耗资
 		public override void _Ready()
 		{
 			BGBase = GetThemeStylebox("panel").Duplicate(true) as StyleBoxFlat;
 			AddThemeStyleboxOverride("panel", BGBase);
 			BGBase.BgColor = new Color(0.0f, 0.0f, 0.0f);
-
-			GuiInput += OnSelfClick;// 绑定自身gui_input
 		}
-		public void OnSelfClick(InputEvent evt) // 左键焦点判定
+		public void GetText(SunriseSunset.Building.Building res)
 		{
-		    if (evt is InputEventMouseButton m && m.Pressed && m.ButtonIndex == MouseButton.Left)
+			_Icon = res.Icon;
+			_Name = res.Name;
+			_Weight = res.Weight;
+			_Time = res.Time;
+			_Summary = res.Summary;
+			_Description = res.Description;
+			_ExtraDescription = res.ExtraDescription;
+			_Materials = res.Materials;
+			BuildIcon.Texture = _Icon;
+			BuildName.Text = _Name;
+			BuildSummary.Text = _Summary;
+		}
+		public new void GuiInput(InputEvent evt)
+		{
+		    // 鼠标左键按下
+		    if (evt is InputEventMouseButton mb)
 		    {
-		        ClickFocus();
+		        if (mb.Pressed && mb.ButtonIndex == MouseButton.Left)
+		        {
+		            if (Focus)
+					{
+						BuildText.Visible = false;
+						Focus = false;
+					}
+					else
+					{
+						BuildText.Visible = true;
+						Focus = true;
+					}
+		        }
 		    }
 		}
-		public void ChangeTechVisible(bool _Visible) // 鼠标穿透
+		public new void FocusExited()
 		{
-			if (_Visible){MouseFilter = MouseFilterEnum.Stop;}  // 开启鼠标穿透关闭，允许接收GUI输入
-			else{MouseFilter = MouseFilterEnum.Ignore;}           // 鼠标穿透关闭，不接收GUI输入
+			BuildText.Visible = false;
+			Focus = false;
 		}
-		public void ClickFocus() // 左键后
-		{
-			if(Focus){_RichTextLabel.Visible = false; }
-			else
-			{
-				EmitSignal(SignalName.BuildingListSingletonChangeFocus,this); // 把自身传出
-				Focus = true;
-			}
-		}
-		
 		public new void MouseEntered() // 鼠标悬停
 		{
     		BGBase.BgColor = new Color(0.08f, 0.08f, 0.08f);
