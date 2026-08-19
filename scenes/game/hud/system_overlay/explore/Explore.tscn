@@ -1,0 +1,187 @@
+[gd_scene format=3 uid="uid://c4q5rphe4v51c"]
+
+[ext_resource type="Script" uid="uid://dggfyfrupmyne" path="res://scenes/game/hud/system_overlay/explore/Explore.cs" id="1_jatn3"]
+[ext_resource type="PackedScene" uid="uid://dx3213i7ivhba" path="res://scenes/setting/config_controls/slider/SliderControl.tscn" id="2_b1r5u"]
+
+[node name="Explore" type="HBoxContainer" unique_id=1594089492 node_paths=PackedStringArray("TaskList", "DetailPanel", "_detailTaskName", "_detailTaskType", "_detailProgress", "_detailDescription", "CreateTaskPanel", "TaskTypeOption", "ExecutionTime", "SliderControl")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+script = ExtResource("1_jatn3")
+ViewOffset = Vector2(1024, 0)
+ViewZoom = Vector2(0.5, 0.5)
+TaskList = NodePath("PanelContainer/VBoxContainer/PanelContainer/TaskList")
+DetailPanel = NodePath("TabContainer/Details")
+_detailTaskName = NodePath("TabContainer/Details/layout/ContentPanel/VBoxContainer/TaskType")
+_detailTaskType = NodePath("TabContainer/Details/layout/ContentPanel/VBoxContainer/TaskType")
+_detailProgress = NodePath("TabContainer/Details/layout/ContentPanel/VBoxContainer/HBoxContainer/ProgressBar")
+_detailDescription = NodePath("TabContainer/Details/layout/ContentPanel/VBoxContainer/Description")
+CreateTaskPanel = NodePath("TabContainer/CreatTask")
+TaskTypeOption = NodePath("TabContainer/CreatTask/layout/PanelContainer/VBoxContainer/TaskType/TaskType")
+ExecutionTime = NodePath("TabContainer/CreatTask/layout/PanelContainer/VBoxContainer/ExecutionTime/ExecutionTime")
+SliderControl = NodePath("TabContainer/CreatTask/layout/PanelContainer/VBoxContainer/ExecutionPeople")
+_taskExecutionTimes = Dictionary[String, int]({
+"寻找新区域": 5,
+"科学考察": 30
+})
+
+[node name="TabContainer" type="TabContainer" parent="." unique_id=2068696222]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+current_tab = 1
+tabs_visible = false
+
+[node name="Empty" type="Control" parent="TabContainer" unique_id=988286264]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Details" type="PanelContainer" parent="TabContainer" unique_id=1323006475]
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="layout" type="VBoxContainer" parent="TabContainer/Details" unique_id=877587880]
+layout_mode = 2
+
+[node name="TitlePanel" type="PanelContainer" parent="TabContainer/Details/layout" unique_id=1536393910]
+layout_mode = 2
+
+[node name="Titlel" type="Label" parent="TabContainer/Details/layout/TitlePanel" unique_id=745292525]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 48
+text = "任务详情"
+
+[node name="ContentPanel" type="PanelContainer" parent="TabContainer/Details/layout" unique_id=1975305664]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Details/layout/ContentPanel" unique_id=1090094316]
+layout_mode = 2
+
+[node name="TaskType" type="Label" parent="TabContainer/Details/layout/ContentPanel/VBoxContainer" unique_id=432178236]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "击败周岚"
+
+[node name="Description" type="Label" parent="TabContainer/Details/layout/ContentPanel/VBoxContainer" unique_id=682251301]
+custom_maximum_size = Vector2(570, 500)
+layout_mode = 2
+autowrap_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Details/layout/ContentPanel/VBoxContainer" unique_id=6610242]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="TabContainer/Details/layout/ContentPanel/VBoxContainer/HBoxContainer" unique_id=379488792]
+layout_mode = 2
+text = "任务进度"
+
+[node name="ProgressBar" type="ProgressBar" parent="TabContainer/Details/layout/ContentPanel/VBoxContainer/HBoxContainer" unique_id=1684721825]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CreatTask" type="PanelContainer" parent="TabContainer" unique_id=380700280]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="layout" type="VBoxContainer" parent="TabContainer/CreatTask" unique_id=106265630]
+layout_mode = 2
+
+[node name="TitlePanel" type="PanelContainer" parent="TabContainer/CreatTask/layout" unique_id=1060675181]
+layout_mode = 2
+
+[node name="CreatTask" type="Label" parent="TabContainer/CreatTask/layout/TitlePanel" unique_id=1409180691]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "新建任务"
+
+[node name="PanelContainer" type="PanelContainer" parent="TabContainer/CreatTask/layout" unique_id=1814355423]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/CreatTask/layout/PanelContainer" unique_id=1088289447]
+layout_mode = 2
+
+[node name="TaskType" type="HBoxContainer" parent="TabContainer/CreatTask/layout/PanelContainer/VBoxContainer" unique_id=306146838]
+layout_mode = 2
+
+[node name="TaskTypeTitle" type="Label" parent="TabContainer/CreatTask/layout/PanelContainer/VBoxContainer/TaskType" unique_id=1478750774]
+layout_mode = 2
+text = "任务类型"
+
+[node name="TaskType" type="OptionButton" parent="TabContainer/CreatTask/layout/PanelContainer/VBoxContainer/TaskType" unique_id=474551554]
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "寻找新区域"
+popup/item_0/id = 0
+popup/item_1/text = "科学考察"
+popup/item_1/id = 1
+
+[node name="ExecutionTime" type="HBoxContainer" parent="TabContainer/CreatTask/layout/PanelContainer/VBoxContainer" unique_id=308930474]
+layout_mode = 2
+
+[node name="ExecutionTimeTitle" type="Label" parent="TabContainer/CreatTask/layout/PanelContainer/VBoxContainer/ExecutionTime" unique_id=830718020]
+layout_mode = 2
+text = "执行时长："
+
+[node name="ExecutionTime" type="Label" parent="TabContainer/CreatTask/layout/PanelContainer/VBoxContainer/ExecutionTime" unique_id=852618239]
+layout_mode = 2
+
+[node name="ExecutionPeople" parent="TabContainer/CreatTask/layout/PanelContainer/VBoxContainer" unique_id=589398469 instance=ExtResource("2_b1r5u")]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="CarryingSupplies" type="HBoxContainer" parent="TabContainer/CreatTask/layout/PanelContainer/VBoxContainer" unique_id=2013526735]
+layout_mode = 2
+
+[node name="CarryingSuppliesTitle" type="Label" parent="TabContainer/CreatTask/layout/PanelContainer/VBoxContainer/CarryingSupplies" unique_id=605286920]
+layout_mode = 2
+text = "携带物资："
+
+[node name="StartTask" type="Button" parent="TabContainer/CreatTask/layout/PanelContainer/VBoxContainer" unique_id=2036430237]
+layout_mode = 2
+size_flags_vertical = 10
+text = "开始任务"
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=569300389]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=282067194]
+layout_mode = 2
+
+[node name="TitlePanel" type="PanelContainer" parent="PanelContainer/VBoxContainer" unique_id=151372850]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/TitlePanel" unique_id=1546390151]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "任务列表"
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer" unique_id=56574961]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TaskList" type="ItemList" parent="PanelContainer/VBoxContainer/PanelContainer" unique_id=1086208501]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+
+[node name="CreateTaskButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=361870133]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+text = "新建探索任务"
+
+[connection signal="item_selected" from="TabContainer/CreatTask/layout/PanelContainer/VBoxContainer/TaskType/TaskType" to="." method="OnTaskTypeOptionItemSelected"]
+[connection signal="pressed" from="TabContainer/CreatTask/layout/PanelContainer/VBoxContainer/StartTask" to="." method="OnStartTaskButtonPressed"]
+[connection signal="item_selected" from="PanelContainer/VBoxContainer/PanelContainer/TaskList" to="." method="OnTaskSelected"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/CreateTaskButton" to="." method="CreateTaskButton"]

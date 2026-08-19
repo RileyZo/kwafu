@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cxpgr81vrjd6" path="res://scenes/game/hud/main_float_bar/main_float_bar.tscn" id="3_y80qm"]
 [ext_resource type="PackedScene" uid="uid://cantfo6plv1if" path="res://scenes/game/hud/region_optaion/RegionOption.tscn" id="4_q4hcu"]
 [ext_resource type="PackedScene" uid="uid://b7smdeuj1osha" path="res://scenes/game/hud/system_overlay/SystemOverlay.tscn" id="6_x2qqe"]
+[ext_resource type="PackedScene" uid="uid://c4q5rphe4v51c" path="res://scenes/game/hud/system_overlay/explore/Explore.tscn" id="8_xh7x7"]
 [ext_resource type="PackedScene" uid="uid://bqamiotlbi1ig" path="res://scenes/game/hud/star_map/StarMapFloatBar.tscn" id="9_1kudp"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xh7x7"]
@@ -62,16 +63,25 @@ size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_xh7x7")
 current_tab = 0
 tabs_visible = false
+tab_1/title = "ManagePanel"
+tab_2/title = "Explore"
 
 [node name="StarMap" parent="MainMargin/VBoxContainer/CorePages" unique_id=380675952 node_paths=PackedStringArray("_floatBar") instance=ExtResource("1_82pgo")]
 layout_mode = 2
 _floatBar = NodePath("../../FloatBarLayer/StarMapFloatBar")
 metadata/_tab_index = 0
 
-[node name="ManagePanel" parent="MainMargin/VBoxContainer/CorePages" unique_id=725741688 instance=ExtResource("2_q8al8")]
+[node name="Explore" parent="MainMargin/VBoxContainer/CorePages" unique_id=1594089492 instance=ExtResource("8_xh7x7")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
+metadata/_tab_name = "ManagePanel"
+
+[node name="ManagePanel" parent="MainMargin/VBoxContainer/CorePages" unique_id=725741688 instance=ExtResource("2_q8al8")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+metadata/_tab_name = "Explore"
 
 [node name="SystemOverlay" parent="." unique_id=246298879 instance=ExtResource("6_x2qqe")]
 visible = false

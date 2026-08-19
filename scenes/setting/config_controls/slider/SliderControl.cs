@@ -22,7 +22,11 @@ namespace SunriseSunset
 
         public void UpdateCurrentValueLabel(float value)
         {
-            CurrentValue.Text = $"{value * 100:F0}%";
+            CurrentValue.Text = $"{value * 100:F0}";
+        }
+        public float GetValue()
+        {
+            return (float)Slider.Value;
         }
     }
 }
