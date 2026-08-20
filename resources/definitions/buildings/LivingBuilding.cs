@@ -6,6 +6,7 @@ namespace SunriseSunset.Definitions
 	[GlobalClass]
 	public partial class LivingBuilding : Building
 	{
-		[Export] public IncrementCalculator IncrementCalculator;
+		[Export] public int BaseResidence;
+		[Export] public int MaxResidence;
 	}
 }

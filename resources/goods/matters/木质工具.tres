@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Matter" format=3 uid="uid://kxomqeo0uvtb"]
+
+[ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_1nviw"]
+
+[resource]
+script = ExtResource("1_1nviw")
+metadata/_custom_type_script = "uid://i7f4jumm3yid"

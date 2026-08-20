@@ -1,0 +1,59 @@
+{
+    "Save":
+    {
+        "Regions":
+        [
+            {
+                "BuildingGraph":
+                {
+                    "GraphNodes":
+                    [
+                        {
+                            "Id": 1,
+                            "Position": "(0,0)",
+                            "Weight": "0.5"
+                        },
+                        {
+                            "Id": 2,
+                            "Position": "(0,1)",
+                            "Weight": "0.2"
+                        }
+                    ],
+                    "GrahpEdges":
+                    [
+                        {
+                            "Start": 1,
+                            "End": 2
+                        }
+                    ]
+                }
+            },
+
+            {
+                "BuildingGraph":
+                {
+                    "GraphNodes":
+                    [
+                        {
+                            "Id": 1,
+                            "Position": "(5,0)",
+                            "Weight": "0.2"
+                        },
+                        {
+                            "Id": 2,
+                            "Position": "(0,6)",
+                            "Weight": "0.4"
+                        }
+                    ],
+                    "GrahpEdges":
+                    [
+                        {
+                            "Start": 1,
+                            "End": 2
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

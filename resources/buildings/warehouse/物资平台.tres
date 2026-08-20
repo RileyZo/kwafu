@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WarehouseBuilding" format=3 uid="uid://crf4uatgfx8mv"]
+
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/木枝.tres" id="1_qwrwx"]
+[ext_resource type="Script" uid="uid://dpgdi1smjpme0" path="res://resources/definitions/buildings/WarehouseBuilding.cs" id="1_rg57i"]
+[ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/木皮.tres" id="2_axevt"]
+[ext_resource type="Resource" uid="uid://chfs05ydssg6v" path="res://resources/goods/matters/藤蔓.tres" id="3_xvpqn"]
+
+[resource]
+script = ExtResource("1_rg57i")
+BaseCapacity = 100
+MaxCapacity = 100
+Name = "物资平台"
+Description = "简易物资平台，可以把物资堆在一起，然后就找不到了。"
+Weight = 200.0
+Materials = Dictionary[Object, int]({
+ExtResource("1_qwrwx"): 40,
+ExtResource("2_axevt"): 40,
+ExtResource("3_xvpqn"): 20
+})
+BonusCalculators = null
+metadata/_custom_type_script = "uid://dpgdi1smjpme0"

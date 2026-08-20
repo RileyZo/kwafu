@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CollectBuilding" format=3 uid="uid://dvigm1uiinrex"]
+
+[ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_mu73q"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/木枝.tres" id="2_8l5xa"]
+[ext_resource type="Script" uid="uid://bgdrc7h345vh2" path="res://resources/definitions/buildings/CollectBuilding.cs" id="2_hle0h"]
+[ext_resource type="Resource" uid="uid://chfs05ydssg6v" path="res://resources/goods/matters/藤蔓.tres" id="4_n3a1n"]
+[ext_resource type="Resource" uid="uid://btjg10dnjkaii" path="res://resources/goods/foods/菌类.tres" id="5_8rymy"]
+
+[resource]
+script = ExtResource("2_hle0h")
+OutputMatters = Array[Object]([ExtResource("5_8rymy")])
+BaseProduction = 5
+MaxProduction = 20
+MaxWorker = 5
+Name = "采菌站"
+Description = "堆放着各种采菌用的工具。"
+Weight = 150.0
+Materials = Dictionary[ExtResource("1_mu73q"), int]({
+ExtResource("2_8l5xa"): 20,
+ExtResource("4_n3a1n"): 20
+})
+BonusCalculators = Array[Object]([])
+metadata/_custom_type_script = "uid://bgdrc7h345vh2"
