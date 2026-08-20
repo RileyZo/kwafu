@@ -11,7 +11,9 @@ Icon = ExtResource("1_hnbxj")
 Name = "树棚"
 Weight = 80.0
 Time = 5
-Summary = "123"
+MaxLevel = 3
+Summary = "增加人口上限"
+Description = "人口上限 + 2"
 ExtraDescription = "可以住人……吗"
 Materials = Dictionary[Object, int]({
 ExtResource("1_bgfx8"): 5,

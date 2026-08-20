@@ -7,12 +7,14 @@
 [resource]
 script = ExtResource("1_xf17s")
 Icon = ExtResource("1_uk4cv")
-Name = "采菌站"
+Name = "采菌站采菌"
 Weight = 100.0
 Time = 5
-Summary = "321"
+MaxLevel = 3
+Summary = "增加食物产出"
+Description = "菌类食物产出 + 5"
 ExtraDescription = "一种采集菌类的站点"
 Materials = Dictionary[Object, int]({
-ExtResource("1_q20k8"): 100
+ExtResource("1_q20k8"): 5
 })
 metadata/_custom_type_script = "uid://dftj4lgi4n6ea"

@@ -77,15 +77,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="BuildingListSingleton" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/ScrollContainer/List" unique_id=409019727 instance=ExtResource("2_d2kkt")]
-layout_mode = 2
-
-[node name="BuildingListSingleton2" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/ScrollContainer/List" unique_id=491157944 instance=ExtResource("2_d2kkt")]
-layout_mode = 2
-
-[node name="BuildingListSingleton3" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/ScrollContainer/List" unique_id=1643626374 instance=ExtResource("2_d2kkt")]
-layout_mode = 2
-
-[node name="BuildingListSingleton4" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/ScrollContainer/List" unique_id=49898950 instance=ExtResource("2_d2kkt")]
+visible = false
 layout_mode = 2
 
 [node name="MainOperationPanel" type="PanelContainer" parent="." unique_id=1231549252]
@@ -115,3 +107,6 @@ visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 metadata/_tab_name = "页面3"
+
+[connection signal="ButtonBuilding" from="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/ScrollContainer" to="." method="BuildABuilding"]
+[connection signal="pressed" from="MainOperationPanel/RegionTab/RegionsSelect/RegionsListPanel/ScrollContainer/VBoxContainer/Button" to="MainOperationPanel/RegionTab" method="set_current_tab" binds= [1]]

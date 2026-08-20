@@ -28,5 +28,9 @@ namespace SunriseSunset
 				}
 			};
         }
+		public void BuildABuilding(SunriseSunset.Building.Building Res)
+		{
+			
+		}
 	}
 }
