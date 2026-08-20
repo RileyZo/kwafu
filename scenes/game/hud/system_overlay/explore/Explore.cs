@@ -12,36 +12,36 @@ namespace SunriseSunset
         [Export] public Vector2 ViewOffset;
         [Export] public Vector2 ViewZoom;
 
-        [ExportGroup("Task List")]//任务列表
-        [Export] private ItemList TaskList;
+        [ExportGroup("Task List")]
+        [Export] private VBoxContainer TaskContainer;
+        
+        [ExportGroup("Task Item Scene")]
+        [Export] private PackedScene TaskItemScene;
 
-        [ExportGroup("Detail Panel")]//详情页面
-        [Export] private PanelContainer DetailPanel;
-        [Export] private Label _detailTaskName;
-        [Export] private Label _detailTaskType;
-        [Export] private ProgressBar _detailProgress;
-        [Export] private Label _detailDescription;
-
-        [ExportGroup("Create Task Panel")]//新建任务面板
+        [ExportGroup("Create Task Panel")]
         [Export] private PanelContainer CreateTaskPanel;
         [Export] private OptionButton TaskTypeOption;
         [Export] private Label ExecutionTime;
         [Export] private SliderControl SliderControl;
 
-        [ExportGroup("Task Duration")]//任务执行时间配置
+        [ExportGroup("Task Duration(秒)")]
         [Export] private Godot.Collections.Dictionary<string, int> _taskExecutionTimes = new()
         {
             { "寻找新区域", 10 },
             { "科学考察", 30 }
         };
+        [Export] private int _timeDeviation = 2;//偏差时间
 
         private CameraService _cameraService;
-        private List<TaskData> _tasks = new List<TaskData>();//任务数据
-        private Dictionary<string, string> _taskDescriptions;
-        private int _taskCounter = 0;//任务序列计数器
-        private int _currentTaskIndex = -1;//任务索引
+        private List<TaskData> _tasks = new List<TaskData>();//所有任务数据
+        private Dictionary<string, string> _taskDescriptions;//任务类型到描述文本的映射
+        private int _taskCounter = 0;//任务序号计数器
         private float _updateTimer = 0f;
         private const float UPDATE_INTERVAL = 0.1f;
+        
+        // 存储 TaskItem 引用
+        private List<TaskItem> _taskItems = new List<TaskItem>();
+        private TaskItem _currentExpandedItem = null;//记录当前展开的任务
 
         public override void _Ready()
         {
@@ -61,8 +61,9 @@ namespace SunriseSunset
             _updateTimer = 0f;
 
             bool anyUpdated = false;
-            foreach (var task in _tasks)
+            for (int i = 0; i < _tasks.Count; i++)
             {
+                var task = _tasks[i];
                 if (task.IsCompleted) continue;
                 
                 float increment = UPDATE_INTERVAL / task.ExecutionTime;
@@ -71,19 +72,21 @@ namespace SunriseSunset
                 if (task.Progress >= 1f)
                 {
                     task.IsCompleted = true;
-                    UpdateTaskListDisplay(task);
                 }
                 anyUpdated = true;
             }
             
-            if (anyUpdated && DetailPanel.Visible && _currentTaskIndex >= 0)
+            // 更新所有 TaskItem 的进度
+            if (anyUpdated)
             {
-                UpdateDetailPanel(_tasks[_currentTaskIndex]);
+                for (int i = 0; i < _taskItems.Count && i < _tasks.Count; i++)
+                {
+                    _taskItems[i].UpdateProgress(_tasks[i].Progress);
+                }
             }
         }
 
-        // 初始化方法
-        private void InitializeTaskDescriptions()//初始化描述字典
+        private void InitializeTaskDescriptions()//初始详情字典
         {
             _taskDescriptions = new Dictionary<string, string>
             {
@@ -92,7 +95,7 @@ namespace SunriseSunset
             };
         }
 
-        private void SetupCameraVisibility()
+        private void SetupCameraVisibility()//摄像头初始化
         {
             VisibilityChanged += () =>
             {
@@ -109,7 +112,7 @@ namespace SunriseSunset
             };
         }
 
-        private void SetupSlider()//滑块
+        private void SetupSlider()//滑块初始化
         {
             SliderControl.Slider.MaxValue = 0.1;
             SliderControl.Slider.MinValue = 0.01;
@@ -121,38 +124,41 @@ namespace SunriseSunset
             };
         }
 
-        //任务类型配置
-        private int GetExecutionTime(string taskType)//从字典查执行时间，找不到返回10
+        private int GetExecutionTime(string taskType)//从字典获取时间，找不到默认为10
         {
-            return _taskExecutionTimes.TryGetValue(taskType, out var time) ? time : 10;
+            int baseTime = _taskExecutionTimes.TryGetValue(taskType, out var time) ? time : 10;
+            
+            float randomFactor = (float)(GD.Randf() * 2 - 1);//-1 到 1 之间的随机数
+            float actualTime = baseTime + _timeDeviation * randomFactor;
+            
+            actualTime = Mathf.Max(1f, actualTime);//确保执行时间至少为1秒
+            return Mathf.RoundToInt(actualTime);
         }
 
-        private void UpdateExecutionTimeLabel()//获取下拉框任务类型文本
+        private void UpdateExecutionTimeLabel()//更新执行时间的标签
         {
             string taskType = TaskTypeOption.GetItemText(TaskTypeOption.Selected);
             ExecutionTime.Text = GetExecutionTime(taskType).ToString();
         }
 
-        private void OnTaskTypeOptionItemSelected(long index)//下拉框选项改变触发
+        private void OnTaskTypeOptionItemSelected(long index)//下拉框切换时触发
         {
             UpdateExecutionTimeLabel();
         }
 
-        private void CreateTaskButton()//创建任务
+        private void CreateTaskButton()//创建任务按钮
         {
             CreateTaskPanel.Visible = true;
             EmitSignal(SignalName.CreateTask);
             UpdateExecutionTimeLabel();
         }
 
-        private void OnStartTaskButtonPressed()//开始任务
+        private void OnStartTaskButtonPressed()//开始任务按钮
         {
-            // 收集表单数据
             string taskType = TaskTypeOption.GetItemText(TaskTypeOption.Selected);
             float crewCount = SliderControl.GetValue() * 100;
             int executionTime = GetExecutionTime(taskType);
 
-            // 生成任务数据
             _taskCounter++;
             string taskName = $"#{_taskCounter} . {taskType}";
             string extraInfo = _taskDescriptions.GetValueOrDefault(taskType, "");
@@ -162,12 +168,12 @@ namespace SunriseSunset
                                  $"执行时间: {executionTime}秒\n\n";
 
             AddTaskToList(taskName, 0f, taskType, executionTime, description);
+            CreateTaskPanel.Visible = false;
         }
-		//添加进任务列表
+        //添加任务
         private void AddTaskToList(string taskName, float progress, string taskType, int executionTime, string description = "")
         {
-            int index = TaskList.AddItem(taskName);
-
+            // 创建任务数据
             var taskData = new TaskData
             {
                 Name = taskName,
@@ -177,78 +183,47 @@ namespace SunriseSunset
                 Description = description,
                 IsCompleted = false
             };
-
             _tasks.Add(taskData);
-            TaskList.SetItemMetadata(index, _tasks.Count - 1);
-        }
 
-        //任务是否完成显示
-        private void UpdateTaskListDisplay(TaskData task)
-        {
-            int listIndex = FindTaskListIndex(task);
-            if (listIndex < 0) return;
-            
-            TaskList.SetItemText(listIndex, $"{task.Name} (已完成)");
+            var taskItem = TaskItemScene.Instantiate<TaskItem>();
+            taskItem.Setup(taskData);
+            TaskContainer.AddChild(taskItem);
+            _taskItems.Add(taskItem);
+            taskItem.Toggled += OnTaskItemToggled;
         }
-
-        private int FindTaskListIndex(TaskData task)//找任务下标
+        private void OnTaskItemToggled(TaskData task, bool isExpanded)//任务展开管理
         {
-            for (int i = 0; i < TaskList.ItemCount; i++)
+            if (isExpanded)
             {
-                int taskIndex = (int)TaskList.GetItemMetadata(i);
-                if (taskIndex >= 0 && taskIndex < _tasks.Count && _tasks[taskIndex] == task)
+                //如果当前有其他任务展开，先收起它
+                if (_currentExpandedItem != null && _currentExpandedItem != GetTaskItemByData(task))
                 {
-                    return i;
+                    //收起之前展开的任务
+                    _currentExpandedItem.Collapse();
+                }
+                
+                //记录当前展开的任务
+                _currentExpandedItem = GetTaskItemByData(task);
+            }
+            else
+            {
+                //如果当前任务收起了，清空记录
+                if (_currentExpandedItem == GetTaskItemByData(task))
+                {
+                    _currentExpandedItem = null;
                 }
             }
-            return -1;
         }
-
-        private void UpdateDetailPanel(TaskData task)//进度条更新
+        private TaskItem GetTaskItemByData(TaskData task)
         {
-            _detailProgress.Value = task.Progress * 100;
-            
-            if (task.IsCompleted && !_detailDescription.Text.Contains("已完成"))
+            foreach (var item in _taskItems)
             {
-                _detailDescription.Text = task.Description + "\n\n任务已完成！";
+                if (item.GetTaskData() == task)
+                {
+                    return item;
+                }
             }
-        }
-
-        //任务详情
-        private void OnTaskSelected(long index)//根据下标显示对应任务详情
-        {
-            int idx = (int)index;
-            int taskIndex = (int)TaskList.GetItemMetadata(idx);
-            if (taskIndex < 0 || taskIndex >= _tasks.Count) return;
-
-            ShowTaskDetail(_tasks[taskIndex], taskIndex);
-        }
-
-        private void ShowTaskDetail(TaskData task, int taskIndex)//具体显示详情方法
-        {
-            _currentTaskIndex = taskIndex;
-            
-            _detailTaskName.Text = task.Name;
-            _detailTaskType.Text = task.Type;
-            _detailProgress.Value = task.Progress * 100;
-            
-            _detailDescription.Text = task.Description;
-            if (task.IsCompleted)
-            {
-                _detailDescription.Text += "\n\n任务已完成！";
-            }
-
-            DetailPanel.Visible = true;
-        }
-
-        private class TaskData
-        {
-            public string Name { get; set; }
-            public string Type { get; set; }
-            public float Progress { get; set; }
-            public int ExecutionTime { get; set; }
-            public string Description { get; set; }
-            public bool IsCompleted { get; set; } = false;
+            return null;
         }
     }
 }
