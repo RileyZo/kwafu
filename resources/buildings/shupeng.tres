@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="Building" format=3 uid="uid://ch506boyyu80v"]
 
 [ext_resource type="Script" uid="uid://dftj4lgi4n6ea" path="res://resources/definitions/buildings/Building.cs" id="1_2jub3"]
-[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/木枝.tres" id="1_bgfx8"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="1_bgfx8"]
 [ext_resource type="Texture2D" uid="uid://dojwlwra85coj" path="res://resources/buildings_icon/shupeng.png" id="1_hnbxj"]
-[ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/木皮.tres" id="2_hnbxj"]
+[ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/树木.tres" id="2_hnbxj"]
 
 [resource]
 script = ExtResource("1_2jub3")

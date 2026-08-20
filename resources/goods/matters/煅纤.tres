@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("1_qnpno")
 Name = "煅纤"
-Description = "点燃木叶并待木叶燃尽后，吹去灰烬，剩下的经过燃烧的叶脉就是煅纤。煅纤具有非常可观的强度和韧性，编织成的绳子可以悬挂各种重物。"
+Description = "点燃枝叶并待其燃尽后，吹去灰烬，剩下的经过燃烧的叶脉就是煅纤。煅纤具有非常可观的强度和韧性，编织成的绳子可以悬挂各种重物。"
 metadata/_custom_type_script = "uid://i7f4jumm3yid"

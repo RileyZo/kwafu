@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="Matter" format=3 uid="uid://cexndxobq0f8d"]
-
-[ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_54ybk"]
-
-[resource]
-script = ExtResource("1_54ybk")
-Name = "木皮"
-Description = "从迁徙树的枝干上剥下的皮。具有不错的柔韧性，但是达不到可以用来制衣的程度。内侧顺滑柔和，因此常被用于制作用于坐和躺的家具。"
-metadata/_custom_type_script = "uid://i7f4jumm3yid"

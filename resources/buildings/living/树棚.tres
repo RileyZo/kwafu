@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="LivingBuilding" format=3 uid="uid://vws7vauxavoe"]
 
 [ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_5p4eh"]
-[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/木枝.tres" id="1_d3g0k"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="1_d3g0k"]
 [ext_resource type="Script" uid="uid://chmituk7dto6l" path="res://resources/definitions/buildings/LivingBuilding.cs" id="1_uo1uc"]
-[ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/木皮.tres" id="2_5p4eh"]
+[ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/树木.tres" id="2_5p4eh"]
 
 [resource]
 script = ExtResource("1_uo1uc")

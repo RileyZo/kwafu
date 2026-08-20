@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Matter" format=3 uid="uid://cexndxobq0f8d"]
+
+[ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_y16xf"]
+
+[resource]
+script = ExtResource("1_y16xf")
+Name = "树木"
+Description = "迁徙树被切开树皮后露出的木质，拥有比枝芽更高的强度。相传第一个从迁徙树上切下树皮的人伸出手抚摸了失去树皮覆盖的迁徙树木质，阵阵来自迁徙树深处的震动沿着手臂传入他的身体，那是迁徙树的颤抖。"
+metadata/_custom_type_script = "uid://i7f4jumm3yid"

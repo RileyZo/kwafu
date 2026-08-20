@@ -4,4 +4,6 @@
 
 [resource]
 script = ExtResource("1_1nviw")
+Name = "木质工具"
+Description = "简陋且脆弱的工具，稍不留神就会变回材料的样子。"
 metadata/_custom_type_script = "uid://i7f4jumm3yid"

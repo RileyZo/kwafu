@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_cw3fy"]
 [ext_resource type="Script" uid="uid://bgdrc7h345vh2" path="res://resources/definitions/buildings/CollectBuilding.cs" id="2_6g375"]
-[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/木枝.tres" id="2_hcxxt"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="2_hcxxt"]
 [ext_resource type="Resource" uid="uid://chfs05ydssg6v" path="res://resources/goods/matters/藤蔓.tres" id="3_k7aj6"]
-[ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/木皮.tres" id="4_kljxd"]
+[ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/树木.tres" id="4_kljxd"]
 [ext_resource type="Resource" uid="uid://bnq22db4f73b4" path="res://resources/goods/foods/肉类.tres" id="5_acu70"]
 
 [resource]

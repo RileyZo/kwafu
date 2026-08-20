@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Matter" format=3 uid="uid://bhrqmlsgxna8f"]
+
+[ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_fdvd7"]
+
+[resource]
+script = ExtResource("1_fdvd7")
+Name = "煅炭"
+Description = "树木经过充分燃烧后留下的炭。质地疏松，一捏就碎。依然可以被点燃，缓慢燃烧放出热量。"
+metadata/_custom_type_script = "uid://i7f4jumm3yid"

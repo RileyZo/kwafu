@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Matter" format=3 uid="uid://d1ymxp3m1fmma"]
+
+[ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_ms3qf"]
+
+[resource]
+script = ExtResource("1_ms3qf")
+Name = "树油"
+Description = "切开迁徙树的树皮后，向外溢出的油状物质。极易点燃。相传迁徙星人第一次见到火是一棵迁徙树外溢的树油被未知原因点燃，向外持续吐着火舌。"
+metadata/_custom_type_script = "uid://i7f4jumm3yid"

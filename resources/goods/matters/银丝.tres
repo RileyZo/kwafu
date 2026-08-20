@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="Matter" format=3 uid="uid://bnhmyvgyvutkh"]
-
-[ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_4oure"]
-
-[resource]
-script = ExtResource("1_4oure")
-Name = "银丝"
-Description = "由银锭拉出的长条丝状银丝。是电力领域的核心制之一。"
-metadata/_custom_type_script = "uid://i7f4jumm3yid"

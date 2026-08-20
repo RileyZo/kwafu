@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="WarehouseBuilding" format=3 uid="uid://crf4uatgfx8mv"]
 
-[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/木枝.tres" id="1_qwrwx"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="1_qwrwx"]
 [ext_resource type="Script" uid="uid://dpgdi1smjpme0" path="res://resources/definitions/buildings/WarehouseBuilding.cs" id="1_rg57i"]
-[ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/木皮.tres" id="2_axevt"]
+[ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/树木.tres" id="2_axevt"]
 [ext_resource type="Resource" uid="uid://chfs05ydssg6v" path="res://resources/goods/matters/藤蔓.tres" id="3_xvpqn"]
 
 [resource]

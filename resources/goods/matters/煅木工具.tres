@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Matter" format=3 uid="uid://dqkexu4fmp6ic"]
+
+[ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_wlj1q"]
+
+[resource]
+script = ExtResource("1_wlj1q")
+Name = "煅木工具"
+Description = "在炙烤之前就已经组装好的工具，经过炙烤之后就无法再拆开了。然而它超高的强度已经让它不再有拆开维修的必要。"
+metadata/_custom_type_script = "uid://i7f4jumm3yid"

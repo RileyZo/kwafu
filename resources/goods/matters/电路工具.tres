@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Matter" format=3 uid="uid://cjuuwhs6vuvdh"]
+
+[ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_jia8x"]
+
+[resource]
+script = ExtResource("1_jia8x")
+Name = "电路工具"
+Description = "很多人对工具的认识一直停留在可以拿在手上到处移动的器具，直到他们看到了这套由拥有放大器、电路刻录台、复杂电源等一系列工具组成的复杂工作台。"
+metadata/_custom_type_script = "uid://i7f4jumm3yid"

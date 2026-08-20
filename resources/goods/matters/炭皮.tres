@@ -1,8 +1,0 @@
-[gd_resource type="Resource" script_class="Matter" format=3 uid="uid://bhrqmlsgxna8f"]
-
-[ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_6gp3g"]
-
-[resource]
-script = ExtResource("1_6gp3g")
-Description = "木皮经过充分燃烧后留下的物质。质地疏松，仍然可以点燃缓慢燃烧。用于在寒段供暖和过滤液体杂质。"
-metadata/_custom_type_script = "uid://i7f4jumm3yid"
