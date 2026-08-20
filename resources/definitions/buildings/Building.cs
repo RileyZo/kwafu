@@ -1,7 +1,6 @@
 using Godot;
 using Godot.Collections;
 using SunriseSunset;
-using SunriseSunset.Goods;
 
 namespace SunriseSunset.Definitions
 {

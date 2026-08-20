@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Fungi" format=3 uid="uid://btjg10dnjkaii"]
+
+[ext_resource type="Script" uid="uid://bsuk34427ut42" path="res://resources/definitions/foods/Fungi.cs" id="1_qukxy"]
+
+[resource]
+script = ExtResource("1_qukxy")
+Name = "菌类"
+Description = "迁徙星人的主食。"
+metadata/_custom_type_script = "uid://bsuk34427ut42"

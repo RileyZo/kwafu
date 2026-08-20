@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="Meat" format=3 uid="uid://bi7oncibh3ewy"]
-
-[ext_resource type="Script" uid="uid://hjcqsdl03m6j" path="res://resources/definitions/foods/Meat.cs" id="1_8odnj"]
-
-[resource]
-script = ExtResource("1_8odnj")
-Name = "影鸽蛋"
-Description = "影鸽只会在热段生蛋。生下的蛋会随着迁徙树一路从热段移动到寒段。受精的蛋将在寒段孵化出幼鸟。而仅仅是刚出生，幼年就要学会自己飞行。逆着迁徙星的东风飞向热段产卵。"
-metadata/_custom_type_script = "uid://hjcqsdl03m6j"

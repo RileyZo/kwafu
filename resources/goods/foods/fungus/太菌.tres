@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="Fungi" format=3 uid="uid://dmul6xwh28l5g"]
-
-[ext_resource type="Script" uid="uid://bsuk34427ut42" path="res://resources/definitions/foods/Fungi.cs" id="1_rn3n3"]
-
-[resource]
-script = ExtResource("1_rn3n3")
-Name = "太菌"
-Description = "迁徙树之间广泛分布着各种灌木，灌木之间的环境天然适合真菌的生长，因此灌木层中分布着广泛的真菌，最常见的是太菌。由于灌木层过于低矮，在升降机发明之前迁徙星人一直无法对灌木层的真菌进行大规模开采。"
-metadata/_custom_type_script = "uid://bsuk34427ut42"

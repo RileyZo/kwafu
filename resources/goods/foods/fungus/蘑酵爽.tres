@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="Fungi" format=3 uid="uid://cbdikerwemfam"]
-
-[ext_resource type="Script" uid="uid://bsuk34427ut42" path="res://resources/definitions/foods/Fungi.cs" id="1_vmfd8"]
-
-[resource]
-script = ExtResource("1_vmfd8")
-Name = "蘑酵爽"
-Description = "在特定条件下经过发酵的真菌。吃起来具有更高的热量和别样的风味。关于其来源至今尚未定论。流传最广的版本是一支探索小队因为一直没有找到值得带回的成果，于是在热段停留了很长一段时间，直到有一天他们发现随身携带的真菌变成了另一个样子。吃下后那味道让人赞不绝口。然后探索小队便将此作为成果带回了群落。"
-metadata/_custom_type_script = "uid://bsuk34427ut42"

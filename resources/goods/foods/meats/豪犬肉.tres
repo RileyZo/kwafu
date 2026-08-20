@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="Meat" format=3 uid="uid://b2biyiaedbh5r"]
-
-[ext_resource type="Script" uid="uid://hjcqsdl03m6j" path="res://resources/definitions/foods/Meat.cs" id="1_4cd7t"]
-
-[resource]
-script = ExtResource("1_4cd7t")
-Name = "豪犬肉"
-Description = "在被迁徙星人驯化之前，豪犬一直是树林中最大的威胁。在肉制品依赖打猎的时代，每个猎人的最后一课都是战胜一只豪犬。豪犬肉紧实、劲道，但是由于获取难度较高，大部分人都只有迁徙庆典的适合才有机会品尝到。"
-metadata/_custom_type_script = "uid://hjcqsdl03m6j"

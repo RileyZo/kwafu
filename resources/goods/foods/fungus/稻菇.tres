@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="Fungi" format=3 uid="uid://wkuxno688j5"]
-
-[ext_resource type="Script" uid="uid://bsuk34427ut42" path="res://resources/definitions/foods/Fungi.cs" id="1_lnpfx"]
-
-[resource]
-script = ExtResource("1_lnpfx")
-Name = "稻菇"
-Description = "在迁徙星树干表面遍布的真菌群落。哪怕采摘干净，一段时间后又会全部长满。长期以来一直被迁徙星人作为主食。"
-metadata/_custom_type_script = "uid://bsuk34427ut42"

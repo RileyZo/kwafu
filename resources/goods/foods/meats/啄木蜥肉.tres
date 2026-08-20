@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="Meat" format=3 uid="uid://ccuo6by24mtow"]
-
-[ext_resource type="Script" uid="uid://hjcqsdl03m6j" path="res://resources/definitions/foods/Meat.cs" id="1_idoko"]
-
-[resource]
-script = ExtResource("1_idoko")
-Name = "啄木蜥肉"
-Description = "啄木蜥有四足，特殊的足部构造让它们可以吸在迁徙树树干的表面。细长而坚硬的喙让它能够啄穿木皮，捕食藏在木皮下的虫子。"
-metadata/_custom_type_script = "uid://hjcqsdl03m6j"
