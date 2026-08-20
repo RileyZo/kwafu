@@ -1,5 +1,6 @@
 using Godot;
 using SunriseSunset;
+using SunriseSunset.Definitions;
 
 namespace SunriseSunset
 {
@@ -28,5 +29,9 @@ namespace SunriseSunset
 				}
 			};
         }
+		public void BuildABuilding(Building Res)
+		{
+			
+		}
 	}
 }

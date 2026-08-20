@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://cns5yqi4kbc6e"]
+
+[ext_resource type="Script" uid="uid://dpjpp30xwvfdw" path="res://scenes/game/hud/manage_panel/BuildingListSingleton.cs" id="1_1wwwj"]
+[ext_resource type="Texture2D" uid="uid://kkhsky7644m" path="res://scenes/game/hud/building_system/jianzai0.png" id="1_d4ka6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pcofl"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.43529412, 0.7647059, 0.8745098, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="BuildingListSingleton" type="PanelContainer" unique_id=409019727 node_paths=PackedStringArray("BuildIcon", "BuildName", "BuildSummary", "BuildButton", "BuildText")]
+custom_minimum_size = Vector2(570, 0)
+custom_maximum_size = Vector2(570, -1)
+offset_right = 600.0
+offset_bottom = 100.0
+size_flags_horizontal = 3
+size_flags_vertical = 2
+focus_mode = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_pcofl")
+script = ExtResource("1_1wwwj")
+BuildIcon = NodePath("VBC/HBC/Icon")
+BuildName = NodePath("VBC/HBC/Name")
+BuildSummary = NodePath("VBC/HBC/Summary")
+BuildButton = NodePath("VBC/HBC/Button")
+BuildText = NodePath("VBC/Text")
+
+[node name="VBC" type="VBoxContainer" parent="." unique_id=779816318]
+layout_mode = 2
+
+[node name="HBC" type="HBoxContainer" parent="VBC" unique_id=1081643513]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Icon" type="TextureRect" parent="VBC/HBC" unique_id=1152023228]
+custom_minimum_size = Vector2(70, 70)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+size_flags_horizontal = 2
+texture = ExtResource("1_d4ka6")
+expand_mode = 1
+
+[node name="Name" type="Label" parent="VBC/HBC" unique_id=582354310]
+custom_minimum_size = Vector2(108, 74)
+custom_maximum_size = Vector2(108, 74)
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "民居"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="Summary" type="Label" parent="VBC/HBC" unique_id=82882728]
+custom_minimum_size = Vector2(180, 65)
+custom_maximum_size = Vector2(180, 65)
+layout_mode = 2
+size_flags_horizontal = 10
+text = "增加人口上限"
+vertical_alignment = 1
+autowrap_mode = 1
+text_overrun_behavior = 2
+
+[node name="Button" type="Button" parent="VBC/HBC" unique_id=746024557]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 34
+text = "建造"
+
+[node name="Text" type="RichTextLabel" parent="VBC" unique_id=1006694849]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+mouse_filter = 1
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[color=red]	- [/color]物资1 100
+[color=green]	- [/color]物资2 200
+[color=green]	- [/color]需要承重 140
+
+	用时 5 s
+	获得人口上限加 5 
+
+	遮风挡雨，可以住。
+	最高3级。"
+fit_content = true
+
+[connection signal="focus_exited" from="." to="." method="FocusExited"]
+[connection signal="gui_input" from="." to="." method="GuiInput"]
+[connection signal="mouse_entered" from="." to="." method="MouseEntered"]
+[connection signal="mouse_exited" from="." to="." method="MouseExited"]
+[connection signal="pressed" from="VBC/HBC/Button" to="." method="OnButtonBuilding"]
