@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://cxy4e7unuto70"]
+
+[ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="1_dqep3"]
+[ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_mep6e"]
+[ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="2_3480x"]
+[ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="3_xcxgd"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="4_of24b"]
+[ext_resource type="Resource" uid="uid://chfs05ydssg6v" path="res://resources/goods/matters/藤蔓.tres" id="5_oumeg"]
+[ext_resource type="Resource" uid="uid://bquj7n2ditb0h" path="res://resources/goods/matters/点火工具.tres" id="6_046st"]
+
+[resource]
+script = ExtResource("1_mep6e")
+MaxWoker = 5
+BaseTimeConsuming = 10.0
+MinTimeConsuming = 1.0
+InputMatters = Dictionary[Object, int]({
+ExtResource("1_dqep3"): 10,
+ExtResource("2_3480x"): 10
+})
+OutputMatters = Dictionary[Object, int]({
+ExtResource("6_046st"): 1
+})
+Name = "烟火台"
+SortOrder = 1
+Summary = "生产点火工具"
+ExtraDescription = "迁徙树林里到处都是悬浮的水珠，想要保存一个稳定可用的火种并不容易。"
+Materials = Dictionary[Object, int]({
+ExtResource("3_xcxgd"): 5,
+ExtResource("4_of24b"): 10,
+ExtResource("1_dqep3"): 20,
+ExtResource("5_oumeg"): 20
+})
+Weight = 140.0
+BonusCalculators = null
+metadata/_custom_type_script = "uid://cpqpm5avg5hwd"

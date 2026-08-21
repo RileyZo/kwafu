@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://dsc5nyw5o37to"]
+
+[ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_0d36g"]
+[ext_resource type="Resource" uid="uid://btjg10dnjkaii" path="res://resources/goods/foods/菌类.tres" id="1_bj80p"]
+[ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="2_ogmau"]
+[ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="2_rlfe8"]
+[ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="3_i75bb"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="4_ovdhp"]
+
+[resource]
+script = ExtResource("1_0d36g")
+MaxWoker = 3
+BaseTimeConsuming = 25.0
+MinTimeConsuming = 10.0
+InputMatters = Dictionary[Object, int]({
+ExtResource("1_bj80p"): 20
+})
+OutputMatters = Dictionary[Object, int]({
+ExtResource("1_bj80p"): 10,
+ExtResource("2_rlfe8"): 5
+})
+Name = "集油房"
+SortOrder = 1
+Summary = "提取树油"
+Description = "与菌槽农场的距离越近，效率越高"
+ExtraDescription = "树皮被切开后会渗出树油。这些树油会和菌类混在一起。集油房会将它们分离。"
+Materials = Dictionary[Object, int]({
+ExtResource("2_ogmau"): 5,
+ExtResource("3_i75bb"): 20,
+ExtResource("4_ovdhp"): 20
+})
+Weight = 160.0
+BuildTime = 30.0
+BonusCalculators = null
+metadata/_custom_type_script = "uid://cpqpm5avg5hwd"
