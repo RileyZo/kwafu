@@ -20,7 +20,7 @@ namespace SunriseSunset.Definitions
 
 		/// <summary>
 		/// 建筑的名称。
-		/// </summary>
+		/// </summary>bug
 		[Export] public string Name;
 
 		/// <summary>

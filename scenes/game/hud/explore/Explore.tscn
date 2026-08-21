@@ -8,7 +8,7 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7aysg"]
 
-[node name="Explore" type="HBoxContainer" unique_id=1594089492 node_paths=PackedStringArray("_taskCreationPanel", "_taskListController")]
+[node name="Explore" type="HBoxContainer" unique_id=1594089492]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -18,8 +18,6 @@ theme_override_constants/separation = 32
 script = ExtResource("1_jatn3")
 ViewOffset = Vector2(-1024, 0)
 ViewZoom = Vector2(0.5, 0.5)
-_taskCreationPanel = NodePath("TabContainer/TaskCreationPanel")
-_taskListController = NodePath("TaskListController")
 metadata/_edit_pinned_properties_ = [&"ViewOffset", &"ViewZoom"]
 
 [node name="TaskListController" type="Node" parent="." unique_id=1026861617 node_paths=PackedStringArray("_taskContainer")]
@@ -164,4 +162,4 @@ layout_mode = 2
 [connection signal="item_selected" from="TabContainer/TaskCreationPanel/layout/PanelContainer/VBoxContainer/TaskType/TaskType" to="TabContainer/TaskCreationPanel" method="OnTaskTypeSelected"]
 [connection signal="pressed" from="TabContainer/TaskCreationPanel/layout/PanelContainer/VBoxContainer/HBoxContainer/StartTask" to="TabContainer/TaskCreationPanel" method="OnStartTaskButtonPressed"]
 [connection signal="pressed" from="TabContainer/TaskCreationPanel/layout/PanelContainer/VBoxContainer/HBoxContainer/Exit" to="TabContainer/TaskCreationPanel" method="OnExitButtonPressed"]
-[connection signal="pressed" from="TabContainer/PanelContainer/VBoxContainer/CreateTaskButton" to="." method="CreateTaskButton"]
+[connection signal="pressed" from="TabContainer/PanelContainer/VBoxContainer/CreateTaskButton" to="TabContainer/TaskCreationPanel" method="Open"]

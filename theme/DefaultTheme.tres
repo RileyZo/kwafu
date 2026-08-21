@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cweetgm0gin80" path="res://theme/icons/grabber.svg" id="5_vylbj"]
 [ext_resource type="Texture2D" uid="uid://bjaakl2hu2fbm" path="res://theme/icons/grabber_disabled.svg" id="6_jp3pa"]
 [ext_resource type="Texture2D" uid="uid://c0pvy4hfqudxx" path="res://theme/icons/grabber_highlight.svg" id="7_k7mli"]
+[ext_resource type="FontFile" uid="uid://cb5kxikv272px" path="res://theme/fonts/南西新圆体-简繁.ttf" id="8_jp3pa"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vylbj"]
 content_margin_left = 32.0
@@ -182,6 +183,25 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6o7uw"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.43529412, 0.7647059, 0.8745098, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yx7sd"]
+bg_color = Color(0.43529412, 0.7647059, 0.8745098, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tsepe"]
 content_margin_left = 24.0
 content_margin_top = 8.0
@@ -224,6 +244,7 @@ HSlider/styles/grabber_area = SubResource("StyleBoxFlat_liwlg")
 HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_2yo2n")
 HSlider/styles/slider = SubResource("StyleBoxFlat_b5p1t")
 Label/font_sizes/font_size = 24
+Label/fonts/font = ExtResource("8_jp3pa")
 LineEdit/styles/focus = SubResource("StyleBoxFlat_u20vx")
 LineEdit/styles/normal = SubResource("StyleBoxFlat_tclyq")
 LineEdit/styles/read_only = SubResource("StyleBoxFlat_tclyq")
@@ -243,6 +264,9 @@ PopupMenu/icons/unchecked = ExtResource("2_2yo2n")
 PopupMenu/icons/unchecked_disabled = ExtResource("2_2yo2n")
 PopupMenu/styles/hover = SubResource("StyleBoxFlat_yd3fu")
 PopupMenu/styles/panel = SubResource("StyleBoxFlat_tclyq")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_6o7uw")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_yx7sd")
+RichTextLabel/fonts/normal_font = ExtResource("8_jp3pa")
 TabBar/constants/icon_max_width = 32
 TabBar/font_sizes/font_size = 32
 TabBar/styles/tab_selected = SubResource("StyleBoxFlat_abrne")
