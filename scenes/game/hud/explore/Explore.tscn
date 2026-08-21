@@ -6,8 +6,6 @@
 [ext_resource type="Script" uid="uid://bks2s3o0ed5je" path="res://scenes/game/hud/explore/TaskListController.cs" id="2_yx7sd"]
 [ext_resource type="Script" uid="uid://n7lavsn7wxia" path="res://scenes/game/hud/explore/TaskCreationPanel.cs" id="3_n2aw2"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7jw75"]
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7aysg"]
 
 [node name="Explore" type="HBoxContainer" unique_id=1594089492 node_paths=PackedStringArray("_taskCreationPanel", "_taskListController")]
@@ -18,7 +16,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 32
 script = ExtResource("1_jatn3")
-ViewOffset = Vector2(1024, 0)
+ViewOffset = Vector2(-1024, 0)
 ViewZoom = Vector2(0.5, 0.5)
 _taskCreationPanel = NodePath("TabContainer/TaskCreationPanel")
 _taskListController = NodePath("TaskListController")
@@ -28,14 +26,6 @@ metadata/_edit_pinned_properties_ = [&"ViewOffset", &"ViewZoom"]
 script = ExtResource("2_yx7sd")
 _taskContainer = NodePath("../TabContainer/PanelContainer/VBoxContainer/PanelContainer/ScrollContainer/VBoxContainer")
 _taskItemScene = ExtResource("2_7jw75")
-
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2046302799]
-custom_minimum_size = Vector2(700, 0)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_7jw75")
-
-[node name="Empty" type="Control" parent="PanelContainer" unique_id=988286264]
-layout_mode = 2
 
 [node name="TabContainer" type="TabContainer" parent="." unique_id=703847667]
 layout_mode = 2
@@ -165,6 +155,10 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 8
 text = "新建探索任务"
+
+[node name="Empty" type="Control" parent="." unique_id=988286264]
+custom_minimum_size = Vector2(768, 0)
+layout_mode = 2
 
 [connection signal="TaskCreated" from="TabContainer/TaskCreationPanel" to="TaskListController" method="AddTask"]
 [connection signal="item_selected" from="TabContainer/TaskCreationPanel/layout/PanelContainer/VBoxContainer/TaskType/TaskType" to="TabContainer/TaskCreationPanel" method="OnTaskTypeSelected"]

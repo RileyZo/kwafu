@@ -44,10 +44,6 @@ namespace SunriseSunset
                 _cameraService.ResetCameraZoom();
                 _cameraService.SetCameraZoom(ViewZoom);
             }
-            else
-            {
-                _cameraService.LockTargetPosition(Vector2.Zero);
-            }
         }
     }
 }
