@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cs8euxtkr8i0n" path="res://scenes/game/hud/main_float_bar/icons/Menu.svg" id="2_qr1qv"]
 [ext_resource type="Texture2D" uid="uid://dqdlq87b0k4kh" path="res://scenes/game/hud/main_float_bar/icons/Technology.svg" id="3_khk26"]
 [ext_resource type="Texture2D" uid="uid://ihi2ivqv5unj" path="res://scenes/game/hud/main_float_bar/icons/StarMap.svg" id="4_7vxtv"]
+[ext_resource type="Texture2D" uid="uid://c8uiejbugawkn" path="res://scenes/game/hud/main_float_bar/icons/explore.svg" id="4_khk26"]
 [ext_resource type="Texture2D" uid="uid://2ouyod1c1weu" path="res://scenes/game/hud/main_float_bar/icons/Manage.svg" id="5_fmv3a"]
 
 [node name="MainFloatBar" type="PanelContainer" unique_id=2033954004]
@@ -34,11 +35,13 @@ layout_mode = 2
 layout_mode = 2
 current_tab = 0
 clip_tabs = false
-tab_count = 2
+tab_count = 3
 tab_0/title = "星图"
 tab_0/icon = ExtResource("4_7vxtv")
-tab_1/title = "管理"
-tab_1/icon = ExtResource("5_fmv3a")
+tab_1/title = "探索"
+tab_1/icon = ExtResource("4_khk26")
+tab_2/title = "管理"
+tab_2/icon = ExtResource("5_fmv3a")
 
 [connection signal="pressed" from="FloatButtonLayer/Menu" to="." method="OnMenuButtonPressed"]
 [connection signal="pressed" from="FloatButtonLayer/Technology" to="." method="OnTechnologyButtonPressed"]

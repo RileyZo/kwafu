@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://8uad6g0yijlo"]
+
+[ext_resource type="Script" uid="uid://dn120tjri4q85" path="res://scenes/game/hud/explore/TaskItem.cs" id="1_16lfs"]
+
+[node name="TaskItem" type="MarginContainer" unique_id=322771211 node_paths=PackedStringArray("_taskButton", "_detailPanel", "_typeLabel", "_progressLabel", "_progressBar", "_descLabel")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+script = ExtResource("1_16lfs")
+_taskButton = NodePath("TaskButton")
+_detailPanel = NodePath("DetailPanel")
+_typeLabel = NodePath("DetailPanel/DetailPanel1/TaskType")
+_progressLabel = NodePath("DetailPanel/DetailPanel1/HBoxContainer/Title")
+_progressBar = NodePath("DetailPanel/DetailPanel1/HBoxContainer/ProgressBar")
+_descLabel = NodePath("DetailPanel/DetailPanel1/Description")
+
+[node name="TaskButton" type="Button" parent="." unique_id=873868157]
+layout_mode = 2
+
+[node name="DetailPanel" type="MarginContainer" parent="." unique_id=1875196253]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="DetailPanel1" type="VBoxContainer" parent="DetailPanel" unique_id=1272741826]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TaskType" type="Label" parent="DetailPanel/DetailPanel1" unique_id=1252199005]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "击败周岚"
+
+[node name="Description" type="Label" parent="DetailPanel/DetailPanel1" unique_id=1394855191]
+custom_maximum_size = Vector2(570, 500)
+layout_mode = 2
+text = "任务描述"
+autowrap_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DetailPanel/DetailPanel1" unique_id=43669492]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="DetailPanel/DetailPanel1/HBoxContainer" unique_id=618915621]
+layout_mode = 2
+text = "任务进度"
+
+[node name="ProgressBar" type="ProgressBar" parent="DetailPanel/DetailPanel1/HBoxContainer" unique_id=502088452]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[connection signal="pressed" from="TaskButton" to="." method="OnButtonPressed"]

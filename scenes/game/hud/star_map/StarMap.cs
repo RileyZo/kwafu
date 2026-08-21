@@ -59,6 +59,15 @@ namespace SunriseSunset
             _floatBar.PauseButton.Toggled += Pause;
             _floatBar.FastForwardButton.Pressed += FastForward;
             _floatBar.RewindButton.Pressed += Rewind;
+
+            // 根据可见性调整摄像头偏移
+            VisibilityChanged += () =>
+            {
+                if (IsVisibleInTree())
+                {
+                    _cameraService.LockTargetPosition(Vector2.Zero);
+                }
+            };
         }
 
         // 锁定位置按钮处理方法

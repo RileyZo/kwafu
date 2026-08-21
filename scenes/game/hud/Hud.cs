@@ -12,7 +12,8 @@ namespace SunriseSunset
 		public enum Page
 		{
 			StarMap = 0,
-			ManagePanel = 1,
+			Explore = 1,
+			ManagePanel = 2,
 		}
 
 		public void SwitchPageTo(int pageIndex)

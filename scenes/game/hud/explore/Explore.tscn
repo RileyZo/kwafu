@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://c4q5rphe4v51c"]
+
+[ext_resource type="Script" uid="uid://dggfyfrupmyne" path="res://scenes/game/hud/explore/Explore.cs" id="1_jatn3"]
+[ext_resource type="PackedScene" uid="uid://8uad6g0yijlo" path="res://scenes/game/hud/explore/TaskItem.tscn" id="2_7jw75"]
+[ext_resource type="PackedScene" uid="uid://dx3213i7ivhba" path="res://scenes/setting/config_controls/slider/SliderControl.tscn" id="2_b1r5u"]
+[ext_resource type="Script" uid="uid://bks2s3o0ed5je" path="res://scenes/game/hud/explore/TaskListController.cs" id="2_yx7sd"]
+[ext_resource type="Script" uid="uid://n7lavsn7wxia" path="res://scenes/game/hud/explore/TaskCreationPanel.cs" id="3_n2aw2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7aysg"]
+
+[node name="Explore" type="HBoxContainer" unique_id=1594089492 node_paths=PackedStringArray("_taskCreationPanel", "_taskListController")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+script = ExtResource("1_jatn3")
+ViewOffset = Vector2(-1024, 0)
+ViewZoom = Vector2(0.5, 0.5)
+_taskCreationPanel = NodePath("TabContainer/TaskCreationPanel")
+_taskListController = NodePath("TaskListController")
+metadata/_edit_pinned_properties_ = [&"ViewOffset", &"ViewZoom"]
+
+[node name="TaskListController" type="Node" parent="." unique_id=1026861617 node_paths=PackedStringArray("_taskContainer")]
+script = ExtResource("2_yx7sd")
+_taskContainer = NodePath("../TabContainer/PanelContainer/VBoxContainer/PanelContainer/ScrollContainer/VBoxContainer")
+_taskItemScene = ExtResource("2_7jw75")
+
+[node name="TabContainer" type="TabContainer" parent="." unique_id=703847667]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_7aysg")
+current_tab = 1
+tabs_visible = false
+
+[node name="TaskCreationPanel" type="PanelContainer" parent="TabContainer" unique_id=380700280 node_paths=PackedStringArray("_taskTypeOption", "_executionTimeLabel", "_sliderControl", "_startTaskButton")]
+visible = false
+layout_mode = 2
+script = ExtResource("3_n2aw2")
+_taskTypeOption = NodePath("layout/PanelContainer/VBoxContainer/TaskType/TaskType")
+_executionTimeLabel = NodePath("layout/PanelContainer/VBoxContainer/ExecutionTime/ExecutionTime")
+_sliderControl = NodePath("layout/PanelContainer/VBoxContainer/ExecutionPeople")
+_startTaskButton = NodePath("layout/PanelContainer/VBoxContainer/HBoxContainer/StartTask")
+metadata/_tab_index = 0
+
+[node name="layout" type="VBoxContainer" parent="TabContainer/TaskCreationPanel" unique_id=106265630]
+layout_mode = 2
+
+[node name="TitlePanel" type="PanelContainer" parent="TabContainer/TaskCreationPanel/layout" unique_id=1060675181]
+layout_mode = 2
+
+[node name="CreatTask" type="Label" parent="TabContainer/TaskCreationPanel/layout/TitlePanel" unique_id=1409180691]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "新建任务"
+
+[node name="PanelContainer" type="PanelContainer" parent="TabContainer/TaskCreationPanel/layout" unique_id=1814355423]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/TaskCreationPanel/layout/PanelContainer" unique_id=1088289447]
+layout_mode = 2
+
+[node name="TaskType" type="HBoxContainer" parent="TabContainer/TaskCreationPanel/layout/PanelContainer/VBoxContainer" unique_id=306146838]
+layout_mode = 2
+
+[node name="TaskTypeTitle" type="Label" parent="TabContainer/TaskCreationPanel/layout/PanelContainer/VBoxContainer/TaskType" unique_id=1478750774]
+layout_mode = 2
+text = "任务类型"
+
+[node name="TaskType" type="OptionButton" parent="TabContainer/TaskCreationPanel/layout/PanelContainer/VBoxContainer/TaskType" unique_id=474551554]
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "寻找新区域"
+popup/item_0/id = 0
+popup/item_1/text = "科学考察"
+popup/item_1/id = 1
+
+[node name="ExecutionTime" type="HBoxContainer" parent="TabContainer/TaskCreationPanel/layout/PanelContainer/VBoxContainer" unique_id=308930474]
+layout_mode = 2
+
+[node name="ExecutionTimeTitle" type="Label" parent="TabContainer/TaskCreationPanel/layout/PanelContainer/VBoxContainer/ExecutionTime" unique_id=830718020]
+layout_mode = 2
+text = "执行时长："
+
+[node name="ExecutionTime" type="Label" parent="TabContainer/TaskCreationPanel/layout/PanelContainer/VBoxContainer/ExecutionTime" unique_id=852618239]
+layout_mode = 2
+
+[node name="ExecutionPeople" parent="TabContainer/TaskCreationPanel/layout/PanelContainer/VBoxContainer" unique_id=589398469 instance=ExtResource("2_b1r5u")]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="CarryingSupplies" type="HBoxContainer" parent="TabContainer/TaskCreationPanel/layout/PanelContainer/VBoxContainer" unique_id=2013526735]
+layout_mode = 2
+
+[node name="CarryingSuppliesTitle" type="Label" parent="TabContainer/TaskCreationPanel/layout/PanelContainer/VBoxContainer/CarryingSupplies" unique_id=605286920]
+layout_mode = 2
+text = "携带物资："
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/TaskCreationPanel/layout/PanelContainer/VBoxContainer" unique_id=1391980863]
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="StartTask" type="Button" parent="TabContainer/TaskCreationPanel/layout/PanelContainer/VBoxContainer/HBoxContainer" unique_id=2036430237]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 10
+text = "开始任务"
+
+[node name="Exit" type="Button" parent="TabContainer/TaskCreationPanel/layout/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1608956209]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "退出"
+
+[node name="PanelContainer" type="PanelContainer" parent="TabContainer" unique_id=569300389]
+layout_mode = 2
+size_flags_horizontal = 3
+metadata/_tab_index = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/PanelContainer" unique_id=282067194]
+layout_mode = 2
+
+[node name="TitlePanel" type="PanelContainer" parent="TabContainer/PanelContainer/VBoxContainer" unique_id=151372850]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Label" type="Label" parent="TabContainer/PanelContainer/VBoxContainer/TitlePanel" unique_id=1546390151]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "任务列表"
+
+[node name="PanelContainer" type="PanelContainer" parent="TabContainer/PanelContainer/VBoxContainer" unique_id=56574961]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="TabContainer/PanelContainer/VBoxContainer/PanelContainer" unique_id=931379619]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/PanelContainer/VBoxContainer/PanelContainer/ScrollContainer" unique_id=104849329]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="TaskItem" parent="TabContainer/PanelContainer/VBoxContainer/PanelContainer/ScrollContainer/VBoxContainer" unique_id=218648580 instance=ExtResource("2_7jw75")]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CreateTaskButton" type="Button" parent="TabContainer/PanelContainer/VBoxContainer" unique_id=361870133]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+text = "新建探索任务"
+
+[node name="Empty" type="Control" parent="." unique_id=988286264]
+custom_minimum_size = Vector2(768, 0)
+layout_mode = 2
+
+[connection signal="TaskCreated" from="TabContainer/TaskCreationPanel" to="TaskListController" method="AddTask"]
+[connection signal="item_selected" from="TabContainer/TaskCreationPanel/layout/PanelContainer/VBoxContainer/TaskType/TaskType" to="TabContainer/TaskCreationPanel" method="OnTaskTypeSelected"]
+[connection signal="pressed" from="TabContainer/TaskCreationPanel/layout/PanelContainer/VBoxContainer/HBoxContainer/StartTask" to="TabContainer/TaskCreationPanel" method="OnStartTaskButtonPressed"]
+[connection signal="pressed" from="TabContainer/TaskCreationPanel/layout/PanelContainer/VBoxContainer/HBoxContainer/Exit" to="TabContainer/TaskCreationPanel" method="OnExitButtonPressed"]
+[connection signal="pressed" from="TabContainer/PanelContainer/VBoxContainer/CreateTaskButton" to="." method="CreateTaskButton"]
