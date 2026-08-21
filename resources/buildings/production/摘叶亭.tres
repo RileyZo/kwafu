@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://cyhb2h24lxoeg"]
+
+[ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="1_etgr6"]
+[ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_i24d8"]
+[ext_resource type="Resource" uid="uid://chfs05ydssg6v" path="res://resources/goods/matters/藤蔓.tres" id="2_3v7d1"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="3_ikusp"]
+[ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="4_odp57"]
+
+[resource]
+script = ExtResource("1_i24d8")
+MaxWoker = 5
+BaseTimeConsuming = 25.0
+MinTimeConsuming = 5.0
+InputMatters = Dictionary[Object, int]({
+ExtResource("1_etgr6"): 1,
+ExtResource("2_3v7d1"): 5
+})
+OutputMatters = Dictionary[Object, int]({
+ExtResource("4_odp57"): 20
+})
+Name = "摘叶亭"
+Summary = "采摘枝叶"
+Description = "相邻节点的承重越低，效率越高"
+ExtraDescription = "迁徙树的成熟树叶的表面积可超过上百平方米。仅靠人力几乎无法采摘和搬运。摘叶亭通过牵引装置，让采摘和搬运大型树叶成为了可能。"
+Materials = Dictionary[Object, int]({
+ExtResource("1_etgr6"): 5,
+ExtResource("3_ikusp"): 40,
+ExtResource("2_3v7d1"): 20
+})
+Weight = 120.0
+BonusCalculators = null
+metadata/_custom_type_script = "uid://cpqpm5avg5hwd"

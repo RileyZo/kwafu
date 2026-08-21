@@ -10,12 +10,13 @@ script = ExtResource("1_rg57i")
 BaseCapacity = 100
 MaxCapacity = 100
 Name = "物资平台"
-Description = "简易物资平台，可以把物资堆在一起，然后就找不到了。"
-Weight = 200.0
+Summary = "增加物资容量上限"
+Description = "物资容量上限 + 100"
+ExtraDescription = "简易物资平台，可以把物资堆在一起，然后就找不到了。"
 Materials = Dictionary[Object, int]({
 ExtResource("1_qwrwx"): 40,
 ExtResource("2_axevt"): 40,
 ExtResource("3_xvpqn"): 20
 })
-BonusCalculators = null
+Weight = 200.0
 metadata/_custom_type_script = "uid://dpgdi1smjpme0"

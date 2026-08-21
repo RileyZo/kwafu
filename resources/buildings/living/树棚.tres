@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="LivingBuilding" format=3 uid="uid://vws7vauxavoe"]
 
 [ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_5p4eh"]
+[ext_resource type="Texture2D" uid="uid://dojwlwra85coj" path="res://resources/buildings/icon/shupeng.png" id="1_5rmid"]
 [ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="1_d3g0k"]
 [ext_resource type="Script" uid="uid://chmituk7dto6l" path="res://resources/definitions/buildings/LivingBuilding.cs" id="1_uo1uc"]
 [ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/树木.tres" id="2_5p4eh"]
@@ -9,12 +10,13 @@
 script = ExtResource("1_uo1uc")
 BaseResidence = 10
 MaxResidence = 10
+Icon = ExtResource("1_5rmid")
 Name = "树棚"
-Description = "用木枝和木皮搭建的小棚屋，能住人……吗？"
-BuildDuration = 10.0
+Summary = "增加人口上限"
+Description = "人口上限 + 10"
+ExtraDescription = "用木枝和木皮搭建的小棚屋，能住人……吗？"
 Materials = Dictionary[ExtResource("1_5p4eh"), int]({
 ExtResource("1_d3g0k"): 20,
 ExtResource("2_5p4eh"): 20
 })
-BonusCalculators = null
 metadata/_custom_type_script = "uid://chmituk7dto6l"

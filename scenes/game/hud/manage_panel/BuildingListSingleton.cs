@@ -39,7 +39,7 @@ namespace SunriseSunset
 			BuildName.Text = _Res.Name;
 			BuildSummary.Text = _Res.Summary;
 
-			_HalfText += "	用时 "+_Res.Time+"s\n";
+			_HalfText += "	用时 "+_Res.BuildTime+"s\n";
 			_HalfText += "	"+_Res.Description+"\n\n";
 			_HalfText += "	"+_Res.ExtraDescription+"。\n";
 			_HalfText += "	最高"+_Res.MaxLevel+"级";

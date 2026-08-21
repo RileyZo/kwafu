@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://dq7jfhter47xh"]
+
+[ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_lh4dr"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="1_u3p7j"]
+[ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="2_x5cx7"]
+[ext_resource type="Resource" uid="uid://chfs05ydssg6v" path="res://resources/goods/matters/藤蔓.tres" id="3_clfdq"]
+
+[resource]
+script = ExtResource("1_lh4dr")
+MaxWoker = 3
+BaseTimeConsuming = 20.0
+MinTimeConsuming = 5.0
+InputMatters = Dictionary[Object, int]({
+ExtResource("1_u3p7j"): 5
+})
+OutputMatters = Dictionary[Object, int]({
+ExtResource("1_u3p7j"): 3,
+ExtResource("3_clfdq"): 1
+})
+Name = "去藤处"
+Summary = "从枝芽上取下藤蔓"
+Description = "距离伐木小屋越近，效率越高；"
+ExtraDescription = "缠绕在枝芽上的藤蔓很难处理，伐木工人一般会直接砍碎处理。只有去藤处的人会小心翼翼地把枝芽吊起来，然后一圈一圈把藤蔓取下来。但是有时候会出一点意外，取下藤蔓时会把枝芽折断。"
+Materials = Dictionary[Object, int]({
+ExtResource("2_x5cx7"): 5,
+ExtResource("1_u3p7j"): 10,
+ExtResource("3_clfdq"): 20
+})
+Weight = 140.0
+BonusCalculators = null
+metadata/_custom_type_script = "uid://cpqpm5avg5hwd"

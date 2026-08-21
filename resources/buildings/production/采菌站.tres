@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://ct045ppva7bsu"]
+
+[ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="1_0euag"]
+[ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_f617y"]
+[ext_resource type="Resource" uid="uid://btjg10dnjkaii" path="res://resources/goods/foods/菌类.tres" id="2_lgsq1"]
+[ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="2_t121w"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="3_ipn7e"]
+
+[resource]
+script = ExtResource("1_f617y")
+MaxWoker = 3
+BaseTimeConsuming = 15.0
+MinTimeConsuming = 3.0
+InputMatters = Dictionary[Object, int]({
+ExtResource("1_0euag"): 1
+})
+OutputMatters = Dictionary[Object, int]({
+ExtResource("2_lgsq1"): 5
+})
+Name = "采菌站"
+Summary = "人工开采菌类"
+Description = "垂直磁通量越高，效率越高"
+ExtraDescription = "里面堆满了各种采菌用的工具。在迁徙林中段，采菌人可以直接借助磁场在半失重状态下到树枝的下表面开采。"
+Materials = Dictionary[Object, int]({
+ExtResource("1_0euag"): 5,
+ExtResource("2_t121w"): 10,
+ExtResource("3_ipn7e"): 10
+})
+Weight = 120.0
+BonusCalculators = null
+metadata/_custom_type_script = "uid://cpqpm5avg5hwd"

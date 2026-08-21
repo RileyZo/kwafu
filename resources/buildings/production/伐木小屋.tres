@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://4gproq6txjfr"]
+
+[ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="1_a5djc"]
+[ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_u8fd8"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="2_enlhx"]
+[ext_resource type="Resource" uid="uid://chfs05ydssg6v" path="res://resources/goods/matters/藤蔓.tres" id="3_enlhx"]
+
+[resource]
+script = ExtResource("1_u8fd8")
+MaxWoker = 5
+BaseTimeConsuming = 30.0
+MinTimeConsuming = 6.0
+InputMatters = Dictionary[Object, int]({
+ExtResource("1_a5djc"): 1
+})
+OutputMatters = Dictionary[Object, int]({
+ExtResource("2_enlhx"): 20
+})
+Name = "伐木小屋"
+Summary = "获取枝芽"
+Description = "建筑所在位置承重越高，效率越高"
+Materials = Dictionary[Object, int]({
+ExtResource("1_a5djc"): 5,
+ExtResource("2_enlhx"): 20,
+ExtResource("3_enlhx"): 20
+})
+Weight = 140.0
+BonusCalculators = null
+metadata/_custom_type_script = "uid://cpqpm5avg5hwd"

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://ykeloy7a44cj"]
+
+[ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_8iyxr"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="1_pokwy"]
+[ext_resource type="Resource" uid="uid://chfs05ydssg6v" path="res://resources/goods/matters/藤蔓.tres" id="2_y6pvb"]
+[ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="3_ixv0a"]
+[ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="3_y6pvb"]
+
+[resource]
+script = ExtResource("1_8iyxr")
+MaxWoker = 5
+BaseTimeConsuming = 20.0
+MinTimeConsuming = 5.0
+InputMatters = Dictionary[Object, int]({
+ExtResource("1_pokwy"): 5,
+ExtResource("2_y6pvb"): 5
+})
+OutputMatters = Dictionary[Object, int]({
+ExtResource("3_ixv0a"): 1
+})
+Name = "木匠作坊"
+Summary = "制作木质工具"
+ExtraDescription = "将枝芽削尖，即可刺穿动物的护甲；只保留枝芽带着分叉的一小节，即可大大提升建造和制作的效率……工具的使用是迁徙星人脱离部落时代的重要标志。"
+Materials = Dictionary[Object, int]({
+ExtResource("1_pokwy"): 20,
+ExtResource("3_y6pvb"): 20,
+ExtResource("2_y6pvb"): 20
+})
+Weight = 180.0
+BonusCalculators = null
+metadata/_custom_type_script = "uid://cpqpm5avg5hwd"

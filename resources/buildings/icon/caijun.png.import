@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dojwlwra85coj"
-path="res://.godot/imported/shupeng.png-e522a3a572837d44254d7d8da5ab57a1.ctex"
+uid="uid://b6jvm5elsxwg0"
+path="res://.godot/imported/caijun.png-289ddbb1fcac207886ef594bda45f384.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/buildings_icon/shupeng.png"
-dest_files=["res://.godot/imported/shupeng.png-e522a3a572837d44254d7d8da5ab57a1.ctex"]
+source_file="res://resources/buildings/icon/caijun.png"
+dest_files=["res://.godot/imported/caijun.png-289ddbb1fcac207886ef594bda45f384.ctex"]
 
 [params]
 

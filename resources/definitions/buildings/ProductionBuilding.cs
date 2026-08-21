@@ -7,10 +7,29 @@ namespace SunriseSunset.Definitions
 	[GlobalClass]
 	public partial class ProductionBuilding : Building
 	{
+        /// <summary>
+        /// 最大工人数。
+        /// </summary>
 		[Export] public int MaxWoker;
-        [Export] public float BaseDuration;
-        [Export] public float MinDuration;
-        [Export] public Dictionary<Matter, int> InputMatters;
-        [Export] public Dictionary<Matter, int> OutputMatters;
+
+        /// <summary>
+        /// 未计算加成的基础加工时长。
+        /// </summary>
+        [Export] public float BaseTimeConsuming;
+
+        /// <summary>
+        /// 计算加成后不能低于的最低加工时长。
+        /// </summary>
+        [Export] public float MinTimeConsuming;
+
+        /// <summary>
+        /// 输入材料表。
+        /// </summary>
+        [Export] public Dictionary<Good, int> InputMatters;
+
+        /// <summary>
+        /// 输出材料表。
+        /// </summary>
+        [Export] public Dictionary<Good, int> OutputMatters;
     }
 }
