@@ -70,6 +70,12 @@ namespace SunriseSunset
             };
         }
 
+        public override void _Ready()
+        {
+            // 初始时自动锁定行星位置
+            _cameraService.LockTargetPosition(Vector2.Zero);
+        }
+
         // 锁定位置按钮处理方法
         private void LockPositionToggled(bool isPressed)
         {
