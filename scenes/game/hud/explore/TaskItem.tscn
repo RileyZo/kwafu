@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://8uad6g0yijlo"]
 
-[ext_resource type="Script" uid="uid://dn120tjri4q85" path="res://scenes/game/hud/system_overlay/explore/TaskItem.cs" id="1_16lfs"]
+[ext_resource type="Script" uid="uid://dn120tjri4q85" path="res://scenes/game/hud/explore/TaskItem.cs" id="1_16lfs"]
 
 [node name="TaskItem" type="MarginContainer" unique_id=322771211 node_paths=PackedStringArray("_taskButton", "_detailPanel", "_typeLabel", "_progressLabel", "_progressBar", "_descLabel")]
 anchors_preset = 15

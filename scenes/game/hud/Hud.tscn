@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cxpgr81vrjd6" path="res://scenes/game/hud/main_float_bar/main_float_bar.tscn" id="3_y80qm"]
 [ext_resource type="PackedScene" uid="uid://cantfo6plv1if" path="res://scenes/game/hud/region_optaion/RegionOption.tscn" id="4_q4hcu"]
 [ext_resource type="PackedScene" uid="uid://b7smdeuj1osha" path="res://scenes/game/hud/system_overlay/SystemOverlay.tscn" id="6_x2qqe"]
-[ext_resource type="PackedScene" uid="uid://c4q5rphe4v51c" path="res://scenes/game/hud/system_overlay/explore/Explore.tscn" id="8_xh7x7"]
+[ext_resource type="PackedScene" uid="uid://c4q5rphe4v51c" path="res://scenes/game/hud/explore/Explore.tscn" id="8_xh7x7"]
 [ext_resource type="PackedScene" uid="uid://bqamiotlbi1ig" path="res://scenes/game/hud/star_map/StarMapFloatBar.tscn" id="9_1kudp"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xh7x7"]
