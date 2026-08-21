@@ -204,6 +204,7 @@ metadata/_tab_index = 2
 [connection signal="RepeatCountChanged" from="." to="BackgroundLayer/TextureRect/SubViewport/Node2D/Parallax2D9" method="set_repeat_times"]
 [connection signal="ViewSizeChanged" from="." to="BackgroundLayer/TextureRect/SubViewport" method="set_size"]
 [connection signal="pressed" from="TabContainer/CenterContainer/VBoxContainer/ContinueGameButton" to="." method="ContinueGame"]
+[connection signal="pressed" from="TabContainer/CenterContainer/VBoxContainer/LoadButton" to="." method="LoadGame"]
 [connection signal="pressed" from="TabContainer/CenterContainer/VBoxContainer/NewGameButton" to="." method="NewGame"]
 [connection signal="pressed" from="TabContainer/CenterContainer/VBoxContainer/SettingButton" to="." method="OpenPage" binds= [1]]
 [connection signal="pressed" from="TabContainer/CenterContainer/VBoxContainer/AboutButton" to="." method="OpenPage" binds= [2]]
