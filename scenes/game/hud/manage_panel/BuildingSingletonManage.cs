@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using Godot;
 using Godot.NativeInterop;
 using SunriseSunset;
@@ -8,35 +10,54 @@ namespace SunriseSunset
 {
 	public partial class BuildingSingletonManage : ScrollContainer
 	{
-		[Signal]public delegate void ButtonBuildingEventHandler(Building Res);
-		[Export] private PackedScene _BuildSingletonScene;
-        [Export] private VBoxContainer _List;
-		private readonly string BuildingsString = "res://resources/buildings/";
-        private string[] BuildingsTableOfContents = ResourceLoader.ListDirectory("res://resources/buildings/");
+		[Signal]public delegate void ButtonBuildingEventHandler(Building Resource);
+
+		[Export] private PackedScene BuildSingletonScene;
+        [Export] private VBoxContainer BuilingListContainer;
+
+		[ExportGroup("Building Resource Paths")]
+		[Export(PropertyHint.Dir)] private string LivingBuildingDirectory;
+		[Export(PropertyHint.Dir)] private string WarehouseBuildingDirectory;
+		[Export(PropertyHint.Dir)] private string ProductionBuildingDirectory;
+
 		public override void _Ready()
 		{
-			foreach (string BuildingString in BuildingsTableOfContents)
+			PopulateBuildingCategory(LivingBuildingDirectory, "居住单元");
+			PopulateBuildingCategory(WarehouseBuildingDirectory, "物资仓库");
+			PopulateBuildingCategory(ProductionBuildingDirectory, "生产设施");
+		}
+
+		/// <summary>
+		/// 填充建筑列表。会添加自己的标签和垂直容器。
+		/// </summary>
+		/// <param name="path">只包含建筑资源的路径</param>
+		/// <param name="labelText">显示在建筑资源列表最前方的标签文本</param>
+		private void PopulateBuildingCategory(string path, string labelText)
+		{
+			// 添加容器和标签
+			var container = new VBoxContainer();
+			BuilingListContainer.AddChild(container);
+			container.AddChild(new Label { Text = labelText });
+
+			// 根据文件列表加载建筑并排序
+			string[] resourceNames = ResourceLoader.ListDirectory(path);
+			var buildingList = new List<Building>();
+			foreach (string name in resourceNames)
 			{
-				string _Building = BuildingsString + BuildingString;
-				var res = ResourceLoader.Load(_Building);
-
-			    BuildingListSingleton BuildSingletonScene = _BuildSingletonScene.Instantiate<BuildingListSingleton>(); // 实例化
-				_List.AddChild(BuildSingletonScene); // 入树
-
-				BuildSingletonScene.GetResource((Building)res);
-				CallDeferred(nameof(ConnectionBuildingSignal));
+				var building = GD.Load<Building>(path.PathJoin(name));
+				buildingList.Add(building);
 			}
-		}
-		public void ConnectionBuildingSignal() // 订阅建造建筑信号
-		{
-			foreach (BuildingListSingleton child in _List.GetChildren())
-            {
-                child.ButtonBuilding += BuildingSignal;
+			buildingList.Sort();
+
+			// 根据建筑列表添加选项
+			foreach (var building in buildingList)
+			{
+				var item = BuildSingletonScene.Instantiate<BuildingListSingleton>();
+				item.GetResource(building);
+				container.AddChild(item);
+				// 转发建筑按钮信号
+				item.ButtonBuilding += (building) => EmitSignal(SignalName.ButtonBuilding, building);
 			}
-		}
-		public void BuildingSignal(Building Res) // 建造建筑信号发往上级
-		{
-			EmitSignal(SignalName.ButtonBuilding,Res);
 		}
     }
 }

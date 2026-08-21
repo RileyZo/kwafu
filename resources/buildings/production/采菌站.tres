@@ -2,6 +2,7 @@
 
 [ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="1_0euag"]
 [ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_f617y"]
+[ext_resource type="Texture2D" uid="uid://b6jvm5elsxwg0" path="res://resources/buildings/icon/caijun.png" id="1_ipn7e"]
 [ext_resource type="Resource" uid="uid://btjg10dnjkaii" path="res://resources/goods/foods/菌类.tres" id="2_lgsq1"]
 [ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="2_t121w"]
 [ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="3_ipn7e"]
@@ -17,6 +18,7 @@ ExtResource("1_0euag"): 1
 OutputMatters = Dictionary[Object, int]({
 ExtResource("2_lgsq1"): 5
 })
+Icon = ExtResource("1_ipn7e")
 Name = "采菌站"
 Summary = "人工开采菌类"
 Description = "垂直磁通量越高，效率越高"

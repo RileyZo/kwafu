@@ -62,14 +62,17 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_kfctc")
 current_tab = 0
 tabs_visible = false
 
-[node name="ScrollContainer" type="ScrollContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer" unique_id=84920619 node_paths=PackedStringArray("_List")]
+[node name="ScrollContainer" type="ScrollContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer" unique_id=84920619 node_paths=PackedStringArray("BuilingListContainer")]
 layout_mode = 2
 follow_focus = true
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 3
 script = ExtResource("2_pcofl")
-_BuildSingletonScene = ExtResource("2_d2kkt")
-_List = NodePath("List")
+BuildSingletonScene = ExtResource("2_d2kkt")
+BuilingListContainer = NodePath("List")
+LivingBuildingDirectory = "res://resources/buildings/living/"
+WarehouseBuildingDirectory = "res://resources/buildings/warehouse/"
+ProductionBuildingDirectory = "res://resources/buildings/production/"
 metadata/_tab_index = 0
 
 [node name="List" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/ScrollContainer" unique_id=17360528]
@@ -109,4 +112,3 @@ metadata/_tab_index = 2
 metadata/_tab_name = "页面3"
 
 [connection signal="ButtonBuilding" from="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/ScrollContainer" to="." method="BuildABuilding"]
-[connection signal="pressed" from="MainOperationPanel/RegionTab/RegionsSelect/RegionsListPanel/ScrollContainer/VBoxContainer/Button" to="MainOperationPanel/RegionTab" method="set_current_tab" binds= [1]]
