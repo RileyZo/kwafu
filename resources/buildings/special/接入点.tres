@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="AccessPoint" format=3 uid="uid://dmxu68o2se3ci"]
+
+[ext_resource type="Script" uid="uid://hrmebhbbeb2c" path="res://resources/definitions/buildings/AccessPoint.cs" id="1_i5l8b"]
+
+[resource]
+script = ExtResource("1_i5l8b")
+Materials = null
+BonusCalculators = null
+metadata/_custom_type_script = "uid://hrmebhbbeb2c"
