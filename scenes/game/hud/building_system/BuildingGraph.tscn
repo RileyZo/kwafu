@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://b8c2ob01fejyq"]
+
+[ext_resource type="Script" uid="uid://ccl8k8amigs6b" path="res://scenes/game/hud/building_system/BuildingGraph.cs" id="1_sxkn6"]
+[ext_resource type="Script" uid="uid://bv8stcnitcgkx" path="res://scenes/game/hud/building_system/BuildAndRoadManager.cs" id="2_mjpeo"]
+[ext_resource type="Script" uid="uid://c6q6h33f7nm3j" path="res://scenes/game/hud/building_system/BuildPool.cs" id="3_yut3n"]
+[ext_resource type="Script" uid="uid://bfu4rf6jfew67" path="res://scenes/game/hud/building_system/RoadPool.cs" id="4_qiriy"]
+[ext_resource type="Script" uid="uid://ce7a6wo6xj5m7" path="res://components/MouseDragComponent.cs" id="5_nxbq1"]
+[ext_resource type="Script" uid="uid://dyvh8wudgal8v" path="res://components/WheelZoomComponent.cs" id="6_4oipj"]
+
+[node name="BuildingGraph" type="PanelContainer" unique_id=790897865 node_paths=PackedStringArray("MouseDragComponent", "WheelZoomComponent")]
+clip_contents = true
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("1_sxkn6")
+MouseDragComponent = NodePath("MouseDragComponent")
+WheelZoomComponent = NodePath("WheelZoomComponent")
+BuildNumb = 20
+metadata/_tab_index = 0
+metadata/_tab_name = "建筑图"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1913979056]
+clip_contents = false
+layout_mode = 2
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 3
+
+[node name="BuildAndRoadManager" type="Control" parent="ScrollContainer" unique_id=1325556797]
+custom_minimum_size = Vector2(4000, 5000)
+layout_mode = 2
+mouse_filter = 1
+script = ExtResource("2_mjpeo")
+
+[node name="BuildPool" type="Control" parent="ScrollContainer/BuildAndRoadManager" unique_id=1319953459]
+layout_mode = 1
+anchors_preset = 0
+script = ExtResource("3_yut3n")
+
+[node name="RoadPool" type="Control" parent="ScrollContainer/BuildAndRoadManager" unique_id=1495239452]
+anchors_preset = 0
+script = ExtResource("4_qiriy")
+
+[node name="MouseDragComponent" type="Node" parent="." unique_id=315732279]
+script = ExtResource("5_nxbq1")
+metadata/_custom_type_script = "uid://ce7a6wo6xj5m7"
+
+[node name="WheelZoomComponent" type="Node" parent="." unique_id=221478257]
+script = ExtResource("6_4oipj")
+metadata/_custom_type_script = "uid://dyvh8wudgal8v"
+
+[connection signal="SetScrollContainer" from="ScrollContainer/BuildAndRoadManager" to="." method="SetScrollContainerMaxHV"]
+[connection signal="DragEnd" from="MouseDragComponent" to="." method="MuseDragEnd"]
+[connection signal="DragMove" from="MouseDragComponent" to="." method="MouseDragMove"]
+[connection signal="DragStart" from="MouseDragComponent" to="." method="MuseDragStart"]

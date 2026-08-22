@@ -16,8 +16,9 @@ namespace SunriseSunset.Data
         public int TargetNodeId;
 
         /// <summary>
-        /// 在该边上建造道路的成本。应存储原始值，反序列化后再根据科技等重新计算效果值。
+        /// 该边是否已修建。
         /// </summary>
-        public float Cost;
+        public bool AlreadyBuild;
+
     }
 }

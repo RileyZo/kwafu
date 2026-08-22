@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://c8nv8emetrgvn"]
 
 [ext_resource type="Script" uid="uid://d0cfwjm1xvgw5" path="res://scenes/game/hud/building_system/build_road_scenes/Build.cs" id="1_dgwrn"]
-[ext_resource type="Texture2D" uid="uid://kkhsky7644m" path="res://scenes/game/hud/building_system/jianzai0.png" id="2_geon1"]
 [ext_resource type="Texture2D" uid="uid://ceibfp86xw5cr" path="res://scenes/game/hud/building_system/chuiizi.png" id="3_tgmm0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l8u4x"]
@@ -19,7 +18,6 @@ corner_radius_bottom_left = 999
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_dgwrn")
-Texture = ExtResource("2_geon1")
 
 [node name="Panel" type="Panel" parent="." unique_id=14422548]
 layout_mode = 1

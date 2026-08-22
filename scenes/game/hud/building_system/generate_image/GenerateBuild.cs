@@ -1,19 +1,22 @@
 using System.Collections.Generic;
 using Godot;
 using SunriseSunset;
+using static SunriseSunset.StorageRelationship;
 
 namespace SunriseSunset
 {
-	public partial class GenerateBuild
+	public static class GenerateBuild
 	{
-		private int _BuildNumb = 0;
-		private int _Row = 1;    // 行
-		private int _Column = 1; // 列(先增)
-		private int Remainder = 0; // 余数
-		private int KeepRemainder = 0; // 保留余数，最少拥有的游离节点
-		private readonly List<Vector2I> PositionToBuild = []; // 只储存游离节点（大量节省计算开支）
-		private Dictionary<Build, int> BuildConnect = [];
-		public void GeneratesBd(int BuildNumb,BuildAndRoadManager ParentNode)
+		private static int _BuildNumb = 0;
+		private static int _IDToBuild = 0;
+		private static float StandardBuildDistance = 240f; // 标准距离
+		private static int _Row = 1;    // 行
+		private static int _Column = 1; // 列(先增)
+		private static int Remainder = 0; // 余数
+		private static int KeepRemainder = 0; // 保留余数，最少拥有的游离节点
+		private static readonly List<Vector2I> PositionToBuild = []; // 只储存游离节点（大量节省计算开支）
+		private static Dictionary<BuildNodeData, int> BuildConnect = []; // 计算连结，只储存矩阵节点
+		public static void GeneratesBd(int BuildNumb)
 		{
 			_BuildNumb = BuildNumb;
 			if(_BuildNumb<4)return;
@@ -28,8 +31,8 @@ namespace SunriseSunset
 			{
 				for(int j = 0; j < _Column; j++)
 				{
-					Build _Build = ParentNode.AddBuildToBuildPool(j,i);
-					BuildConnect.Add(_Build, 1);
+					AddBuildNode(new Vector2I(j,i));
+					BuildConnect.Add(StorageRelationship.Get(new Vector2I(j,i)), 1);
 				}
 			}
 			int[,] BuildArr = new int[_Column+2,_Row+2];
@@ -77,6 +80,7 @@ namespace SunriseSunset
 					{
 						Offset++;
 						_LRange-=Probability;
+						if(Location == 1)break;
 						if(Offset==1){Probability = (1 - Probability)/2;}
 						else if(Location>Offset){Probability = Probability/2;}
 					}
@@ -117,11 +121,19 @@ namespace SunriseSunset
 				}
 				
 				BuildArr[x,y]+=1;
-				ParentNode.AddBuildToBuildPool(x-1+Offset_x,y-1+Offset_y);
+				AddBuildNode(new Vector2I(x-1+Offset_x,y-1+Offset_y));
 				PositionToBuild.Add(new Vector2I(x-1+Offset_x,y-1+Offset_y));
 			}
 		}
-		public void GeneratesRd(BuildAndRoadManager ParentNode)
+		private static void AddBuildNode(Vector2I wPos)
+		{
+			float Offset_X = GD.RandRange(-100,100);
+			float Offset_Y = GD.RandRange(-100,100);
+			Vector2 offet = new Vector2(Offset_X,Offset_Y).Normalized()*60;
+			Vector2 Pos = new Vector2(wPos.X*StandardBuildDistance+offet.X, wPos.Y*StandardBuildDistance+offet.Y);
+			StorageRelationship.Add(wPos,++_IDToBuild,Pos,[]);
+		}
+		public static void GeneratesRd()
 		{
 			int[,] BuildArr = new int[_Column,_Row-1]; //暂存状态，0=无右斜线，1=右斜线
 			float Range;
@@ -130,23 +142,23 @@ namespace SunriseSunset
 			{
 				for(int j = 0; j < _Column -1; j++)
 				{
-					Build _Build = ParentNode.GivePositionToBuild(j,i);
+					BuildNodeData _Build = Get(new Vector2I(j,i));
 					Range = GD.Randf();
 					if(Range < 0.6){
-						Build RBuild = ParentNode.GivePositionToBuild(j+1,i);
-						ParentNode.AddRoadToRoadPool(_Build,RBuild);
+						BuildNodeData RBuild = Get(new Vector2I(j+1,i));
+						AddRoad(_Build,RBuild);
 					}
 					Range = GD.Randf();
 					if(Range < 0.6){
-						Build DBuild = ParentNode.GivePositionToBuild(j,i+1);
-						ParentNode.AddRoadToRoadPool(_Build,DBuild);
+						BuildNodeData DBuild = Get(new Vector2I(j,i+1));
+						AddRoad(_Build,DBuild);
 					}
 					if (j == 0)
 					{
 						Range = GD.Randf();
 						if(Range < 0.35){
-							Build RDBuild = ParentNode.GivePositionToBuild(j+1,i+1);
-							ParentNode.AddRoadToRoadPool(_Build,RDBuild);
+							BuildNodeData RDBuild = Get(new Vector2I(j+1,i+1));
+							AddRoad(_Build,RDBuild);
 							BuildArr[j,i]=1;
 						}
 					}
@@ -154,13 +166,13 @@ namespace SunriseSunset
 					{
 						Range = GD.Randf();
 						if(Range < 0.5 && BuildArr[j-1,i]==0){
-							Build LDBuild = ParentNode.GivePositionToBuild(j-1,i+1);
-							ParentNode.AddRoadToRoadPool(_Build,LDBuild);
+							BuildNodeData LDBuild = Get(new Vector2I(j-1,i+1));
+							AddRoad(_Build,LDBuild);
 						}
 						Range = GD.Randf();
 						if(Range < 0.35){
-							Build RDBuild = ParentNode.GivePositionToBuild(j+1,i+1);
-							ParentNode.AddRoadToRoadPool(_Build,RDBuild);
+							BuildNodeData RDBuild = Get(new Vector2I(j+1,i+1));
+							AddRoad(_Build,RDBuild);
 							BuildArr[j,i]=1;
 						}
 					}
@@ -169,56 +181,56 @@ namespace SunriseSunset
 			for(int i = 0; i < _Row -1; i++) // 最右层
 			{
 				int j = _Column -1;
-				Build _Build = ParentNode.GivePositionToBuild(j,i);
+				BuildNodeData _Build = Get(new Vector2I(j,i));
 				Range = GD.Randf();
 				if(Range>0.5){
-					Build DBuild = ParentNode.GivePositionToBuild(j,i+1);
-					ParentNode.AddRoadToRoadPool(_Build,DBuild);
+					BuildNodeData DBuild = Get(new Vector2I(j,i+1));
+					AddRoad(_Build,DBuild);
 				}
 			}
 			for(int j = 0; j < _Column -1; j++) // 最下层
 			{
 				int i = _Row -1;
-				Build _Build = ParentNode.GivePositionToBuild(j,i);
+				BuildNodeData _Build = Get(new Vector2I(j,i));
 				Range = GD.Randf();
 				if(Range>0.5){
-					Build RBuild = ParentNode.GivePositionToBuild(j+1,i);
-					ParentNode.AddRoadToRoadPool(_Build,RBuild);
+					BuildNodeData RBuild = Get(new Vector2I(j+1,i));
+					AddRoad(_Build,RBuild);
 				}
 			}
 			// 游离 
 			foreach (Vector2I pos in PositionToBuild)
 			{
-				Build _Build = ParentNode.GivePositionToBuild(pos.X,pos.Y);
-				Build Build;
+				BuildNodeData _Build = Get(new Vector2I(pos.X,pos.Y));
+				BuildNodeData Build;
 				if (pos.X < 0) // 左
 				{
 					if(pos.Y < 0)
 					{
 						if(pos.Y == -1)
 						{
-							if(pos.X == -1){Build = ParentNode.GivePositionToBuild(pos.X+1,pos.Y+1);}
-							else{Build = ParentNode.GivePositionToBuild(pos.X+1,pos.Y);}
+							if(pos.X == -1){Build = Get(new Vector2I(pos.X+1,pos.Y+1));}
+							else{Build = Get(new Vector2I(pos.X+1,pos.Y));}
 						}
 						else
 						{
-							Build = ParentNode.GivePositionToBuild(pos.X,pos.Y+1);
+							Build = Get(new Vector2I(pos.X,pos.Y+1));
 						}
 					}
 					else if(pos.Y > _Row - 1 )
 					{
 						if(pos.Y == _Row)
 						{
-							if(pos.X == -1){Build = ParentNode.GivePositionToBuild(pos.X+1,pos.Y-1);}
-							else{Build = ParentNode.GivePositionToBuild(pos.X+1,pos.Y);}
+							if(pos.X == -1){Build = Get(new Vector2I(pos.X+1,pos.Y-1));}
+							else{Build = Get(new Vector2I(pos.X+1,pos.Y));}
 						}
 						else
 						{
-							Build = ParentNode.GivePositionToBuild(pos.X,pos.Y-1);
+							Build = Get(new Vector2I(pos.X,pos.Y-1));
 						}
 					}
-					else{Build = ParentNode.GivePositionToBuild(pos.X+1,pos.Y);}
-                    ParentNode.AddRoadToRoadPool(_Build, Build);
+					else{Build = Get(new Vector2I(pos.X+1,pos.Y));}
+					AddRoad(_Build, Build);
 					continue;
 				}
 				if (pos.X > _Column-1) // 右
@@ -227,49 +239,49 @@ namespace SunriseSunset
 					{
 						if(pos.Y == -1)
 						{
-							if(pos.X == _Column){Build = ParentNode.GivePositionToBuild(pos.X-1,pos.Y+1);}
-							else{Build = ParentNode.GivePositionToBuild(pos.X-1,pos.Y);}
+							if(pos.X == _Column){Build = Get(new Vector2I(pos.X-1,pos.Y+1));}
+							else{Build = Get(new Vector2I(pos.X-1,pos.Y));}
 						}
 						else
 						{
-							Build = ParentNode.GivePositionToBuild(pos.X,pos.Y+1);
+							Build = Get(new Vector2I(pos.X,pos.Y+1));
 						}
 					}
 					else if(pos.Y > _Row - 1 )
 					{
 						if(pos.Y == _Row)
 						{
-							if(pos.X == _Column){Build = ParentNode.GivePositionToBuild(pos.X-1,pos.Y-1);}
-							else{Build = ParentNode.GivePositionToBuild(pos.X-1,pos.Y);}
+							if(pos.X == _Column){Build = Get(new Vector2I(pos.X-1,pos.Y-1));}
+							else{Build = Get(new Vector2I(pos.X-1,pos.Y));}
 						}
 						else
 						{
-							Build = ParentNode.GivePositionToBuild(pos.X,pos.Y-1);
+							Build = Get(new Vector2I(pos.X,pos.Y-1));
 						}
 					}
-					else{Build = ParentNode.GivePositionToBuild(pos.X-1,pos.Y);}
-					ParentNode.AddRoadToRoadPool(_Build,Build);
+					else{Build = Get(new Vector2I(pos.X-1,pos.Y));}
+					AddRoad(_Build, Build);
 					continue;
 				}
 				if (pos.Y < 0) // 上
 				{
-					Build = ParentNode.GivePositionToBuild(pos.X,pos.Y+1);
-					ParentNode.AddRoadToRoadPool(_Build,Build);
+					Build = Get(new Vector2I(pos.X,pos.Y+1));
+					AddRoad(_Build, Build);
 					continue;
 				}
 				if (pos.Y > _Row-1) // 下
 				{
-					Build = ParentNode.GivePositionToBuild(pos.X,pos.Y-1);
-					ParentNode.AddRoadToRoadPool(_Build,Build);
+					Build = Get(new Vector2I(pos.X,pos.Y-1));
+					AddRoad(_Build, Build);
 					continue;
 				}
 			}
 		}
-		public void PollingConnectAsync(BuildAndRoadManager ParentNode)
+		public static void PollingConnectAsync()
 		{
 			bool Pass = false;
 			bool AddARoad = false;
-			Build _Build = ParentNode.GivePositionToBuild(0,0);
+			BuildNodeData _Build = Get(new Vector2I(0,0));
 			BuildConnect[_Build] = 0;
 			while (!Pass)
 			{
@@ -287,30 +299,30 @@ namespace SunriseSunset
 					if (_Key != 0) // 不连结
 					{
 						Pass = false;
-						Build Build = kv.Key;
-						for(int i = Build.Coordinates.X-1; i <= Build.Coordinates.X+1; i+=2) // 左右取线
+						BuildNodeData Build = kv.Key;
+						for(int i = Build.WPos.X-1; i <= Build.WPos.X+1; i+=2) // 左右取线
 						{
-							int j=Build.Coordinates.Y;
-							if (ParentNode.IsPositionToBuild(i,j)) // 当点存在
+							int j=Build.WPos.Y;
+							if (ContainsStorageKey(new Vector2I(i,j))) // 当点存在
 							{
-								Build build = ParentNode.GivePositionToBuild(i,j);
+								BuildNodeData build = Get(new Vector2I(i,j));
 								if(PhalanxRestrictions(build) && BuildConnect[build] == 0) //判断该点是否在方阵内且为已连结点
 								{
-									ParentNode.AddRoadToRoadPool(build,Build); // 与之连结
+									AddRoad(build,Build); // 与之连结
 									AddARoad = true;
 								}
 							}
 							if(AddARoad)break;
 						}
-						for(int j = Build.Coordinates.Y-1; j <= Build.Coordinates.Y+1; j+=2) // 上下取线
+						for(int j = Build.WPos.Y-1; j <= Build.WPos.Y+1; j+=2) // 上下取线
 						{
-							int i=Build.Coordinates.X;
-							if (ParentNode.IsPositionToBuild(i,j)) // 当点存在
+							int i=Build.WPos.X;
+							if (ContainsStorageKey(new Vector2I(i,j))) // 当点存在
 							{
-								Build build = ParentNode.GivePositionToBuild(i,j);
+								BuildNodeData build = Get(new Vector2I(i,j));
 								if(PhalanxRestrictions(build) && BuildConnect[build] == 0) //判断该点是否在方阵内且为已连结点
 								{
-									ParentNode.AddRoadToRoadPool(build,Build); // 与之连结
+									AddRoad(build,Build); // 与之连结
 									AddARoad = true;
 								}
 							}
@@ -320,13 +332,14 @@ namespace SunriseSunset
     				if(AddARoad)break;
 		    	}
 			}
-			
 		}
-		private void CheckConnect(Build _Build)
+		private static void CheckConnect(BuildNodeData _Build)
 		{
-			int k = _Build.NeighborBuild.Count;
-			foreach (Build build in _Build.NeighborBuild)
+			int k = _Build.IdArr.Count;
+			if(k==0)return;
+			foreach (int id in _Build.IdArr)
 			{
+				BuildNodeData build = IDGet(id);
 				if(PhalanxRestrictions(build))
 				{
 					if(BuildConnect[build] == 0)continue;
@@ -335,12 +348,12 @@ namespace SunriseSunset
 				}
 			}
 		}
-		private bool PhalanxRestrictions(Build Build)
+		private static bool PhalanxRestrictions(BuildNodeData Build)
 		{
-			if(Build.Coordinates.X>=0 && Build.Coordinates.X<=_Column-1 && Build.Coordinates.Y>=0 && Build.Coordinates.Y<=_Row-1)return true;
+			if(Build.WPos.X>=0 && Build.WPos.X<=_Column-1 && Build.WPos.Y>=0 && Build.WPos.Y<=_Row-1)return true;
 			return false;
 		}
-		public void SetBearWeight(BuildAndRoadManager ParentNode)
+		public static void SetBearWeight()
 		{
 			int Range;
 			float HalfColumn;
@@ -351,10 +364,10 @@ namespace SunriseSunset
 				{
 					for(int j = 0; j < _Column; j++)
 					{
-						Build _Build = ParentNode.GivePositionToBuild(i,j);
+						BuildNodeData _Build = Get(new Vector2I(j,i));
 						Disturbance = (15*i/_Row)+(15*(HalfColumn-Mathf.Abs(j-HalfColumn))/HalfColumn);
 						Range = (int)GD.RandRange(0+Disturbance,70+Disturbance+1); // 0~70，30~100
-						_Build.GetBearWeight(Range);
+						AddBearWeight(_Build,Range);
 					}
 				}
 			}
@@ -364,22 +377,36 @@ namespace SunriseSunset
 				{
 					for(int j = 0; j < _Column; j++)
 					{
-						Build _Build = ParentNode.GivePositionToBuild(i,j);
+						BuildNodeData _Build = Get(new Vector2I(j,i));
 						if(j<_Column/2){HalfColumn=_Column/2-1;}else{HalfColumn=_Column/2;}
 						Disturbance = (15*i/_Row)+(15*(HalfColumn-Mathf.Abs(j-HalfColumn))/HalfColumn);
 						Range = (int)GD.RandRange(0+Disturbance,70+Disturbance+1); // 0~70，30~100
-						_Build.GetBearWeight(Range);
+						AddBearWeight(_Build,Range);
 					}
 				}
 			}
 			foreach (Vector2I pos in PositionToBuild)
 			{
-				Build _Build = ParentNode.GivePositionToBuild(pos.X,pos.Y);
+				BuildNodeData _Build = Get(new Vector2I(pos.X,pos.Y));
 				Range = (int)GD.RandRange(0f,60f);
-				_Build.GetBearWeight(Range);
+				AddBearWeight(_Build,Range);
 			}
 		}
-	
 
+		public static int GetIDToBuild()
+		{
+			return _IDToBuild;
+		}
+		public static void GenerateBuildClearAll()
+	    {
+	        _BuildNumb = 0;
+			_IDToBuild = 0;
+			_Row = 1;
+			_Column = 1;
+			Remainder = 0;
+			KeepRemainder = 0;
+			PositionToBuild.Clear();
+			BuildConnect.Clear();
+	    }
 	}
 }

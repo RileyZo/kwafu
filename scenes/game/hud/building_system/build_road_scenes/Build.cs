@@ -1,3 +1,4 @@
+using System.Data;
 using Godot;
 using SunriseSunset;
 
@@ -8,8 +9,9 @@ namespace SunriseSunset
 		[Export] public Texture2D Texture;
 		public Godot.Collections.Array<Build> NeighborBuild = [];
 		public Godot.Collections.Array<Road> NeighborLoad = [];
-
+		public int ID = -1;
 		public int BearWeight = 100;
+		public bool Unlock = false;
 		private TextureRect _Icon;
 		private Panel _Panel;
 		private TextureRect _TopRightIcon;
@@ -34,14 +36,6 @@ namespace SunriseSunset
 		{
 			NeighborLoad.Add(_Road);
 			NeighborBuild.Add(_Build);
-		}
-		public void GetCoordinates(Vector2I _Vec) // 设置坐标（总体）
-		{
-			Coordinates = _Vec;
-		}
-		public Vector2I SearchCoordinates() // 提供坐标查询
-		{
-			return Coordinates;
 		}
 		public float SearchRadius() // 提供外圈半径查询
 		{

@@ -1,87 +1,120 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Threading.Tasks;
 using Godot;
 using SunriseSunset;
+using static SunriseSunset.MainInteraction;
 
 namespace SunriseSunset
 {
 	public partial class BuildAndRoadManager : Control
 	{
-		
+		[Signal]public delegate void SetScrollContainerEventHandler(Vector2 Vec,Vector2 offset);
 		private BuildPool _BuildPool;
 		private RoadPool _RoadPool;
 		private int BuildNumb = -1; // 要生成的建造节点总数
+		private Data.BuildingGraph buildingGraph;
 		private Vector2 _InitialBuildNodePosition = Vector2.Zero;
-		public Godot.Collections.Array<Build> ChildBuild=[];
-		public Godot.Collections.Array<Road> ChildRoad=[];
 		private float StandardBuildDistance = 240f;
 		private Build RootBuild;
 		private int a=1;
-		private readonly GenerateBuild _GenerateBuild = new();
-		private readonly Dictionary<Vector2I, Build> PositionToBuild = [];
+		private readonly Dictionary<int, Build> IDToBuild = [];
+		private readonly List<Road> _RoadGroup = [];
+		private float MaxUpPosition;
+		private float MaxLeftPosition;
+		private float MaxRightPosition;
+		private float MaxDownPosition;
 		public override void _Ready()
 		{
 			_BuildPool = GetNode<BuildPool>("BuildPool");
 			_RoadPool = GetNode<RoadPool>("RoadPool");
 			
 		}
-		public async Task CreateBuildAsync(int Numb,Vector2 Vec)
+		public void CreateBuildGraph(int Numb) // 获取新的建筑节点图
 		{
-			BuildNumb = Numb; // 获取数据
-			_InitialBuildNodePosition = Vec;
-
-			_GenerateBuild.GeneratesBd(BuildNumb,this); // 生成图
-			await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-			_GenerateBuild.GeneratesRd(this); // 生成线
-			_GenerateBuild.PollingConnectAsync(this); // 补充线
-			_GenerateBuild.SetBearWeight(this); // 承重构建
-
-			GetChildBuild(); // 同步建筑节点
+			BuildNumb = Numb;
+			string json = MainInteraction.GetBuildingGraph(Numb); // 获得指定数量的建筑图
+			buildingGraph = Deserialization(json); // 反序列化
+			AnalysisBuildingGraph(buildingGraph);
 			QueueRedraw();
 		}
+		public void SetBuildGraph(string json) // 加载已有的建筑节点图
+		{
+			buildingGraph = Deserialization(json); // 反序列化
 
-		public Build AddBuildToBuildPool(int x,int y)
-		{
-			float Offset_X = GD.RandRange(0,120);
-			float Offset_Y = GD.RandRange(0,120);
-			Build _Build = _BuildPool.AddBuildNode(new Vector2(x*StandardBuildDistance+_InitialBuildNodePosition.X+Offset_X,y*StandardBuildDistance+_InitialBuildNodePosition.Y+Offset_Y),x,y);
-			PositionToBuild.Add(new Vector2I(x, y), _Build);
-			_Build.GetCoordinates(new Vector2I(x, y));
-			return _Build;
+			QueueRedraw();
 		}
-		public void AddRoadToRoadPool(Build _Build1,Build _Build2)
+		public Data.BuildingGraph Deserialization(string json) // 反序列化
 		{
-			Road _Road = _RoadPool.AddRoadNode(_Build1,_Build2);
-			_BuildPool.AddRoadToBuild(_Build1,_Road, _Build2);
-			_BuildPool.AddRoadToBuild(_Build2,_Road, _Build1);
+		    var opt = new JsonSerializerOptions { IncludeFields = true };
+		    return JsonSerializer.Deserialize<Data.BuildingGraph>(json, opt);
 		}
-		public bool IsPositionToBuild(int x,int y) // 查询是否为空
+		public void AnalysisBuildingGraph(Data.BuildingGraph buildingGraph) // 建筑节点图解析
 		{
-			return PositionToBuild.ContainsKey(new Vector2I(x, y));
+			foreach(Data.GraphNode graphNode in buildingGraph.Nodes)
+			{
+				Build _Build = _BuildPool.AddBuildNode(graphNode);
+				IDToBuild.Add(graphNode.Id,_Build);
+
+				MaxPositon(graphNode.Position);
+			}
+			
+			foreach(Data.GraphEdge graphEdge in buildingGraph.Edges)
+			{
+				Road _Road = _RoadPool.AddRoadNode(graphEdge);
+				_RoadGroup.Add(_Road);
+
+				CallDeferred(nameof(ConnectBuildAndRoad),
+					_Road, graphEdge.SourceNodeId,graphEdge.TargetNodeId); // 建立关联
+			}
+
+			EmitSignal(SignalName.SetScrollContainer,
+				new Vector2(MaxRightPosition-MaxLeftPosition,MaxDownPosition-MaxUpPosition),new Vector2(0-MaxLeftPosition,0-MaxUpPosition));
 		}
-		public Build GivePositionToBuild(int x,int y) // 获取目标位置的节点引用
+		public void MaxPositon(Vector2 Vec) // 收集最远点，用于适配视角
 		{
-			return PositionToBuild[new Vector2I(x, y)];
+			if(Vec.X>MaxRightPosition){MaxRightPosition=Vec.X;}
+			if(Vec.X<MaxLeftPosition){MaxLeftPosition=Vec.X;}
+			if(Vec.Y>MaxDownPosition){MaxDownPosition=Vec.Y;}
+			if(Vec.Y<MaxUpPosition){MaxUpPosition=Vec.Y;}
 		}
-		public void GetChildBuild()
+		public void RefactorBuildPositon(Vector2 Vec) // 重构所有节点位置，适配视角
 		{
-			ChildBuild = _BuildPool.GiveChildBuild();
-			ChildRoad = _RoadPool.GiveChildRoad();
+			foreach (var kv in IDToBuild)
+			{
+    			Build build = kv.Value;
+    			if (build == null) continue;
+				build.Position+=Vec;
+		    }
+			foreach (Road road in _RoadGroup)
+			{
+				road.CallDeferred(nameof(road.SetBuildCoordinates));
+			}
+		}
+		public void ConnectBuildAndRoad(Road _Road,int _BuildID_1,int _BuildID_2) // 建立关联
+		{
+			Build _Build_1 = IDToBuild[_BuildID_1];
+			Build _Build_2 = IDToBuild[_BuildID_2];
+			_Build_1.AddRoadToBuild(_Road,_Build_2);
+			_Build_2.AddRoadToBuild(_Road,_Build_1);
+			_Road.GetNeighbor(_Build_1,_Build_2);
 		}
 		public override void _Draw()
 		{
-			foreach (var kv in PositionToBuild)
+			foreach (var kv in IDToBuild)
 			{
     			Build build = kv.Value;
     			if (build == null) continue;
 				DrawCircle(build.Position, build.SearchRadius() , new Color(1,1,1,1), false, 1.5f, true);// 圆心 半径 颜色 填充 线条宽度 抗锯齿
 		        //if (child.Focus){DrawCircle(child.Position, child.IconRadius*1.71f , new Color(0.314f, 0.655f, 1.0f,1), false, 3f, true);}
 		    }
-			foreach (Road road in ChildRoad)
+			foreach (Road road in _RoadGroup)
 			{
+				//GD.Print(road.BuildCoordinatesEnd);
 				DrawLine(road.BuildCoordinatesStart, road.BuildCoordinatesEnd, Colors.White, 2f, true); // 起，终，颜色，线宽，抗锯齿
 			}
 		}
+
 	}
 }
