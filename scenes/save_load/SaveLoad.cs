@@ -5,6 +5,7 @@ namespace SunriseRunset
 {
     public partial class SaveLoad : Control
     {
+        [Signal] public delegate void EnterGameEventHandler();
         [Signal] public delegate void ButtonDisabledStateChangedEventHandler(bool isDisabled);
         [Signal] public delegate void CloedEventHandler();
 
@@ -26,7 +27,7 @@ namespace SunriseRunset
             foreach (var item in ItemListContainer.GetChildren()) item.QueueFree();
             EmitSignal(SignalName.ButtonDisabledStateChanged, true);
 
-            var saves = SaveService.GetSaveList();
+            var saves = SaveService.SaveList;
 
             foreach (var save in saves)
             {
@@ -62,7 +63,14 @@ namespace SunriseRunset
         public async void OnLoadGameButtonPressed()
         {
             bool isSuccess = SaveService.LoadGame(_currentSelectSaveId, out string message);
-            ShowPromptWindow(isSuccess ? "加载成功" : "加载失败", message);
+            if (isSuccess)
+            {
+                EmitSignal(SignalName.EnterGame);
+            }
+            else
+            {
+                ShowPromptWindow("加载失败", message);
+            }
         }
 
         public async void OnDeleteButtonPressed()

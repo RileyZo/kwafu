@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://i6h2vj88yuq1" path="res://scenes/game/services/CameraService.cs" id="2_wnrko"]
 [ext_resource type="PackedScene" uid="uid://4ex4i54lsapk" path="res://scenes/game/galaxy/Galaxy.tscn" id="3_365ku"]
 [ext_resource type="Script" uid="uid://tdfj6alig316" path="res://scenes/game/services/RegionsService.cs" id="3_qf6a8"]
-[ext_resource type="PackedScene" uid="uid://gllwgcj6gfos" path="res://scenes/game/region/Region.tscn" id="4_56wml"]
+[ext_resource type="PackedScene" uid="uid://gllwgcj6gfos" path="res://scenes/game/region/MigrationRegion.tscn" id="4_56wml"]
 [ext_resource type="Script" uid="uid://ce7a6wo6xj5m7" path="res://components/MouseDragComponent.cs" id="5_lyhax"]
 [ext_resource type="Script" uid="uid://dyvh8wudgal8v" path="res://components/WheelZoomComponent.cs" id="6_365ku"]
 [ext_resource type="PackedScene" uid="uid://ctih10rniasjc" path="res://scenes/game/hud/Hud.tscn" id="8_wnrko"]

@@ -3,31 +3,21 @@ using SunriseSunset;
 
 namespace SunriseSunset.Data
 {
-    public struct Region
+    public class Region(MigrationRegion runningRegion)
     {
         /// <summary>
         /// 区域的名字。
         /// </summary>
-        public string Name;
+        public string Name = runningRegion.Name;
 
         /// <summary>
-        /// 区域的ID。
+        /// 区域的ID。在整个存档中唯一。
         /// </summary>
-        public int Id;
+        public int Id = runningRegion.Id;
 
         /// <summary>
         /// 区域当前的人口数量。
         /// </summary>
-        public int Population;
-
-        /// <summary>
-        /// 区域所在的迁徙树。
-        /// </summary>
-        public MigrationTree Tree;
-
-        /// <summary>
-        /// 区域的建筑图。
-        /// </summary>
-        public BuildingGraph BuildingGraph;
+        public int Population = runningRegion.Population;
     }
 }

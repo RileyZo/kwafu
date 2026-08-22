@@ -25,13 +25,23 @@ namespace SunriseSunset
             if (saveId != null)
             {
                 ContinueButton.Show();
-                ContinueButton.Pressed += () => SaveService.LoadGame(saveId, out string _);
+                ContinueButton.Pressed += () =>
+                {
+                    SaveService.LoadGame(saveId, out string _);
+                    EnterGame();
+                };
             }
+        }
+
+        public void EnterGame()
+        {
+            GetTree().ChangeSceneToPacked(GameScene);
         }
 
         public void NewGame()
         {
-            GetTree().ChangeSceneToPacked(GameScene);
+            SaveService.UninstallSave();
+            EnterGame();
         }
 
         public void ExitGame()

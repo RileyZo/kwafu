@@ -4,6 +4,9 @@
 
 [resource]
 script = ExtResource("1_i5l8b")
+Name = "接入点"
+Summary = "建筑图的初始节点"
+Description = "所有建筑必须能够到达接入点"
 Materials = null
 BonusCalculators = null
 metadata/_custom_type_script = "uid://hrmebhbbeb2c"

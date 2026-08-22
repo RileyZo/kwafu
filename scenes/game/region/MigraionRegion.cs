@@ -1,11 +1,12 @@
 using Godot;
 using SunriseSunset;
+using SunriseSunset.Data;
 using System;
 using System.Collections.Generic;
 
 namespace SunriseSunset
 {
-	public partial class Region : Node, IComparable<Region>
+	public partial class MigrationRegion : Node, IComparable<MigrationRegion>
 	{
 		[Signal] public delegate void AliveTimeEndedEventHandler();
 
@@ -17,9 +18,19 @@ namespace SunriseSunset
 		public int Id { get; set; }
 
 		/// <summary>
+		/// 区域的名字。
+		/// </summary>
+		public string RegionName { get; set; }
+
+		/// <summary>
 		/// 区域的最大生命时长。
 		/// </summary>
 		public int MaxAliveTime { get; set; } = 3600;
+
+		/// <summary>
+		/// 区域的当前人口。
+		/// </summary>
+		public int Population { get; private set; }
 
 		/// <summary>
 		/// 区域的当前生命时长。
@@ -55,10 +66,17 @@ namespace SunriseSunset
 		/// </summary>
 		/// <param name="other">用于比较的另一个区域</param>
 		/// <returns>比较的结果</returns>
-		public int CompareTo(Region other)
+		public int CompareTo(MigrationRegion other)
         {
             return CurrentAliveTime.CompareTo(other.CurrentAliveTime);
         }
+
+		public void ApplyData(Region data)
+		{
+			RegionName = data.Name;
+			Id = data.Id;
+			Population = data.Population;
+		}
 
 		/// <summary>
 		/// 状态更新。由区域自带的更新计时器触发。

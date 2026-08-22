@@ -11,7 +11,18 @@ namespace SunriseSunset
 
         public override void _Ready()
         {
-            var data = new MigrationPlanet
+            // 在存档系统注册保存回调
+            SaveService.GetMigraionPlanet = () =>
+            {
+                return new MigrationPlanet
+                {
+                    OrbitPhase = PhaseAngle,
+                    Rotation = Rotation
+                };
+            };
+
+            // 从存档系统读取值并应用，若为空就生成默认值
+            var data = SaveService.CurrentSave?.MigrationPlanet ?? new MigrationPlanet
             {
                 OrbitPhase = 0,
                 Rotation = 0

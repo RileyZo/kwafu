@@ -53,7 +53,7 @@ namespace SunriseSunset.Data
         /// <returns>比较结果</returns>
         public int CompareTo(Save other)
         {
-            return SavedTime.CompareTo(other.SavedTime);
+            return - SavedTime.CompareTo(other.SavedTime);
         }
     }
 }

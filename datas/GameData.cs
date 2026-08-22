@@ -1,10 +1,12 @@
 using Godot;
 using SunriseSunset;
+using SunriseSunset.Data;
 
-namespace SunriseSunset
+namespace SunriseSunset.Data
 {
     public class GameData
     {
-        public Region[] Regions { get; set; }
+        public MigrationPlanet MigrationPlanet;
+        public Region[] Regions;
     }
 }

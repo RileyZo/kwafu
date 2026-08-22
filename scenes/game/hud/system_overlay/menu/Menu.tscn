@@ -87,6 +87,7 @@ visible = false
 layout_mode = 1
 
 [connection signal="pressed" from="MainLayer/ContinueButton" to="." method="OnContinueButtonPressed"]
+[connection signal="pressed" from="MainLayer/SaveButton" to="." method="OnSaveButtonPressed"]
 [connection signal="pressed" from="MainLayer/LoadButton" to="SaveLoad" method="show"]
 [connection signal="pressed" from="MainLayer/SettingsButton" to="." method="OnSettingsButtonPressed"]
 [connection signal="pressed" from="MainLayer/MainMenuButton" to="." method="OnMainMenuButtonPressed"]

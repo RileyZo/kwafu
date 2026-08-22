@@ -15,7 +15,7 @@ namespace SunriseSunset
 		{
 			CurrentTab = pageIndex;
 			Show();
-			GetTree().Paused = true;			// 显示任何页面都暂停游戏
+			GetTree().Paused = true;            // 显示任何页面都暂停游戏
 		}
 
 		public void OnPageClose()

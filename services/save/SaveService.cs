@@ -13,7 +13,9 @@ namespace SunriseSunset
 {
     public static class SaveService
     {
-        public static Func<GameData> GetGameData { get; set; }
+        public static Func<MigrationPlanet> GetMigraionPlanet;
+        public static Func<Region[]> GetRegions;
+
         public static GameData CurrentSave { get; private set; }
 
         private static List<Save> _saveList;
@@ -34,7 +36,8 @@ namespace SunriseSunset
         private static readonly JsonSerializerOptions _serializerOptions = new()
         {
             WriteIndented = true,
-            ReferenceHandler = ReferenceHandler.Preserve
+            IncludeFields = true,
+            ReferenceHandler = ReferenceHandler.Preserve,
         };
 
         /// <summary>
@@ -48,7 +51,11 @@ namespace SunriseSunset
             try
             {
                 // 获取游戏数据
-                var gameData = GetGameData();
+                var gameData = new GameData
+                {
+                    MigrationPlanet = GetMigraionPlanet(),
+                    Regions = GetRegions(),
+                };
 
                 // 创建存档对象
                 var save = new Save
@@ -175,33 +182,23 @@ namespace SunriseSunset
         }
 
         /// <summary>
-        /// 获取最新自动存档的ID
+        /// 获取最新存档的ID
         /// </summary>
-        /// <returns>最新自动存档的ID，如果没有则返回null</returns>
+        /// <returns>最新存档的ID，如果没有则返回null</returns>
         public static string GetLatestAutoSaveId()
         {
             try
             {
-                var autoSaves = SaveList.Where(s => s.IsAutoSave).ToList();
-                if (autoSaves.Count == 0) return null;
+                if (SaveList.Count == 0) return null;
 
-                autoSaves.Sort();
-                return autoSaves[0].SaveId;
+                SaveList.Sort();
+                return SaveList[0].SaveId;
             }
             catch (Exception ex)
             {
-                GD.PrintErr($"获取最新自动存档ID失败: {ex.Message}");
+                GD.PrintErr($"获取最新存档ID失败: {ex.Message}");
                 return null;
             }
-        }
-
-        /// <summary>
-        /// 获取存档列表
-        /// </summary>
-        /// <returns>存档列表</returns>
-        public static List<Save> GetSaveList()
-        {
-            return new List<Save>(SaveList);
         }
 
         /// <summary>
@@ -244,6 +241,11 @@ namespace SunriseSunset
                 return false;
             }
         }
+
+        /// <summary>
+        /// 卸载存档
+        /// </summary>
+        public static void UninstallSave() => CurrentSave = null;
 
         /// <summary>
         /// 加载存档列表

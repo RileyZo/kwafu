@@ -16,6 +16,12 @@ namespace SunriseSunset
             EmitSignal(SignalName.Closed);
         }
 
+        // 保存游戏
+        public void OnSaveButtonPressed()
+        {
+            SaveService.SaveGame(out string _, false);
+        }
+
         // 按下设置按钮时显示设置页面
         public void OnSettingsButtonPressed()
         {
