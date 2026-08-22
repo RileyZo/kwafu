@@ -23,8 +23,7 @@ namespace SunriseSunset
 		{
 			NeighborBuildStart = Build_1;
 			NeighborBuildEnd = Build_2;
-			SetBuildCoordinates();
-			Position = (BuildCoordinatesStart+BuildCoordinatesEnd)/2;
+			//SetBuildCoordinates();
 		}
 		public void SetBuildCoordinates() // 提取绘线坐标
 		{
@@ -33,6 +32,7 @@ namespace SunriseSunset
 			Vector2 _RoadPos = _EndPos - _StartPos;
 			BuildCoordinatesStart = _StartPos + NeighborBuildStart.SearchRadius() * _RoadPos.Normalized();
 			BuildCoordinatesEnd = _EndPos - NeighborBuildEnd.SearchRadius() * _RoadPos.Normalized();
+			Position = (BuildCoordinatesStart+BuildCoordinatesEnd)/2;
 		}
 		public Vector2 SearchCoordinates(int k) // 提供两端坐标查询  0 -> 1
 		{

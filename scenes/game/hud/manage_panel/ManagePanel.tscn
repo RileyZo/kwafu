@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dtqx158wux1sy" path="res://scenes/game/hud/manage_panel/ManagePanel.cs" id="1_kfctc"]
 [ext_resource type="PackedScene" uid="uid://cns5yqi4kbc6e" path="res://scenes/game/hud/manage_panel/BuildingListSingleton.tscn" id="2_d2kkt"]
 [ext_resource type="Script" uid="uid://d0g58ifwuv42m" path="res://scenes/game/hud/manage_panel/BuildingSingletonManage.cs" id="2_pcofl"]
+[ext_resource type="PackedScene" uid="uid://b8c2ob01fejyq" path="res://scenes/game/hud/building_system/BuildingGraph.tscn" id="4_y5pau"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kfctc"]
 
@@ -94,10 +95,9 @@ tab_0/title = "建筑图"
 tab_1/title = "页面2"
 tab_2/title = "页面3"
 
-[node name="BuildingGraph" type="PanelContainer" parent="MainOperationPanel/RegionsManager" unique_id=1064568386]
+[node name="BuildingGraph" parent="MainOperationPanel/RegionsManager" unique_id=790897865 instance=ExtResource("4_y5pau")]
 layout_mode = 2
-metadata/_tab_index = 0
-metadata/_tab_name = "建筑图"
+BuildNumb = 12
 
 [node name="PanelContainer2" type="PanelContainer" parent="MainOperationPanel/RegionsManager" unique_id=1108939660]
 visible = false
