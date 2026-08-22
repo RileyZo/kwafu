@@ -12,19 +12,9 @@ namespace SunriseSunset.Data
         public string SaveId { get; set; }
 
         /// <summary>
-        /// 游戏总游玩时间（秒）
+        /// 存档保存时间
         /// </summary>
-        public long TotalPlayTimeSeconds { get; set; }
-
-        /// <summary>
-        /// 存档创建时间
-        /// </summary>
-        public DateTime CreatedTime { get; set; }
-
-        /// <summary>
-        /// 存档最后保存时间
-        /// </summary>
-        public DateTime LastSavedTime { get; set; }
+        public DateTime SavedTime { get; set; }
 
         /// <summary>
         /// 游戏版本号
