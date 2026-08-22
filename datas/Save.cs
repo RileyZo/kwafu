@@ -4,7 +4,7 @@ using System;
 
 namespace SunriseSunset.Data
 {
-    public class Save
+    public class Save : IComparable<Save>
     {
         /// <summary>
         /// 存档唯一标识符
@@ -44,6 +44,16 @@ namespace SunriseSunset.Data
         /// <summary>
         /// 游戏数据
         /// </summary>
-        public GameData GameData { get; set; }
+        public string GameDataFilePath { get; set; }
+
+        /// <summary>
+        /// 与其它存档比存档时间。
+        /// </summary>
+        /// <param name="other">另一个存档</param>
+        /// <returns>比较结果</returns>
+        public int CompareTo(Save other)
+        {
+            return SavedTime.CompareTo(other.SavedTime);
+        }
     }
 }

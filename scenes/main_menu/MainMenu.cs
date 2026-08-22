@@ -45,9 +45,5 @@ namespace SunriseSunset
         {
             GetTree().Quit();
         }
-
-        public void LoadGame()
-        {
-        }
     }
 }

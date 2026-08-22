@@ -10,25 +10,30 @@ using System.Text.Json;
 
 namespace SunriseSunset
 {
-    public partial class SaveService : Node
+    public static class SaveService
     {
-        [Signal] public delegate void SaveLoadCompletedEventHandler();
+        public static Func<GameData> GetGameData { get; set; }
+        public static GameData CurrentSave { get; private set; }
 
-        public static SaveService Instance;
-        public Func<GameData> GetGameData { get; set; }
-        public GameData CurrentSave { get; private set; }
+        private static List<Save> _saveList;
 
-        private readonly JsonSerializerOptions _serializerOptions = new()
+        /// <summary>
+        /// 存档列表（懒加载）
+        /// </summary>
+        public static List<Save> SaveList
         {
-            WriteIndented = true,
-            ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.Preserve
-        };
-
-        public override void _Ready()
-        {
-            Instance = this;
-            EnsureSaveDirectories();
+            get
+            {
+                if (_saveList == null) LoadSaveList();
+                return _saveList;
+            }
+            private set => _saveList = value;
         }
+
+        private static readonly JsonSerializerOptions _serializerOptions = new()
+        {
+            WriteIndented = true
+        };
 
         /// <summary>
         /// 保存游戏
@@ -36,7 +41,7 @@ namespace SunriseSunset
         /// <param name="isAutoSave">是否为自动存档</param>
         /// <param name="notes">存档备注</param>
         /// <returns>保存是否成功</returns>
-        public bool SaveGame(out string message, bool isAutoSave = false, string notes = "")
+        public static bool SaveGame(out string message, bool isAutoSave = false, string notes = "")
         {
             try
             {
@@ -51,48 +56,32 @@ namespace SunriseSunset
                     GameVersion = SaveConfig.GameVersion,
                     SaveVersion = SaveConfig.SaveVersion,
                     IsAutoSave = isAutoSave,
-                    Notes = notes,
-                    GameData = gameData
+                    Notes = notes
                 };
 
-                // 序列化存档（不包含校验和）
-                var json = JsonSerializer.Serialize(save, _serializerOptions);
+                // 确定存档路径
+                string gameDataFileName = $"{save.SaveId}{SaveConfig.SaveFileExtension}";
+                string gameDataFilePath = Path.Combine(SaveConfig.SaveDataPath, gameDataFileName);
+
+                // 设置游戏数据文件路径
+                save.GameDataFilePath = gameDataFilePath;
+
+                // 序列化游戏数据
+                var gameDataJson = JsonSerializer.Serialize(gameData, _serializerOptions);
 
                 // 生成校验和
-                save.Checksum = CalculateChecksum(json);
+                save.Checksum = CalculateChecksum(gameDataJson);
 
-                // 重新序列化包含校验和的存档
-                json = JsonSerializer.Serialize(save, _serializerOptions);
+                // 确保目录存在
+                EnsureSaveDirectories();
 
-                // 生成文件名
-                string fileName;
-                string filePath;
+                // 保存游戏数据到单独文件
+                var gameDataFullPath = ProjectSettings.GlobalizePath(gameDataFilePath);
+                File.WriteAllText(gameDataFullPath, gameDataJson);
 
-                if (isAutoSave)
-                {
-                    fileName = $"{SaveConfig.AutoSaveFileName}{save.SaveId}{SaveConfig.SaveFileExtension}";
-                    filePath = Path.Combine(SaveConfig.AutoSavePath, fileName);
-                }
-                else
-                {
-                    fileName = $"{SaveConfig.ManualSaveFileName}{save.SaveId}{SaveConfig.SaveFileExtension}";
-                    filePath = Path.Combine(SaveConfig.ManualSavePath, fileName);
-                }
-
-                // 写入临时文件
-                var tempFilePath = filePath + ".tmp";
-                File.WriteAllText(ProjectSettings.GlobalizePath(tempFilePath), json);
-
-                // 验证临时文件写入成功
-                if (!File.Exists(ProjectSettings.GlobalizePath(tempFilePath)))
-                {
-                    message = "文件保存中断";
-                    GD.PrintErr(message);
-                    return false;
-                }
-
-                // 重命名临时文件为正式文件
-                File.Move(ProjectSettings.GlobalizePath(tempFilePath), ProjectSettings.GlobalizePath(filePath));
+                // 添加到存档列表
+                SaveList.Add(save);
+                SaveList.Sort();
 
                 // 如果是自动保存，进行滚动保存
                 if (isAutoSave)
@@ -100,15 +89,15 @@ namespace SunriseSunset
                     RollAutoSaves();
                 }
 
-                // 更新最后退出存档
-                SaveLastExit(save);
+                // 保存存档列表
+                SaveSaveList();
 
                 message = "保存成功";
                 return true;
             }
-            catch
+            catch (Exception ex)
             {
-                message = $"保存失败";
+                message = $"保存失败: {ex.Message}";
                 GD.PrintErr(message);
                 return false;
             }
@@ -119,37 +108,33 @@ namespace SunriseSunset
         /// </summary>
         /// <param name="saveId">存档ID</param>
         /// <returns>加载是否成功</returns>
-        public bool LoadGame(string saveId, out string message)
+        public static bool LoadGame(string saveId, out string message)
         {
             try
             {
-                // 查找存档文件
-                var filePath = FindSaveFile(saveId);
-                if (string.IsNullOrEmpty(filePath))
+                // 在存档列表中查找
+                var save = SaveList.FirstOrDefault(s => s.SaveId == saveId);
+                if (save == null)
                 {
                     message = $"存档不存在";
                     GD.PrintErr(message);
                     return false;
                 }
 
-                // 读取存档内容
-                var json = File.ReadAllText(ProjectSettings.GlobalizePath(filePath));
-                var save = JsonSerializer.Deserialize<Save>(json, _serializerOptions);
-
-                if (save == null)
+                // 读取游戏数据
+                var gameDataFullPath = ProjectSettings.GlobalizePath(save.GameDataFilePath);
+                if (!File.Exists(gameDataFullPath))
                 {
-                    message = "存档反序列化失败";
+                    message = "游戏数据文件不存在";
                     GD.PrintErr(message);
                     return false;
                 }
 
-                // 验证校验和
-                var checksum = save.Checksum;
-                save.Checksum = null;
-                var jsonWithoutChecksum = JsonSerializer.Serialize(save, _serializerOptions);
-                var calculatedChecksum = CalculateChecksum(jsonWithoutChecksum);
+                var gameDataJson = File.ReadAllText(gameDataFullPath);
 
-                if (checksum != calculatedChecksum)
+                // 验证校验和
+                var calculatedChecksum = CalculateChecksum(gameDataJson);
+                if (save.Checksum != calculatedChecksum)
                 {
                     message = "存档校验失败";
                     GD.PrintErr(message);
@@ -164,17 +149,47 @@ namespace SunriseSunset
                     return false;
                 }
 
+                // 反序列化游戏数据
+                var gameData = JsonSerializer.Deserialize<GameData>(gameDataJson, _serializerOptions);
+                if (gameData == null)
+                {
+                    message = "游戏数据反序列化失败";
+                    GD.PrintErr(message);
+                    return false;
+                }
+
                 // 应用游戏数据
-                CurrentSave = save.GameData;
+                CurrentSave = gameData;
 
                 message = $"游戏加载成功";
                 return true;
             }
-            catch
+            catch (Exception ex)
             {
-                message = $"加载游戏失败";
+                message = $"加载游戏失败: {ex.Message}";
                 GD.PrintErr(message);
                 return false;
+            }
+        }
+
+        /// <summary>
+        /// 获取最新自动存档的ID
+        /// </summary>
+        /// <returns>最新自动存档的ID，如果没有则返回null</returns>
+        public static string GetLatestAutoSaveId()
+        {
+            try
+            {
+                var autoSaves = SaveList.Where(s => s.IsAutoSave).ToList();
+                if (autoSaves.Count == 0) return null;
+
+                autoSaves.Sort();
+                return autoSaves[0].SaveId;
+            }
+            catch (Exception ex)
+            {
+                GD.PrintErr($"获取最新自动存档ID失败: {ex.Message}");
+                return null;
             }
         }
 
@@ -182,40 +197,9 @@ namespace SunriseSunset
         /// 获取存档列表
         /// </summary>
         /// <returns>存档列表</returns>
-        public List<Save> GetSaveList()
+        public static List<Save> GetSaveList()
         {
-            var saves = new List<Save>();
-
-            try
-            {
-                // 获取上次退出存档
-                var lastExitFile = Path.Combine(SaveConfig.AutoSavePath, SaveConfig.LastExitSaveFileName + SaveConfig.SaveFileExtension);
-                if (File.Exists(ProjectSettings.GlobalizePath(lastExitFile)))
-                {
-                    var lastExitSave = LoadSaveMetadata(lastExitFile);
-                    if (lastExitSave != null)
-                    {
-                        saves.Add(lastExitSave);
-                    }
-                }
-
-                // 获取自动存档
-                var autoSaves = LoadSavesFromDirectory(SaveConfig.AutoSavePath);
-                saves.AddRange(autoSaves);
-
-                // 获取手动存档
-                var manualSaves = LoadSavesFromDirectory(SaveConfig.ManualSavePath);
-                saves.AddRange(manualSaves);
-
-                // 按保存时间排序
-                saves = saves.OrderByDescending(s => s.SavedTime).ToList();
-            }
-            catch
-            {
-                GD.PrintErr($"获取存档列表失败");
-            }
-
-            return saves;
+            return new List<Save>(SaveList);
         }
 
         /// <summary>
@@ -227,36 +211,101 @@ namespace SunriseSunset
         {
             try
             {
-                var filePath = FindSaveFile(saveId);
-                if (string.IsNullOrEmpty(filePath))
+                var save = SaveList.FirstOrDefault(s => s.SaveId == saveId);
+                if (save == null)
                 {
                     message = $"未找到存档";
                     GD.PrintErr(message);
                     return false;
                 }
 
-                File.Delete(ProjectSettings.GlobalizePath(filePath));
+                // 删除游戏数据文件
+                var gameDataFullPath = ProjectSettings.GlobalizePath(save.GameDataFilePath);
+                if (File.Exists(gameDataFullPath))
+                {
+                    File.Delete(gameDataFullPath);
+                }
+
+                // 从列表中移除
+                SaveList.Remove(save);
+
+                // 保存存档列表
+                SaveSaveList();
+
                 message = $"存档删除成功";
                 return true;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                message = $"删除存档失败";
+                message = $"删除存档失败: {ex.Message}";
                 GD.PrintErr(message);
                 return false;
             }
         }
 
+        /// <summary>
+        /// 加载存档列表
+        /// </summary>
+        private static void LoadSaveList()
+        {
+            try
+            {
+                var saveListFullPath = ProjectSettings.GlobalizePath(SaveConfig.SaveListPath + SaveConfig.SaveListFileName + SaveConfig.SaveFileExtension);
+
+                if (File.Exists(saveListFullPath))
+                {
+                    var json = File.ReadAllText(saveListFullPath);
+                    var saves = JsonSerializer.Deserialize<List<Save>>(json, _serializerOptions);
+
+                    if (saves != null)
+                    {
+                        SaveList = saves;
+                    }
+                    else
+                    {
+                        SaveList = new List<Save>();
+                    }
+                }
+                else
+                {
+                    SaveList = new List<Save>();
+                }
+            }
+            catch (Exception ex)
+            {
+                GD.PrintErr($"加载存档列表失败: {ex.Message}");
+                SaveList = new List<Save>();
+            }
+        }
+
+        /// <summary>
+        /// 保存存档列表
+        /// </summary>
+        private static void SaveSaveList()
+        {
+            try
+            {
+                EnsureSaveDirectories();
+
+                var saveListFullPath = ProjectSettings.GlobalizePath(SaveConfig.SaveListPath + SaveConfig.SaveListFileName + SaveConfig.SaveFileExtension);
+                var json = JsonSerializer.Serialize(SaveList, _serializerOptions);
+
+                File.WriteAllText(saveListFullPath, json);
+            }
+            catch (Exception ex)
+            {
+                GD.PrintErr($"保存存档列表失败: {ex.Message}");
+            }
+        }
 
         /// <summary>
         /// 确保存档目录存在
         /// </summary>
         private static void EnsureSaveDirectories()
         {
-            DirAccess.MakeDirRecursiveAbsolute(ProjectSettings.GlobalizePath(SaveConfig.AutoSavePath));
-            DirAccess.MakeDirRecursiveAbsolute(ProjectSettings.GlobalizePath(SaveConfig.ManualSavePath));
+            DirAccess.MakeDirRecursiveAbsolute(ProjectSettings.GlobalizePath(SaveConfig.SaveListPath));
+            DirAccess.MakeDirRecursiveAbsolute(ProjectSettings.GlobalizePath(SaveConfig.SaveDataPath));
         }
-
 
         /// <summary>
         /// 计算校验和
@@ -275,19 +324,26 @@ namespace SunriseSunset
         {
             try
             {
-                var autoSaveFiles = Directory.GetFiles(ProjectSettings.GlobalizePath(SaveConfig.AutoSavePath),
-                    $"*{SaveConfig.SaveFileExtension}")
-                    .Where(f => !f.Contains(SaveConfig.LastExitSaveFileName))
-                    .OrderByDescending(f => File.GetLastWriteTime(f))
-                    .ToList();
+                var autoSaves = SaveList.Where(s => s.IsAutoSave).OrderByDescending(s => s.SavedTime).ToList();
 
-                if (autoSaveFiles.Count > SaveConfig.ScrollSaveCount)
+                if (autoSaves.Count > SaveConfig.ScrollSaveCount)
                 {
                     // 删除最旧的存档
-                    for (int i = SaveConfig.ScrollSaveCount; i < autoSaveFiles.Count; i++)
+                    for (int i = SaveConfig.ScrollSaveCount; i < autoSaves.Count; i++)
                     {
-                        File.Delete(autoSaveFiles[i]);
-                        GD.Print($"删除旧自动存档: {Path.GetFileName(autoSaveFiles[i])}");
+                        var saveToDelete = autoSaves[i];
+
+                        // 删除游戏数据文件
+                        var gameDataFullPath = ProjectSettings.GlobalizePath(saveToDelete.GameDataFilePath);
+                        if (File.Exists(gameDataFullPath))
+                        {
+                            File.Delete(gameDataFullPath);
+                        }
+
+                        // 从列表中移除
+                        SaveList.Remove(saveToDelete);
+
+                        GD.Print($"删除旧自动存档: {saveToDelete.SaveId}");
                     }
                 }
             }
@@ -295,133 +351,6 @@ namespace SunriseSunset
             {
                 GD.PrintErr($"滚动自动存档失败: {ex.Message}");
             }
-        }
-
-        /// <summary>
-        /// 保存最后退出存档
-        /// </summary>
-        private void SaveLastExit(Save save)
-        {
-            try
-            {
-                var lastExitPath = Path.Combine(SaveConfig.AutoSavePath, SaveConfig.LastExitSaveFileName + SaveConfig.SaveFileExtension);
-
-                // 创建最后退出存档的副本
-                var lastExitSave = new Save
-                {
-                    SaveId = "LastExit",
-                    SavedTime = DateTime.Now,
-                    GameVersion = save.GameVersion,
-                    SaveVersion = save.SaveVersion,
-                    IsAutoSave = true,
-                    Checksum = save.Checksum,
-                    Notes = "最后退出自动存档",
-                    GameData = save.GameData
-                };
-
-                // 重新生成校验和
-                var json = JsonSerializer.Serialize(lastExitSave, _serializerOptions);
-                lastExitSave.Checksum = CalculateChecksum(json);
-                json = JsonSerializer.Serialize(lastExitSave, _serializerOptions);
-
-                // 写入临时文件然后重命名
-                var tempPath = lastExitPath + ".tmp";
-                File.WriteAllText(ProjectSettings.GlobalizePath(tempPath), json);
-                if (File.Exists(ProjectSettings.GlobalizePath(lastExitPath)))
-                {
-                    File.Delete(ProjectSettings.GlobalizePath(lastExitPath));
-                }
-                File.Move(ProjectSettings.GlobalizePath(tempPath), ProjectSettings.GlobalizePath(lastExitPath));
-            }
-            catch (Exception ex)
-            {
-                GD.PrintErr($"保存最后退出存档失败: {ex.Message}");
-            }
-        }
-
-        /// <summary>
-        /// 查找存档文件
-        /// </summary>
-        private static string FindSaveFile(string saveId)
-        {
-            // 在自动存档目录中查找
-            var autoFiles = Directory.GetFiles(ProjectSettings.GlobalizePath(SaveConfig.AutoSavePath),
-                $"*{SaveConfig.SaveFileExtension}");
-            foreach (var file in autoFiles)
-            {
-                if (file.Contains(saveId))
-                {
-                    return ProjectSettings.LocalizePath(file);
-                }
-            }
-
-            // 在手动存档目录中查找
-            var manualFiles = Directory.GetFiles(ProjectSettings.GlobalizePath(SaveConfig.ManualSavePath),
-                $"*{SaveConfig.SaveFileExtension}");
-            foreach (var file in manualFiles)
-            {
-                if (file.Contains(saveId))
-                {
-                    return ProjectSettings.LocalizePath(file);
-                }
-            }
-
-            return null;
-        }
-
-        /// <summary>
-        /// 加载存档元数据（不包含游戏数据）
-        /// </summary>
-        private Save LoadSaveMetadata(string filePath)
-        {
-            try
-            {
-                var json = File.ReadAllText(ProjectSettings.GlobalizePath(filePath));
-                var save = JsonSerializer.Deserialize<Save>(json, _serializerOptions);
-
-                if (save != null)
-                {
-                    // 清空游戏数据以节省内存
-                    save.GameData = null;
-                    save.Checksum = null;
-                }
-
-                return save;
-            }
-            catch (Exception ex)
-            {
-                GD.PrintErr($"加载存档元数据失败: {ex.Message}");
-                return null;
-            }
-        }
-
-        /// <summary>
-        /// 从目录加载存档列表
-        /// </summary>
-        private List<Save> LoadSavesFromDirectory(string directoryPath)
-        {
-            var saves = new List<Save>();
-            var fullPath = ProjectSettings.GlobalizePath(directoryPath);
-
-            if (!Directory.Exists(fullPath))
-            {
-                return saves;
-            }
-
-            var files = Directory.GetFiles(fullPath, $"*{SaveConfig.SaveFileExtension}")
-                .Where(f => !f.Contains(SaveConfig.LastExitSaveFileName))
-                .OrderByDescending(f => File.GetLastWriteTime(f));
-
-            foreach (var file in files)
-            {
-                var save = LoadSaveMetadata(ProjectSettings.LocalizePath(file));
-                if (save != null)
-                {
-                    saves.Add(save);
-                }
-            }
-
-            return saves;
         }
     }
 }

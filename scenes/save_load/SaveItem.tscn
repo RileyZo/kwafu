@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bjhrxo1w0f8vs"]
+
+[ext_resource type="Script" uid="uid://f06xepdad1bd" path="res://scenes/save_load/SaveItem.cs" id="1_b2x0l"]
+
+[node name="MarginContainer" type="MarginContainer" unique_id=343616161 node_paths=PackedStringArray("Button", "SavedTimeLabel", "SaveTypeLabel", "GameVersionLabel")]
+offset_right = 242.0
+offset_bottom = 146.0
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+script = ExtResource("1_b2x0l")
+Button = NodePath("Button")
+SavedTimeLabel = NodePath("MarginContainer/VBoxContainer/SaveTime")
+SaveTypeLabel = NodePath("MarginContainer/VBoxContainer/HBoxContainer/SaveType")
+GameVersionLabel = NodePath("MarginContainer/VBoxContainer/HBoxContainer/GameVersion")
+
+[node name="Button" type="Button" parent="." unique_id=988389674]
+layout_mode = 2
+toggle_mode = true
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1166608135]
+layout_mode = 2
+mouse_filter = 2
+mouse_behavior_recursive = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1619132959]
+layout_mode = 2
+
+[node name="SaveTime" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2133501295]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "存档时间"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=370289034]
+layout_mode = 2
+
+[node name="GameVersion" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=842772648]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.43529412, 0.43529412, 0.43529412, 1)
+text = "0.1.0"
+
+[node name="SaveType" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1215257680]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.43529412, 0.43529412, 0.43529412, 1)
+text = "存档类型"

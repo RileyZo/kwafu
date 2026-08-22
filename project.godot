@@ -23,7 +23,6 @@ buses/default_bus_layout="res://BusLayout.tres"
 
 ConfigService="*uid://4bt5ku831ket"
 AudioService="*uid://o16p78kcjr6i"
-SaveService="*uid://bmya5eflstxsc"
 
 [display]
 

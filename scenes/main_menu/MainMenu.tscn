@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://c4k6b7oernon3" path="res://scenes/main_menu/background_layers/Layer_0000_9.png" id="11_e8ps1"]
 [ext_resource type="PackedScene" uid="uid://bwpmd1buwny6c" path="res://scenes/main_menu/about/AboutPage.tscn" id="12_ooi0t"]
 [ext_resource type="PackedScene" uid="uid://bur2u4u3ghc2e" path="res://scenes/setting/SettingsPage.tscn" id="13_4sekg"]
+[ext_resource type="PackedScene" uid="uid://jvxb3p04pcj7" path="res://scenes/save_load/SaveLoad.tscn" id="14_1enlb"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_0mwj7"]
 viewport_path = NodePath("BackgroundLayer/TextureRect/SubViewport")
@@ -141,45 +142,45 @@ grow_vertical = 2
 current_tab = 0
 tabs_visible = false
 
-[node name="CenterContainer" type="CenterContainer" parent="TabContainer" unique_id=1413084479]
+[node name="Menu" type="CenterContainer" parent="TabContainer" unique_id=1413084479]
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/CenterContainer" unique_id=887867770]
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Menu" unique_id=887867770]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="TitleLabel" type="Label" parent="TabContainer/CenterContainer/VBoxContainer" unique_id=932035057]
+[node name="TitleLabel" type="Label" parent="TabContainer/Menu/VBoxContainer" unique_id=932035057]
 layout_mode = 2
 theme_override_font_sizes/font_size = 100
 text = "日出日落"
 horizontal_alignment = 1
 
-[node name="Space" type="Label" parent="TabContainer/CenterContainer/VBoxContainer" unique_id=1033240431]
+[node name="Space" type="Label" parent="TabContainer/Menu/VBoxContainer" unique_id=1033240431]
 layout_mode = 2
 theme_override_font_sizes/font_size = 90
 
-[node name="ContinueGameButton" type="Button" parent="TabContainer/CenterContainer/VBoxContainer" unique_id=1760124599]
+[node name="ContinueGameButton" type="Button" parent="TabContainer/Menu/VBoxContainer" unique_id=1760124599]
 layout_mode = 2
 text = "继续游戏"
 
-[node name="LoadButton" type="Button" parent="TabContainer/CenterContainer/VBoxContainer" unique_id=1644537595]
+[node name="LoadButton" type="Button" parent="TabContainer/Menu/VBoxContainer" unique_id=1644537595]
 layout_mode = 2
 text = "加载游戏"
 
-[node name="NewGameButton" type="Button" parent="TabContainer/CenterContainer/VBoxContainer" unique_id=311132987]
+[node name="NewGameButton" type="Button" parent="TabContainer/Menu/VBoxContainer" unique_id=311132987]
 layout_mode = 2
 text = "新游戏"
 
-[node name="SettingButton" type="Button" parent="TabContainer/CenterContainer/VBoxContainer" unique_id=638992735]
+[node name="SettingButton" type="Button" parent="TabContainer/Menu/VBoxContainer" unique_id=638992735]
 layout_mode = 2
 text = "设置"
 
-[node name="AboutButton" type="Button" parent="TabContainer/CenterContainer/VBoxContainer" unique_id=836474508]
+[node name="AboutButton" type="Button" parent="TabContainer/Menu/VBoxContainer" unique_id=836474508]
 layout_mode = 2
 text = "关于"
 
-[node name="ExitButton" type="Button" parent="TabContainer/CenterContainer/VBoxContainer" unique_id=907062979]
+[node name="ExitButton" type="Button" parent="TabContainer/Menu/VBoxContainer" unique_id=907062979]
 layout_mode = 2
 text = "退出游戏"
 
@@ -193,6 +194,11 @@ visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
+[node name="SaveLoad" parent="TabContainer" unique_id=946083078 instance=ExtResource("14_1enlb")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
 [connection signal="RepeatCountChanged" from="." to="BackgroundLayer/TextureRect/SubViewport/Node2D/Parallax2D" method="set_repeat_times"]
 [connection signal="RepeatCountChanged" from="." to="BackgroundLayer/TextureRect/SubViewport/Node2D/Parallax2D2" method="set_repeat_times"]
 [connection signal="RepeatCountChanged" from="." to="BackgroundLayer/TextureRect/SubViewport/Node2D/Parallax2D3" method="set_repeat_times"]
@@ -203,11 +209,12 @@ metadata/_tab_index = 2
 [connection signal="RepeatCountChanged" from="." to="BackgroundLayer/TextureRect/SubViewport/Node2D/Parallax2D8" method="set_repeat_times"]
 [connection signal="RepeatCountChanged" from="." to="BackgroundLayer/TextureRect/SubViewport/Node2D/Parallax2D9" method="set_repeat_times"]
 [connection signal="ViewSizeChanged" from="." to="BackgroundLayer/TextureRect/SubViewport" method="set_size"]
-[connection signal="pressed" from="TabContainer/CenterContainer/VBoxContainer/ContinueGameButton" to="." method="ContinueGame"]
-[connection signal="pressed" from="TabContainer/CenterContainer/VBoxContainer/LoadButton" to="." method="LoadGame"]
-[connection signal="pressed" from="TabContainer/CenterContainer/VBoxContainer/NewGameButton" to="." method="NewGame"]
-[connection signal="pressed" from="TabContainer/CenterContainer/VBoxContainer/SettingButton" to="." method="OpenPage" binds= [1]]
-[connection signal="pressed" from="TabContainer/CenterContainer/VBoxContainer/AboutButton" to="." method="OpenPage" binds= [2]]
-[connection signal="pressed" from="TabContainer/CenterContainer/VBoxContainer/ExitButton" to="." method="ExitGame"]
+[connection signal="pressed" from="TabContainer/Menu/VBoxContainer/ContinueGameButton" to="." method="ContinueGame"]
+[connection signal="pressed" from="TabContainer/Menu/VBoxContainer/LoadButton" to="TabContainer" method="set_current_tab" binds= [3]]
+[connection signal="pressed" from="TabContainer/Menu/VBoxContainer/NewGameButton" to="." method="NewGame"]
+[connection signal="pressed" from="TabContainer/Menu/VBoxContainer/SettingButton" to="." method="OpenPage" binds= [1]]
+[connection signal="pressed" from="TabContainer/Menu/VBoxContainer/AboutButton" to="." method="OpenPage" binds= [2]]
+[connection signal="pressed" from="TabContainer/Menu/VBoxContainer/ExitButton" to="." method="ExitGame"]
 [connection signal="PageClosed" from="TabContainer/SettingsPage" to="." method="ShowMainMenu"]
 [connection signal="PageClosed" from="TabContainer/AboutPage" to="." method="ShowMainMenu"]
+[connection signal="Cloed" from="TabContainer/SaveLoad" to="." method="ShowMainMenu"]

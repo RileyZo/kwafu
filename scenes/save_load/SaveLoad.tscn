@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://jvxb3p04pcj7"]
+
+[ext_resource type="Script" uid="uid://bwhxv5dfvee32" path="res://scenes/save_load/SaveLoad.cs" id="1_dhav8"]
+[ext_resource type="PackedScene" uid="uid://bjhrxo1w0f8vs" path="res://scenes/save_load/SaveItem.tscn" id="2_t70q0"]
+
+[node name="SaveLoad" type="Control" unique_id=946083078 node_paths=PackedStringArray("ItemListContainer")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dhav8")
+SaveItemScene = ExtResource("2_t70q0")
+ItemListContainer = NodePath("CenterLayout/Panel/MainLayout/PanelContainer/ScrollContainer/VBoxContainer")
+
+[node name="CenterLayout" type="CenterContainer" parent="." unique_id=163896349]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="CenterLayout" unique_id=1646422939]
+layout_mode = 2
+
+[node name="MainLayout" type="VBoxContainer" parent="CenterLayout/Panel" unique_id=1782857202]
+custom_minimum_size = Vector2(768, 768)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CenterLayout/Panel/MainLayout" unique_id=329613891]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "加载游戏"
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterLayout/Panel/MainLayout" unique_id=708822562]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CenterLayout/Panel/MainLayout/PanelContainer" unique_id=1626283290]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterLayout/Panel/MainLayout/PanelContainer/ScrollContainer" unique_id=6367719]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ButtonLayout" type="HBoxContainer" parent="CenterLayout/Panel/MainLayout" unique_id=1432290453]
+layout_mode = 2
+
+[node name="Delete" type="Button" parent="CenterLayout/Panel/MainLayout/ButtonLayout" unique_id=1605880191]
+layout_mode = 2
+disabled = true
+text = "删除存档"
+
+[node name="Load" type="Button" parent="CenterLayout/Panel/MainLayout/ButtonLayout" unique_id=1650046438]
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text = "加载游戏"
+
+[node name="Button" type="Button" parent="CenterLayout/Panel/MainLayout/ButtonLayout" unique_id=201019161]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "返回"
+
+[connection signal="ButtonDisabledStateChanged" from="." to="CenterLayout/Panel/MainLayout/ButtonLayout/Delete" method="set_disabled"]
+[connection signal="ButtonDisabledStateChanged" from="." to="CenterLayout/Panel/MainLayout/ButtonLayout/Load" method="set_disabled"]
+[connection signal="pressed" from="CenterLayout/Panel/MainLayout/ButtonLayout/Delete" to="." method="OnDeleteButtonPressed"]
+[connection signal="pressed" from="CenterLayout/Panel/MainLayout/ButtonLayout/Load" to="." method="OnLoadGameButtonPressed"]
+[connection signal="pressed" from="CenterLayout/Panel/MainLayout/ButtonLayout/Button" to="." method="OnCloedButtonPressed"]
