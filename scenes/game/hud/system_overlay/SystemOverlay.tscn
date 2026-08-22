@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cpoj8ijpjuy8f" path="res://scenes/game/hud/system_overlay/SystemOverlay.cs" id="1_e54dy"]
 [ext_resource type="PackedScene" uid="uid://bfkdfa041ct84" path="res://scenes/game/hud/system_overlay/menu/Menu.tscn" id="1_r63vb"]
-[ext_resource type="PackedScene" uid="uid://djnydnao4q68c" path="res://scenes/game/hud/technology_panel/TechnologyPanel.tscn" id="2_ime78"]
+[ext_resource type="PackedScene" uid="uid://djnydnao4q68c" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologyPanel.tscn" id="2_ime78"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vn1cn"]
 

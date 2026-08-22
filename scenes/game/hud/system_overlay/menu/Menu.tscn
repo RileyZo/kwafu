@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://batkenk42t5lg" path="res://scenes/game/hud/system_overlay/menu/Menu.cs" id="1_ub8xm"]
 [ext_resource type="PackedScene" uid="uid://bur2u4u3ghc2e" path="res://scenes/setting/SettingsPage.tscn" id="2_6olun"]
+[ext_resource type="PackedScene" uid="uid://jvxb3p04pcj7" path="res://scenes/save_load/SaveLoad.tscn" id="3_ms0qk"]
 
 [node name="Menu" type="Control" unique_id=143134872 node_paths=PackedStringArray("SettingPage")]
 layout_mode = 3
@@ -81,7 +82,13 @@ text = "退出至桌面"
 visible = false
 layout_mode = 1
 
+[node name="SaveLoad" parent="." unique_id=946083078 instance=ExtResource("3_ms0qk")]
+visible = false
+layout_mode = 1
+
 [connection signal="pressed" from="MainLayer/ContinueButton" to="." method="OnContinueButtonPressed"]
+[connection signal="pressed" from="MainLayer/LoadButton" to="SaveLoad" method="show"]
 [connection signal="pressed" from="MainLayer/SettingsButton" to="." method="OnSettingsButtonPressed"]
 [connection signal="pressed" from="MainLayer/MainMenuButton" to="." method="OnMainMenuButtonPressed"]
 [connection signal="pressed" from="MainLayer/QuitButton" to="." method="OnExitDesktopButtonPressed"]
+[connection signal="Cloed" from="SaveLoad" to="SaveLoad" method="hide"]

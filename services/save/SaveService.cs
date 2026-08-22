@@ -7,6 +7,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace SunriseSunset
 {
@@ -32,7 +33,8 @@ namespace SunriseSunset
 
         private static readonly JsonSerializerOptions _serializerOptions = new()
         {
-            WriteIndented = true
+            WriteIndented = true,
+            ReferenceHandler = ReferenceHandler.Preserve
         };
 
         /// <summary>

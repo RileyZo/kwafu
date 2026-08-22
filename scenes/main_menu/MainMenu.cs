@@ -7,11 +7,9 @@ namespace SunriseSunset
         [Signal] public delegate void RepeatCountChangedEventHandler(int count);
         [Signal] public delegate void ViewSizeChangedEventHandler(Vector2I size);
 
-        [Export] private TabContainer TabContainer;
         [Export] private PackedScene GameScene;
+        [Export] private Button ContinueButton;
         [Export] private Vector2 TextureSize;
-
-        private const int MAIN_ENUM_PAGE_INDEX = 0;
 
         public override void _EnterTree()
         {
@@ -22,21 +20,16 @@ namespace SunriseSunset
                 EmitSignal(SignalName.RepeatCountChanged, count);
                 EmitSignal(SignalName.ViewSizeChanged, new Vector2I((int)Size.X, (int)TextureSize.Y));
             };
-        }
 
-        public void OpenPage(int pageIndex)
-        {
-            TabContainer.CurrentTab = pageIndex;
+            string saveId = SaveService.GetLatestAutoSaveId();
+            if (saveId != null)
+            {
+                ContinueButton.Show();
+                ContinueButton.Pressed += () => SaveService.LoadGame(saveId, out string _);
+            }
         }
-
-        public void ShowMainMenu() => TabContainer.CurrentTab = MAIN_ENUM_PAGE_INDEX;
 
         public void NewGame()
-        {
-            GetTree().ChangeSceneToPacked(GameScene);
-        }
-
-        public void ContinueGame()
         {
             GetTree().ChangeSceneToPacked(GameScene);
         }

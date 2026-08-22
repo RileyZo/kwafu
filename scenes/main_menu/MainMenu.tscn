@@ -18,7 +18,7 @@
 [sub_resource type="ViewportTexture" id="ViewportTexture_0mwj7"]
 viewport_path = NodePath("BackgroundLayer/TextureRect/SubViewport")
 
-[node name="MainMenu" type="Control" unique_id=739988298 node_paths=PackedStringArray("TabContainer")]
+[node name="MainMenu" type="Control" unique_id=739988298 node_paths=PackedStringArray("ContinueButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -26,8 +26,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_tdscb")
-TabContainer = NodePath("TabContainer")
 GameScene = ExtResource("2_1enlb")
+ContinueButton = NodePath("TabContainer/Menu/VBoxContainer/ContinueGameButton")
 TextureSize = Vector2(928, 793)
 
 [node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=325963654]
@@ -161,16 +161,17 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 90
 
 [node name="ContinueGameButton" type="Button" parent="TabContainer/Menu/VBoxContainer" unique_id=1760124599]
+visible = false
 layout_mode = 2
 text = "继续游戏"
-
-[node name="LoadButton" type="Button" parent="TabContainer/Menu/VBoxContainer" unique_id=1644537595]
-layout_mode = 2
-text = "加载游戏"
 
 [node name="NewGameButton" type="Button" parent="TabContainer/Menu/VBoxContainer" unique_id=311132987]
 layout_mode = 2
 text = "新游戏"
+
+[node name="LoadButton" type="Button" parent="TabContainer/Menu/VBoxContainer" unique_id=1644537595]
+layout_mode = 2
+text = "加载游戏"
 
 [node name="SettingButton" type="Button" parent="TabContainer/Menu/VBoxContainer" unique_id=638992735]
 layout_mode = 2
@@ -184,17 +185,17 @@ text = "关于"
 layout_mode = 2
 text = "退出游戏"
 
-[node name="SettingsPage" parent="TabContainer" unique_id=276643523 instance=ExtResource("13_4sekg")]
+[node name="SaveLoad" parent="TabContainer" unique_id=946083078 instance=ExtResource("14_1enlb")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="AboutPage" parent="TabContainer" unique_id=337642360 instance=ExtResource("12_ooi0t")]
+[node name="SettingsPage" parent="TabContainer" unique_id=276643523 instance=ExtResource("13_4sekg")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
-[node name="SaveLoad" parent="TabContainer" unique_id=946083078 instance=ExtResource("14_1enlb")]
+[node name="AboutPage" parent="TabContainer" unique_id=337642360 instance=ExtResource("12_ooi0t")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 3
@@ -209,12 +210,11 @@ metadata/_tab_index = 3
 [connection signal="RepeatCountChanged" from="." to="BackgroundLayer/TextureRect/SubViewport/Node2D/Parallax2D8" method="set_repeat_times"]
 [connection signal="RepeatCountChanged" from="." to="BackgroundLayer/TextureRect/SubViewport/Node2D/Parallax2D9" method="set_repeat_times"]
 [connection signal="ViewSizeChanged" from="." to="BackgroundLayer/TextureRect/SubViewport" method="set_size"]
-[connection signal="pressed" from="TabContainer/Menu/VBoxContainer/ContinueGameButton" to="." method="ContinueGame"]
-[connection signal="pressed" from="TabContainer/Menu/VBoxContainer/LoadButton" to="TabContainer" method="set_current_tab" binds= [3]]
 [connection signal="pressed" from="TabContainer/Menu/VBoxContainer/NewGameButton" to="." method="NewGame"]
-[connection signal="pressed" from="TabContainer/Menu/VBoxContainer/SettingButton" to="." method="OpenPage" binds= [1]]
-[connection signal="pressed" from="TabContainer/Menu/VBoxContainer/AboutButton" to="." method="OpenPage" binds= [2]]
+[connection signal="pressed" from="TabContainer/Menu/VBoxContainer/LoadButton" to="TabContainer" method="set_current_tab" binds= [1]]
+[connection signal="pressed" from="TabContainer/Menu/VBoxContainer/SettingButton" to="TabContainer" method="set_current_tab" binds= [2]]
+[connection signal="pressed" from="TabContainer/Menu/VBoxContainer/AboutButton" to="TabContainer" method="set_current_tab" binds= [3]]
 [connection signal="pressed" from="TabContainer/Menu/VBoxContainer/ExitButton" to="." method="ExitGame"]
-[connection signal="PageClosed" from="TabContainer/SettingsPage" to="." method="ShowMainMenu"]
-[connection signal="PageClosed" from="TabContainer/AboutPage" to="." method="ShowMainMenu"]
-[connection signal="Cloed" from="TabContainer/SaveLoad" to="." method="ShowMainMenu"]
+[connection signal="Cloed" from="TabContainer/SaveLoad" to="TabContainer" method="set_current_tab" binds= [0]]
+[connection signal="PageClosed" from="TabContainer/SettingsPage" to="TabContainer" method="set_current_tab" binds= [0]]
+[connection signal="PageClosed" from="TabContainer/AboutPage" to="TabContainer" method="set_current_tab" binds= [0]]
