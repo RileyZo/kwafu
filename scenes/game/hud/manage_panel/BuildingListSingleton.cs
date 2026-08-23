@@ -130,11 +130,6 @@ namespace SunriseSunset
 		        }
 		    }
 		}
-		public new void FocusExited()
-		{
-			BuildText.Visible = false;
-			Focus = false;
-		}
 		public new void MouseEntered() // 鼠标悬停
 		{
     		BGBase.BgColor = new Color(0.08f, 0.08f, 0.08f);

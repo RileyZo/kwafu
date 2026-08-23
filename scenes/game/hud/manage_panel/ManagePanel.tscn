@@ -97,7 +97,6 @@ tab_2/title = "页面3"
 
 [node name="BuildingGraph" parent="MainOperationPanel/RegionsManager" unique_id=790897865 instance=ExtResource("4_y5pau")]
 layout_mode = 2
-BuildNumb = 12
 
 [node name="PanelContainer2" type="PanelContainer" parent="MainOperationPanel/RegionsManager" unique_id=1108939660]
 visible = false
