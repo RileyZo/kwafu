@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ResearchBuilding" format=3 uid="uid://bj5u0gto3bg6s"]
+
+[ext_resource type="Resource" uid="uid://b61pafcfpdp3l" path="res://resources/goods/matters/光质.tres" id="1_h4jxh"]
+[ext_resource type="Script" uid="uid://d0go7kkwqfbyi" path="res://resources/definitions/buildings/ResearchBuilding.cs" id="1_ylawt"]
+[ext_resource type="Resource" uid="uid://qs7vh21v4qgk" path="res://resources/goods/matters/合金.tres" id="2_00mvy"]
+[ext_resource type="Resource" uid="uid://cfeqbo4uohfl5" path="res://resources/goods/matters/磁芯.tres" id="3_kp0wd"]
+
+[resource]
+script = ExtResource("1_ylawt")
+Name = "光质研究所"
+SortOrder = 4
+Summary = "进行关于光质的终极研究"
+Materials = Dictionary[Object, int]({
+ExtResource("1_h4jxh"): 20,
+ExtResource("2_00mvy"): 20,
+ExtResource("3_kp0wd"): 20
+})
+BonusCalculators = null
+metadata/_custom_type_script = "uid://d0go7kkwqfbyi"

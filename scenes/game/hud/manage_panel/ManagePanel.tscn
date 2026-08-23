@@ -74,6 +74,7 @@ BuilingListContainer = NodePath("List")
 LivingBuildingDirectory = "res://resources/buildings/living/"
 WarehouseBuildingDirectory = "res://resources/buildings/warehouse/"
 ProductionBuildingDirectory = "res://resources/buildings/production/"
+ResearchBuildingDirectory = "res://resources/buildings/research/"
 metadata/_tab_index = 0
 
 [node name="List" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/ScrollContainer" unique_id=17360528]

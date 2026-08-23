@@ -19,10 +19,12 @@ namespace SunriseSunset
 		[Export(PropertyHint.Dir)] private string LivingBuildingDirectory;
 		[Export(PropertyHint.Dir)] private string WarehouseBuildingDirectory;
 		[Export(PropertyHint.Dir)] private string ProductionBuildingDirectory;
+		[Export(PropertyHint.Dir)] private string ResearchBuildingDirectory;
 
 		public override void _Ready()
 		{
-			PopulateBuildingCategory(LivingBuildingDirectory, "居住单元");
+            PopulateBuildingCategory(ResearchBuildingDirectory, "研究所");
+            PopulateBuildingCategory(LivingBuildingDirectory, "居住单元");
 			PopulateBuildingCategory(WarehouseBuildingDirectory, "物资仓库");
 			PopulateBuildingCategory(ProductionBuildingDirectory, "生产设施");
 		}

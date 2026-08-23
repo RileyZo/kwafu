@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ResearchBuilding" format=3 uid="uid://buauikwd50iqt"]
+
+[ext_resource type="Script" uid="uid://d0go7kkwqfbyi" path="res://resources/definitions/buildings/ResearchBuilding.cs" id="1_8uryf"]
+[ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="1_rtu1n"]
+[ext_resource type="Resource" uid="uid://bjq6un2cllyth" path="res://resources/goods/matters/矿石.tres" id="2_8h3tc"]
+[ext_resource type="Resource" uid="uid://cn3xj0shvbgg8" path="res://resources/goods/matters/木芯.tres" id="3_eajy4"]
+
+[resource]
+script = ExtResource("1_8uryf")
+Name = "电子研究所"
+SortOrder = 3
+Summary = "进行关于电子的高级研究"
+Materials = Dictionary[Object, int]({
+ExtResource("1_rtu1n"): 20,
+ExtResource("2_8h3tc"): 20,
+ExtResource("3_eajy4"): 20
+})
+BonusCalculators = null
+metadata/_custom_type_script = "uid://d0go7kkwqfbyi"
