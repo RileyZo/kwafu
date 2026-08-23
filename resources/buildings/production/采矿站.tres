@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://mgerupw2x7w0"]
+
+[ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_sfbyl"]
+[ext_resource type="Resource" uid="uid://dqkexu4fmp6ic" path="res://resources/goods/matters/煅木工具.tres" id="1_udobu"]
+[ext_resource type="Resource" uid="uid://cclproo2fyxaa" path="res://resources/goods/matters/煅木.tres" id="2_q1fkq"]
+[ext_resource type="Resource" uid="uid://d2u1rhfhk3gkh" path="res://resources/goods/matters/煅纤.tres" id="3_u6t6q"]
+[ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="4_sl8m8"]
+[ext_resource type="Resource" uid="uid://bjq6un2cllyth" path="res://resources/goods/matters/矿石.tres" id="5_5be7n"]
+
+[resource]
+script = ExtResource("1_sfbyl")
+MaxWoker = 10
+BaseTimeConsuming = 180.0
+MinTimeConsuming = 80.0
+InputMatters = Dictionary[Object, int]({
+ExtResource("1_udobu"): 5
+})
+OutputMatters = Dictionary[Object, int]({
+ExtResource("5_5be7n"): 5
+})
+Name = "采矿站"
+SortOrder = 3
+Summary = "采集矿石"
+Materials = Dictionary[Object, int]({
+ExtResource("1_udobu"): 5,
+ExtResource("2_q1fkq"): 20,
+ExtResource("3_u6t6q"): 10,
+ExtResource("4_sl8m8"): 5
+})
+Weight = 160.0
+BuildTime = 30.0
+BonusCalculators = null
+metadata/_custom_type_script = "uid://cpqpm5avg5hwd"

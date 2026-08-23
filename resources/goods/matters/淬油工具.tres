@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Matter" format=3 uid="uid://cpbyoup31hms2"]
+
+[ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_5l4cj"]
+
+[resource]
+script = ExtResource("1_5l4cj")
+Name = "淬油工具"
+Description = "刚发现树油的迁徙星人不知道树油有什么用，只知道将它抹在工具的把手上可以让工具握着更舒适。直到他们发现将树油给整个工具都抹上可以让工具强度更高。"
+metadata/_custom_type_script = "uid://i7f4jumm3yid"

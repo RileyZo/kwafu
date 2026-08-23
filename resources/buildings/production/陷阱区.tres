@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://dfnqywnq7grd7"]
+
+[ext_resource type="Resource" uid="uid://cpbyoup31hms2" path="res://resources/goods/matters/淬油工具.tres" id="1_ee33v"]
+[ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_hgo8e"]
+[ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="2_nmips"]
+[ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/树木.tres" id="3_e25e0"]
+[ext_resource type="Resource" uid="uid://b2v0cjpfksgt" path="res://resources/goods/matters/树脂.tres" id="4_58p0w"]
+[ext_resource type="Resource" uid="uid://bnq22db4f73b4" path="res://resources/goods/foods/肉类.tres" id="5_34dkm"]
+
+[resource]
+script = ExtResource("1_hgo8e")
+MaxWoker = 1
+BaseTimeConsuming = 60.0
+MinTimeConsuming = 30.0
+InputMatters = Dictionary[Object, int]({
+ExtResource("1_ee33v"): 5,
+ExtResource("2_nmips"): 10
+})
+OutputMatters = Dictionary[Object, int]({
+ExtResource("5_34dkm"): 20
+})
+Name = "陷阱区"
+SortOrder = 1
+Summary = "捕猎肉类"
+Materials = Dictionary[Object, int]({
+ExtResource("1_ee33v"): 5,
+ExtResource("3_e25e0"): 10,
+ExtResource("4_58p0w"): 5
+})
+BuildTime = 40.0
+BonusCalculators = null
+metadata/_custom_type_script = "uid://cpqpm5avg5hwd"

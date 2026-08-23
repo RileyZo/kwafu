@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Matter" format=3 uid="uid://cn3xj0shvbgg8"]
+
+[ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_sdkei"]
+
+[resource]
+script = ExtResource("1_sdkei")
+Name = "木芯"
+metadata/_custom_type_script = "uid://i7f4jumm3yid"

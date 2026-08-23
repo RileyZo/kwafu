@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://ckmwlongu6q1j"]
+
+[ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_3g5s1"]
+[ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="1_ly612"]
+[ext_resource type="Resource" uid="uid://dqkexu4fmp6ic" path="res://resources/goods/matters/煅木工具.tres" id="2_nliit"]
+[ext_resource type="Resource" uid="uid://d2u1rhfhk3gkh" path="res://resources/goods/matters/煅纤.tres" id="3_sd70t"]
+[ext_resource type="Resource" uid="uid://cclproo2fyxaa" path="res://resources/goods/matters/煅木.tres" id="4_1ec21"]
+
+[resource]
+script = ExtResource("1_3g5s1")
+InputMatters = null
+OutputMatters = null
+Name = "升降梯"
+SortOrder = 3
+Summary = "提供升降功能"
+Materials = Dictionary[Object, int]({
+ExtResource("1_ly612"): 10,
+ExtResource("2_nliit"): 5,
+ExtResource("3_sd70t"): 40,
+ExtResource("4_1ec21"): 20
+})
+BuildTime = 40.0
+BonusCalculators = null
+metadata/_custom_type_script = "uid://cpqpm5avg5hwd"

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://uee8ycjxmrug"]
+
+[ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_4480h"]
+[ext_resource type="Resource" uid="uid://bjq6un2cllyth" path="res://resources/goods/matters/矿石.tres" id="1_b76g2"]
+[ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="2_3w7s7"]
+[ext_resource type="Resource" uid="uid://cjuuwhs6vuvdh" path="res://resources/goods/matters/电路工具.tres" id="3_yhasq"]
+[ext_resource type="Resource" uid="uid://cn3xj0shvbgg8" path="res://resources/goods/matters/木芯.tres" id="4_sj2h5"]
+[ext_resource type="Resource" uid="uid://qs7vh21v4qgk" path="res://resources/goods/matters/合金.tres" id="5_3w7s7"]
+[ext_resource type="Resource" uid="uid://cfeqbo4uohfl5" path="res://resources/goods/matters/磁芯.tres" id="5_v8y2u"]
+
+[resource]
+script = ExtResource("1_4480h")
+MaxWoker = 5
+BaseTimeConsuming = 120.0
+MinTimeConsuming = 20.0
+InputMatters = Dictionary[Object, int]({
+ExtResource("1_b76g2"): 10,
+ExtResource("2_3w7s7"): 10
+})
+OutputMatters = Dictionary[Object, int]({
+ExtResource("5_v8y2u"): 20
+})
+Name = "电磁矿井"
+SortOrder = 4
+Summary = "生产磁芯"
+Materials = Dictionary[Object, int]({
+ExtResource("3_yhasq"): 5,
+ExtResource("2_3w7s7"): 20,
+ExtResource("4_sj2h5"): 20,
+ExtResource("5_3w7s7"): 40
+})
+Weight = 160.0
+BuildTime = 30.0
+BonusCalculators = null
+metadata/_custom_type_script = "uid://cpqpm5avg5hwd"

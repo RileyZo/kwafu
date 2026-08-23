@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="LivingBuilding" format=3 uid="uid://dy50gyyv1kulk"]
+
+[ext_resource type="Script" uid="uid://chmituk7dto6l" path="res://resources/definitions/buildings/LivingBuilding.cs" id="1_gv3wn"]
+[ext_resource type="Resource" uid="uid://bquj7n2ditb0h" path="res://resources/goods/matters/点火工具.tres" id="1_okxhu"]
+[ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/树木.tres" id="2_qrqdb"]
+[ext_resource type="Resource" uid="uid://b2v0cjpfksgt" path="res://resources/goods/matters/树脂.tres" id="3_llqkr"]
+
+[resource]
+script = ExtResource("1_gv3wn")
+BaseResidence = 30
+MaxResidence = 60
+Name = "居民楼"
+Summary = "增加人口上限"
+Description = "无法在热段建造；
+距离发热建筑越远人口上限提升越高"
+ExtraDescription = "利用树脂凝固后可以粘连材料的特性，迁徙星人得以建造更大的建筑。但是这种建筑一旦升温就会变得危险。"
+Materials = Dictionary[Object, int]({
+ExtResource("1_okxhu"): 5,
+ExtResource("2_qrqdb"): 20,
+ExtResource("3_llqkr"): 40
+})
+Weight = 140.0
+BuildTime = 50.0
+BonusCalculators = null
+metadata/_custom_type_script = "uid://chmituk7dto6l"

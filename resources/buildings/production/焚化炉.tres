@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://buver8c30gnr4"]
+
+[ext_resource type="Resource" uid="uid://bquj7n2ditb0h" path="res://resources/goods/matters/点火工具.tres" id="1_5kv0j"]
+[ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_712cm"]
+[ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="2_83738"]
+[ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="3_8lx4b"]
+[ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/树木.tres" id="4_g13on"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="5_vxhrg"]
+[ext_resource type="Resource" uid="uid://d2u1rhfhk3gkh" path="res://resources/goods/matters/煅纤.tres" id="6_tfhaa"]
+
+[resource]
+script = ExtResource("1_712cm")
+MaxWoker = 5
+BaseTimeConsuming = 50.0
+MinTimeConsuming = 10.0
+InputMatters = Dictionary[Object, int]({
+ExtResource("1_5kv0j"): 1,
+ExtResource("2_83738"): 10,
+ExtResource("3_8lx4b"): 20
+})
+OutputMatters = Dictionary[Object, int]({
+ExtResource("6_tfhaa"): 5
+})
+Name = "焚化炉"
+Summary = "生产煅纤"
+Materials = Dictionary[Object, int]({
+ExtResource("1_5kv0j"): 5,
+ExtResource("4_g13on"): 30,
+ExtResource("5_vxhrg"): 50
+})
+Weight = 150.0
+BonusCalculators = null
+metadata/_custom_type_script = "uid://cpqpm5avg5hwd"

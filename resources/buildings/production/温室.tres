@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://c5basetiruqee"]
+
+[ext_resource type="Resource" uid="uid://bhrqmlsgxna8f" path="res://resources/goods/matters/煅炭.tres" id="1_7eu83"]
+[ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_elusq"]
+[ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="2_e1m65"]
+[ext_resource type="Resource" uid="uid://cclproo2fyxaa" path="res://resources/goods/matters/煅木.tres" id="3_m6rl8"]
+[ext_resource type="Resource" uid="uid://bquj7n2ditb0h" path="res://resources/goods/matters/点火工具.tres" id="4_6slk3"]
+[ext_resource type="Resource" uid="uid://b2v0cjpfksgt" path="res://resources/goods/matters/树脂.tres" id="5_qrfi7"]
+[ext_resource type="Resource" uid="uid://btjg10dnjkaii" path="res://resources/goods/foods/菌类.tres" id="6_sedq0"]
+
+[resource]
+script = ExtResource("1_elusq")
+MaxWoker = 10
+BaseTimeConsuming = 120.0
+MinTimeConsuming = 20.0
+InputMatters = Dictionary[Object, int]({
+ExtResource("1_7eu83"): 40,
+ExtResource("2_e1m65"): 20
+})
+OutputMatters = Dictionary[Object, int]({
+ExtResource("6_sedq0"): 120
+})
+Name = "温室"
+Summary = "种植菌类"
+Materials = Dictionary[Object, int]({
+ExtResource("3_m6rl8"): 20,
+ExtResource("4_6slk3"): 5,
+ExtResource("5_qrfi7"): 10
+})
+Weight = 120.0
+BuildTime = 30.0
+BonusCalculators = null
+metadata/_custom_type_script = "uid://cpqpm5avg5hwd"

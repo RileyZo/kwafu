@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://b87e5b0o1bevf"]
+
+[ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="1_108j0"]
+[ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_tgkge"]
+[ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="2_w6yx6"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="3_46mnx"]
+[ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="4_h7x46"]
+[ext_resource type="Resource" uid="uid://cpbyoup31hms2" path="res://resources/goods/matters/淬油工具.tres" id="5_7js3x"]
+
+[resource]
+script = ExtResource("1_tgkge")
+MaxWoker = 3
+BaseTimeConsuming = 40.0
+MinTimeConsuming = 10.0
+InputMatters = Dictionary[Object, int]({
+ExtResource("1_108j0"): 5,
+ExtResource("2_w6yx6"): 1
+})
+OutputMatters = Dictionary[Object, int]({
+ExtResource("5_7js3x"): 1
+})
+Name = "淬具场"
+SortOrder = 1
+Summary = "淬油木质工具"
+Materials = Dictionary[Object, int]({
+ExtResource("2_w6yx6"): 5,
+ExtResource("3_46mnx"): 30,
+ExtResource("4_h7x46"): 30
+})
+Weight = 160.0
+BuildTime = 30.0
+BonusCalculators = null
+metadata/_custom_type_script = "uid://cpqpm5avg5hwd"

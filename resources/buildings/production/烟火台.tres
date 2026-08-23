@@ -21,7 +21,7 @@ OutputMatters = Dictionary[Object, int]({
 ExtResource("6_046st"): 1
 })
 Name = "烟火台"
-SortOrder = 1
+SortOrder = 2
 Summary = "生产点火工具"
 ExtraDescription = "迁徙树林里到处都是悬浮的水珠，想要保存一个稳定可用的火种并不容易。"
 Materials = Dictionary[Object, int]({

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="LivingBuilding" format=3 uid="uid://b3qan56sm7hiy"]
+
+[ext_resource type="Resource" uid="uid://cjuuwhs6vuvdh" path="res://resources/goods/matters/电路工具.tres" id="1_jxp2h"]
+[ext_resource type="Script" uid="uid://chmituk7dto6l" path="res://resources/definitions/buildings/LivingBuilding.cs" id="1_qqa0f"]
+[ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="2_td0op"]
+[ext_resource type="Resource" uid="uid://qs7vh21v4qgk" path="res://resources/goods/matters/合金.tres" id="3_5eciw"]
+
+[resource]
+script = ExtResource("1_qqa0f")
+BaseResidence = 120
+MaxResidence = 240
+Name = "智能家居"
+SortOrder = 4
+Summary = "增加人口上限"
+Materials = Dictionary[Object, int]({
+ExtResource("1_jxp2h"): 5,
+ExtResource("2_td0op"): 20,
+ExtResource("3_5eciw"): 10
+})
+Weight = 102.0
+BonusCalculators = null
+metadata/_custom_type_script = "uid://chmituk7dto6l"

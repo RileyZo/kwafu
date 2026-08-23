@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://4wve0f6pj78c"]
+
+[ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="1_ae30m"]
+[ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_xdje2"]
+[ext_resource type="Resource" uid="uid://bquj7n2ditb0h" path="res://resources/goods/matters/点火工具.tres" id="2_tbc6m"]
+[ext_resource type="Resource" uid="uid://cclproo2fyxaa" path="res://resources/goods/matters/煅木.tres" id="3_y2jch"]
+[ext_resource type="Resource" uid="uid://d2u1rhfhk3gkh" path="res://resources/goods/matters/煅纤.tres" id="4_lg2k7"]
+[ext_resource type="Resource" uid="uid://bnq22db4f73b4" path="res://resources/goods/foods/肉类.tres" id="5_24v5a"]
+
+[resource]
+script = ExtResource("1_xdje2")
+MaxWoker = 5
+BaseTimeConsuming = 120.0
+MinTimeConsuming = 20.0
+InputMatters = Dictionary[Object, int]({
+ExtResource("1_ae30m"): 20
+})
+OutputMatters = Dictionary[Object, int]({
+ExtResource("5_24v5a"): 30
+})
+Name = "兽圈"
+SortOrder = 2
+Summary = "圈养动物获取肉类"
+Materials = Dictionary[Object, int]({
+ExtResource("2_tbc6m"): 5,
+ExtResource("3_y2jch"): 20,
+ExtResource("4_lg2k7"): 20
+})
+BonusCalculators = null
+metadata/_custom_type_script = "uid://cpqpm5avg5hwd"

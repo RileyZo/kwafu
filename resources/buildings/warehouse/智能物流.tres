@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WarehouseBuilding" format=3 uid="uid://5julbxj42dsb"]
+
+[ext_resource type="Script" uid="uid://dpgdi1smjpme0" path="res://resources/definitions/buildings/WarehouseBuilding.cs" id="1_5vyjo"]
+[ext_resource type="Resource" uid="uid://cjuuwhs6vuvdh" path="res://resources/goods/matters/电路工具.tres" id="1_fp56u"]
+[ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="2_c8dj5"]
+[ext_resource type="Resource" uid="uid://cfeqbo4uohfl5" path="res://resources/goods/matters/磁芯.tres" id="3_8hxbr"]
+
+[resource]
+script = ExtResource("1_5vyjo")
+BaseCapacity = 750
+MaxCapacity = 1000
+Name = "智能物流"
+SortOrder = 4
+Summary = "增加物资容量上限"
+Materials = Dictionary[Object, int]({
+ExtResource("1_fp56u"): 5,
+ExtResource("2_c8dj5"): 20,
+ExtResource("3_8hxbr"): 20
+})
+BonusCalculators = null
+metadata/_custom_type_script = "uid://dpgdi1smjpme0"

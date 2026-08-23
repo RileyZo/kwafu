@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="WarehouseBuilding" format=3 uid="uid://bvrqgge7cjnje"]
+
+[ext_resource type="Resource" uid="uid://bquj7n2ditb0h" path="res://resources/goods/matters/点火工具.tres" id="1_0cdiw"]
+[ext_resource type="Script" uid="uid://dpgdi1smjpme0" path="res://resources/definitions/buildings/WarehouseBuilding.cs" id="1_q64ji"]
+[ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/树木.tres" id="2_5y3yd"]
+[ext_resource type="Resource" uid="uid://b2v0cjpfksgt" path="res://resources/goods/matters/树脂.tres" id="3_ip82m"]
+
+[resource]
+script = ExtResource("1_q64ji")
+BaseCapacity = 300
+MaxCapacity = 500
+Name = "物资仓库"
+SortOrder = 1
+Summary = "增加物资容量上限"
+Description = "无法在热段建造；
+承重越高仓储量越高"
+ExtraDescription = "利用树脂材料搭建的高大仓库，能够堆放更多物资。"
+Materials = Dictionary[Object, int]({
+ExtResource("1_0cdiw"): 5,
+ExtResource("2_5y3yd"): 30,
+ExtResource("3_ip82m"): 40
+})
+Weight = 200.0
+BuildTime = 60.0
+BonusCalculators = null
+metadata/_custom_type_script = "uid://dpgdi1smjpme0"

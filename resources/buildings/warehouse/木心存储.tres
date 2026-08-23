@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WarehouseBuilding" format=3 uid="uid://bqmklum5jihya"]
+
+[ext_resource type="Resource" uid="uid://cn3xj0shvbgg8" path="res://resources/goods/matters/木芯.tres" id="1_tyie5"]
+[ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="2_r1jwy"]
+[ext_resource type="Resource" uid="uid://dqkexu4fmp6ic" path="res://resources/goods/matters/煅木工具.tres" id="3_2oems"]
+[ext_resource type="Resource" uid="uid://b2v0cjpfksgt" path="res://resources/goods/matters/树脂.tres" id="4_rprh0"]
+[ext_resource type="Script" uid="uid://dpgdi1smjpme0" path="res://resources/definitions/buildings/WarehouseBuilding.cs" id="5_p6f8o"]
+
+[resource]
+script = ExtResource("5_p6f8o")
+BaseCapacity = 500
+MaxCapacity = 750
+Name = "木心存储"
+Summary = "增加物资容量上限"
+Materials = Dictionary[Object, int]({
+ExtResource("1_tyie5"): 20,
+ExtResource("2_r1jwy"): 20,
+ExtResource("3_2oems"): 5,
+ExtResource("4_rprh0"): 20
+})
+BonusCalculators = null
+metadata/_custom_type_script = "uid://dpgdi1smjpme0"

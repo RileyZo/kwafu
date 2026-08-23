@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://c1kx43fu4w63t"]
+
+[ext_resource type="Resource" uid="uid://cclproo2fyxaa" path="res://resources/goods/matters/煅木.tres" id="1_47eu6"]
+[ext_resource type="Resource" uid="uid://d2u1rhfhk3gkh" path="res://resources/goods/matters/煅纤.tres" id="2_4jgmn"]
+[ext_resource type="Resource" uid="uid://bquj7n2ditb0h" path="res://resources/goods/matters/点火工具.tres" id="3_w5ffo"]
+[ext_resource type="Resource" uid="uid://dqkexu4fmp6ic" path="res://resources/goods/matters/煅木工具.tres" id="4_rs0p1"]
+[ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="5_mdkl3"]
+
+[resource]
+script = ExtResource("5_mdkl3")
+MaxWoker = 3
+BaseTimeConsuming = 20.0
+MinTimeConsuming = 10.0
+InputMatters = Dictionary[Object, int]({
+ExtResource("1_47eu6"): 5,
+ExtResource("2_4jgmn"): 10
+})
+OutputMatters = Dictionary[Object, int]({
+ExtResource("4_rs0p1"): 5
+})
+Name = "煅具坊"
+SortOrder = 2
+Summary = "生产煅木工具"
+Materials = Dictionary[Object, int]({
+ExtResource("3_w5ffo"): 5,
+ExtResource("1_47eu6"): 20,
+ExtResource("2_4jgmn"): 20
+})
+Weight = 160.0
+BuildTime = 40.0
+BonusCalculators = null
+metadata/_custom_type_script = "uid://cpqpm5avg5hwd"

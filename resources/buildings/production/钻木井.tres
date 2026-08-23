@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://c63kpp3ddtuq1"]
+
+[ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_sbr6r"]
+[ext_resource type="Resource" uid="uid://cpbyoup31hms2" path="res://resources/goods/matters/淬油工具.tres" id="1_xjlir"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="2_x4yfg"]
+[ext_resource type="Resource" uid="uid://chfs05ydssg6v" path="res://resources/goods/matters/藤蔓.tres" id="3_2dv8g"]
+[ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/树木.tres" id="4_80q4t"]
+
+[resource]
+script = ExtResource("1_sbr6r")
+MaxWoker = 5
+BaseTimeConsuming = 60.0
+MinTimeConsuming = 10.0
+InputMatters = Dictionary[Object, int]({
+ExtResource("1_xjlir"): 5
+})
+OutputMatters = Dictionary[Object, int]({
+ExtResource("4_80q4t"): 5
+})
+Name = "钻木井"
+SortOrder = 1
+Summary = "钻取树木"
+Materials = Dictionary[Object, int]({
+ExtResource("1_xjlir"): 5,
+ExtResource("2_x4yfg"): 20,
+ExtResource("3_2dv8g"): 20
+})
+BonusCalculators = null
+metadata/_custom_type_script = "uid://cpqpm5avg5hwd"

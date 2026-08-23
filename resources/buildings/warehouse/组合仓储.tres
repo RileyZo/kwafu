@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="WarehouseBuilding" format=3 uid="uid://cd3hoscrkuv2t"]
+
+[ext_resource type="Resource" uid="uid://cclproo2fyxaa" path="res://resources/goods/matters/煅木.tres" id="1_0cp0j"]
+[ext_resource type="Script" uid="uid://dpgdi1smjpme0" path="res://resources/definitions/buildings/WarehouseBuilding.cs" id="1_65ja5"]
+[ext_resource type="Resource" uid="uid://d2u1rhfhk3gkh" path="res://resources/goods/matters/煅纤.tres" id="2_g6mor"]
+[ext_resource type="Resource" uid="uid://bquj7n2ditb0h" path="res://resources/goods/matters/点火工具.tres" id="3_08so6"]
+[ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/树木.tres" id="4_has13"]
+
+[resource]
+script = ExtResource("1_65ja5")
+BaseCapacity = 300
+MaxCapacity = 500
+Name = "组合仓储"
+SortOrder = 2
+Summary = "增加物资容量上限"
+Materials = Dictionary[Object, int]({
+ExtResource("1_0cp0j"): 20,
+ExtResource("2_g6mor"): 20,
+ExtResource("3_08so6"): 5,
+ExtResource("4_has13"): 40
+})
+Weight = 200.0
+BuildTime = 60.0
+BonusCalculators = null
+metadata/_custom_type_script = "uid://dpgdi1smjpme0"
