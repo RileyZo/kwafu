@@ -8,16 +8,16 @@ namespace SunriseSunset
 	public partial class BuildingListSingleton : PanelContainer
 	{
 		[Signal]public delegate void ButtonBuildingEventHandler(Building Res);
-		[Export] private TextureRect BuildIcon;
-		[Export] private Label BuildName;
-		[Export] private Label BuildSummary;
-		[Export] private Button BuildButton;
-		[Export] private RichTextLabel BuildText;
+		[Export] public TextureRect BuildIcon;
+		[Export] public Label BuildName;
+		[Export] public Label BuildSummary;
+		[Export] public Button BuildButton;
+		[Export] public RichTextLabel BuildText;
 
 		private bool AllowBuilding = false; // 满足所有条件才允许建造
 		private bool Focus = false;
 		private StyleBoxFlat BGBase;
-		Building _Res;
+		private Building _Res;
 		private string _HalfText = "";
 		public override void _Ready()
 		{
@@ -129,11 +129,6 @@ namespace SunriseSunset
 					}
 		        }
 		    }
-		}
-		public new void FocusExited()
-		{
-			BuildText.Visible = false;
-			Focus = false;
 		}
 		public new void MouseEntered() // 鼠标悬停
 		{

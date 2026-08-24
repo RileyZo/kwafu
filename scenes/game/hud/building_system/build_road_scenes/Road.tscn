@@ -2,34 +2,34 @@
 
 [ext_resource type="Script" uid="uid://duhqjj2wlysku" path="res://scenes/game/hud/building_system/build_road_scenes/Road.cs" id="1_sy1ty"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sy1ty"]
-content_margin_left = 32.0
-content_margin_top = 32.0
-content_margin_right = 32.0
-content_margin_bottom = 32.0
-bg_color = Color(0.79, 0.79, 0.79, 0.3019608)
-corner_radius_top_left = 999
-corner_radius_top_right = 999
-corner_radius_bottom_right = 999
-corner_radius_bottom_left = 999
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_je0q2"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btgd6"]
+bg_color = Color(0.78818816, 0.78818816, 0.78818816, 0.42600003)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1qkmx"]
+bg_color = Color(0.7882353, 0.7882353, 0.7882353, 0.3019608)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q0aai"]
+bg_color = Color(0.78818816, 0.78818816, 0.78818816, 0.42600003)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ls6c"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
 
 [node name="Road" type="Control" unique_id=1502952305]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_sy1ty")
 
-[node name="Panel" type="Panel" parent="." unique_id=1929546318]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -25.0
-offset_top = -25.0
-offset_right = 25.0
-offset_bottom = 25.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_sy1ty")
+[node name="Button" type="Button" parent="." unique_id=1117460296]
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 16.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_je0q2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btgd6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1qkmx")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_q0aai")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_8ls6c")
+
+[connection signal="gui_input" from="Button" to="." method="OnGuiInput"]

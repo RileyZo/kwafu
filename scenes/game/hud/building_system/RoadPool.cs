@@ -6,10 +6,13 @@ namespace SunriseSunset
 {
 	public partial class RoadPool : Control
 	{
-		//[Signal]public delegate void GiveBuildEventHandler(Build build);EmitSignal(SignalName.GiveBuild,NewBuild);
+		[Signal]public delegate void FocusChangeToRoadEventHandler(Road road);
 		private readonly List<Road> _RoadGroup = [];
 		private PackedScene _RoadScene = GD.Load<PackedScene>("res://scenes/game/hud/building_system/build_road_scenes/Road.tscn");
-
+		public void _FocusChangeToRoad(Road road)
+		{
+			EmitSignal(SignalName.FocusChangeToRoad,road);
+		}
 		public Road AddRoadNode(Data.GraphEdge graphEdge)
 		{
 			Road NewRoad = _RoadScene.Instantiate<Road>();
@@ -17,6 +20,20 @@ namespace SunriseSunset
 
 			_RoadGroup.Add(NewRoad);
 			return NewRoad;
+		}
+		public void SubscribeChildSignal()
+		{
+			foreach (Road _Road in _RoadGroup)
+			{
+				_Road.FocusChangeToRoad += _FocusChangeToRoad;
+			}
+		}
+		public override void _ExitTree()
+		{
+		    foreach (Road _Road in _RoadGroup)
+			{
+				_Road.FocusChangeToRoad -= _FocusChangeToRoad;
+			}
 		}
 	}
 }

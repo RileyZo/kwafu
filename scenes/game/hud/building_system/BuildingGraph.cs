@@ -7,13 +7,14 @@ namespace SunriseSunset
 	{
 		[Export]public MouseDragComponent MouseDragComponent;
 		[Export]public WheelZoomComponent WheelZoomComponent;
-		[Export]public int BuildNumb = 20; // 想要生成的建造节点总数
 		private BuildAndRoadManager BuildAndRoadManagerNode;
 		private ScrollContainer _ScrollContainer;
 		private BuildPool _BuildPool;
 		private RoadPool _RoadPool;
 		private Vector2 MouseOffset = Vector2.Zero;
 		private Vector2 _ScrollContainerHV = Vector2.Zero;
+		private Build _Build;
+		private Road _Road;
 		private float UDMargin = 400;
 		private float LRMargin = 800;
 		public override void _Ready()
@@ -23,22 +24,36 @@ namespace SunriseSunset
 			_BuildPool = GetNode<BuildPool>("ScrollContainer/BuildAndRoadManager/BuildPool");
 			_RoadPool = GetNode<RoadPool>("ScrollContainer/BuildAndRoadManager/RoadPool");
 
-			CallDeferred(nameof(CreateBuildGraph));
-			//_ScrollContainer.ScrollHorizontal = 2000-960;
-			//_ScrollContainer.ScrollVertical = 4000-800;
+			CallDeferred(nameof(CreateBuildGraph),20);
 		}
-		public void CreateBuildGraph()
+		public void CreateBuildGraph(int _BuildNumb) // 新建_BuildNumb个节点的建造节点图
 		{
-			BuildAndRoadManagerNode.CreateBuildGraph(BuildNumb);
+			BuildAndRoadManagerNode.CreateBuildGraph(_BuildNumb);
 		}
-		public void SetBuildGraph(string json)
+		public void SetBuildGraph(string json) // 载入指定的建造节点图
 		{
 			BuildAndRoadManagerNode.SetBuildGraph(json);
 		}
+		public void FocusChangeToBuild(Build build) // 更改伪焦点
+		{
+			_Build?.SetFocus(false);
+			_Road?.SetFocus(false);
+			_Road = null;
+			_Build = build;
+			_Build.SetFocus(true);
+			BuildAndRoadManagerNode.FocusChange(_Build,_Road,1);
+		}
+		public void FocusChangeToRoad(Road road) // 更改伪焦点
+		{
+			_Build?.SetFocus(false);
+			_Road?.SetFocus(false);
+			_Build = null;
+			_Road = road;
+			_Road.SetFocus(true);
+			BuildAndRoadManagerNode.FocusChange(_Build,_Road,2);
+		}
 		public void SetScrollContainerMaxHV(Vector2 Vec,Vector2 offset)
 		{
-			GD.Print(Vec);
-			GD.Print(offset);
 			BuildAndRoadManagerNode.CustomMinimumSize = Vec + new Vector2(LRMargin*2,UDMargin*2);
 			if(BuildAndRoadManagerNode.CustomMinimumSize.X<Position.X)
 				{BuildAndRoadManagerNode.CustomMinimumSize=new Vector2(Position.X,BuildAndRoadManagerNode.CustomMinimumSize.Y);}

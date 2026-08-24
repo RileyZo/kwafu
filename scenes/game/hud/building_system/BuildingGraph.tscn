@@ -14,7 +14,6 @@ offset_bottom = 1080.0
 script = ExtResource("1_sxkn6")
 MouseDragComponent = NodePath("MouseDragComponent")
 WheelZoomComponent = NodePath("WheelZoomComponent")
-BuildNumb = 20
 metadata/_tab_index = 0
 metadata/_tab_name = "建筑图"
 
@@ -48,6 +47,8 @@ script = ExtResource("6_4oipj")
 metadata/_custom_type_script = "uid://dyvh8wudgal8v"
 
 [connection signal="SetScrollContainer" from="ScrollContainer/BuildAndRoadManager" to="." method="SetScrollContainerMaxHV"]
+[connection signal="FocusChangeToBuild" from="ScrollContainer/BuildAndRoadManager/BuildPool" to="." method="FocusChangeToBuild"]
+[connection signal="FocusChangeToRoad" from="ScrollContainer/BuildAndRoadManager/RoadPool" to="." method="FocusChangeToRoad"]
 [connection signal="DragEnd" from="MouseDragComponent" to="." method="MuseDragEnd"]
 [connection signal="DragMove" from="MouseDragComponent" to="." method="MouseDragMove"]
 [connection signal="DragStart" from="MouseDragComponent" to="." method="MuseDragStart"]

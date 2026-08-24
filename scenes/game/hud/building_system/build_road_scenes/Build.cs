@@ -1,14 +1,17 @@
 using System.Data;
 using Godot;
 using SunriseSunset;
+using SunriseSunset.Data;
 
 namespace SunriseSunset
 {
 	public partial class Build : Control
 	{
+		[Signal]public delegate void FocusChangeToBuildEventHandler(Build build);
 		[Export] public Texture2D Texture;
 		public Godot.Collections.Array<Build> NeighborBuild = [];
 		public Godot.Collections.Array<Road> NeighborLoad = [];
+		private bool _Focus = false;
 		public int ID = -1;
 		public int BearWeight = 100;
 		public bool Unlock = false;
@@ -17,6 +20,7 @@ namespace SunriseSunset
 		private TextureRect _TopRightIcon;
 		private float _BuildRadius = 0f; // 对外半径
 		public Vector2I Coordinates = Vector2I.Zero;
+		public Building building;
 		public override void _Ready()
 		{
 			_Icon = GetNode<TextureRect>("Icon");
@@ -31,6 +35,23 @@ namespace SunriseSunset
 			_Panel.Position = _Panel.Size * -0.5f;
 
 			_BuildRadius = _Icon.Size.X * 0.5f * 1.41f;
+		}
+		public void OnGuiInput(InputEvent evt)
+		{
+			if (evt is InputEventMouseButton mb)
+		    {
+		        if (mb.Pressed && mb.ButtonIndex == MouseButton.Left)
+		        {
+		            if (!_Focus)
+					{
+						EmitSignal(SignalName.FocusChangeToBuild,this);
+					}
+		        }
+		    }
+		}
+		public void SetFocus(bool _Fc) // 设置伪焦点
+		{
+			_Focus = _Fc;
 		}
 		public void AddRoadToBuild(Road _Road,Build _Build) // 新增路径
 		{

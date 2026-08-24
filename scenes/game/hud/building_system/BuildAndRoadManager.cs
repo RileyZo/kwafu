@@ -18,7 +18,9 @@ namespace SunriseSunset
 		private Vector2 _InitialBuildNodePosition = Vector2.Zero;
 		private float StandardBuildDistance = 240f;
 		private Build RootBuild;
-		private int a=1;
+		private int _FocusStatus=0; // 0无选中，1建造节点，2路径
+		private Build _Build;
+		private Road _Road;
 		private readonly Dictionary<int, Build> IDToBuild = [];
 		private readonly List<Road> _RoadGroup = [];
 		private float MaxUpPosition;
@@ -29,7 +31,6 @@ namespace SunriseSunset
 		{
 			_BuildPool = GetNode<BuildPool>("BuildPool");
 			_RoadPool = GetNode<RoadPool>("RoadPool");
-			
 		}
 		public void CreateBuildGraph(int Numb) // 获取新的建筑节点图
 		{
@@ -71,6 +72,9 @@ namespace SunriseSunset
 
 			EmitSignal(SignalName.SetScrollContainer,
 				new Vector2(MaxRightPosition-MaxLeftPosition,MaxDownPosition-MaxUpPosition),new Vector2(0-MaxLeftPosition,0-MaxUpPosition));
+			
+			_BuildPool.SubscribeChildSignal();
+			_RoadPool.SubscribeChildSignal();
 		}
 		public void MaxPositon(Vector2 Vec) // 收集最远点，用于适配视角
 		{
@@ -100,6 +104,13 @@ namespace SunriseSunset
 			_Build_2.AddRoadToBuild(_Road,_Build_1);
 			_Road.GetNeighbor(_Build_1,_Build_2);
 		}
+		public void FocusChange(Build _build,Road _road,int _focusStatus) // 伪焦点更改
+		{
+			_FocusStatus = _focusStatus;
+			_Build = _build;
+			_Road = _road;
+			QueueRedraw();
+		}
 		public override void _Draw()
 		{
 			foreach (var kv in IDToBuild)
@@ -111,8 +122,22 @@ namespace SunriseSunset
 		    }
 			foreach (Road road in _RoadGroup)
 			{
-				//GD.Print(road.BuildCoordinatesEnd);
 				DrawLine(road.BuildCoordinatesStart, road.BuildCoordinatesEnd, Colors.White, 2f, true); // 起，终，颜色，线宽，抗锯齿
+			}
+			switch (_FocusStatus)
+			{
+				case 0:
+					break;
+				case 1:
+					DrawCircle(_Build.Position, _Build.SearchRadius()*1.4f , new Color(0.314f, 0.655f, 1.0f,1), false, 1.5f, true);// 圆心 半径 颜色 填充 线条宽度 抗锯齿
+					break;
+				case 2:
+					Vector2 VecRoad = (_Road.BuildCoordinatesEnd-_Road.BuildCoordinatesStart).Normalized();
+					Vector2 Offaet = new Vector2(VecRoad.Y, -VecRoad.X)*10;
+					DrawLine(_Road.BuildCoordinatesStart+Offaet, _Road.BuildCoordinatesEnd+Offaet,new Color(0.314f, 0.655f, 1.0f,1), 2f, true); // 起，终，颜色，线宽，抗锯齿
+					DrawLine(_Road.BuildCoordinatesStart-Offaet, _Road.BuildCoordinatesEnd-Offaet,new Color(0.314f, 0.655f, 1.0f,1), 2f, true); // 起，终，颜色，线宽，抗锯齿
+					//DrawDashedLine(_Road.BuildCoordinatesStart - Offaet,_Road.BuildCoordinatesEnd - Offaet,new Color(0.314f, 0.655f, 1.0f,1),2f,6f,true,true); // 起，终，颜色，线宽 , 每段虚线像素长度, ,虚线对齐线段首尾, 抗锯齿				
+					break;
 			}
 		}
 

@@ -3,7 +3,10 @@
 [ext_resource type="Script" uid="uid://dtqx158wux1sy" path="res://scenes/game/hud/manage_panel/ManagePanel.cs" id="1_kfctc"]
 [ext_resource type="PackedScene" uid="uid://cns5yqi4kbc6e" path="res://scenes/game/hud/manage_panel/BuildingListSingleton.tscn" id="2_d2kkt"]
 [ext_resource type="Script" uid="uid://d0g58ifwuv42m" path="res://scenes/game/hud/manage_panel/BuildingSingletonManage.cs" id="2_pcofl"]
+[ext_resource type="Script" uid="uid://b3l7i6b6ctbb4" path="res://scenes/game/hud/manage_panel/BuildInformation.cs" id="2_qcr18"]
+[ext_resource type="Texture2D" uid="uid://kkhsky7644m" path="res://scenes/game/hud/building_system/jianzai0.png" id="4_0ocji"]
 [ext_resource type="PackedScene" uid="uid://b8c2ob01fejyq" path="res://scenes/game/hud/building_system/BuildingGraph.tscn" id="4_y5pau"]
+[ext_resource type="Script" uid="uid://c1qm2qb37k2qi" path="res://scenes/game/hud/manage_panel/RegionsManager.cs" id="6_2t7pg"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kfctc"]
 
@@ -63,7 +66,66 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_kfctc")
 current_tab = 0
 tabs_visible = false
 
-[node name="ScrollContainer" type="ScrollContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer" unique_id=84920619 node_paths=PackedStringArray("BuilingListContainer")]
+[node name="NodeInformation" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer" unique_id=1039123755 node_paths=PackedStringArray("BuildIcon", "BuildName", "BuildBasics", "BuildUpgrade", "BuildNodeInformation", "BuildButtonUpgrade", "BuildButtonDemolish")]
+layout_mode = 2
+script = ExtResource("2_qcr18")
+BuildIcon = NodePath("")
+BuildName = NodePath("NameAndIcon/Name")
+BuildBasics = NodePath("")
+BuildUpgrade = NodePath("")
+BuildNodeInformation = NodePath("BuildInformation/List/NodeInformation")
+BuildButtonUpgrade = NodePath("DownButton/Building")
+BuildButtonDemolish = NodePath("")
+metadata/_tab_index = 0
+
+[node name="NameAndIcon" type="HBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/NodeInformation" unique_id=215576732]
+layout_mode = 2
+theme_override_constants/separation = 140
+
+[node name="Name" type="Label" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/NodeInformation/NameAndIcon" unique_id=731309124]
+custom_minimum_size = Vector2(0, 70)
+custom_maximum_size = Vector2(-1, 70)
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_font_sizes/font_size = 60
+text = "建造区域"
+
+[node name="BuildInformation" type="ScrollContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/NodeInformation" unique_id=1395049434]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="List" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/NodeInformation/BuildInformation" unique_id=1146273593]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 30
+
+[node name="NodeInformation" type="RichTextLabel" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/NodeInformation/BuildInformation/List" unique_id=27799572]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+mouse_filter = 1
+theme_override_font_sizes/normal_font_size = 34
+bbcode_enabled = true
+text = "建筑点属性："
+fit_content = true
+
+[node name="DownButton" type="HBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/NodeInformation" unique_id=226075118]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Building" type="Button" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/NodeInformation/DownButton" unique_id=1002653473]
+custom_minimum_size = Vector2(0, 90)
+custom_maximum_size = Vector2(-1, 90)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 45
+text = " 建造 ！"
+
+[node name="BuildingList" type="ScrollContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer" unique_id=84920619 node_paths=PackedStringArray("BuilingListContainer")]
+visible = false
 layout_mode = 2
 follow_focus = true
 horizontal_scroll_mode = 0
@@ -74,16 +136,120 @@ BuilingListContainer = NodePath("List")
 LivingBuildingDirectory = "res://resources/buildings/living/"
 WarehouseBuildingDirectory = "res://resources/buildings/warehouse/"
 ProductionBuildingDirectory = "res://resources/buildings/production/"
-ResearchBuildingDirectory = "res://resources/buildings/research/"
-metadata/_tab_index = 0
+metadata/_tab_index = 1
 
-[node name="List" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/ScrollContainer" unique_id=17360528]
+[node name="List" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/BuildingList" unique_id=17360528]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="BuildingListSingleton" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/ScrollContainer/List" unique_id=409019727 instance=ExtResource("2_d2kkt")]
+[node name="BuildingListSingleton" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/BuildingList/List" unique_id=409019727 instance=ExtResource("2_d2kkt")]
+layout_mode = 2
+
+[node name="BuildInformation" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer" unique_id=1674570687 node_paths=PackedStringArray("BuildIcon", "BuildName", "BuildBasics", "BuildUpgrade", "BuildNodeInformation", "BuildButtonUpgrade", "BuildButtonDemolish")]
 visible = false
 layout_mode = 2
+script = ExtResource("2_qcr18")
+BuildIcon = NodePath("NameAndIcon/Icon")
+BuildName = NodePath("NameAndIcon/Name")
+BuildBasics = NodePath("BuildInformation/List/Basics")
+BuildUpgrade = NodePath("BuildInformation/List/Upgrade")
+BuildNodeInformation = NodePath("BuildInformation/List/NodeInformation")
+BuildButtonUpgrade = NodePath("DownButton/Upgrade")
+BuildButtonDemolish = NodePath("DownButton/Demolish")
+metadata/_tab_index = 2
+
+[node name="NameAndIcon" type="HBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/BuildInformation" unique_id=1224029315]
+layout_mode = 2
+theme_override_constants/separation = 140
+
+[node name="Icon" type="TextureRect" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/BuildInformation/NameAndIcon" unique_id=558804619]
+custom_minimum_size = Vector2(70, 70)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+size_flags_horizontal = 2
+texture = ExtResource("4_0ocji")
+expand_mode = 1
+
+[node name="Name" type="Label" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/BuildInformation/NameAndIcon" unique_id=1515637960]
+custom_minimum_size = Vector2(0, 70)
+custom_maximum_size = Vector2(-1, 70)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 60
+text = "民居"
+
+[node name="BuildInformation" type="ScrollContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/BuildInformation" unique_id=1639937376]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="List" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/BuildInformation/BuildInformation" unique_id=453481784]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 30
+
+[node name="Basics" type="RichTextLabel" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/BuildInformation/BuildInformation/List" unique_id=2076696977]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+mouse_filter = 1
+theme_override_font_sizes/normal_font_size = 34
+bbcode_enabled = true
+text = "基础信息：
+	等级：1
+	功能：人口上限加 5 
+
+	遮风挡雨，可以住。
+	最高3级。"
+fit_content = true
+
+[node name="Upgrade" type="RichTextLabel" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/BuildInformation/BuildInformation/List" unique_id=1968599475]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+mouse_filter = 1
+theme_override_font_sizes/normal_font_size = 34
+bbcode_enabled = true
+text = "升级所需：
+[color=red]	- [/color]物资1 100
+[color=green]	- [/color]物资2 200
+[color=green]	- [/color]需要承重 140
+	用时 5 s
+
+	获得人口上限加 5 
+"
+fit_content = true
+
+[node name="NodeInformation" type="RichTextLabel" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/BuildInformation/BuildInformation/List" unique_id=1064425380]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+mouse_filter = 1
+theme_override_font_sizes/normal_font_size = 34
+bbcode_enabled = true
+text = "建筑点属性：
+"
+fit_content = true
+
+[node name="DownButton" type="HBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/BuildInformation" unique_id=304161387]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Upgrade" type="Button" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/BuildInformation/DownButton" unique_id=1274339747]
+custom_minimum_size = Vector2(0, 60)
+custom_maximum_size = Vector2(-1, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 35
+text = "升级"
+
+[node name="Demolish" type="Button" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/BuildInformation/DownButton" unique_id=1612011695]
+custom_minimum_size = Vector2(120, 0)
+custom_maximum_size = Vector2(120, -1)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 35
+text = "拆除"
 
 [node name="MainOperationPanel" type="PanelContainer" parent="." unique_id=1231549252]
 layout_mode = 2
@@ -95,10 +261,10 @@ current_tab = 0
 tab_0/title = "建筑图"
 tab_1/title = "页面2"
 tab_2/title = "页面3"
+script = ExtResource("6_2t7pg")
 
 [node name="BuildingGraph" parent="MainOperationPanel/RegionsManager" unique_id=790897865 instance=ExtResource("4_y5pau")]
 layout_mode = 2
-BuildNumb = 12
 
 [node name="PanelContainer2" type="PanelContainer" parent="MainOperationPanel/RegionsManager" unique_id=1108939660]
 visible = false
@@ -112,4 +278,4 @@ layout_mode = 2
 metadata/_tab_index = 2
 metadata/_tab_name = "页面3"
 
-[connection signal="ButtonBuilding" from="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/ScrollContainer" to="." method="BuildABuilding"]
+[connection signal="ButtonBuilding" from="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/BuildingList" to="." method="BuildABuilding"]
