@@ -63,19 +63,16 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_kfctc")
-current_tab = 0
+current_tab = 1
 tabs_visible = false
 
-[node name="NodeInformation" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer" unique_id=1039123755 node_paths=PackedStringArray("BuildIcon", "BuildName", "BuildBasics", "BuildUpgrade", "BuildNodeInformation", "BuildButtonUpgrade", "BuildButtonDemolish")]
+[node name="NodeInformation" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer" unique_id=1039123755 node_paths=PackedStringArray("BuildName", "BuildNodeInformation", "BuildButtonUpgrade")]
+visible = false
 layout_mode = 2
 script = ExtResource("2_qcr18")
-BuildIcon = NodePath("")
 BuildName = NodePath("NameAndIcon/Name")
-BuildBasics = NodePath("")
-BuildUpgrade = NodePath("")
 BuildNodeInformation = NodePath("BuildInformation/List/NodeInformation")
 BuildButtonUpgrade = NodePath("DownButton/Building")
-BuildButtonDemolish = NodePath("")
 metadata/_tab_index = 0
 
 [node name="NameAndIcon" type="HBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/NodeInformation" unique_id=215576732]
@@ -125,7 +122,6 @@ theme_override_font_sizes/font_size = 45
 text = " 建造 ！"
 
 [node name="BuildingList" type="ScrollContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer" unique_id=84920619 node_paths=PackedStringArray("BuilingListContainer")]
-visible = false
 layout_mode = 2
 follow_focus = true
 horizontal_scroll_mode = 0

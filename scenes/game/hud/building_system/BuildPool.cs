@@ -19,16 +19,15 @@ namespace SunriseSunset
 			Build NewBuild = _BuildScene.Instantiate<Build>(); // 实例化
 			AddChild(NewBuild); // 入树
 			NewBuild.Position = graphNode.Position; // 设置位置
-			CallDeferred(nameof(SetInformation),NewBuild, graphNode.BearWeight,graphNode.Unlock,graphNode.Building);
-
+			CallDeferred(nameof(SetInformation),NewBuild, graphNode.BearWeight);
+			NewBuild.Unlock = graphNode.Unlock;
+			if(graphNode.Building != null)NewBuild.building = (Building)graphNode.Building;
 			IDToBuild.Add(graphNode.Id,NewBuild);
 			return NewBuild;
 		}
-		public void SetInformation(Build NewBuild,int BearWeight,bool Unlock,Building building)
+		public void SetInformation(Build NewBuild,int BearWeight)
 		{
 			NewBuild.GetBearWeight(BearWeight);
-			NewBuild.Unlock = Unlock;
-			NewBuild.building = building;
 		}
 		public void SubscribeChildSignal()
 		{
