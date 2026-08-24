@@ -1,6 +1,7 @@
 using System.Data;
 using Godot;
 using SunriseSunset;
+using SunriseSunset.Data;
 
 namespace SunriseSunset
 {
@@ -19,6 +20,7 @@ namespace SunriseSunset
 		private TextureRect _TopRightIcon;
 		private float _BuildRadius = 0f; // 对外半径
 		public Vector2I Coordinates = Vector2I.Zero;
+		public Building building;
 		public override void _Ready()
 		{
 			_Icon = GetNode<TextureRect>("Icon");

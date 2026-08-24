@@ -11,7 +11,6 @@ namespace SunriseSunset
 		private PackedScene _RoadScene = GD.Load<PackedScene>("res://scenes/game/hud/building_system/build_road_scenes/Road.tscn");
 		public void _FocusChangeToRoad(Road road)
 		{
-			GD.Print("1234");
 			EmitSignal(SignalName.FocusChangeToRoad,road);
 		}
 		public Road AddRoadNode(Data.GraphEdge graphEdge)
