@@ -255,24 +255,12 @@ size_flags_horizontal = 3
 [node name="RegionsManager" type="TabContainer" parent="MainOperationPanel" unique_id=607605039]
 layout_mode = 2
 current_tab = 0
-tab_0/title = "建筑图"
-tab_1/title = "页面2"
-tab_2/title = "页面3"
+tab_0/title = "区域1"
 script = ExtResource("6_2t7pg")
 
 [node name="BuildingGraph" parent="MainOperationPanel/RegionsManager" unique_id=790897865 instance=ExtResource("4_y5pau")]
 layout_mode = 2
-
-[node name="PanelContainer2" type="PanelContainer" parent="MainOperationPanel/RegionsManager" unique_id=1108939660]
-visible = false
-layout_mode = 2
-metadata/_tab_index = 1
-metadata/_tab_name = "页面2"
-
-[node name="PanelContainer3" type="PanelContainer" parent="MainOperationPanel/RegionsManager" unique_id=1255687633]
-visible = false
-layout_mode = 2
-metadata/_tab_index = 2
-metadata/_tab_name = "页面3"
+metadata/_tab_name = "区域1"
 
 [connection signal="ButtonBuilding" from="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/BuildingList" to="." method="BuildABuilding"]
+[connection signal="tab_changed" from="MainOperationPanel/RegionsManager" to="MainOperationPanel/RegionsManager" method="RegionsChanged"]

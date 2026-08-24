@@ -13,6 +13,11 @@ namespace SunriseSunset
 		[Export] private Timer AliveTimer;
 
 		/// <summary>
+		/// 建造节点图。
+		/// </summary>
+		public BuildingGraph BuildingGraph;
+
+		/// <summary>
 		/// 区域的ID号。在整个存档中唯一。
 		/// </summary>
 		public int Id { get; set; }

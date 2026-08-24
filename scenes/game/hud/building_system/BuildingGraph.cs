@@ -5,6 +5,7 @@ namespace SunriseSunset
 {
 	public partial class BuildingGraph : Control
 	{
+		[Signal]public delegate void FocusChangeToRegionsManagerEventHandler(Build _build,Road _road,int _focusStatus);
 		[Export]public MouseDragComponent MouseDragComponent;
 		[Export]public WheelZoomComponent WheelZoomComponent;
 		private BuildAndRoadManager BuildAndRoadManagerNode;
@@ -24,7 +25,7 @@ namespace SunriseSunset
 			_BuildPool = GetNode<BuildPool>("ScrollContainer/BuildAndRoadManager/BuildPool");
 			_RoadPool = GetNode<RoadPool>("ScrollContainer/BuildAndRoadManager/RoadPool");
 
-			CallDeferred(nameof(CreateBuildGraph),20);
+			//CallDeferred(nameof(CreateBuildGraph),20);
 		}
 		public void CreateBuildGraph(int _BuildNumb) // 新建_BuildNumb个节点的建造节点图
 		{
@@ -42,6 +43,7 @@ namespace SunriseSunset
 			_Build = build;
 			_Build.SetFocus(true);
 			BuildAndRoadManagerNode.FocusChange(_Build,_Road,1);
+			EmitSignal(SignalName.FocusChangeToRegionsManager,_Build,_Road,1); // 0无选中，1建造节点，2路径
 		}
 		public void FocusChangeToRoad(Road road) // 更改伪焦点
 		{

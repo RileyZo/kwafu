@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://gllwgcj6gfos"]
 
-[ext_resource type="Script" uid="uid://81gu2gracmhf" path="res://scenes/game/region/MigraionRegion.cs" id="1_315ce"]
+[ext_resource type="Script" uid="uid://81gu2gracmhf" path="res://scenes/game/region/MigrationRegion.cs" id="1_315ce"]
 
 [node name="Region" type="Node" unique_id=1644781035]
 script = ExtResource("1_315ce")

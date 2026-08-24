@@ -18,10 +18,6 @@ namespace SunriseSunset
 			_cameraService = ServiceFinder.FindService<CameraService>(this);
 			_regionService = ServiceFinder.FindService<RegionsService>(this);
 
-            // 连接区域变动信号
-            _regionService.RegionsListUpdated += OnRegionListUpdated;
-            _regionService.CurrentRegionChanged += OnCurrentRegionChanged;
-
             // 当面板可见时设置摄像机锁定和偏移
             VisibilityChanged += () =>
 			{
@@ -34,21 +30,5 @@ namespace SunriseSunset
 			};
         }
 
-		public void BuildABuilding(Building Res)
-		{
-			
-		}
-
-        // 当区域列表更新时
-        private void OnRegionListUpdated()
-        {
-
-        }
-
-        // 当玩家切换了当前区域时
-        private void OnCurrentRegionChanged(MigrationRegion currentRegion)
-        {
-
-        }
     }
 }

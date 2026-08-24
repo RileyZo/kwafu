@@ -5,26 +5,37 @@ namespace SunriseSunset
 {
 	public partial class RegionsManager : TabContainer
 	{
+        [Signal]public delegate void FocusChangeToManagePanelEventHandler(Build _build,Road _road,int _focusStatus);
 		private RegionsService _regionService;
-
-        public override void _EnterTree()
+		private PackedScene a = GD.Load<PackedScene>("res://scenes/game/hud/building_system/BuildingGraph.tscn");
+        public override void _Ready()
         {
-            // 获取区域
+            // 获取区域服务引用
             _regionService = ServiceFinder.FindService<RegionsService>(this);
 
             // 连接信号
-            _regionService.RegionsListUpdated += OnRegionListUpdated;
-            _regionService.CurrentRegionChanged += OnCurrentRegionChanged;
+            _regionService.RegionCreated += RegionCreated;
+            _regionService.RegionRemove += RegionRemove;
+            _regionService.CreateRegion();
         }
-
-        // 当区域列表更新时
-        private void OnRegionListUpdated()
+        public void FocusChange(Build _build,Road _road,int _focusStatus)
         {
-
+            
         }
 
-        // 当玩家切换了当前区域时
-        private void OnCurrentRegionChanged(MigrationRegion currentRegion)
+        private void RegionCreated(MigrationRegion region) // 新建区域
+        {
+            BuildingGraph BuildingGraph = a.Instantiate<BuildingGraph>();
+            AddChild(BuildingGraph);
+            BuildingGraph.CallDeferred(nameof(BuildingGraph.CreateBuildGraph),20);
+            region.BuildingGraph = BuildingGraph;
+        }
+        private void RegionRemove(MigrationRegion region) // 销毁区域
+        {
+            //region.FocusChangeToRegionsManager -= FocusChange;
+        }
+        
+        private void RegionsChanged(MigrationRegion currentRegion) // 切换当前区域
         {
 
         }
