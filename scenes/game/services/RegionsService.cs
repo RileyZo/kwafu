@@ -8,7 +8,9 @@ namespace SunriseSunset
 	[GlobalClass]
 	public partial class RegionsService : Node
 	{
-		[Signal] public delegate void RegionsListUpdatedEventHandler();
+        [Signal] public delegate void RegionCreatedEventHandler(MigrationRegion region);
+        [Signal] public delegate void RegionRemoveEventHandler(MigrationRegion region);
+        [Signal] public delegate void RegionsListUpdatedEventHandler();
 		[Signal] public delegate void CurrentRegionChangedEventHandler(MigrationRegion region);
 
 		[Export] private PackedScene RegionScene;
@@ -69,6 +71,7 @@ namespace SunriseSunset
 			if (regionData != null) region.ApplyData(regionData);
 
 			EmitSignal(SignalName.RegionsListUpdated);
+			EmitSignal(SignalName.RegionCreated, region);
 			return region;
 		}
 
