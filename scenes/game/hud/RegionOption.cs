@@ -13,7 +13,6 @@ namespace SunriseSunset
         {
             _regionsService = ServiceFinder.FindService<RegionsService>(this);
             _regionsService.RegionsListUpdated += UpdateRegionList;
-            _regionsService.CurrentRegionIndexChanged += OptionButton.Select;
 
             OptionButton.ItemSelected += (index) => _regionsService.CurrentRegionIndex = (int)index;
         }
