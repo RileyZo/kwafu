@@ -124,7 +124,6 @@ text = " 建造 ！"
 layout_mode = 2
 follow_focus = true
 horizontal_scroll_mode = 0
-vertical_scroll_mode = 3
 script = ExtResource("2_pcofl")
 BuildSingletonScene = ExtResource("2_d2kkt")
 BuilingListContainer = NodePath("List")

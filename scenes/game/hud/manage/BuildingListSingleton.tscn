@@ -36,6 +36,7 @@ layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=462399711]
 layout_mode = 2
+theme_override_constants/separation = 12
 
 [node name="Icon" type="TextureRect" parent="VBoxContainer/HBoxContainer" unique_id=1152023228]
 custom_maximum_size = Vector2(70, 70)

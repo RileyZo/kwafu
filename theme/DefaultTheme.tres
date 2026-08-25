@@ -267,6 +267,7 @@ PopupMenu/styles/panel = SubResource("StyleBoxFlat_tclyq")
 ProgressBar/styles/background = SubResource("StyleBoxFlat_6o7uw")
 ProgressBar/styles/fill = SubResource("StyleBoxFlat_yx7sd")
 RichTextLabel/fonts/normal_font = ExtResource("8_jp3pa")
+ScrollContainer/constants/scrollbar_h_separation = 12
 TabBar/constants/icon_max_width = 32
 TabBar/font_sizes/font_size = 32
 TabBar/styles/tab_selected = SubResource("StyleBoxFlat_abrne")
