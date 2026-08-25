@@ -1,6 +1,7 @@
 using Godot;
 using SunriseSunset;
 using SunriseSunset.Data;
+using SunriseSunset.Definitions;
 using System;
 using System.Collections.Generic;
 
@@ -63,6 +64,11 @@ namespace SunriseSunset
 		/// 区域的稳定窗口。当<see cref="CurrentAliveTime"/>超过这个值时将发出<see cref="StabilityWindowEnded"/>信号。
 		/// </summary>
 		public int StabilityWindow { get; set; }
+
+		/// <summary>
+		/// 物资字典。存储当前区域持有的物资及其数量。
+		/// </summary>
+		public Dictionary<Good, int> _goods = [];
 
 		private int _currentAliveTime = 0;
 
