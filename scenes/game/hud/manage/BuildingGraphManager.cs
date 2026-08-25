@@ -21,10 +21,6 @@ namespace SunriseSunset
             _regionService.RegionCreated += RegionCreated;
             _regionService.RegionRemove += RegionRemove;
             _regionService.CurrentRegionChanged += RegionsChanged;
-            _regionService.CreateRegion();
-            _regionService.CreateRegion();
-            _regionService.CreateRegion();
-            _regionService.CreateRegion();
         }
         public void FocusChange(Build _build,Road _road,int _focusStatus)
         {

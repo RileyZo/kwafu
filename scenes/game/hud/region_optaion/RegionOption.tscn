@@ -16,7 +16,3 @@ text = "当前区域"
 [node name="OptionButton" type="OptionButton" parent="HBoxContainer" unique_id=1603421813]
 custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
-selected = 0
-item_count = 1
-popup/item_0/text = "区域0"
-popup/item_0/id = 0

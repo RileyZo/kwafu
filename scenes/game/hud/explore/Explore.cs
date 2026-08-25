@@ -7,8 +7,12 @@ namespace SunriseSunset
         [Export] public Vector2 ViewOffset;
         [Export] public Vector2 ViewZoom;
 
+        private RegionsService _regionService;
+
         public override void _Ready()
         {
+            _regionService = ServiceFinder.FindService<RegionsService>(this);
+
             var cameraService = ServiceFinder.FindService<CameraService>(this);
             VisibilityChanged += () =>
             {
@@ -19,6 +23,11 @@ namespace SunriseSunset
                     cameraService.SetCameraZoom(ViewZoom);
                 }
             };
+        }
+
+        public void CreateNewRegion()
+        {
+            _regionService.CreateRegion();
         }
     }
 }

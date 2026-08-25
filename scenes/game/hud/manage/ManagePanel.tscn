@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bygnmp2cyxci"]
 
-[ext_resource type="Script" uid="uid://dtqx158wux1sy" path="res://scenes/game/hud/manage_panel/ManagePanel.cs" id="1_kfctc"]
-[ext_resource type="PackedScene" uid="uid://cns5yqi4kbc6e" path="res://scenes/game/hud/manage_panel/BuildingListSingleton.tscn" id="2_d2kkt"]
-[ext_resource type="Script" uid="uid://d0g58ifwuv42m" path="res://scenes/game/hud/manage_panel/BuildingSingletonManage.cs" id="2_pcofl"]
-[ext_resource type="Script" uid="uid://b3l7i6b6ctbb4" path="res://scenes/game/hud/manage_panel/BuildInformation.cs" id="2_qcr18"]
+[ext_resource type="Script" uid="uid://dtqx158wux1sy" path="res://scenes/game/hud/manage/ManagePanel.cs" id="1_kfctc"]
+[ext_resource type="PackedScene" uid="uid://cns5yqi4kbc6e" path="res://scenes/game/hud/manage/BuildingListSingleton.tscn" id="2_d2kkt"]
+[ext_resource type="Script" uid="uid://d0g58ifwuv42m" path="res://scenes/game/hud/manage/BuildingSingletonManage.cs" id="2_pcofl"]
+[ext_resource type="Script" uid="uid://b3l7i6b6ctbb4" path="res://scenes/game/hud/manage/BuildInformation.cs" id="2_qcr18"]
 [ext_resource type="Texture2D" uid="uid://kkhsky7644m" path="res://scenes/game/hud/building_system/jianzai0.png" id="4_0ocji"]
-[ext_resource type="Script" uid="uid://c1qm2qb37k2qi" path="res://scenes/game/hud/manage_panel/BuildingGraphManager.cs" id="6_qcr18"]
+[ext_resource type="Script" uid="uid://c1qm2qb37k2qi" path="res://scenes/game/hud/manage/BuildingGraphManager.cs" id="6_qcr18"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kfctc"]
 
