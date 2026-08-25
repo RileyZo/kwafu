@@ -37,7 +37,8 @@ namespace SunriseSunset
 		}
 
         private readonly List<MigrationRegion> _regions = [];
-        private int _currentRegionIndex = -1;
+        private int _currentRegionIndex = 0;
+		private int _nextRegionId = 0;
 
         public override void _EnterTree()
         {
@@ -68,7 +69,7 @@ namespace SunriseSunset
 			_regions.Sort();
 
 			// 若区域数据不为空就导入数据
-			if (regionData != null) region.ApplyData(regionData);
+			region.ApplyData(regionData ?? GetDefaultRegionData());
 
 			EmitSignal(SignalName.RegionsListUpdated);
 			EmitSignal(SignalName.RegionCreated, region);
@@ -82,6 +83,14 @@ namespace SunriseSunset
 		public List<int> GetRegionsIds()
 		{
 			return (from region in _regions select region.Id).ToList();
+		}
+
+		private Data.Region GetDefaultRegionData()
+		{
+			return new Data.Region
+			{
+				Id = _nextRegionId++
+			};
 		}
 	}
 }

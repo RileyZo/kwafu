@@ -5,8 +5,7 @@
 [ext_resource type="Script" uid="uid://d0g58ifwuv42m" path="res://scenes/game/hud/manage_panel/BuildingSingletonManage.cs" id="2_pcofl"]
 [ext_resource type="Script" uid="uid://b3l7i6b6ctbb4" path="res://scenes/game/hud/manage_panel/BuildInformation.cs" id="2_qcr18"]
 [ext_resource type="Texture2D" uid="uid://kkhsky7644m" path="res://scenes/game/hud/building_system/jianzai0.png" id="4_0ocji"]
-[ext_resource type="PackedScene" uid="uid://b8c2ob01fejyq" path="res://scenes/game/hud/building_system/BuildingGraph.tscn" id="4_y5pau"]
-[ext_resource type="Script" uid="uid://c1qm2qb37k2qi" path="res://scenes/game/hud/manage_panel/RegionsManager.cs" id="6_2t7pg"]
+[ext_resource type="Script" uid="uid://c1qm2qb37k2qi" path="res://scenes/game/hud/manage_panel/BuildingGraphManager.cs" id="6_qcr18"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kfctc"]
 
@@ -252,15 +251,23 @@ text = "拆除"
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="RegionsManager" type="TabContainer" parent="MainOperationPanel" unique_id=607605039]
+[node name="ManageTab" type="TabContainer" parent="MainOperationPanel" unique_id=2118922607]
 layout_mode = 2
 current_tab = 0
-tab_0/title = "区域1"
-script = ExtResource("6_2t7pg")
+tab_0/title = "建筑图"
+tab_1/title = "其它页面"
 
-[node name="BuildingGraph" parent="MainOperationPanel/RegionsManager" unique_id=790897865 instance=ExtResource("4_y5pau")]
+[node name="BuildingGraphManager" type="TabContainer" parent="MainOperationPanel/ManageTab" unique_id=607605039]
 layout_mode = 2
-metadata/_tab_name = "区域1"
+tabs_visible = false
+script = ExtResource("6_qcr18")
+metadata/_tab_index = 0
+metadata/_tab_name = "建筑图"
+
+[node name="PanelContainer" type="PanelContainer" parent="MainOperationPanel/ManageTab" unique_id=1927392023]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+metadata/_tab_name = "其它页面"
 
 [connection signal="ButtonBuilding" from="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/BuildingList" to="." method="BuildABuilding"]
-[connection signal="tab_changed" from="MainOperationPanel/RegionsManager" to="MainOperationPanel/RegionsManager" method="RegionsChanged"]
