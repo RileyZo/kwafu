@@ -1,6 +1,8 @@
 using System;
 using Godot;
+using Godot.Collections;
 using SunriseSunset;
+using SunriseSunset.Definitions;
 
 namespace SunriseSunset
 {
@@ -14,11 +16,12 @@ namespace SunriseSunset
 		[Export] public string TechName;
 		[Export] public Tech PreviousTech;
 		[Export] public Texture2D Texture;
-		[Export] public Godot.Collections.Array<Tech> NextTech;
+		[Export] public Array<Tech> NextTech;
 		[Export] public int TechID = -1;
 		[Export] public bool Complete = false; // 是否完成研究
 		[Export] public int CompleteTime = -1; // 研究耗时
-		[Export] public int[] CompleteResource = new int[3]; // 研究耗资 (暂时默认共三种物资物资1，物资2，物资3)
+		[Export] public Dictionary<Good, int> CompleteResource =[]; // 研究耗资
+		[Export] public Array<Building> UnlockBuilding = [];// 解锁建筑
 		[Export] public bool TechVisible = true; // 是否可见
 		[Export(PropertyHint.MultilineText)] public string TechFunctionText = "科技效果"; // 科技效果 (请勿换行)
 		[Export(PropertyHint.MultilineText)] public string TechIntroductionText = "科技介绍"; // 科技介绍 (请勿换行)

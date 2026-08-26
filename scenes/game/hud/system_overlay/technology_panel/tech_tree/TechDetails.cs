@@ -58,8 +58,8 @@ namespace SunriseSunset
 		{
 			_TechName.Text = TechName;
 			_ResearchBar.MaxValue = TechCompleteTime;
-			_Resource.Text = _ResourceTextTidyUp(TechCompleteResource[0],TechCompleteResource[1],TechCompleteResource[2],TechCompleteTime);
-			_Results.Text = _ResultsTextTidyUp(TechFunctionText,TechIntroductionText);
+			//_Resource.Text = _ResourceTextTidyUp(TechCompleteResource[0],TechCompleteResource[1],TechCompleteResource[2],TechCompleteTime);
+			//_Results.Text = _ResultsTextTidyUp(TechFunctionText,TechIntroductionText);
 			_GetTechID = TechID;
 			_TechPreviousComplete = TechPreviousComplete;
 			if (_ResultsLock)
