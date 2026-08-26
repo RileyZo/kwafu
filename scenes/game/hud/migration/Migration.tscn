@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dib6a4vjjtto"]
+
+[ext_resource type="Script" uid="uid://c4f0ss215kb33" path="res://scenes/game/hud/migration/Migration.cs" id="1_plvwr"]
+[ext_resource type="PackedScene" uid="uid://bid5u542p2nht" path="res://scenes/game/hud/migration/Tree/Tree.tscn" id="2_ing16"]
+[ext_resource type="Script" uid="uid://djfbneaox0tiw" path="res://scenes/game/hud/migration/TreeManagement.cs" id="3_itkfh"]
+
+[node name="Migration" type="Control" unique_id=966386713 node_paths=PackedStringArray("_treeManagement")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_plvwr")
+ViewZoom = Vector2(1, 1)
+_treeManagement = NodePath("VBoxContainer/TreeManagement")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1505117771]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Empty" type="Control" parent="VBoxContainer" unique_id=1935211090]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TreeManagement" type="PanelContainer" parent="VBoxContainer" unique_id=963559229]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("3_itkfh")
+TreeScene = ExtResource("2_ing16")
+SpawnYRatio = 0.35
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/TreeManagement" unique_id=2021496358]
+layout_mode = 2
+mouse_filter = 2

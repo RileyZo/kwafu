@@ -85,6 +85,13 @@ namespace SunriseSunset
 			return (from region in _regions select region.Id).ToList();
 		}
 
+		public bool SelectRegion(MigrationRegion region)
+		{
+			int index = _regions.IndexOf(region);
+			CurrentRegionIndex = index;
+			return true;
+		}
+
 		private Data.Region GetDefaultRegionData()
 		{
 			return new Data.Region
