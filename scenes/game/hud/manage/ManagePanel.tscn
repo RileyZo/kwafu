@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://b3l7i6b6ctbb4" path="res://scenes/game/hud/manage/BuildInformation.cs" id="2_qcr18"]
 [ext_resource type="Texture2D" uid="uid://kkhsky7644m" path="res://scenes/game/hud/building_system/jianzai0.png" id="4_0ocji"]
 [ext_resource type="Script" uid="uid://c1qm2qb37k2qi" path="res://scenes/game/hud/manage/BuildingGraphManager.cs" id="6_qcr18"]
+[ext_resource type="Script" uid="uid://dak1q3gxs5hat" path="res://scenes/game/hud/manage/SuppliesList.cs" id="7_emki0"]
+[ext_resource type="Script" uid="uid://b2k8xlxpbrx8a" path="res://scenes/game/hud/manage/Migrationteam.cs" id="8_u22cq"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kfctc"]
 
@@ -252,21 +254,78 @@ size_flags_horizontal = 3
 
 [node name="ManageTab" type="TabContainer" parent="MainOperationPanel" unique_id=2118922607]
 layout_mode = 2
-current_tab = 0
+current_tab = 2
 tab_0/title = "建筑图"
-tab_1/title = "其它页面"
+tab_1/title = "物资列表"
+tab_2/title = "迁徙队伍"
 
 [node name="BuildingGraphManager" type="TabContainer" parent="MainOperationPanel/ManageTab" unique_id=607605039]
+visible = false
 layout_mode = 2
 tabs_visible = false
 script = ExtResource("6_qcr18")
 metadata/_tab_index = 0
 metadata/_tab_name = "建筑图"
 
-[node name="PanelContainer" type="PanelContainer" parent="MainOperationPanel/ManageTab" unique_id=1927392023]
+[node name="SuppliesList" type="VBoxContainer" parent="MainOperationPanel/ManageTab" unique_id=968036223 node_paths=PackedStringArray("SuppliesItemList", "RegionNameLabel", "PopulationLabel")]
 visible = false
 layout_mode = 2
+script = ExtResource("7_emki0")
+SuppliesItemList = NodePath("SuppliesPanel/SuppliesItemList")
+RegionNameLabel = NodePath("TitlePanel/RegionNameLabel")
+PopulationLabel = NodePath("TitlePanel/PopulationLabel")
 metadata/_tab_index = 1
-metadata/_tab_name = "其它页面"
+metadata/_tab_name = "物资列表"
+
+[node name="TitlePanel" type="VBoxContainer" parent="MainOperationPanel/ManageTab/SuppliesList" unique_id=73073543]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="RegionNameLabel" type="Label" parent="MainOperationPanel/ManageTab/SuppliesList/TitlePanel" unique_id=987150680]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "区域名"
+
+[node name="PopulationLabel" type="Label" parent="MainOperationPanel/ManageTab/SuppliesList/TitlePanel" unique_id=573955353]
+layout_mode = 2
+text = "人口"
+
+[node name="SuppliesPanel" type="ScrollContainer" parent="MainOperationPanel/ManageTab/SuppliesList" unique_id=474386849]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SuppliesItemList" type="ItemList" parent="MainOperationPanel/ManageTab/SuppliesList/SuppliesPanel" unique_id=534374136]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+select_mode = 2
+
+[node name="Migrationteam" type="HBoxContainer" parent="MainOperationPanel/ManageTab" unique_id=1634713326 node_paths=PackedStringArray("RegionNameLabel", "RegionInfoLabel")]
+layout_mode = 2
+script = ExtResource("8_u22cq")
+RegionNameLabel = NodePath("Region/VBoxContainer/RegionNameLabel")
+RegionInfoLabel = NodePath("Region/VBoxContainer/RegionInfoLabel")
+metadata/_tab_index = 2
+metadata/_tab_name = "迁徙队伍"
+
+[node name="Region" type="PanelContainer" parent="MainOperationPanel/ManageTab/Migrationteam" unique_id=2107912253]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainOperationPanel/ManageTab/Migrationteam/Region" unique_id=1965971573]
+layout_mode = 2
+
+[node name="RegionNameLabel" type="Label" parent="MainOperationPanel/ManageTab/Migrationteam/Region/VBoxContainer" unique_id=1396090130]
+layout_mode = 2
+
+[node name="RegionInfoLabel" type="Label" parent="MainOperationPanel/ManageTab/Migrationteam/Region/VBoxContainer" unique_id=636564791]
+layout_mode = 2
+
+[node name="ItemList" type="ItemList" parent="MainOperationPanel/ManageTab/Migrationteam/Region/VBoxContainer" unique_id=670862415]
+layout_mode = 2
+
+[node name="Team" type="PanelContainer" parent="MainOperationPanel/ManageTab/Migrationteam" unique_id=1180004351]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [connection signal="ButtonBuilding" from="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/BuildingList" to="." method="BuildABuilding"]
