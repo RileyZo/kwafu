@@ -19,6 +19,14 @@ namespace SunriseSunset
 		private StyleBoxFlat BGBase;
 		private Building _Res;
 		private string _HalfText = "";
+		private RegionsService _regionService;
+
+        public override void _EnterTree()
+        {
+            _regionService = ServiceFinder.FindService<RegionsService>(this);
+        }
+
+
 		public override void _Ready()
 		{
 			BGBase = GetThemeStylebox("panel").Duplicate(true) as StyleBoxFlat;
@@ -29,6 +37,30 @@ namespace SunriseSunset
 		}
 		public void OnButtonBuilding()
 		{
+			var region = _regionService.CurrentRegion;
+			var goods = region.Goods;
+			Dictionary<Good, int> regionGoods = _regionService.CurrentRegion.Goods;
+			foreach (var (k,v) in _Res.Materials) // 物资
+			{
+				if(regionGoods.TryGetValue(k, out int count))
+				{
+					GD.Print("物资:"+count);
+				}
+			}
+			foreach (var (k,v) in _Res.Materials) // 物资
+			{
+				if(regionGoods.TryGetValue(k, out int count))
+				{
+					count-=v;
+				}
+			}
+			foreach (var (k,v) in _Res.Materials) // 物资
+			{
+				if(regionGoods.TryGetValue(k, out int count))
+				{
+					GD.Print("物资:"+count);
+				}
+			}
 			EmitSignal(SignalName.ButtonBuilding,_Res);
 		}
 		public void GetResource(Building res)
@@ -41,29 +73,43 @@ namespace SunriseSunset
 
 			_HalfText += "	用时 "+_Res.BuildTime+"s\n";
 			_HalfText += "	"+_Res.Description+"\n\n";
-			_HalfText += "	"+_Res.ExtraDescription+"。\n";
+			_HalfText += "	"+_Res.ExtraDescription+"\n";
 			_HalfText += "	最高"+_Res.MaxLevel+"级";
 
-			TextSynthesize();
-			//[color=red] - [/color]物资1
-			//[color=green] - [/color]物资2
-			//[color=green] - [/color]需要承重 140
-			//
-			//	用时 5 s
-			//	获得人口上限加 5 
-			//
-			//	遮风挡雨，可以住。
-			//	最高3级。
+			TextSynthesize(null);
 		}
-		public void TextSynthesize()
+		public void TextSynthesize(Build build)
 		{
+			var region = _regionService.CurrentRegion;
+			var goods = region.Goods;
+			Dictionary<Good, int> regionGoods = _regionService.CurrentRegion.Goods;
 			AllowBuilding = true;
 			string _Str ="";
-			foreach (var kv in _Res.Materials) // 物资
+			foreach (var (k,v) in _Res.Materials) // 物资
 			{
-				string _SuppliesName = kv.Key.Name;
-				int _SuppliesNumb = kv.Value;
-				if(true)
+				if(regionGoods.TryGetValue(k, out int count))
+				{
+					if(count>v)
+					{
+						_Str += TextColor(true);
+					}
+					else 
+					{
+						AllowBuilding = false;
+						_Str += TextColor(false);
+					}
+				}
+				else
+				{
+					AllowBuilding = false;
+					_Str += TextColor(false);
+				}
+				_Str += k.Name + " ";
+				_Str += v + "\n";
+			}
+			if(build != null)
+			{
+				if(build.BearWeight>_Res.Weight) // 承重
 				{
 					_Str += TextColor(true);
 				}
@@ -72,20 +118,10 @@ namespace SunriseSunset
 					AllowBuilding = false;
 					_Str += TextColor(false);
 				}
-				_Str += _SuppliesName + " ";
-				_Str += _SuppliesNumb + "\n";
-			}
-    		if(true) // 承重
-			{
-				_Str += TextColor(true);
-			}
-			else
-			{
-				AllowBuilding = false;
-				_Str += TextColor(false);
 			}
 			_Str += "需要承重 ";
 			_Str += _Res.Weight + " \n";
+    		
 			if(false) // 科技
 			{
 				AllowBuilding = false;

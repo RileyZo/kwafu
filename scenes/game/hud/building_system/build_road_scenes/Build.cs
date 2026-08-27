@@ -1,31 +1,37 @@
 using System.Data;
 using Godot;
 using SunriseSunset;
-using SunriseSunset.Data;
 
 namespace SunriseSunset
 {
 	public partial class Build : Control
 	{
 		[Signal]public delegate void FocusChangeToBuildEventHandler(Build build);
+		[Signal]public delegate void UpdateInfoEventHandler();
 		[Export] public Texture2D Texture;
 		public Godot.Collections.Array<Build> NeighborBuild = [];
 		public Godot.Collections.Array<Road> NeighborLoad = [];
 		private bool _Focus = false;
 		public int ID = -1;
 		public int BearWeight = 100;
-		public bool Unlock = false;
+		public int Level = 0;
+		public bool Unlock = false; // 解锁，即连接迁徙点
+		public bool Function = false; // 建筑功能可以启用
+		public bool Upgrade = false; // 正在升级
 		private TextureRect _Icon;
 		private Panel _Panel;
 		private TextureRect _TopRightIcon;
+		private Timer _Timer;
 		private float _BuildRadius = 0f; // 对外半径
 		public Vector2I Coordinates = Vector2I.Zero;
-		public Building building;
+        public Data.Building? DataBuilding;
+		public Definitions.Building DefinitionsBuilding;
 		public override void _Ready()
 		{
 			_Icon = GetNode<TextureRect>("Icon");
 			_Panel = GetNode<Panel>("Panel");
 			_TopRightIcon = GetNode<TextureRect>("TopRightIcon");
+			_Timer = GetNode<Timer>("Timer");
 
 			if(Texture!=null)_Icon.Texture = Texture;
 			_Icon.Size = new Vector2(32,32);
@@ -35,6 +41,31 @@ namespace SunriseSunset
 			_Panel.Position = _Panel.Size * -0.5f;
 
 			_BuildRadius = _Icon.Size.X * 0.5f * 1.41f;
+
+			_TopRightIcon.Visible = false;
+		}
+		public void SetBuildBuilding(Definitions.Building building)
+		{
+			DefinitionsBuilding = building;
+			StartUpgrade(1);
+			EmitSignal(SignalName.UpdateInfo);
+		}
+		public void StartUpgrade(int Tolevel)
+		{
+			Function = false;
+			_Timer.WaitTime = DefinitionsBuilding.BuildTime;
+			_TopRightIcon.Visible = true;
+			_Icon.Texture = DefinitionsBuilding.Texture;
+			_Icon.SelfModulate = new Color(1,1,1,0.5f);
+			_Timer.Start();
+			Level = Tolevel;
+		}
+		public void OnTimerTimeout()
+		{
+			_TopRightIcon.Visible = false;
+			_Icon.SelfModulate = new Color(1,1,1,1f);
+			Function = true;
+			EmitSignal(SignalName.UpdateInfo);
 		}
 		public void OnGuiInput(InputEvent evt)
 		{

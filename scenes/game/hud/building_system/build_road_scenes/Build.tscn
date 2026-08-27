@@ -59,6 +59,11 @@ offset_bottom = -9.0
 texture = ExtResource("3_tgmm0")
 expand_mode = 1
 
+[node name="Timer" type="Timer" parent="." unique_id=1679603992]
+process_callback = 0
+one_shot = true
+
 [connection signal="gui_input" from="." to="." method="OnGuiInput"]
 [connection signal="mouse_entered" from="." to="." method="MouseEntered"]
 [connection signal="mouse_exited" from="." to="." method="MouseExited"]
+[connection signal="timeout" from="Timer" to="." method="OnTimerTimeout"]

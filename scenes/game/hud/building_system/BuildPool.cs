@@ -8,11 +8,16 @@ namespace SunriseSunset
 	public partial class BuildPool : Control
 	{
 		[Signal]public delegate void FocusChangeToBuildEventHandler(Build build);
+		[Signal]public delegate void UpdateInfoEventHandler();
 		private PackedScene _BuildScene = GD.Load<PackedScene>("res://scenes/game/hud/building_system/build_road_scenes/Build.tscn");
 		private readonly Dictionary<int, Build> IDToBuild = [];
 		public void _FocusChangeToBuild(Build build)
 		{
 			EmitSignal(SignalName.FocusChangeToBuild,build);
+		}
+		public void _UpdateInfo()
+		{
+			EmitSignal(SignalName.UpdateInfo);
 		}
 		public Build AddBuildNode(Data.GraphNode graphNode)
 		{
@@ -21,7 +26,7 @@ namespace SunriseSunset
 			NewBuild.Position = graphNode.Position; // 设置位置
 			CallDeferred(nameof(SetInformation),NewBuild, graphNode.BearWeight);
 			NewBuild.Unlock = graphNode.Unlock;
-			if(graphNode.Building != null)NewBuild.building = (Building)graphNode.Building;
+			if(graphNode.Building != null)NewBuild.DataBuilding = (Building)graphNode.Building;
 			IDToBuild.Add(graphNode.Id,NewBuild);
 			return NewBuild;
 		}
@@ -35,6 +40,7 @@ namespace SunriseSunset
 			{
 				Build _Build = kv.Value;
 				_Build.FocusChangeToBuild += _FocusChangeToBuild;
+				_Build.UpdateInfo += _UpdateInfo;
 			}
 		}
 		public override void _ExitTree()
@@ -43,6 +49,7 @@ namespace SunriseSunset
 			{
 				Build _Build = kv.Value;
 				_Build.FocusChangeToBuild -= _FocusChangeToBuild;
+				_Build.UpdateInfo += _UpdateInfo;
 			}
 		}
 	}

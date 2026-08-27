@@ -7,12 +7,13 @@ namespace SunriseSunset
 	public partial class BuildingGraphManager : TabContainer
 	{
         [Signal]public delegate void FocusChangeToManagePanelEventHandler(Build _build,Road _road,int _focusStatus);
+        [Signal]public delegate void UpdateInfoEventHandler();
 		private RegionsService _regionService;
-		private PackedScene a = GD.Load<PackedScene>("res://scenes/game/hud/building_system/BuildingGraph.tscn");
-
+		private PackedScene BuildingGraphScene = GD.Load<PackedScene>("res://scenes/game/hud/building_system/BuildingGraph.tscn");
+        private bool AccessPoint;
         private Dictionary<MigrationRegion, BuildingGraph> _regionMap = [];
 
-        public override void _Ready()
+        public override void _EnterTree()
         {
             // 获取区域服务引用
             _regionService = ServiceFinder.FindService<RegionsService>(this);
@@ -21,23 +22,31 @@ namespace SunriseSunset
             _regionService.RegionCreated += RegionCreated;
             _regionService.RegionRemove += RegionRemove;
             _regionService.CurrentRegionChanged += RegionsChanged;
+
+            _regionService.CreateRegion();
         }
         public void FocusChange(Build _build,Road _road,int _focusStatus)
         {
-            
+            EmitSignal(SignalName.FocusChangeToManagePanel,_build,_road,_focusStatus); // 0无选中，1建造节点，2路径
         }
+        public void _UpdateInfo()
+		{
+			EmitSignal(SignalName.UpdateInfo);
+		}
 
         private void RegionCreated(MigrationRegion region) // 新建区域
         {
-            BuildingGraph BuildingGraph = a.Instantiate<BuildingGraph>();
+            BuildingGraph BuildingGraph = BuildingGraphScene.Instantiate<BuildingGraph>();
             AddChild(BuildingGraph);
             BuildingGraph.CallDeferred(nameof(BuildingGraph.CreateBuildGraph),20);
             region.BuildingGraph = BuildingGraph;
             _regionMap.Add(region, BuildingGraph);
+            BuildingGraph.FocusChangeToRegionsManager += FocusChange;
+            BuildingGraph.UpdateInfo += _UpdateInfo;
         }
         private void RegionRemove(MigrationRegion region) // 销毁区域
         {
-            //region.FocusChangeToRegionsManager -= FocusChange;
+            region.BuildingGraph.FocusChangeToRegionsManager -= FocusChange;
             _regionMap.Remove(region);
         }
         

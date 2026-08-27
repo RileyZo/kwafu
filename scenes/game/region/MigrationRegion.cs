@@ -1,9 +1,9 @@
 using Godot;
+using Godot.Collections;
 using SunriseSunset;
 using SunriseSunset.Data;
 using SunriseSunset.Definitions;
 using System;
-using System.Collections.Generic;
 
 namespace SunriseSunset
 {
@@ -68,7 +68,7 @@ namespace SunriseSunset
 		/// <summary>
 		/// 物资字典。存储当前区域持有的物资及其数量。
 		/// </summary>
-		public Dictionary<Good, int> _goods = [];
+		[Export] public Dictionary<Good, int> Goods = [];
 
 		private int _currentAliveTime = 0;
 
