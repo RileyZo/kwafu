@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://djnydnao4q68c"]
 
 [ext_resource type="Script" uid="uid://dmuvixgaabw8e" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologyPanel.cs" id="1_fsuek"]
-[ext_resource type="PackedScene" uid="uid://c2kakj4knokqc" path="res://scenes/game/hud/system_overlay/technology_panel/tech_tree/TechTree.tscn" id="1_n50ke"]
 
 [node name="TechnologyPanel" type="Control" unique_id=466653287]
 layout_mode = 3
@@ -24,9 +23,12 @@ grow_vertical = 2
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="TechTree" parent="BackgroundPanel/MainLayer" unique_id=484192636 instance=ExtResource("1_n50ke")]
+[node name="ScrollContainer" type="ScrollContainer" parent="BackgroundPanel/MainLayer" unique_id=1087394049]
 layout_mode = 2
 size_flags_vertical = 3
+
+[node name="TechnologyTree" type="Control" parent="BackgroundPanel/MainLayer/ScrollContainer" unique_id=212842603]
+layout_mode = 2
 
 [node name="Close" type="Button" parent="BackgroundPanel/MainLayer" unique_id=21104625]
 custom_minimum_size = Vector2(256, 0)

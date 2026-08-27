@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Techonology" format=3 uid="uid://dcih1rxp02whc"]
 
 [ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="1_0jpt2"]
-[ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Techonology.cs" id="1_yoid2"]
+[ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_yoid2"]
 [ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="2_roaot"]
 [ext_resource type="Resource" uid="uid://chfs05ydssg6v" path="res://resources/goods/matters/藤蔓.tres" id="3_6g7fw"]
 [ext_resource type="Resource" uid="uid://bqi60kmnusntw" path="res://resources/buildings/research/芽间研究所.tres" id="4_rcpv5"]

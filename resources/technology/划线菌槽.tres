@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Technology" format=3 uid="uid://duuxf3qkj6nj1"]
+
+[ext_resource type="Resource" uid="uid://b0mjjbaxufhh1" path="res://resources/technology/伐木技巧.tres" id="1_2od27"]
+[ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_kx7d8"]
+[ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="2_yp5l8"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="3_vnx7y"]
+[ext_resource type="Resource" uid="uid://bqi60kmnusntw" path="res://resources/buildings/research/芽间研究所.tres" id="4_c7ljo"]
+[ext_resource type="Resource" uid="uid://denux8s0l5twu" path="res://resources/buildings/production/菌槽农场.tres" id="5_wwef1"]
+
+[resource]
+script = ExtResource("1_kx7d8")
+Name = "划线菌槽"
+FrontierTechnology = ExtResource("1_2od27")
+ResearchMaterials = Dictionary[Object, int]({
+ExtResource("2_yp5l8"): 10,
+ExtResource("3_vnx7y"): 10
+})
+UnlockBuildings = Array[Object]([ExtResource("5_wwef1")])
+StationNeeded = ExtResource("4_c7ljo")
+ResearchTime = 20.0
+metadata/_custom_type_script = "uid://r8t0anxp1ujk"
