@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c4f0ss215kb33" path="res://scenes/game/hud/migration/Migration.cs" id="1_plvwr"]
 [ext_resource type="PackedScene" uid="uid://bid5u542p2nht" path="res://scenes/game/hud/migration/Tree/Tree.tscn" id="2_ing16"]
 [ext_resource type="Script" uid="uid://djfbneaox0tiw" path="res://scenes/game/hud/migration/TreeManagement.cs" id="3_itkfh"]
+[ext_resource type="Script" uid="uid://cegbr6slr2552" path="res://scenes/game/hud/migration/DrawLine.cs" id="4_7j0dc"]
 
 [node name="Migration" type="Control" unique_id=966386713 node_paths=PackedStringArray("_treeManagement")]
 layout_mode = 3
@@ -33,8 +34,8 @@ size_flags_vertical = 3
 mouse_filter = 2
 script = ExtResource("3_itkfh")
 TreeScene = ExtResource("2_ing16")
-SpawnYRatio = 0.35
+SpawnYRatio = 0.17
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/TreeManagement" unique_id=2021496358]
+[node name="DrawLine" type="Control" parent="VBoxContainer/TreeManagement" unique_id=1793711820]
 layout_mode = 2
-mouse_filter = 2
+script = ExtResource("4_7j0dc")
