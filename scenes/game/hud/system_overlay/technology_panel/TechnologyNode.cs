@@ -11,7 +11,7 @@ namespace SunriseSunset
         [Export] private TextureRect Icon;
 
         [ExportGroup("Outline")]
-        [Export] private float OutlineRadius;
+        [Export] public float OutlineRadius;
 		[Export] private Color OutlineColor;
 		[Export] private float OutlineWidth;
 
@@ -42,8 +42,6 @@ namespace SunriseSunset
 			}
 		}
 
-		private Vector2 _predecessorNodePosition;
-
 		private bool _isHover = false;
 		private bool _isSelected = false;
 
@@ -63,15 +61,6 @@ namespace SunriseSunset
 				filled: false,
 				width: OutlineWidth,
 				antialiased: true
-			);
-
-			// 连接线
-			DrawLine(
-				from: Vector2.Zero.MoveToward(_predecessorNodePosition, OutlineRadius),
-				to: _predecessorNodePosition.MoveToward(Vector2.Zero, OutlineRadius),
-				color: OutlineColor,
-				width: OutlineWidth,
-				antialiased: false
 			);
 
 			// 悬浮提示
@@ -107,12 +96,6 @@ namespace SunriseSunset
 				);
 			}
         }
-
-		public void UpdateLine(Vector2 predecessorNodePosition)
-		{
-			_predecessorNodePosition = predecessorNodePosition;
-			QueueRedraw();
-		}
 
 		public void ApplyTechnologyRescource(Technology resource)
 		{

@@ -9,18 +9,29 @@ namespace SunriseSunset
     public partial class TechnologyTree : Control
     {
         [Signal] public delegate void VisibleRectAdjustedEventHandler(Vector2 size);
+        [Signal] public delegate void SelectedTechnologyNodeEventHandler(Technology technology);
+        [Signal] public delegate void SelectedCancelEventHandler();
 
         [Export] private PackedScene TechnologyNodeScene;
         [Export] private float VerticalSpacing;
         [Export] private float HorizontalSpacing;
+        [Export] private float ConnectLineWidth;
+        [Export] private Color ConnectLineColor;
 
         private TechnologyService _technologyService;
         private readonly Dictionary<Technology, TechnologyNode> _technologyMap = [];
+        private TechnologyNode _lastSelectedNode = null;
+        private readonly List<Vector2> _connectLinePoints = [];
 
         public override void _EnterTree()
         {
             _technologyService = ServiceFinder.FindService<TechnologyService>(this);
             DrawTechnologyTree();
+        }
+
+        public override void _Draw()
+        {
+            DrawMultiline(_connectLinePoints.ToArray(), ConnectLineColor, ConnectLineWidth);
         }
 
         private void DrawTechnologyTree()
@@ -31,11 +42,26 @@ namespace SunriseSunset
                 TechnologyNode scene = TechnologyNodeScene.Instantiate<TechnologyNode>();
                 AddChild(scene);
                 scene.ApplyTechnologyRescource(resource);
+                scene.SelectedStateChanged += (isSelect) =>
+                {
+                    if (isSelect)
+                    {
+                        if (_lastSelectedNode != null) _lastSelectedNode.IsSelected = false;
+                        _lastSelectedNode = scene;
+                        EmitSignal(SignalName.SelectedTechnologyNode, resource);
+                    }
+                    else
+                    {
+                        _lastSelectedNode = null;
+                        EmitSignal(SignalName.SelectedCancel);
+                    }
+                };
                 _technologyMap.Add(resource, scene);
             }
 
             // 实例化布局管理器并执行布局
             var layoutManager = new TreeLayoutManager(
+                _connectLinePoints,
                 _technologyMap,
                 _technologyService.Technologies,
                 VerticalSpacing,
@@ -65,7 +91,7 @@ namespace SunriseSunset
 
             EmitSignal(SignalName.VisibleRectAdjusted, visibleRect);
 
-            Position = (maxPosition + minPosition) / 2;
+            Position = (visibleRect - maxPosition - minPosition) / 2;
         }
 
         /// <summary>
@@ -82,13 +108,16 @@ namespace SunriseSunset
             private readonly List<Technology> _roots = [];
             private readonly Dictionary<Technology, float> _subtreeWidthMap = [];
             private readonly Dictionary<Technology, Vector2> _positionMap = [];
+            private List<Vector2> _connectLinePoints;
 
             public TreeLayoutManager(
+                List<Vector2> connectLinePoints,
                 Dictionary<Technology, TechnologyNode> technologyMap,
                 List<Technology> technologies,
                 float verticalSpacing,
                 float horizontalSpacing)
             {
+                _connectLinePoints = connectLinePoints;
                 _technologyMap = technologyMap;
                 _technologies = technologies;
                 _verticalSpacing = verticalSpacing;
@@ -222,7 +251,8 @@ namespace SunriseSunset
                         _technologyMap.ContainsKey(technology.FrontierTechnology) &&
                         _positionMap.TryGetValue(technology.FrontierTechnology, out Vector2 aimPosition))
                     {
-                        node.UpdateLine(aimPosition - node.Position);
+                        _connectLinePoints.Add(position.MoveToward(aimPosition, node.OutlineRadius));
+                        _connectLinePoints.Add(aimPosition.MoveToward(position, node.OutlineRadius));
                     }
                 }
             }
