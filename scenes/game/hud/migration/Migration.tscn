@@ -34,7 +34,7 @@ size_flags_vertical = 3
 mouse_filter = 2
 script = ExtResource("3_itkfh")
 TreeScene = ExtResource("2_ing16")
-SpawnYRatio = 0.17
+SpawnYRatio = 0.35
 
 [node name="DrawLine" type="Control" parent="VBoxContainer/TreeManagement" unique_id=1793711820]
 layout_mode = 2

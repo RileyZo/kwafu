@@ -70,5 +70,11 @@ namespace SunriseSunset
 			maxX = Size.X + HorizontalMargin;
 			spawnY = Size.Y * SpawnYRatio;
 		}
+
+		public override void _Draw()
+		{
+			float yPos = Size.Y * 0.5f;
+			DrawLine(new Vector2(0, yPos), new Vector2(Size.X, yPos), Colors.White, 1.0f);
+		}
 	}
 }
