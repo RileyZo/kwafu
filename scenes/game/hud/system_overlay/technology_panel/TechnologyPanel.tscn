@@ -13,7 +13,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fsuek")
-ScrollContainer = NodePath("BackgroundPanel/MainLayer/ScrollContainer")
+ScrollContainer = NodePath("BackgroundPanel/HBoxContainer/OperationLayout/ScrollContainer")
 
 [node name="BackgroundPanel" type="PanelContainer" parent="." unique_id=397733245]
 layout_mode = 1
@@ -24,19 +24,83 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 
-[node name="MainLayer" type="VBoxContainer" parent="BackgroundPanel" unique_id=1231796983]
+[node name="HBoxContainer" type="HBoxContainer" parent="BackgroundPanel" unique_id=673898937]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 0
 
-[node name="ScrollContainer" type="ScrollContainer" parent="BackgroundPanel/MainLayer" unique_id=1087394049]
+[node name="TechnologyInfo" type="PanelContainer" parent="BackgroundPanel/HBoxContainer" unique_id=1060456928]
+visible = false
+custom_minimum_size = Vector2(512, 0)
+layout_mode = 2
+
+[node name="MainLayout" type="VBoxContainer" parent="BackgroundPanel/HBoxContainer/TechnologyInfo" unique_id=1363757572]
+layout_mode = 2
+
+[node name="Name" type="PanelContainer" parent="BackgroundPanel/HBoxContainer/TechnologyInfo/MainLayout" unique_id=156275862]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="BackgroundPanel/HBoxContainer/TechnologyInfo/MainLayout/Name" unique_id=430706336]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "科技名称"
+
+[node name="Materials" type="PanelContainer" parent="BackgroundPanel/HBoxContainer/TechnologyInfo/MainLayout" unique_id=1512444314]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="VisibleRect" type="Control" parent="BackgroundPanel/MainLayer/ScrollContainer" unique_id=877925254]
+[node name="VBoxContainer" type="VBoxContainer" parent="BackgroundPanel/HBoxContainer/TechnologyInfo/MainLayout/Materials" unique_id=1339901653]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="BackgroundPanel/HBoxContainer/TechnologyInfo/MainLayout/Materials/VBoxContainer" unique_id=850577327]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "研究消耗"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BackgroundPanel/HBoxContainer/TechnologyInfo/MainLayout/Materials/VBoxContainer" unique_id=1363145994]
+layout_mode = 2
+
+[node name="Station" type="PanelContainer" parent="BackgroundPanel/HBoxContainer/TechnologyInfo/MainLayout" unique_id=292513745]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BackgroundPanel/HBoxContainer/TechnologyInfo/MainLayout/Station" unique_id=1543936187]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="BackgroundPanel/HBoxContainer/TechnologyInfo/MainLayout/Station/VBoxContainer" unique_id=471272590]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "研究站"
+
+[node name="Label2" type="Label" parent="BackgroundPanel/HBoxContainer/TechnologyInfo/MainLayout/Station/VBoxContainer" unique_id=842692096]
+layout_mode = 2
+
+[node name="Result" type="PanelContainer" parent="BackgroundPanel/HBoxContainer/TechnologyInfo/MainLayout" unique_id=1623924095]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BackgroundPanel/HBoxContainer/TechnologyInfo/MainLayout/Result" unique_id=7195428]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="BackgroundPanel/HBoxContainer/TechnologyInfo/MainLayout/Result/VBoxContainer" unique_id=1082009671]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "研究成果"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BackgroundPanel/HBoxContainer/TechnologyInfo/MainLayout/Result/VBoxContainer" unique_id=560162983]
+layout_mode = 2
+
+[node name="OperationLayout" type="VBoxContainer" parent="BackgroundPanel/HBoxContainer" unique_id=1231796983]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="ScrollContainer" type="ScrollContainer" parent="BackgroundPanel/HBoxContainer/OperationLayout" unique_id=1087394049]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VisibleRect" type="Control" parent="BackgroundPanel/HBoxContainer/OperationLayout/ScrollContainer" unique_id=877925254]
 layout_mode = 2
 mouse_filter = 1
 
-[node name="TechnologyTree" type="Control" parent="BackgroundPanel/MainLayer/ScrollContainer/VisibleRect" unique_id=212842603]
+[node name="TechnologyTree" type="Control" parent="BackgroundPanel/HBoxContainer/OperationLayout/ScrollContainer/VisibleRect" unique_id=212842603]
 layout_mode = 1
 anchors_preset = 0
 mouse_filter = 1
@@ -45,13 +109,7 @@ TechnologyNodeScene = ExtResource("3_trx47")
 VerticalSpacing = 256.0
 HorizontalSpacing = 256.0
 
-[node name="ReferenceRect" type="ReferenceRect" parent="BackgroundPanel/MainLayer/ScrollContainer/VisibleRect/TechnologyTree" unique_id=854266003]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-editor_only = false
-
-[node name="Close" type="Button" parent="BackgroundPanel/MainLayer" unique_id=21104625]
+[node name="Close" type="Button" parent="BackgroundPanel/HBoxContainer/OperationLayout" unique_id=21104625]
 custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
 size_flags_horizontal = 8
@@ -62,7 +120,7 @@ script = ExtResource("4_60cjw")
 metadata/_custom_type_script = "uid://ce7a6wo6xj5m7"
 
 [connection signal="gui_input" from="." to="MouseDragComponent" method="HandleInput"]
-[connection signal="VisibleRectAdjusted" from="BackgroundPanel/MainLayer/ScrollContainer/VisibleRect/TechnologyTree" to="BackgroundPanel/MainLayer/ScrollContainer/VisibleRect" method="set_custom_minimum_size"]
-[connection signal="pressed" from="BackgroundPanel/MainLayer/Close" to="." method="Close"]
+[connection signal="VisibleRectAdjusted" from="BackgroundPanel/HBoxContainer/OperationLayout/ScrollContainer/VisibleRect/TechnologyTree" to="BackgroundPanel/HBoxContainer/OperationLayout/ScrollContainer/VisibleRect" method="set_custom_minimum_size"]
+[connection signal="pressed" from="BackgroundPanel/HBoxContainer/OperationLayout/Close" to="." method="Close"]
 [connection signal="DragMove" from="MouseDragComponent" to="." method="OnDragMove"]
 [connection signal="DragStart" from="MouseDragComponent" to="." method="OnDragStart"]

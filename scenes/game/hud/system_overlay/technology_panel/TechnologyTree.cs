@@ -61,7 +61,7 @@ namespace SunriseSunset
             );
 
             Vector2 screenSize = GetViewportRect().Size;
-            Vector2 visibleRect = maxPosition - minPosition;
+            Vector2 visibleRect = maxPosition - minPosition + screenSize;
 
             EmitSignal(SignalName.VisibleRectAdjusted, visibleRect);
 
