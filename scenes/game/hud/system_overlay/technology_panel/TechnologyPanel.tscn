@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://djnydnao4q68c"]
 
 [ext_resource type="Script" uid="uid://dmuvixgaabw8e" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologyPanel.cs" id="1_fsuek"]
+[ext_resource type="Script" uid="uid://ddsdxutru1ypo" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologyTree.cs" id="2_oyvsp"]
+[ext_resource type="PackedScene" uid="uid://drvjc00dbkx17" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologyNode.tscn" id="3_trx47"]
+[ext_resource type="Script" uid="uid://ce7a6wo6xj5m7" path="res://components/MouseDragComponent.cs" id="4_60cjw"]
 
-[node name="TechnologyPanel" type="Control" unique_id=466653287]
+[node name="TechnologyPanel" type="Control" unique_id=466653287 node_paths=PackedStringArray("ScrollContainer")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -10,6 +13,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fsuek")
+ScrollContainer = NodePath("BackgroundPanel/MainLayer/ScrollContainer")
 
 [node name="BackgroundPanel" type="PanelContainer" parent="." unique_id=397733245]
 layout_mode = 1
@@ -18,6 +22,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 
 [node name="MainLayer" type="VBoxContainer" parent="BackgroundPanel" unique_id=1231796983]
 layout_mode = 2
@@ -27,8 +32,24 @@ theme_override_constants/separation = 16
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="TechnologyTree" type="Control" parent="BackgroundPanel/MainLayer/ScrollContainer" unique_id=212842603]
+[node name="VisibleRect" type="Control" parent="BackgroundPanel/MainLayer/ScrollContainer" unique_id=877925254]
 layout_mode = 2
+mouse_filter = 1
+
+[node name="TechnologyTree" type="Control" parent="BackgroundPanel/MainLayer/ScrollContainer/VisibleRect" unique_id=212842603]
+layout_mode = 1
+anchors_preset = 0
+mouse_filter = 1
+script = ExtResource("2_oyvsp")
+TechnologyNodeScene = ExtResource("3_trx47")
+VerticalSpacing = 256.0
+HorizontalSpacing = 256.0
+
+[node name="ReferenceRect" type="ReferenceRect" parent="BackgroundPanel/MainLayer/ScrollContainer/VisibleRect/TechnologyTree" unique_id=854266003]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+editor_only = false
 
 [node name="Close" type="Button" parent="BackgroundPanel/MainLayer" unique_id=21104625]
 custom_minimum_size = Vector2(256, 0)
@@ -36,4 +57,12 @@ layout_mode = 2
 size_flags_horizontal = 8
 text = "关闭"
 
+[node name="MouseDragComponent" type="Node" parent="." unique_id=1554428960]
+script = ExtResource("4_60cjw")
+metadata/_custom_type_script = "uid://ce7a6wo6xj5m7"
+
+[connection signal="gui_input" from="." to="MouseDragComponent" method="HandleInput"]
+[connection signal="VisibleRectAdjusted" from="BackgroundPanel/MainLayer/ScrollContainer/VisibleRect/TechnologyTree" to="BackgroundPanel/MainLayer/ScrollContainer/VisibleRect" method="set_custom_minimum_size"]
 [connection signal="pressed" from="BackgroundPanel/MainLayer/Close" to="." method="Close"]
+[connection signal="DragMove" from="MouseDragComponent" to="." method="OnDragMove"]
+[connection signal="DragStart" from="MouseDragComponent" to="." method="OnDragStart"]

@@ -12,14 +12,14 @@ namespace SunriseSunset
 		[Export] private Color Color;
 		[Export] private float Width;
 
-		private Vector2 _predecessorNodePosition;
+		public Technology Resource { get; private set; }
 
-		private Technology _resource;
+		private Vector2 _predecessorNodePosition;
 
         public override void _Draw()
         {
 			DrawCircle(
-				position: Position + Icon.Texture.GetSize() / 2,
+				position: Vector2.Zero,
 				radius: Radius,
 				color: Color,
 				filled: false,
@@ -28,8 +28,8 @@ namespace SunriseSunset
 			);
 
 			DrawLine(
-				from: Position.MoveToward(Position, Radius),
-				to: _predecessorNodePosition.MoveToward(_predecessorNodePosition, Radius),
+				from: Vector2.Zero.MoveToward(_predecessorNodePosition, Radius),
+				to: _predecessorNodePosition.MoveToward(Vector2.Zero, Radius),
 				color: Color,
 				width: Width,
 				antialiased: false
@@ -42,9 +42,10 @@ namespace SunriseSunset
 			QueueRedraw();
 		}
 
-		public void ApplyTechnologyRescource(Technology rescource)
+		public void ApplyTechnologyRescource(Technology resource)
 		{
-			Icon.Texture = rescource.Icon;
+			Resource = resource;
+			Icon.Texture = Resource.Icon;
 		}
 	}
 }
