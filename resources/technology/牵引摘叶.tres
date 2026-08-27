@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Techonology" format=3 uid="uid://kru2a2spx7d2"]
+
+[ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="1_46btl"]
+[ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Techonology.cs" id="1_tr5r1"]
+[ext_resource type="Resource" uid="uid://chfs05ydssg6v" path="res://resources/goods/matters/藤蔓.tres" id="2_5sh2x"]
+[ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="3_pydwv"]
+[ext_resource type="Resource" uid="uid://bqi60kmnusntw" path="res://resources/buildings/research/芽间研究所.tres" id="4_x1tfo"]
+[ext_resource type="Resource" uid="uid://cyhb2h24lxoeg" path="res://resources/buildings/production/摘叶亭.tres" id="5_2mjvd"]
+
+[resource]
+script = ExtResource("1_tr5r1")
+Name = "牵引摘叶"
+ResearchMaterials = Dictionary[Object, int]({
+ExtResource("1_46btl"): 5,
+ExtResource("2_5sh2x"): 5,
+ExtResource("3_pydwv"): 5
+})
+UnlockBuildings = Array[Object]([ExtResource("5_2mjvd")])
+StationNeeded = ExtResource("4_x1tfo")
+ResearchTime = 10.0
+metadata/_custom_type_script = "uid://r8t0anxp1ujk"

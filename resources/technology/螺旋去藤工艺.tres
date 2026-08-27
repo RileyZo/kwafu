@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Techonology" format=3 uid="uid://dllnmmu8sefq5"]
+
+[ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="1_fi2vk"]
+[ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Techonology.cs" id="1_pg86w"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="2_d12tw"]
+[ext_resource type="Resource" uid="uid://bqi60kmnusntw" path="res://resources/buildings/research/芽间研究所.tres" id="3_7gn8l"]
+[ext_resource type="Resource" uid="uid://dq7jfhter47xh" path="res://resources/buildings/production/去藤处.tres" id="4_5l1g5"]
+
+[resource]
+script = ExtResource("1_pg86w")
+Name = "螺旋去藤工艺"
+ResearchMaterials = Dictionary[Object, int]({
+ExtResource("1_fi2vk"): 5,
+ExtResource("2_d12tw"): 10
+})
+UnlockBuildings = Array[Object]([ExtResource("4_5l1g5")])
+StationNeeded = ExtResource("3_7gn8l")
+ResearchTime = 10.0
+metadata/_custom_type_script = "uid://r8t0anxp1ujk"

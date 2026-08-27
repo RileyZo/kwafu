@@ -82,7 +82,6 @@ Texture = ExtResource("4_k21dh")
 NextTech = []
 Complete = true
 CompleteTime = 5
-CompleteResource = PackedInt32Array(100, 50, 0)
 TechFunctionText = "木材获取 + 5%"
 TechIntroductionText = "我们不生产木材，我们只是木材的搬运工"
 
@@ -98,7 +97,6 @@ Texture = ExtResource("4_k21dh")
 NextTech = []
 Complete = true
 CompleteTime = 5
-CompleteResource = PackedInt32Array(100, 100, 0)
 TechFunctionText = "木材获取 + 5%"
 TechIntroductionText = "木材总量并没有多，我们只是降低了标准来让更多木材合格"
 
@@ -114,7 +112,6 @@ Texture = ExtResource("5_ey52x")
 NextTech = []
 Complete = true
 CompleteTime = 5
-CompleteResource = PackedInt32Array(100, 100, 0)
 TechFunctionText = "石材获取 + 5%"
 TechIntroductionText = "我的手好痛啊~~"
 
@@ -129,7 +126,6 @@ PreviousTech = NodePath("../Tech3")
 Texture = ExtResource("7_7io0d")
 NextTech = []
 CompleteTime = 5
-CompleteResource = PackedInt32Array(50, 50, 150)
 TechFunctionText = "建造加速 +10%"
 TechIntroductionText = "快，再快"
 
@@ -145,7 +141,6 @@ Texture = ExtResource("6_ey52x")
 NextTech = []
 Complete = true
 CompleteTime = 5
-CompleteResource = PackedInt32Array(150, 200, 0)
 TechFunctionText = "食物获取 + 5%"
 TechIntroductionText = "我们连掉落的树皮和地上的草根都吃"
 
@@ -160,7 +155,6 @@ PreviousTech = NodePath("../Tech4")
 Texture = ExtResource("5_ey52x")
 NextTech = []
 CompleteTime = 5
-CompleteResource = PackedInt32Array(200, 100, 0)
 TechFunctionText = "石材获取 + 5%"
 TechIntroductionText = "工头~，稿子又坏了......"
 
@@ -175,7 +169,6 @@ PreviousTech = NodePath("../Tech7")
 Texture = ExtResource("5_ey52x")
 NextTech = []
 CompleteTime = 5
-CompleteResource = PackedInt32Array(200, 200, 200)
 TechFunctionText = "石材获取 + 5%"
 TechIntroductionText = "996的加班成果"
 

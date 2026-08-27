@@ -82,23 +82,5 @@ namespace SunriseSunset
 				if(ResourcesCompare && _TechPreviousComplete && !TechComplete){_Research.Disabled = false;_Research.Text = "研究 ！";}
 			}
 		}
-		public string _ResourceTextTidyUp(int a,int b,int c,int time) // 由于物资还没取名字，先代指
-		{
-			string text= "所需资源：\n";
-			if(a>0){text +=$"	物资1：{a}\n";}
-			if(b>0){text +=$"	物资2：{b}\n";}
-			if(c>0){text +=$"	物资3：{c}\n";}
-			text += $"所需时间：\n	{time} s\n";
-			return text;
-		}
-		public string _ResultsTextTidyUp(string FunctionText, string IntroductionText) // 字符拼接
-		{
-			string text= "科技效果：\n";
-			text = text + FunctionText + "\n\n";
-			text += "科技介绍：\n";
-			text = text + IntroductionText + "\n";
-			return text;
-		}
-
 	}
 }
