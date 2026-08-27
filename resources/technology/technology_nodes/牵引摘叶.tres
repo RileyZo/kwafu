@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="Technology" format=3 uid="uid://kru2a2spx7d2"]
+
+[ext_resource type="Resource" uid="uid://dcih1rxp02whc" path="res://resources/technology/technology_nodes/手工木匠.tres" id="1_mic1a"]
+[ext_resource type="Texture2D" uid="uid://bmd0c1p8d17hs" path="res://resources/technology/icons/keji2.png" id="2_x31vg"]
+[ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="3_wfpe5"]
+[ext_resource type="Resource" uid="uid://chfs05ydssg6v" path="res://resources/goods/matters/藤蔓.tres" id="4_g0xi4"]
+[ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="5_ogjt3"]
+[ext_resource type="Resource" uid="uid://bqi60kmnusntw" path="res://resources/buildings/research/芽间研究所.tres" id="6_fyver"]
+[ext_resource type="Resource" uid="uid://cyhb2h24lxoeg" path="res://resources/buildings/production/摘叶亭.tres" id="7_jlfer"]
+[ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="8_f4ryl"]
+
+[resource]
+script = ExtResource("8_f4ryl")
+Name = "牵引摘叶"
+Icon = ExtResource("2_x31vg")
+FrontierTechnology = ExtResource("1_mic1a")
+ResearchMaterials = Dictionary[Object, int]({
+ExtResource("3_wfpe5"): 5,
+ExtResource("4_g0xi4"): 5,
+ExtResource("5_ogjt3"): 5
+})
+UnlockBuildings = Array[Object]([ExtResource("7_jlfer")])
+StationNeeded = ExtResource("6_fyver")
+ResearchTime = 10.0
+metadata/_custom_type_script = "uid://r8t0anxp1ujk"

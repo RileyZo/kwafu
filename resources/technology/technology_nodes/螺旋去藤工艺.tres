@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Technology" format=3 uid="uid://dllnmmu8sefq5"]
+
+[ext_resource type="Resource" uid="uid://dcih1rxp02whc" path="res://resources/technology/technology_nodes/手工木匠.tres" id="1_bh7qo"]
+[ext_resource type="Texture2D" uid="uid://y6bkmm7brdo8" path="res://resources/technology/icons/keji4.png" id="2_7qmmn"]
+[ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="3_dy0vb"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="4_vvaoj"]
+[ext_resource type="Resource" uid="uid://bqi60kmnusntw" path="res://resources/buildings/research/芽间研究所.tres" id="5_tepfd"]
+[ext_resource type="Resource" uid="uid://dq7jfhter47xh" path="res://resources/buildings/production/去藤处.tres" id="6_mj824"]
+[ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="7_nnk4r"]
+
+[resource]
+script = ExtResource("7_nnk4r")
+Name = "螺旋去藤工艺"
+Icon = ExtResource("2_7qmmn")
+FrontierTechnology = ExtResource("1_bh7qo")
+ResearchMaterials = Dictionary[Object, int]({
+ExtResource("3_dy0vb"): 5,
+ExtResource("4_vvaoj"): 10
+})
+UnlockBuildings = Array[Object]([ExtResource("6_mj824")])
+StationNeeded = ExtResource("5_tepfd")
+ResearchTime = 10.0
+metadata/_custom_type_script = "uid://r8t0anxp1ujk"

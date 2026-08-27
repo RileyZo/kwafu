@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://drvjc00dbkx17"]
+
+[ext_resource type="Script" uid="uid://oqsmcsmoc2hr" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologyNode.cs" id="1_0mp4b"]
+[ext_resource type="Texture2D" uid="uid://dxomg7vtyvo8s" path="res://resources/technology/icons/keji0.png" id="1_s0val"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sbmf0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e8dj0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ihxvq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a677k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v5jm7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ch4ye"]
+
+[node name="TechnologyNode" type="Control" unique_id=305423794 node_paths=PackedStringArray("Button", "Icon")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0mp4b")
+Button = NodePath("MarginContainer/Button")
+Icon = NodePath("MarginContainer/TextureRect")
+Radius = 32.0
+Color = Color(1, 1, 1, 1)
+Width = 3.0
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1188972487]
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=334617833]
+layout_mode = 2
+texture = ExtResource("1_s0val")
+
+[node name="Button" type="Button" parent="MarginContainer" unique_id=296198757]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_sbmf0")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_e8dj0")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ihxvq")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_a677k")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_v5jm7")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ch4ye")

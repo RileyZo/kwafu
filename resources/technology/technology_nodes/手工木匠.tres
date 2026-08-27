@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Technology" format=3 uid="uid://dcih1rxp02whc"]
+
+[ext_resource type="Texture2D" uid="uid://y6bkmm7brdo8" path="res://resources/technology/icons/keji4.png" id="1_pd17j"]
+[ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="2_qkatn"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="3_54n3w"]
+[ext_resource type="Resource" uid="uid://chfs05ydssg6v" path="res://resources/goods/matters/藤蔓.tres" id="4_qv65c"]
+[ext_resource type="Resource" uid="uid://bqi60kmnusntw" path="res://resources/buildings/research/芽间研究所.tres" id="5_vjpjl"]
+[ext_resource type="Resource" uid="uid://ykeloy7a44cj" path="res://resources/buildings/production/木匠作坊.tres" id="6_fp7dm"]
+[ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="7_h6xor"]
+
+[resource]
+script = ExtResource("7_h6xor")
+Name = "手工木匠"
+Icon = ExtResource("1_pd17j")
+ResearchMaterials = Dictionary[Object, int]({
+ExtResource("2_qkatn"): 10,
+ExtResource("3_54n3w"): 10,
+ExtResource("4_qv65c"): 10
+})
+UnlockBuildings = Array[Object]([ExtResource("6_fp7dm")])
+StationNeeded = ExtResource("5_vjpjl")
+ResearchTime = 20.0
+metadata/_custom_type_script = "uid://r8t0anxp1ujk"

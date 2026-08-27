@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Technology" format=3 uid="uid://duuxf3qkj6nj1"]
+
+[ext_resource type="Resource" uid="uid://b0mjjbaxufhh1" path="res://resources/technology/technology_nodes/伐木技巧.tres" id="1_ula33"]
+[ext_resource type="Texture2D" uid="uid://vjyd5xw6baxk" path="res://resources/technology/icons/keji3.png" id="2_6jtsr"]
+[ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="3_l2rok"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="4_2tvut"]
+[ext_resource type="Resource" uid="uid://bqi60kmnusntw" path="res://resources/buildings/research/芽间研究所.tres" id="5_f5ygi"]
+[ext_resource type="Resource" uid="uid://denux8s0l5twu" path="res://resources/buildings/production/菌槽农场.tres" id="6_5o4wo"]
+[ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="7_y0q81"]
+
+[resource]
+script = ExtResource("7_y0q81")
+Name = "划线菌槽"
+Icon = ExtResource("2_6jtsr")
+FrontierTechnology = ExtResource("1_ula33")
+ResearchMaterials = Dictionary[Object, int]({
+ExtResource("3_l2rok"): 10,
+ExtResource("4_2tvut"): 10
+})
+UnlockBuildings = Array[Object]([ExtResource("6_5o4wo")])
+StationNeeded = ExtResource("5_f5ygi")
+ResearchTime = 20.0
+metadata/_custom_type_script = "uid://r8t0anxp1ujk"
