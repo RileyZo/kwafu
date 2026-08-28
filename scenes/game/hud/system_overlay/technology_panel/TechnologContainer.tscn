@@ -18,7 +18,6 @@
 [node name="TechnologContainer" type="ScrollContainer" unique_id=122109218]
 size_flags_vertical = 3
 script = ExtResource("1_6ixt3")
-CancelSelectTime = 200
 
 [node name="TechnologyView" type="Button" parent="." unique_id=1672694562]
 clip_children = 1
@@ -39,6 +38,7 @@ grow_vertical = 2
 mouse_filter = 1
 script = ExtResource("1_fcgkp")
 TechnologyNodeScene = ExtResource("2_6ixt3")
+ViewMargin = 512.0
 VerticalSpacing = 256.0
 HorizontalSpacing = 256.0
 ConnectLineWidth = 3.0

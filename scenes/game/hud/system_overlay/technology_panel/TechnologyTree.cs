@@ -12,6 +12,7 @@ namespace SunriseSunset
         [Signal] public delegate void VisibleRectAdjustedEventHandler(Vector2 size);
 
         [Export] private PackedScene TechnologyNodeScene;
+        [Export] private float ViewMargin;
         [Export] private float VerticalSpacing;
         [Export] private float HorizontalSpacing;
         [Export] private float ConnectLineWidth;
@@ -77,8 +78,8 @@ namespace SunriseSunset
                 nodes.Min(node => node.Position.Y)
             );
 
-            Vector2 screenSize = GetViewportRect().Size;
-            Vector2 visibleSize = maxPosition - minPosition + screenSize;
+            Vector2 marginSize = new Vector2(ViewMargin * 2, ViewMargin * 2);
+            Vector2 visibleSize = maxPosition - minPosition + marginSize;
 
             EmitSignal(SignalName.VisibleRectAdjusted, visibleSize);
 
