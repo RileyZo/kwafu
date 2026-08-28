@@ -13,6 +13,5 @@ namespace SunriseSunset.Definitions
 		[Export] public Dictionary<Good, int> ResearchMaterials;
 		[Export] public Array<Building> UnlockBuildings;
 		[Export] public ResearchBuilding StationNeeded;
-		[Export] public float ResearchTime;
 	}
 }

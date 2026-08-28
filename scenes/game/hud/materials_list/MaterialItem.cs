@@ -4,7 +4,7 @@ using System;
 
 namespace SunriseRunset
 {
-    public partial class MaterialItem : HBoxContainer
+    public partial class MaterialItem : Control
     {
         [Export] public TextureRect Icon;
         [Export] public Label NameLabel;

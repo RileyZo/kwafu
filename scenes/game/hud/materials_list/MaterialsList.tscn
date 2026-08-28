@@ -4,5 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://doxxwtsoksevf" path="res://scenes/game/hud/materials_list/MaterialItem.tscn" id="2_0i07f"]
 
 [node name="MaterialsList" type="VBoxContainer" unique_id=1918652846]
+theme_override_constants/separation = 12
 script = ExtResource("1_7k1kp")
 MaterialItemScene = ExtResource("2_0i07f")
