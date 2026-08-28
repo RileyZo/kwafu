@@ -8,9 +8,8 @@ namespace SunriseSunset
 {
     public partial class TechnologyTree : Control
     {
+        [Signal] public delegate void TechnologNodeCreatedEventHandler(TechnologyNode node);
         [Signal] public delegate void VisibleRectAdjustedEventHandler(Vector2 size);
-        [Signal] public delegate void SelectedTechnologyNodeEventHandler(Technology technology);
-        [Signal] public delegate void SelectedCancelEventHandler();
 
         [Export] private PackedScene TechnologyNodeScene;
         [Export] private float VerticalSpacing;
@@ -23,17 +22,20 @@ namespace SunriseSunset
         private TechnologyNode _lastSelectedNode = null;
         private readonly List<Vector2> _connectLinePoints = [];
 
+        // 入节点树时就开始生成科技树
         public override void _EnterTree()
         {
             _technologyService = ServiceFinder.FindService<TechnologyService>(this);
             DrawTechnologyTree();
         }
 
+        // 绘制科技节点之间的连接线
         public override void _Draw()
         {
             DrawMultiline(_connectLinePoints.ToArray(), ConnectLineColor, ConnectLineWidth);
         }
 
+        // 绘制科技树
         private void DrawTechnologyTree()
         {
             // 为每个科技资源实例化节点
@@ -41,22 +43,9 @@ namespace SunriseSunset
             {
                 TechnologyNode scene = TechnologyNodeScene.Instantiate<TechnologyNode>();
                 AddChild(scene);
-                scene.ApplyTechnologyRescource(resource);
-                scene.SelectedStateChanged += (isSelect) =>
-                {
-                    if (isSelect)
-                    {
-                        if (_lastSelectedNode != null) _lastSelectedNode.IsSelected = false;
-                        _lastSelectedNode = scene;
-                        EmitSignal(SignalName.SelectedTechnologyNode, resource);
-                    }
-                    else
-                    {
-                        _lastSelectedNode = null;
-                        EmitSignal(SignalName.SelectedCancel);
-                    }
-                };
+                scene.Resource = resource;
                 _technologyMap.Add(resource, scene);
+                EmitSignal(SignalName.TechnologNodeCreated, scene);
             }
 
             // 实例化布局管理器并执行布局
@@ -69,9 +58,11 @@ namespace SunriseSunset
             );
             layoutManager.ApplyLayout();
 
+            // 调整容器可视大小
             AdjustVisibaleRect();
         }
 
+        // 根据科技树极值大小调整容器的可视大小和中心位置
         private void AdjustVisibaleRect()
         {
             List<TechnologyNode> nodes = _technologyMap.Values.ToList();
@@ -87,11 +78,11 @@ namespace SunriseSunset
             );
 
             Vector2 screenSize = GetViewportRect().Size;
-            Vector2 visibleRect = maxPosition - minPosition + screenSize;
+            Vector2 visibleSize = maxPosition - minPosition + screenSize;
 
-            EmitSignal(SignalName.VisibleRectAdjusted, visibleRect);
+            EmitSignal(SignalName.VisibleRectAdjusted, visibleSize);
 
-            Position = (visibleRect - maxPosition - minPosition) / 2;
+            Position = (visibleSize - maxPosition - minPosition) / 2;
         }
 
         /// <summary>
@@ -103,11 +94,13 @@ namespace SunriseSunset
             private readonly List<Technology> _technologies;
             private readonly float _verticalSpacing;
             private readonly float _horizontalSpacing;
+            private readonly float _nodeWidth;
 
-            private readonly Dictionary<Technology, List<Technology>> _childrenMap = [];
-            private readonly List<Technology> _roots = [];
-            private readonly Dictionary<Technology, float> _subtreeWidthMap = [];
-            private readonly Dictionary<Technology, Vector2> _positionMap = [];
+            private readonly Dictionary<Technology, List<Technology>> _childrenMap = new();
+            private readonly List<Technology> _roots = new();
+            private readonly Dictionary<Technology, int> _depthMap = new();
+            private readonly Dictionary<Technology, float> _orderMap = new(); // 节点序号（叶子为整数，内部为子节点平均值）
+            private readonly Dictionary<Technology, Vector2> _positionMap = new();
             private List<Vector2> _connectLinePoints;
 
             public TreeLayoutManager(
@@ -122,12 +115,23 @@ namespace SunriseSunset
                 _technologies = technologies;
                 _verticalSpacing = verticalSpacing;
                 _horizontalSpacing = horizontalSpacing;
+
+                // 获取节点实际宽度，若无法获取则使用默认值
+                float nodeWidth = 100f;
+                if (technologyMap.Count > 0)
+                {
+                    var firstNode = technologyMap.Values.First();
+                    if (firstNode.Size.X > 0)
+                        nodeWidth = firstNode.Size.X;
+                }
+                _nodeWidth = nodeWidth;
             }
 
             public void ApplyLayout()
             {
                 BuildHierarchy();
-                CalculateSubtreeWidths();
+                CalculateDepths();
+                CalculateOrders();
                 CalculatePositions();
                 ApplyPositionsAndLines();
             }
@@ -142,97 +146,92 @@ namespace SunriseSunset
                     }
                     else
                     {
-                        if (!_childrenMap.TryGetValue(technology.FrontierTechnology, out List<Technology> value))
+                        if (!_childrenMap.TryGetValue(technology.FrontierTechnology, out var children))
                         {
-                            value = new List<Technology>();
-                            _childrenMap[technology.FrontierTechnology] = value;
+                            children = new List<Technology>();
+                            _childrenMap[technology.FrontierTechnology] = children;
                         }
-
-                        value.Add(technology);
+                        children.Add(technology);
                     }
                 }
             }
 
-            private void CalculateSubtreeWidths()
+            private void CalculateDepths()
             {
-                foreach (Technology root in _roots)
+                // 从根开始广度优先设置深度
+                Queue<Technology> queue = new();
+                foreach (var root in _roots)
                 {
-                    CalculateSubtreeWidth(root);
+                    _depthMap[root] = 0;
+                    queue.Enqueue(root);
+                }
+
+                while (queue.Count > 0)
+                {
+                    var current = queue.Dequeue();
+                    int currentDepth = _depthMap[current];
+
+                    if (_childrenMap.TryGetValue(current, out var children))
+                    {
+                        foreach (var child in children)
+                        {
+                            _depthMap[child] = currentDepth + 1;
+                            queue.Enqueue(child);
+                        }
+                    }
                 }
             }
 
-            private float CalculateSubtreeWidth(Technology node)
+            private void CalculateOrders()
             {
-                if (!_childrenMap.TryGetValue(node, out List<Technology> value) || value.Count == 0)
+                // 使用中序遍历为叶子节点分配递增序号，内部节点取子节点序号平均值
+                int leafCounter = 0;
+                foreach (var root in _roots)
                 {
-                    // 叶子节点
-                    _subtreeWidthMap[node] = 1.0f;
-                    return 1.0f;
+                    AssignOrder(root, ref leafCounter);
+                }
+            }
+
+            private float AssignOrder(Technology node, ref int leafCounter)
+            {
+                if (!_childrenMap.TryGetValue(node, out var children) || children.Count == 0)
+                {
+                    // 叶子节点：分配序号并返回
+                    _orderMap[node] = leafCounter;
+                    leafCounter++;
+                    return _orderMap[node];
                 }
 
-                float totalWidth = 0;
-                foreach (Technology child in value)
+                // 内部节点：递归计算子节点序号，然后取平均值
+                float sum = 0;
+                foreach (var child in children)
                 {
-                    totalWidth += CalculateSubtreeWidth(child);
+                    sum += AssignOrder(child, ref leafCounter);
                 }
-
-                // 添加子节点之间的间距
-                totalWidth += (value.Count - 1) * 0.5f;
-
-                _subtreeWidthMap[node] = totalWidth;
-                return totalWidth;
+                float avg = sum / children.Count;
+                _orderMap[node] = avg;
+                return avg;
             }
 
             private void CalculatePositions()
             {
-                // 找到最大深度
-                int maxDepth = GetMaxDepth();
+                int maxDepth = 0;
+                foreach (var depth in _depthMap.Values)
+                    maxDepth = Mathf.Max(maxDepth, depth);
 
-                // 为每个根节点分配水平空间的起始位置
-                float currentX = 0;
-                foreach (Technology root in _roots)
+                foreach (var technology in _technologies)
                 {
-                    PositionSubtree(root, currentX, 0, maxDepth);
-                    currentX += _subtreeWidthMap[root] + _horizontalSpacing;
+                    int depth = _depthMap[technology];
+                    float order = _orderMap[technology];
+
+                    // X坐标：序号乘以单位宽度（节点宽度+水平间距），这样同一深度节点间隔基本均匀
+                    float x = order * (_nodeWidth + _horizontalSpacing);
+
+                    // Y坐标：根在底部，深度越大Y越小
+                    float y = (maxDepth - depth) * _verticalSpacing;
+
+                    _positionMap[technology] = new Vector2(x, y);
                 }
-            }
-
-            private void PositionSubtree(Technology node, float startX, int depth, int maxDepth)
-            {
-                // 计算节点X坐标（子树中心）
-                float nodeX;
-
-                if (!_childrenMap.ContainsKey(node) || _childrenMap[node].Count == 0)
-                {
-                    // 叶子节点
-                    nodeX = startX;
-                }
-                else
-                {
-                    // 计算子节点的中心位置
-                    float totalChildrenWidth = 0;
-
-                    foreach (Technology child in _childrenMap[node])
-                    {
-                        totalChildrenWidth += _subtreeWidthMap[child];
-                    }
-
-                    // 节点位于子节点范围的中间
-                    nodeX = startX + (totalChildrenWidth - 1.0f) / 2.0f;
-
-                    // 递归定位子节点
-                    float currentChildX = startX;
-                    foreach (Technology child in _childrenMap[node])
-                    {
-                        PositionSubtree(child, currentChildX, depth + 1, maxDepth);
-                        currentChildX += _subtreeWidthMap[child] + 0.5f;
-                    }
-                }
-
-                // Y坐标：从底部向上
-                float y = (maxDepth - depth) * _verticalSpacing;
-
-                _positionMap[node] = new Vector2(nodeX * _horizontalSpacing, y);
             }
 
             private void ApplyPositionsAndLines()
@@ -249,41 +248,12 @@ namespace SunriseSunset
 
                     if (technology.FrontierTechnology != null &&
                         _technologyMap.ContainsKey(technology.FrontierTechnology) &&
-                        _positionMap.TryGetValue(technology.FrontierTechnology, out Vector2 aimPosition))
+                        _positionMap.TryGetValue(technology.FrontierTechnology, out Vector2 parentPos))
                     {
-                        _connectLinePoints.Add(position.MoveToward(aimPosition, node.OutlineRadius));
-                        _connectLinePoints.Add(aimPosition.MoveToward(position, node.OutlineRadius));
+                        _connectLinePoints.Add(position.MoveToward(parentPos, node.OutlineRadius));
+                        _connectLinePoints.Add(parentPos.MoveToward(position, node.OutlineRadius));
                     }
                 }
-            }
-
-            private int GetMaxDepth()
-            {
-                int maxDepth = 0;
-
-                foreach (Technology root in _roots)
-                {
-                    maxDepth = Mathf.Max(maxDepth, GetDepth(root, 0));
-                }
-
-                return maxDepth;
-            }
-
-            private int GetDepth(Technology node, int currentDepth)
-            {
-                if (!_childrenMap.TryGetValue(node, out List<Technology> value) || value.Count == 0)
-                {
-                    return currentDepth;
-                }
-
-                int maxChildDepth = currentDepth;
-                foreach (Technology child in value)
-                {
-                    maxChildDepth = Mathf.Max(maxChildDepth,
-                        GetDepth(child, currentDepth + 1));
-                }
-
-                return maxChildDepth;
             }
         }
     }

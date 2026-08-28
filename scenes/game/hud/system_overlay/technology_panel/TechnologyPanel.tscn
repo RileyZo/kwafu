@@ -2,10 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dmuvixgaabw8e" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologyPanel.cs" id="1_fsuek"]
 [ext_resource type="Script" uid="uid://d1n1d3woy16m4" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologyInfo.cs" id="2_gsph4"]
-[ext_resource type="Script" uid="uid://ddsdxutru1ypo" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologyTree.cs" id="2_oyvsp"]
 [ext_resource type="PackedScene" uid="uid://ek363mgeu6ui" path="res://scenes/game/hud/materials_list/MaterialsList.tscn" id="3_c67vf"]
-[ext_resource type="PackedScene" uid="uid://drvjc00dbkx17" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologyNode.tscn" id="3_trx47"]
-[ext_resource type="Script" uid="uid://ce7a6wo6xj5m7" path="res://components/MouseDragComponent.cs" id="4_60cjw"]
+[ext_resource type="PackedScene" uid="uid://b66bueqf6j210" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologContainer.tscn" id="4_60cjw"]
 
 [node name="TechnologyPanel" type="Control" unique_id=466653287]
 layout_mode = 3
@@ -15,6 +13,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fsuek")
+ClickedSpaceJudgment = 200
 
 [node name="BackgroundPanel" type="PanelContainer" parent="." unique_id=397733245]
 layout_mode = 1
@@ -23,7 +22,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="BackgroundPanel" unique_id=673898937]
 layout_mode = 2
@@ -98,29 +96,8 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 16
 
-[node name="ScrollContainer" type="ScrollContainer" parent="BackgroundPanel/HBoxContainer/OperationLayout" unique_id=1087394049]
+[node name="TechnologContainer" parent="BackgroundPanel/HBoxContainer/OperationLayout" unique_id=122109218 instance=ExtResource("4_60cjw")]
 layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VisibleRect" type="Control" parent="BackgroundPanel/HBoxContainer/OperationLayout/ScrollContainer" unique_id=877925254]
-clip_children = 1
-layout_mode = 2
-mouse_filter = 1
-
-[node name="TechnologyTree" type="Control" parent="BackgroundPanel/HBoxContainer/OperationLayout/ScrollContainer/VisibleRect" unique_id=212842603]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
-script = ExtResource("2_oyvsp")
-TechnologyNodeScene = ExtResource("3_trx47")
-VerticalSpacing = 256.0
-HorizontalSpacing = 256.0
-ConnectLineWidth = 3.0
-ConnectLineColor = Color(1, 1, 1, 1)
 
 [node name="Close" type="Button" parent="BackgroundPanel/HBoxContainer/OperationLayout" unique_id=21104625]
 custom_minimum_size = Vector2(256, 0)
@@ -128,14 +105,6 @@ layout_mode = 2
 size_flags_horizontal = 8
 text = "关闭"
 
-[node name="MouseDragComponent" type="Node" parent="." unique_id=1554428960]
-script = ExtResource("4_60cjw")
-metadata/_custom_type_script = "uid://ce7a6wo6xj5m7"
-
-[connection signal="gui_input" from="." to="MouseDragComponent" method="HandleInput"]
-[connection signal="SelectedCancel" from="BackgroundPanel/HBoxContainer/OperationLayout/ScrollContainer/VisibleRect/TechnologyTree" to="BackgroundPanel/HBoxContainer/TechnologyInfo" method="hide"]
-[connection signal="SelectedTechnologyNode" from="BackgroundPanel/HBoxContainer/OperationLayout/ScrollContainer/VisibleRect/TechnologyTree" to="BackgroundPanel/HBoxContainer/TechnologyInfo" method="ShowTechnologyData"]
-[connection signal="VisibleRectAdjusted" from="BackgroundPanel/HBoxContainer/OperationLayout/ScrollContainer/VisibleRect/TechnologyTree" to="BackgroundPanel/HBoxContainer/OperationLayout/ScrollContainer/VisibleRect" method="set_custom_minimum_size"]
+[connection signal="NodeSelectCancel" from="BackgroundPanel/HBoxContainer/OperationLayout/TechnologContainer" to="BackgroundPanel/HBoxContainer/TechnologyInfo" method="hide"]
+[connection signal="NodeSelected" from="BackgroundPanel/HBoxContainer/OperationLayout/TechnologContainer" to="BackgroundPanel/HBoxContainer/TechnologyInfo" method="ShowTechnologyData"]
 [connection signal="pressed" from="BackgroundPanel/HBoxContainer/OperationLayout/Close" to="." method="Close"]
-[connection signal="DragMove" from="MouseDragComponent" to="." method="OnDragMove"]
-[connection signal="DragStart" from="MouseDragComponent" to="." method="OnDragStart"]

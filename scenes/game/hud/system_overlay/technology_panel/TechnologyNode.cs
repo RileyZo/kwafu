@@ -42,8 +42,19 @@ namespace SunriseSunset
 			}
 		}
 
+		public Technology Resource
+		{
+			get => _resource;
+			set
+			{
+				_resource = value;
+                Icon.Texture = value.Icon;
+            }
+		}
+
 		private bool _isHover = false;
 		private bool _isSelected = false;
+		private Technology _resource;
 
         public override void _EnterTree()
         {
@@ -96,11 +107,6 @@ namespace SunriseSunset
 				);
 			}
         }
-
-		public void ApplyTechnologyRescource(Technology resource)
-		{
-			Icon.Texture = resource.Icon;
-		}
 
 		public void OnButtonPressed() => IsSelected = !IsSelected;
 	}
