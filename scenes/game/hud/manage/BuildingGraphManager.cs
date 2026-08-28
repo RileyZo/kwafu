@@ -8,6 +8,7 @@ namespace SunriseSunset
 	{
         [Signal]public delegate void FocusChangeToManagePanelEventHandler(Build _build,Road _road,int _focusStatus);
         [Signal]public delegate void UpdateInfoEventHandler();
+        [Signal]public delegate void DiscoverStartingPointEventHandler();
 		private RegionsService _regionService;
 		private PackedScene BuildingGraphScene = GD.Load<PackedScene>("res://scenes/game/hud/building_system/BuildingGraph.tscn");
         private bool AccessPoint;
@@ -33,7 +34,10 @@ namespace SunriseSunset
 		{
 			EmitSignal(SignalName.UpdateInfo);
 		}
-
+        public void _DiscoverStartingPoint()
+		{
+			EmitSignal(SignalName.DiscoverStartingPoint);
+		}
         private void RegionCreated(MigrationRegion region) // 新建区域
         {
             BuildingGraph BuildingGraph = BuildingGraphScene.Instantiate<BuildingGraph>();
@@ -43,10 +47,13 @@ namespace SunriseSunset
             _regionMap.Add(region, BuildingGraph);
             BuildingGraph.FocusChangeToRegionsManager += FocusChange;
             BuildingGraph.UpdateInfo += _UpdateInfo;
+            BuildingGraph.DiscoverStartingPoint += _DiscoverStartingPoint;
         }
         private void RegionRemove(MigrationRegion region) // 销毁区域
         {
             region.BuildingGraph.FocusChangeToRegionsManager -= FocusChange;
+            region.BuildingGraph.UpdateInfo -= _UpdateInfo;
+            region.BuildingGraph.DiscoverStartingPoint -= _DiscoverStartingPoint;
             _regionMap.Remove(region);
         }
         

@@ -5,11 +5,13 @@
 [ext_resource type="Script" uid="uid://d0g58ifwuv42m" path="res://scenes/game/hud/manage/BuildingSingletonManage.cs" id="2_pcofl"]
 [ext_resource type="Script" uid="uid://b3l7i6b6ctbb4" path="res://scenes/game/hud/manage/BuildInformation.cs" id="2_qcr18"]
 [ext_resource type="Texture2D" uid="uid://kkhsky7644m" path="res://scenes/game/hud/building_system/jianzai0.png" id="4_0ocji"]
+[ext_resource type="Script" uid="uid://dt7d0742uuw8l" path="res://scenes/game/hud/manage/RoadInformation.cs" id="6_emki0"]
 [ext_resource type="Script" uid="uid://c1qm2qb37k2qi" path="res://scenes/game/hud/manage/BuildingGraphManager.cs" id="6_qcr18"]
+[ext_resource type="Script" uid="uid://dc76d4svxkfdh" path="res://scenes/game/hud/manage/StartPoint.cs" id="7_u22cq"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kfctc"]
 
-[node name="ManagePanel" type="HBoxContainer" unique_id=366021249 node_paths=PackedStringArray("PopoutTab", "Title", "SubTitle", "ShowTab", "BuildingList", "BuildInformation")]
+[node name="ManagePanel" type="HBoxContainer" unique_id=366021249 node_paths=PackedStringArray("PopoutTab", "Title", "SubTitle", "ShowTab", "BuildingList", "BuildInformation", "RoadInformation", "StartPoint")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -23,6 +25,8 @@ SubTitle = NodePath("PopoutTab/BuildingInfo/Layout/TitlePanel/VBoxContainer/SubT
 ShowTab = NodePath("PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab")
 BuildingList = NodePath("PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildingList")
 BuildInformation = NodePath("PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation")
+RoadInformation = NodePath("PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/RoadInformation")
+StartPoint = NodePath("PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPoint")
 ViewOffset = Vector2(1024, 0)
 ViewZoom = Vector2(0.5, 0.5)
 
@@ -68,7 +72,7 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_kfctc")
-current_tab = 1
+current_tab = 3
 tabs_visible = false
 
 [node name="BuildingList" type="ScrollContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab" unique_id=84920619 node_paths=PackedStringArray("BuilingListContainer")]
@@ -93,6 +97,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 
 [node name="BuildInformation" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab" unique_id=1674570687 node_paths=PackedStringArray("BuildIcon", "BuildName", "BuildBasics", "BuildUpgrade", "BuildButtonUpgrade", "BuildButtonDemolish")]
+visible = false
 layout_mode = 2
 script = ExtResource("2_qcr18")
 BuildIcon = NodePath("NameAndIcon/Icon")
@@ -186,6 +191,105 @@ size_flags_horizontal = 8
 theme_override_font_sizes/font_size = 35
 text = "拆除"
 
+[node name="RoadInformation" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab" unique_id=514093535 node_paths=PackedStringArray("RoadName", "RoadBasics", "BuildRoad")]
+visible = false
+layout_mode = 2
+script = ExtResource("6_emki0")
+RoadName = NodePath("Name")
+RoadBasics = NodePath("BuildInformation/List/RoadBasics")
+BuildRoad = NodePath("BuildRoad")
+metadata/_tab_index = 2
+
+[node name="Name" type="Label" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/RoadInformation" unique_id=551594976]
+custom_minimum_size = Vector2(0, 70)
+custom_maximum_size = Vector2(-1, 70)
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_font_sizes/font_size = 60
+text = "道路"
+
+[node name="BuildInformation" type="ScrollContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/RoadInformation" unique_id=1859960293]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="List" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/RoadInformation/BuildInformation" unique_id=222957013]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 30
+
+[node name="RoadBasics" type="RichTextLabel" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/RoadInformation/BuildInformation/List" unique_id=2053132831]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+mouse_filter = 1
+theme_override_font_sizes/normal_font_size = 34
+bbcode_enabled = true
+text = "建造所需：
+[color=red]	- [/color]物资1 100
+[color=green]	- [/color]物资2 200
+	用时 5 s
+"
+fit_content = true
+
+[node name="BuildRoad" type="Button" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/RoadInformation" unique_id=724787864]
+custom_minimum_size = Vector2(0, 60)
+custom_maximum_size = Vector2(-1, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 35
+text = "建造该路径"
+
+[node name="StartPoint" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab" unique_id=1558503194 node_paths=PackedStringArray("TheTitle", "TextBasics", "Selected")]
+layout_mode = 2
+script = ExtResource("7_u22cq")
+TheTitle = NodePath("Name")
+TextBasics = NodePath("BuildInformation/List/Text")
+Selected = NodePath("Selected")
+metadata/_tab_index = 3
+
+[node name="Name" type="Label" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPoint" unique_id=1064465166]
+custom_minimum_size = Vector2(0, 70)
+custom_maximum_size = Vector2(-1, 70)
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_font_sizes/font_size = 60
+text = "迁徙！"
+
+[node name="BuildInformation" type="ScrollContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPoint" unique_id=1181667188]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="List" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPoint/BuildInformation" unique_id=48494984]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 30
+
+[node name="Text" type="RichTextLabel" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPoint/BuildInformation/List" unique_id=853380764]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+mouse_filter = 1
+theme_override_font_sizes/normal_font_size = 34
+bbcode_enabled = true
+text = "	选中以在这里扎根，选中后不可更改，请谨慎选择
+
+	繁荣的起点！"
+fit_content = true
+
+[node name="Selected" type="Button" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPoint" unique_id=72570445]
+custom_minimum_size = Vector2(0, 60)
+custom_maximum_size = Vector2(-1, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 35
+text = "选中该点"
+
 [node name="MainOperationPanel" type="PanelContainer" parent="." unique_id=1231549252]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -210,5 +314,11 @@ metadata/_tab_index = 1
 metadata/_tab_name = "其它页面"
 
 [connection signal="ButtonBuilding" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildingList" to="." method="ButtonToBuilding"]
+[connection signal="pressed" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/DownButton/Upgrade" to="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation" method="UpgradeButtonBuilding"]
+[connection signal="pressed" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/DownButton/Demolish" to="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation" method="DemolishButtonBuilding"]
+[connection signal="pressed" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/RoadInformation/BuildRoad" to="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/RoadInformation" method="BuildRoadButtonBuilding"]
+[connection signal="BuildAStartPoint" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPoint" to="." method="BuildAStartPoint"]
+[connection signal="pressed" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPoint/Selected" to="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPoint" method="BuildStartPoint"]
+[connection signal="DiscoverStartingPoint" from="MainOperationPanel/ManageTab/BuildingGraphManager" to="." method="_DiscoverStartingPoint"]
 [connection signal="FocusChangeToManagePanel" from="MainOperationPanel/ManageTab/BuildingGraphManager" to="." method="FocusChange"]
 [connection signal="UpdateInfo" from="MainOperationPanel/ManageTab/BuildingGraphManager" to="." method="_UpdateInfo"]

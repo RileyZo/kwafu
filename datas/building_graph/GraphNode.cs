@@ -28,7 +28,7 @@ namespace SunriseSunset.Data
         /// <summary>
         /// 该节点建造的建筑。
         /// </summary>
-        public Building? Building;
+        public Building Building;
         
     }
 }

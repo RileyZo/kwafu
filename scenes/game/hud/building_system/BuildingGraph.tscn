@@ -47,9 +47,13 @@ script = ExtResource("6_4oipj")
 metadata/_custom_type_script = "uid://dyvh8wudgal8v"
 
 [connection signal="SetScrollContainer" from="ScrollContainer/BuildAndRoadManager" to="." method="SetScrollContainerMaxHV"]
+[connection signal="DiscoverStartingPoint" from="ScrollContainer/BuildAndRoadManager/BuildPool" to="." method="_DiscoverStartingPoint"]
 [connection signal="FocusChangeToBuild" from="ScrollContainer/BuildAndRoadManager/BuildPool" to="." method="FocusChangeToBuild"]
+[connection signal="ReDraw" from="ScrollContainer/BuildAndRoadManager/BuildPool" to="ScrollContainer/BuildAndRoadManager" method="ReDraw"]
 [connection signal="UpdateInfo" from="ScrollContainer/BuildAndRoadManager/BuildPool" to="." method="_UpdateInfo"]
 [connection signal="FocusChangeToRoad" from="ScrollContainer/BuildAndRoadManager/RoadPool" to="." method="FocusChangeToRoad"]
+[connection signal="ReDraw" from="ScrollContainer/BuildAndRoadManager/RoadPool" to="ScrollContainer/BuildAndRoadManager" method="ReDraw"]
+[connection signal="UpdateInfo" from="ScrollContainer/BuildAndRoadManager/RoadPool" to="." method="_UpdateInfo"]
 [connection signal="DragEnd" from="MouseDragComponent" to="." method="MuseDragEnd"]
 [connection signal="DragMove" from="MouseDragComponent" to="." method="MouseDragMove"]
 [connection signal="DragStart" from="MouseDragComponent" to="." method="MuseDragStart"]

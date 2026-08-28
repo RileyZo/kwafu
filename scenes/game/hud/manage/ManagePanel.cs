@@ -12,12 +12,15 @@ namespace SunriseSunset
 		[Export] public TabContainer ShowTab;
 		[Export] public BuildingSingletonManage BuildingList;
 		[Export] public BuildInformation BuildInformation;
+		[Export] public RoadInformation RoadInformation;
+		[Export] public StartPoint StartPoint;
 
 		[Export] public Vector2 ViewOffset;
 		[Export] public Vector2 ViewZoom;
 		public Build Build;
 		public Road Road;
 		public int FocusStatus;
+		public bool DiscoverStartingPoint = false;
 
 		private CameraService _cameraService;
 		private RegionsService _regionService;
@@ -40,12 +43,21 @@ namespace SunriseSunset
 			};
 			PopoutTab.CurrentTab = 0;
         }
+		public void _DiscoverStartingPoint()
+		{
+			DiscoverStartingPoint = true;
+		}
 		public void ButtonToBuilding(Building building)
 		{
 			Build.SetBuildBuilding(building);
 		}
 		public void FocusChange(Build _build,Road _road,int _focusStatus) // 伪焦点更改
 		{
+			if (!DiscoverStartingPoint) // 没有迁入点时
+			{
+				if(_focusStatus==1){_focusStatus = 3;}
+				else _focusStatus = 0;
+			}
 			Build = _build;
 			Road = _road;
 			FocusStatus = _focusStatus;
@@ -62,6 +74,10 @@ namespace SunriseSunset
 				case 2:
 					PopoutTab.CurrentTab = 1;
 					FocusChangeGiveRoad(_road);
+					break;
+				case 3:
+					PopoutTab.CurrentTab = 1;
+					SetStartingPoint(_build);
 					break;
 			}
 		}
@@ -82,7 +98,22 @@ namespace SunriseSunset
 		}
 		public void FocusChangeGiveRoad(Road _road)
 		{
-			
+			Title.Text = "路径信息";
+			SubTitle.Text = "桥梁" + _road.Cost;
+			ShowTab.CurrentTab = 2;
+			RoadInformation.WriteNodeInformation(_road);
+		}
+		public void SetStartingPoint(Build _build)
+		{
+			Title.Text = "发展之前";
+			SubTitle.Text = "";
+			ShowTab.CurrentTab = 3;
+			StartPoint.SetBuild(_build);
+		}
+		public void BuildAStartPoint(Build _build)
+		{
+			DiscoverStartingPoint = true;
+			_build.FocusRe();
 		}
 		public void _UpdateInfo()
 		{

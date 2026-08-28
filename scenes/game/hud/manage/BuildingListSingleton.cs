@@ -42,24 +42,7 @@ namespace SunriseSunset
 			Dictionary<Good, int> regionGoods = _regionService.CurrentRegion.Goods;
 			foreach (var (k,v) in _Res.Materials) // 物资
 			{
-				if(regionGoods.TryGetValue(k, out int count))
-				{
-					GD.Print("物资:"+count);
-				}
-			}
-			foreach (var (k,v) in _Res.Materials) // 物资
-			{
-				if(regionGoods.TryGetValue(k, out int count))
-				{
-					count-=v;
-				}
-			}
-			foreach (var (k,v) in _Res.Materials) // 物资
-			{
-				if(regionGoods.TryGetValue(k, out int count))
-				{
-					GD.Print("物资:"+count);
-				}
+				regionGoods[k] -= v;
 			}
 			EmitSignal(SignalName.ButtonBuilding,_Res);
 		}

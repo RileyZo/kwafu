@@ -16,26 +16,64 @@ namespace SunriseSunset
 		[Export] public Button BuildButtonDemolish;
 		private RegionsService _regionService;
 		private bool AllowUpgrade = false; // 满足所有条件才允许升级
+		private bool DemolishTrue = false; // 拆除确认锁
 		private Build _Build;
         public override void _EnterTree()
         {
             _regionService = ServiceFinder.FindService<RegionsService>(this);
         }
+		public void UpgradeButtonBuilding()
+		{
+			var region = _regionService.CurrentRegion;
+			var goods = region.Goods;
+			Dictionary<Good, int> regionGoods = _regionService.CurrentRegion.Goods;
+			foreach (var (k,v) in _Build.DefinitionsBuilding.Materials) // 物资
+			{
+				regionGoods[k] -= v;
+			}
+			_Build.UpgradeBuildBuilding();
+		}
+		public void DemolishButtonBuilding()
+		{
+			if(!DemolishTrue){DemolishTrue = true;BuildButtonDemolish.Text = "确定";return;}
+
+			_Build.DemolishBuildBuilding();
+		}
 		public void WriteNodeInformation(Build build)
 		{
 			_Build = build;
 			BuildIcon.Texture = _Build.DefinitionsBuilding.Icon;
-			if(_Build.Function){BuildName.Text = _Build.DefinitionsBuilding.Name;}
-			else{BuildName.Text = _Build.DefinitionsBuilding.Name + "(建设中)";}
+			if(_Build.Upgrade && _Build.Level==0){BuildName.Text = _Build.DefinitionsBuilding.Name + "(建设中)";}
+			else if (_Build.Upgrade){BuildName.Text = _Build.DefinitionsBuilding.Name + "(升级中)";}
+			else{BuildName.Text = _Build.DefinitionsBuilding.Name;}
 			
 			BuildBasics.Text = BasicsTextSynthesize(_Build);
 			BuildUpgrade.Text = UpgradeTextSynthesize(_Build);
+
+			if(build.Upgrade){BuildButtonUpgrade.Disabled = true;BuildButtonDemolish.Disabled = true;}
+			DemolishTrue = false;
+			BuildButtonDemolish.Text = "拆除";
+
+			if(build.Level==build.DefinitionsBuilding.MaxLevel){BuildButtonUpgrade.Disabled = true;}
+			if(build.DataBuilding != null)
+			{
+				Definitions.Building building = GD.Load<Definitions.Building>(build.DataBuilding.ResourcePath);
+				if(building is AccessPoint){BuildButtonDemolish.Disabled = true;}
+			}
+			
 		}
 		public string BasicsTextSynthesize(Build build)
 		{
 			string Basicstext = "";
 			Basicstext += "基础信息：\n";
-			Basicstext += "	等级："+ build.Level +"\n";
+			if (build.Level == 0)
+			{
+				Basicstext += "	等级：\n";
+			}
+			else
+			{
+				Basicstext += "	等级："+ build.Level +"\n";
+			}
 			Basicstext += "	功能："+ build.DefinitionsBuilding.Description +"\n\n";
 			Basicstext += "	"+build.DefinitionsBuilding.ExtraDescription +"\n";
 			Basicstext += "	最高 "+ build.DefinitionsBuilding.MaxLevel +" 级\n";
@@ -43,11 +81,12 @@ namespace SunriseSunset
 		}
 		public string UpgradeTextSynthesize(Build build)
 		{
-			if(build.Level==build.DefinitionsBuilding.MaxLevel)return "	建筑已最高级";
+			if(build.Level==build.DefinitionsBuilding.MaxLevel){BuildButtonUpgrade.Disabled = true;return "	建筑已最高级";}
 			var region = _regionService.CurrentRegion;
 			var goods = region.Goods;
 			Dictionary<Good, int> regionGoods = _regionService.CurrentRegion.Goods;
 			AllowUpgrade = true;
+			BuildButtonDemolish.Disabled = false;
 			string Upgradetext = "";
 
 			Upgradetext += "升级所需：\n";

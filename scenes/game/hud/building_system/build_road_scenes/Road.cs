@@ -1,14 +1,23 @@
+using System.Security.Cryptography.X509Certificates;
 using Godot;
 using SunriseSunset;
+using SunriseSunset.Definitions;
 
 namespace SunriseSunset
 {
 	public partial class Road : Control
 	{
 		[Signal]public delegate void FocusChangeToRoadEventHandler(Road road);
-		[Export] public Texture2D Texture;
+		[Signal]public delegate void UpdateInfoEventHandler();
+		[Signal]public delegate void ReDrawEventHandler();
+		[Export] public TextureRect TopRightIcon;
+		[Export] private Timer _Timer;
+		[Export] public Good RoadMaterial;
 		private Button _Button;
 		private bool _Focus = false;
+		public bool AlreadyBuild = false; // 已建造
+		public bool ISBuildIng = false; // 正在建造
+		public int Cost = -1;
 		private Build NeighborBuildStart; // 无先后
 		private Build NeighborBuildEnd;
 		public Vector2 BuildCoordinatesStart = Vector2.Zero; // 此处代表绝对坐标，用于绘线（也代表节点间路程的绝对长度）
@@ -16,6 +25,24 @@ namespace SunriseSunset
 		public override void _Ready()
 		{
 			_Button = GetNode<Button>("Button");
+
+			TopRightIcon.Visible = false;
+		}
+		public void BuildRoad() // 开始建造
+		{
+			_Timer.WaitTime = Cost;
+			TopRightIcon.Visible = true;
+			ISBuildIng = true;
+			_Timer.Start();
+			EmitSignal(SignalName.UpdateInfo);
+		}
+		public void OnTimerTimeout() // 建造结束
+		{
+			TopRightIcon.Visible = false;
+			AlreadyBuild = true;
+			ISBuildIng = false;
+			EmitSignal(SignalName.UpdateInfo);
+			EmitSignal(SignalName.ReDraw);
 		}
 		public void OnGuiInput(InputEvent evt)
 		{
@@ -51,8 +78,14 @@ namespace SunriseSunset
 
 			_Button.Size = new Vector2( 24 , BuildCoordinatesStart.DistanceTo(BuildCoordinatesEnd));
 			_Button.Position = -_Button.Size/2;
+			TopRightIcon.Size = new Vector2(24, 24);
+			TopRightIcon.Position = -TopRightIcon.Size/2;
+			TopRightIcon.PivotOffset = TopRightIcon.Size/2;
 
 			Rotation = (BuildCoordinatesEnd-BuildCoordinatesStart).Angle()+ Mathf.Pi/2;
+			TopRightIcon.Rotation = -Rotation;
+
+			Cost = 5 + (int)(BuildCoordinatesStart-BuildCoordinatesEnd).Length()/50;
 		}
 		public Vector2 SearchCoordinates(int k) // 提供两端坐标查询  0 -> 1
 		{
