@@ -1,66 +1,44 @@
 [gd_scene format=3 uid="uid://drvjc00dbkx17"]
 
 [ext_resource type="Script" uid="uid://oqsmcsmoc2hr" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologyNode.cs" id="1_0mp4b"]
-[ext_resource type="Texture2D" uid="uid://bmd0c1p8d17hs" path="res://resources/technology/icons/keji2.png" id="2_0mp4b"]
+[ext_resource type="Texture2D" uid="uid://dxomg7vtyvo8s" path="res://resources/technology/icons/keji0.png" id="1_s0val"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sbmf0"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ejbi6"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e8dj0"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5k70r"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ihxvq"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_s7tb3"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a677k"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q1evr"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v5jm7"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dkblj"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ch4ye"]
-
-[node name="TechnologyNode" type="Control" unique_id=305423794 node_paths=PackedStringArray("Icon")]
-layout_mode = 3
-anchors_preset = 0
-mouse_filter = 1
+[node name="TechnologyNode" type="Node2D" unique_id=1322572589 node_paths=PackedStringArray("Icon", "Button")]
 script = ExtResource("1_0mp4b")
-Icon = NodePath("MarginContainer/TextureRect")
-LockingModulate = Color(0.36157545, 0.3615755, 0.36157537, 1)
+Icon = NodePath("Sprite2D")
+Button = NodePath("Button")
+LockingModulate = Color(0.38170338, 0.38170323, 0.3817031, 1)
 UnlockColor = Color(0.9529412, 0.52156866, 0.09411765, 1)
 OutlineRadius = 48.0
 OutlineColor = Color(1, 1, 1, 1)
+LockOutlineColor = Color(0.7441813, 0.7441813, 0.7441813, 1)
 OutlineWidth = 3.0
-HoverColor = Color(1, 1, 1, 0.2509804)
+HoverColor = Color(1, 1, 1, 0.49803922)
 SelectRadius = 64.0
 SelectColor = Color(0.43529412, 0.7647059, 0.8745098, 1)
-SelectWidth = 1.0
+SelectWidth = 1.5
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1188972487]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -32.0
-offset_top = -32.0
-offset_right = 32.0
-offset_bottom = 32.0
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2026322650]
+texture = ExtResource("1_s0val")
+
+[node name="Button" type="Button" parent="." unique_id=1800227692]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 0
-theme_override_constants/margin_top = 0
-theme_override_constants/margin_right = 0
-theme_override_constants/margin_bottom = 0
-
-[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=334617833]
-layout_mode = 2
-texture = ExtResource("2_0mp4b")
-
-[node name="Button" type="Button" parent="MarginContainer" unique_id=296198757]
-layout_mode = 2
-mouse_filter = 1
-theme_override_styles/normal = SubResource("StyleBoxEmpty_sbmf0")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_e8dj0")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_ihxvq")
-theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_a677k")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_v5jm7")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_ch4ye")
-
-[connection signal="pressed" from="MarginContainer/Button" to="." method="OnButtonPressed"]
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ejbi6")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5k70r")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_s7tb3")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_q1evr")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_dkblj")

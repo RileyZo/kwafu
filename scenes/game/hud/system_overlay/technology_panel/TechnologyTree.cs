@@ -6,34 +6,25 @@ using System.Linq;
 
 namespace SunriseSunset
 {
-    public partial class TechnologyTree : Control
+    public partial class TechnologyTree : Node2D
     {
         [Signal] public delegate void TechnologNodeCreatedEventHandler(TechnologyNode node);
-        [Signal] public delegate void VisibleRectAdjustedEventHandler(Vector2 size);
+        [Signal] public delegate void ChangeVisiblityRectEventHandler(Vector2 size);
 
         [Export] private PackedScene TechnologyNodeScene;
         [Export] private float ViewMargin;
         [Export] private float VerticalSpacing;
         [Export] private float HorizontalSpacing;
-        [Export] private float ConnectLineWidth;
-        [Export] private Color ConnectLineColor;
 
         private TechnologyService _technologyService;
         private readonly Dictionary<Technology, TechnologyNode> _technologyMap = [];
         private TechnologyNode _lastSelectedNode = null;
-        private readonly List<Vector2> _connectLinePoints = [];
 
         // 入节点树时就开始生成科技树
         public override void _EnterTree()
         {
             _technologyService = ServiceFinder.FindService<TechnologyService>(this);
             DrawTechnologyTree();
-        }
-
-        // 绘制科技节点之间的连接线
-        public override void _Draw()
-        {
-            DrawMultiline(_connectLinePoints.ToArray(), ConnectLineColor, ConnectLineWidth);
         }
 
         // 绘制科技树
@@ -51,7 +42,6 @@ namespace SunriseSunset
 
             // 实例化布局管理器并执行布局
             var layoutManager = new TreeLayoutManager(
-                _connectLinePoints,
                 _technologyMap,
                 _technologyService.Technologies,
                 VerticalSpacing,
@@ -81,7 +71,7 @@ namespace SunriseSunset
             Vector2 marginSize = new Vector2(ViewMargin * 2, ViewMargin * 2);
             Vector2 visibleSize = maxPosition - minPosition + marginSize;
 
-            EmitSignal(SignalName.VisibleRectAdjusted, visibleSize);
+            EmitSignal(SignalName.ChangeVisiblityRect, visibleSize);
 
             Position = (visibleSize - maxPosition - minPosition) / 2;
         }
@@ -95,37 +85,23 @@ namespace SunriseSunset
             private readonly List<Technology> _technologies;
             private readonly float _verticalSpacing;
             private readonly float _horizontalSpacing;
-            private readonly float _nodeWidth;
 
             private readonly Dictionary<Technology, List<Technology>> _childrenMap = new();
             private readonly List<Technology> _roots = new();
             private readonly Dictionary<Technology, int> _depthMap = new();
             private readonly Dictionary<Technology, float> _orderMap = new(); // 节点序号（叶子为整数，内部为子节点平均值）
             private readonly Dictionary<Technology, Vector2> _positionMap = new();
-            private List<Vector2> _connectLinePoints;
 
             public TreeLayoutManager(
-                List<Vector2> connectLinePoints,
                 Dictionary<Technology, TechnologyNode> technologyMap,
                 List<Technology> technologies,
                 float verticalSpacing,
                 float horizontalSpacing)
             {
-                _connectLinePoints = connectLinePoints;
                 _technologyMap = technologyMap;
                 _technologies = technologies;
                 _verticalSpacing = verticalSpacing;
                 _horizontalSpacing = horizontalSpacing;
-
-                // 获取节点实际宽度，若无法获取则使用默认值
-                float nodeWidth = 100f;
-                if (technologyMap.Count > 0)
-                {
-                    var firstNode = technologyMap.Values.First();
-                    if (firstNode.Size.X > 0)
-                        nodeWidth = firstNode.Size.X;
-                }
-                _nodeWidth = nodeWidth;
             }
 
             public void ApplyLayout()
@@ -226,7 +202,7 @@ namespace SunriseSunset
                     float order = _orderMap[technology];
 
                     // X坐标：序号乘以单位宽度（节点宽度+水平间距），这样同一深度节点间隔基本均匀
-                    float x = order * (_nodeWidth + _horizontalSpacing);
+                    float x = order * (_horizontalSpacing);
 
                     // Y坐标：根在底部，深度越大Y越小
                     float y = (maxDepth - depth) * _verticalSpacing;
@@ -251,8 +227,7 @@ namespace SunriseSunset
                         _technologyMap.ContainsKey(technology.FrontierTechnology) &&
                         _positionMap.TryGetValue(technology.FrontierTechnology, out Vector2 parentPos))
                     {
-                        _connectLinePoints.Add(position.MoveToward(parentPos, node.OutlineRadius));
-                        _connectLinePoints.Add(parentPos.MoveToward(position, node.OutlineRadius));
+                        node.FrontierNodePosition = parentPos - node.Position;
                     }
                 }
             }

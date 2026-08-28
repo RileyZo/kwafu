@@ -5,11 +5,12 @@ using System.Collections.Generic;
 
 namespace SunriseSunset
 {
-	public partial class TechnologyNode : Control
+	public partial class TechnologyNode : Node2D
 	{
 		[Signal] public delegate void SelectedStateChangedEventHandler(bool isSelect);
 
-        [Export] private TextureRect Icon;
+		[Export] private Sprite2D Icon;
+		[Export] private Button Button;
 
 		[ExportGroup("Unlock")]
 		[Export] private Color LockingModulate;
@@ -18,6 +19,7 @@ namespace SunriseSunset
         [ExportGroup("Outline")]
         [Export] public float OutlineRadius;
 		[Export] private Color OutlineColor;
+		[Export] private Color LockOutlineColor;
 		[Export] private float OutlineWidth;
 
 		[ExportGroup("Hover")]
@@ -54,17 +56,33 @@ namespace SunriseSunset
 			{
 				_resource = value;
                 Icon.Texture = value.Icon;
+				Button.CustomMinimumSize = new(
+					OutlineRadius * 2,
+					OutlineRadius * 2
+				);
             }
+		}
+
+		public Vector2 FrontierNodePosition
+		{
+			get => _frontierNodePosition;
+			set
+			{
+				_frontierNodePosition = value;
+				QueueRedraw();
+			}
 		}
 
 		private bool _isHover = false;
 		private bool _isSelected = false;
 		private Technology _resource;
+		private Vector2 _frontierNodePosition;
 
         public override void _EnterTree()
         {
-			MouseEntered += () => IsHover = true;
-			MouseExited += () => IsHover = false;
+			Button.Pressed += () => IsSelected = !IsSelected;
+			Button.MouseEntered += () => IsHover = true;
+			Button.MouseExited += () => IsHover = false;
         }
 
         public override void _Draw()
@@ -73,8 +91,17 @@ namespace SunriseSunset
 			DrawCircle(
 				position: Vector2.Zero,
 				radius: OutlineRadius,
-				color: OutlineColor,
+				color: _resource.IsLocking ? LockOutlineColor : OutlineColor,
 				filled: false,
+				width: OutlineWidth,
+				antialiased: true
+			);
+
+			// 与前置节点的连接线
+			DrawLine(
+				from: Vector2.Zero.MoveToward(FrontierNodePosition, OutlineRadius),
+				to: FrontierNodePosition.MoveToward(Vector2.Zero, OutlineRadius),
+				color: _resource.IsLocking ? LockOutlineColor : OutlineColor,
 				width: OutlineWidth,
 				antialiased: true
 			);
@@ -91,8 +118,8 @@ namespace SunriseSunset
 			}
 
 			// 未解锁的染色
-			if (_resource.IsLocking) Icon.SelfModulate = LockingModulate;
-			else Icon.SelfModulate = Colors.White;
+			if (_resource.IsLocking) Icon.Modulate = LockingModulate;
+			else Icon.Modulate = Colors.White;
 
 			// 解锁进度
 			DrawArc(
@@ -124,11 +151,9 @@ namespace SunriseSunset
 					to: target,
 					color: SelectColor,
 					width: SelectWidth,
-					antialiased: false
+					antialiased: true
 				);
 			}
         }
-
-		public void OnButtonPressed() => IsSelected = !IsSelected;
 	}
 }

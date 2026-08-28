@@ -3,38 +3,42 @@
 [ext_resource type="Script" uid="uid://dq3ou72ayt084" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologyContainer.cs" id="1_6ixt3"]
 [ext_resource type="Script" uid="uid://ddsdxutru1ypo" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologyTree.cs" id="1_fcgkp"]
 [ext_resource type="PackedScene" uid="uid://drvjc00dbkx17" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologyNode.tscn" id="2_6ixt3"]
-[ext_resource type="Script" uid="uid://ce7a6wo6xj5m7" path="res://components/MouseDragComponent.cs" id="3_sb4ha"]
+[ext_resource type="Script" uid="uid://ce7a6wo6xj5m7" path="res://components/MouseDragComponent.cs" id="4_6ixt3"]
 
 [node name="TechnologContainer" type="ScrollContainer" unique_id=122109218]
-size_flags_vertical = 3
-script = ExtResource("1_6ixt3")
-
-[node name="TechnologyView" type="Control" parent="." unique_id=2044372297]
-clip_children = 1
-layout_mode = 2
-
-[node name="TechnologyTree" type="Control" parent="TechnologyView" unique_id=782876864]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 1
+size_flags_vertical = 3
+script = ExtResource("1_6ixt3")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=892020605]
+layout_mode = 2
+mouse_filter = 0
+stretch = true
+
+[node name="MouseDragComponent" type="Node" parent="SubViewportContainer" unique_id=192912402]
+script = ExtResource("4_6ixt3")
+metadata/_custom_type_script = "uid://ce7a6wo6xj5m7"
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1006121168]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(2, 2)
+render_target_update_mode = 4
+
+[node name="TechnologyTree" type="Node2D" parent="SubViewportContainer/SubViewport" unique_id=216679149]
 script = ExtResource("1_fcgkp")
 TechnologyNodeScene = ExtResource("2_6ixt3")
 ViewMargin = 512.0
 VerticalSpacing = 256.0
 HorizontalSpacing = 256.0
-ConnectLineWidth = 3.0
-ConnectLineColor = Color(1, 1, 1, 1)
 
-[node name="MouseDragComponent" type="Node" parent="TechnologyView" unique_id=1220256798]
-script = ExtResource("3_sb4ha")
-metadata/_custom_type_script = "uid://ce7a6wo6xj5m7"
-
-[connection signal="gui_input" from="TechnologyView" to="TechnologyView/MouseDragComponent" method="HandleInput"]
-[connection signal="TechnologNodeCreated" from="TechnologyView/TechnologyTree" to="." method="OnTechnologNodeCreated"]
-[connection signal="VisibleRectAdjusted" from="TechnologyView/TechnologyTree" to="TechnologyView" method="set_custom_minimum_size"]
-[connection signal="DragMove" from="TechnologyView/MouseDragComponent" to="." method="OnDragMove"]
-[connection signal="DragStart" from="TechnologyView/MouseDragComponent" to="." method="OnDragStart"]
+[connection signal="gui_input" from="SubViewportContainer" to="SubViewportContainer/MouseDragComponent" method="HandleInput"]
+[connection signal="DragMove" from="SubViewportContainer/MouseDragComponent" to="." method="OnDragMove"]
+[connection signal="DragStart" from="SubViewportContainer/MouseDragComponent" to="." method="OnDragStart"]
+[connection signal="ChangeVisiblityRect" from="SubViewportContainer/SubViewport/TechnologyTree" to="SubViewportContainer" method="set_custom_minimum_size"]
+[connection signal="TechnologNodeCreated" from="SubViewportContainer/SubViewport/TechnologyTree" to="." method="OnTechnologNodeCreated"]
