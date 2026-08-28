@@ -112,7 +112,6 @@ namespace SunriseSunset
             if (_meetingRegionIds.Add(regionId))
             {
                 EmitSignal(SignalName.RegionMet, regionId, region);
-                GD.Print($"[RegionsService] 队伍与区域 {regionId} 相遇");
             }
         }
 		/// <summary>
@@ -125,7 +124,6 @@ namespace SunriseSunset
             if (_meetingRegionIds.Remove(regionId))
             {
                 EmitSignal(SignalName.RegionLeft, regionId, region);
-                GD.Print($"[RegionsService] 队伍与区域 {regionId} 分离");
             }
         }
 

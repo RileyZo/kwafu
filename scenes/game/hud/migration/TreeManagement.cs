@@ -3,9 +3,6 @@ using System.Collections.Generic;
 
 namespace SunriseSunset
 {
-    /// <summary>
-    /// 树木管理面板，负责管理所有区域的树木、队伍移动以及队伍与树木的相遇检测。
-    /// </summary>
     public partial class TreeManagement : PanelContainer
     {
         [Export] private PackedScene TreeScene;
@@ -14,55 +11,16 @@ namespace SunriseSunset
         private float SpawnYRatio = 0.5f;
         [Export] private float HorizontalMargin = 0f;
 
-        /// <summary>
-        /// 相遇判定阈值，当队伍与区域的位置差值小于此值时视为相遇。
-        /// </summary>
         [Export(PropertyHint.Range, "0,10,0.5")]
-        private float MeetThreshold = 2.0f;
-
-        /// <summary>
-        /// 队伍每帧移动速度（像素/秒）。
-        /// </summary>
-        [Export] private float TeamSpeed = 50f;
-
-        /// <summary>
-        /// 队伍精灵节点，用于可视化队伍位置。
-        /// </summary>
+        private float MeetThreshold = 200.0f;//相遇判定阈值
+        [Export] private float TeamSpeed = 50f;//队伍移动速度
         [Export] private Sprite2D TeamSprite;
-
-        /// <summary>
-        /// 存储所有区域ID与对应树的映射。
-        /// </summary>
         private readonly Dictionary<int, Tree> _treesByRegionId = new();
-
-        /// <summary>
-        /// 树木生成时相对于右边界的初始偏移量。
-        /// </summary>
         private float InitialSpawnOffset = 20f;
-
-        /// <summary>
-        /// 队伍的当前X坐标。
-        /// </summary>
-        private float _teamXPosition = 0f;
-
-        /// <summary>
-        /// 区域的左边界。
-        /// </summary>
+        private float _teamXPosition = 0f;//队伍的x坐标
         private float _minX = 0f;
-
-        /// <summary>
-        /// 区域的右边界。
-        /// </summary>
         private float _maxX = 0f;
-
-        /// <summary>
-        /// 区域的Y坐标。
-        /// </summary>
         private float _spawnY = 0f;
-
-        /// <summary>
-        /// 区域管理服务的引用。
-        /// </summary>
         private RegionsService _regionsService;
 
         public override void _Ready()
@@ -71,7 +29,6 @@ namespace SunriseSunset
 
             Resized += OnPanelResized;
             CallDeferred(MethodName.OnPanelResized);
-            // 初始化队伍位置到最左边
             _teamXPosition = 0f;
             TeamSprite.Position = new Vector2(_teamXPosition, Size.Y * SpawnYRatio);
         }

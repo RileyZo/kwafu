@@ -300,11 +300,13 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 select_mode = 2
 
-[node name="Migrationteam" type="HBoxContainer" parent="MainOperationPanel/ManageTab" unique_id=1634713326 node_paths=PackedStringArray("RegionNameLabel", "RegionInfoLabel")]
+[node name="Migrationteam" type="HBoxContainer" parent="MainOperationPanel/ManageTab" unique_id=1634713326 node_paths=PackedStringArray("RegionNameLabel", "RegionInfoLabel", "RegionSuppliesList", "TeamSuppliesList")]
 layout_mode = 2
 script = ExtResource("8_u22cq")
 RegionNameLabel = NodePath("Region/VBoxContainer/RegionNameLabel")
 RegionInfoLabel = NodePath("Region/VBoxContainer/RegionInfoLabel")
+RegionSuppliesList = NodePath("Region/VBoxContainer/RegionSuppliesList/RegionSuppliesList")
+TeamSuppliesList = NodePath("Team/VBoxContainer/TeamSuppliesList/TeamSuppliesList")
 metadata/_tab_index = 2
 metadata/_tab_name = "迁徙队伍"
 
@@ -321,11 +323,38 @@ layout_mode = 2
 [node name="RegionInfoLabel" type="Label" parent="MainOperationPanel/ManageTab/Migrationteam/Region/VBoxContainer" unique_id=636564791]
 layout_mode = 2
 
-[node name="ItemList" type="ItemList" parent="MainOperationPanel/ManageTab/Migrationteam/Region/VBoxContainer" unique_id=670862415]
+[node name="RegionSuppliesList" type="ScrollContainer" parent="MainOperationPanel/ManageTab/Migrationteam/Region/VBoxContainer" unique_id=204317246]
 layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RegionSuppliesList" type="ItemList" parent="MainOperationPanel/ManageTab/Migrationteam/Region/VBoxContainer/RegionSuppliesList" unique_id=670862415]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+select_mode = 2
 
 [node name="Team" type="PanelContainer" parent="MainOperationPanel/ManageTab/Migrationteam" unique_id=1180004351]
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainOperationPanel/ManageTab/Migrationteam/Team" unique_id=1923305818]
+layout_mode = 2
+
+[node name="TeamTitle" type="Label" parent="MainOperationPanel/ManageTab/Migrationteam/Team/VBoxContainer" unique_id=1631576969]
+layout_mode = 2
+text = "迁徙队伍物资面板"
+
+[node name="empty" type="Label" parent="MainOperationPanel/ManageTab/Migrationteam/Team/VBoxContainer" unique_id=985032884]
+layout_mode = 2
+
+[node name="TeamSuppliesList" type="ScrollContainer" parent="MainOperationPanel/ManageTab/Migrationteam/Team/VBoxContainer" unique_id=1528944311]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TeamSuppliesList" type="ItemList" parent="MainOperationPanel/ManageTab/Migrationteam/Team/VBoxContainer/TeamSuppliesList" unique_id=431712460]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+select_mode = 2
 
 [connection signal="ButtonBuilding" from="PopoutTab/BuildingInfo/Layout/ContentPanel/TabContainer/BuildingList" to="." method="BuildABuilding"]

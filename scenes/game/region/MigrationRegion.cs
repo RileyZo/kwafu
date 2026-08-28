@@ -10,6 +10,7 @@ namespace SunriseSunset
 	public partial class MigrationRegion : Node, IComparable<MigrationRegion>
 	{
 		[Signal] public delegate void AliveTimeEndedEventHandler();
+		[Signal] public delegate void GoodsChangedEventHandler();
 
 		[Export] private Timer AliveTimer;
 
@@ -95,6 +96,64 @@ namespace SunriseSunset
 		public void UpdateState()
 		{
 			CurrentAliveTime++;
+		}
+
+		/// <summary>
+		/// 增加区域物资。
+		/// </summary>
+		public void AddGood(Good good, int amount = 1)
+		{
+			if (good == null || amount <= 0)
+			{
+				return;
+			}
+
+			if (_goods.TryGetValue(good, out int currentAmount))
+			{
+				_goods[good] = currentAmount + amount;
+			}
+			else
+			{
+				_goods.Add(good, amount);
+			}
+
+			EmitSignal(SignalName.GoodsChanged);
+		}
+
+
+        /// <summary>
+        /// 尝试减少区域物资。
+        /// </summary>
+        public bool TryRemoveGood(Good good, int amount = 1)
+		{
+			if (good == null || amount <= 0)
+			{
+				return false;
+			}
+
+			if (!_goods.TryGetValue(good, out int currentAmount))
+			{
+				return false;
+			}
+
+			if (currentAmount < amount)
+			{
+				return false;
+			}
+
+			int remainingAmount = currentAmount - amount;
+
+			if (remainingAmount == 0)
+			{
+				_goods.Remove(good);
+			}
+			else
+			{
+				_goods[good] = remainingAmount;
+			}
+
+			EmitSignal(SignalName.GoodsChanged);
+			return true;
 		}
     }
 }
