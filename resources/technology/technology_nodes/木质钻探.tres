@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Technology" format=3 uid="uid://bka8tcpygifyp"]
+
+[ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_d2kr4"]
+[ext_resource type="Resource" uid="uid://dggxcpys07fcf" path="res://resources/technology/technology_nodes/油菌分离.tres" id="1_iwgyx"]
+[ext_resource type="Resource" uid="uid://cpbyoup31hms2" path="res://resources/goods/matters/淬油工具.tres" id="2_cirl5"]
+[ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="3_16xd6"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="4_s3vdi"]
+[ext_resource type="Resource" uid="uid://bqi60kmnusntw" path="res://resources/buildings/research/芽间研究所.tres" id="5_flojs"]
+[ext_resource type="Resource" uid="uid://c63kpp3ddtuq1" path="res://resources/buildings/production/钻木井.tres" id="6_ryk0r"]
+
+[resource]
+script = ExtResource("1_d2kr4")
+Name = "木质钻探"
+FrontierTechnology = ExtResource("1_iwgyx")
+ResearchMaterials = Dictionary[Object, int]({
+ExtResource("2_cirl5"): 10,
+ExtResource("3_16xd6"): 10,
+ExtResource("4_s3vdi"): 10
+})
+UnlockBuildings = Array[Object]([ExtResource("6_ryk0r")])
+StationNeeded = ExtResource("5_flojs")
+metadata/_custom_type_script = "uid://r8t0anxp1ujk"

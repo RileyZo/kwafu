@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Technology" format=3 uid="uid://bc3egunqgr05a"]
+
+[ext_resource type="Resource" uid="uid://bv03nf6butyu7" path="res://resources/technology/technology_nodes/电路蚀刻.tres" id="1_bx6lt"]
+[ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_j568h"]
+[ext_resource type="Resource" uid="uid://cjuuwhs6vuvdh" path="res://resources/goods/matters/电路工具.tres" id="2_qqxx6"]
+[ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="3_3ljwr"]
+[ext_resource type="Resource" uid="uid://bjq6un2cllyth" path="res://resources/goods/matters/矿石.tres" id="4_wcicd"]
+[ext_resource type="Resource" uid="uid://buauikwd50iqt" path="res://resources/buildings/research/电子研究所.tres" id="5_jahkr"]
+[ext_resource type="Resource" uid="uid://5julbxj42dsb" path="res://resources/buildings/warehouse/智能物流.tres" id="6_8r6oe"]
+[ext_resource type="Resource" uid="uid://b3qan56sm7hiy" path="res://resources/buildings/living/智能家居.tres" id="7_hw8u3"]
+
+[resource]
+script = ExtResource("1_j568h")
+Name = "人工智能"
+FrontierTechnology = ExtResource("1_bx6lt")
+ResearchMaterials = Dictionary[Object, int]({
+ExtResource("2_qqxx6"): 10,
+ExtResource("3_3ljwr"): 10,
+ExtResource("4_wcicd"): 10
+})
+UnlockBuildings = Array[Object]([ExtResource("6_8r6oe"), ExtResource("7_hw8u3")])
+StationNeeded = ExtResource("5_jahkr")
+metadata/_custom_type_script = "uid://r8t0anxp1ujk"

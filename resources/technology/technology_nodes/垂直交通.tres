@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Technology" format=3 uid="uid://p71ns3ybtebh"]
+
+[ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_0idij"]
+[ext_resource type="Resource" uid="uid://kru2a2spx7d2" path="res://resources/technology/technology_nodes/牵引摘叶.tres" id="1_3kl6o"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="2_lpxjp"]
+[ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="3_ktoty"]
+[ext_resource type="Resource" uid="uid://chfs05ydssg6v" path="res://resources/goods/matters/藤蔓.tres" id="4_gh2xn"]
+[ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="5_igds1"]
+[ext_resource type="Resource" uid="uid://bqi60kmnusntw" path="res://resources/buildings/research/芽间研究所.tres" id="6_c7h65"]
+[ext_resource type="Resource" uid="uid://dlvqb25mivwmk" path="res://resources/buildings/production/狩猎塔.tres" id="7_f14s6"]
+
+[resource]
+script = ExtResource("1_0idij")
+Name = "垂直交通"
+FrontierTechnology = ExtResource("1_3kl6o")
+ResearchMaterials = Dictionary[Object, int]({
+ExtResource("2_lpxjp"): 10,
+ExtResource("3_ktoty"): 10,
+ExtResource("4_gh2xn"): 10,
+ExtResource("5_igds1"): 10
+})
+UnlockBuildings = Array[Object]([ExtResource("7_f14s6")])
+StationNeeded = ExtResource("6_c7h65")
+metadata/_custom_type_script = "uid://r8t0anxp1ujk"

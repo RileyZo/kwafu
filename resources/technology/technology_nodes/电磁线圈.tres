@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Technology" format=3 uid="uid://ccfb60l0g20fw"]
+
+[ext_resource type="Resource" uid="uid://bv03nf6butyu7" path="res://resources/technology/technology_nodes/电路蚀刻.tres" id="1_hqdxh"]
+[ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_j27hk"]
+[ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="2_mry7n"]
+[ext_resource type="Resource" uid="uid://bjq6un2cllyth" path="res://resources/goods/matters/矿石.tres" id="3_5yhdt"]
+[ext_resource type="Resource" uid="uid://cjuuwhs6vuvdh" path="res://resources/goods/matters/电路工具.tres" id="4_cst5s"]
+[ext_resource type="Resource" uid="uid://buauikwd50iqt" path="res://resources/buildings/research/电子研究所.tres" id="5_6l3es"]
+[ext_resource type="Resource" uid="uid://uee8ycjxmrug" path="res://resources/buildings/production/电磁矿井.tres" id="6_7cd0q"]
+
+[resource]
+script = ExtResource("1_j27hk")
+Name = "电磁线圈"
+FrontierTechnology = ExtResource("1_hqdxh")
+ResearchMaterials = Dictionary[Object, int]({
+ExtResource("2_mry7n"): 10,
+ExtResource("3_5yhdt"): 10,
+ExtResource("4_cst5s"): 10
+})
+UnlockBuildings = Array[Object]([ExtResource("6_7cd0q")])
+StationNeeded = ExtResource("5_6l3es")
+metadata/_custom_type_script = "uid://r8t0anxp1ujk"

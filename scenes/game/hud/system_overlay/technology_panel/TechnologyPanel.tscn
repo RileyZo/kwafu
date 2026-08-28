@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://drvjc00dbkx17" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologyNode.tscn" id="3_trx47"]
 [ext_resource type="Script" uid="uid://ce7a6wo6xj5m7" path="res://components/MouseDragComponent.cs" id="4_60cjw"]
 
-[node name="TechnologyPanel" type="Control" unique_id=466653287 node_paths=PackedStringArray("ScrollContainer")]
+[node name="TechnologyPanel" type="Control" unique_id=466653287]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,7 +15,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fsuek")
-ScrollContainer = NodePath("BackgroundPanel/HBoxContainer/OperationLayout/ScrollContainer")
 
 [node name="BackgroundPanel" type="PanelContainer" parent="." unique_id=397733245]
 layout_mode = 1

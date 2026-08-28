@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="Technology" format=3 uid="uid://d07v7m8wlxg5n"]
+
+[ext_resource type="Resource" uid="uid://ccfb60l0g20fw" path="res://resources/technology/technology_nodes/电磁线圈.tres" id="1_dpil3"]
+[ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_hhun1"]
+[ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="2_7ruaq"]
+[ext_resource type="Resource" uid="uid://cfeqbo4uohfl5" path="res://resources/goods/matters/磁芯.tres" id="3_qbyj6"]
+[ext_resource type="Resource" uid="uid://qs7vh21v4qgk" path="res://resources/goods/matters/合金.tres" id="4_mlwrm"]
+[ext_resource type="Resource" uid="uid://cjuuwhs6vuvdh" path="res://resources/goods/matters/电路工具.tres" id="5_8igpp"]
+[ext_resource type="Resource" uid="uid://buauikwd50iqt" path="res://resources/buildings/research/电子研究所.tres" id="6_h1ypk"]
+[ext_resource type="Resource" uid="uid://7iu05dt8nkn4" path="res://resources/buildings/production/激光矩阵.tres" id="7_68pum"]
+[ext_resource type="Resource" uid="uid://bj5u0gto3bg6s" path="res://resources/buildings/research/光质研究所.tres" id="8_7ruaq"]
+
+[resource]
+script = ExtResource("1_hhun1")
+Name = "粒子激发"
+FrontierTechnology = ExtResource("1_dpil3")
+ResearchMaterials = Dictionary[Object, int]({
+ExtResource("2_7ruaq"): 20,
+ExtResource("3_qbyj6"): 20,
+ExtResource("4_mlwrm"): 20,
+ExtResource("5_8igpp"): 10
+})
+UnlockBuildings = Array[Object]([ExtResource("7_68pum"), ExtResource("8_7ruaq")])
+StationNeeded = ExtResource("6_h1ypk")
+metadata/_custom_type_script = "uid://r8t0anxp1ujk"

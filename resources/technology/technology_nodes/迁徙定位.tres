@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Technology" format=3 uid="uid://dfd4g7cxfswax"]
+
+[ext_resource type="Resource" uid="uid://p71ns3ybtebh" path="res://resources/technology/technology_nodes/垂直交通.tres" id="1_7vheb"]
+[ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_uiixy"]
+[ext_resource type="Resource" uid="uid://cclproo2fyxaa" path="res://resources/goods/matters/煅木.tres" id="2_tjyvd"]
+[ext_resource type="Resource" uid="uid://d2u1rhfhk3gkh" path="res://resources/goods/matters/煅纤.tres" id="3_d2yar"]
+[ext_resource type="Resource" uid="uid://bwacwbw05kug0" path="res://resources/buildings/research/离子研究所.tres" id="4_4ik0u"]
+[ext_resource type="Resource" uid="uid://f18kcvrx0wun" path="res://resources/buildings/production/播菌站.tres" id="5_wxcnv"]
+
+[resource]
+script = ExtResource("1_uiixy")
+Name = "迁徙定位"
+FrontierTechnology = ExtResource("1_7vheb")
+ResearchMaterials = Dictionary[Object, int]({
+ExtResource("2_tjyvd"): 20,
+ExtResource("3_d2yar"): 20
+})
+UnlockBuildings = Array[Object]([ExtResource("5_wxcnv")])
+StationNeeded = ExtResource("4_4ik0u")
+metadata/_custom_type_script = "uid://r8t0anxp1ujk"

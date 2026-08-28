@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Technology" format=3 uid="uid://8twtar56quyc"]
+
+[ext_resource type="Resource" uid="uid://q5nckdvddbb0" path="res://resources/technology/technology_nodes/长存火种.tres" id="1_7dk2t"]
+[ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_7x04q"]
+[ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="2_qxjy8"]
+[ext_resource type="Resource" uid="uid://bquj7n2ditb0h" path="res://resources/goods/matters/点火工具.tres" id="3_mjxam"]
+[ext_resource type="Resource" uid="uid://b2v0cjpfksgt" path="res://resources/goods/matters/树脂.tres" id="4_td466"]
+[ext_resource type="Resource" uid="uid://dy50gyyv1kulk" path="res://resources/buildings/living/居民楼.tres" id="5_qc4tj"]
+[ext_resource type="Resource" uid="uid://bwacwbw05kug0" path="res://resources/buildings/research/离子研究所.tres" id="5_qxjy8"]
+[ext_resource type="Resource" uid="uid://bvrqgge7cjnje" path="res://resources/buildings/warehouse/物资仓库.tres" id="6_r5nwf"]
+
+[resource]
+script = ExtResource("1_7x04q")
+Name = "树脂熔融"
+FrontierTechnology = ExtResource("1_7dk2t")
+ResearchMaterials = Dictionary[Object, int]({
+ExtResource("2_qxjy8"): 10,
+ExtResource("3_mjxam"): 5,
+ExtResource("4_td466"): 10
+})
+UnlockBuildings = Array[Object]([ExtResource("5_qc4tj"), ExtResource("6_r5nwf")])
+StationNeeded = ExtResource("5_qxjy8")
+metadata/_custom_type_script = "uid://r8t0anxp1ujk"

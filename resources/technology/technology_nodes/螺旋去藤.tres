@@ -10,7 +10,7 @@
 
 [resource]
 script = ExtResource("7_nnk4r")
-Name = "螺旋去藤工艺"
+Name = "螺旋去藤"
 Icon = ExtResource("2_7qmmn")
 FrontierTechnology = ExtResource("1_bh7qo")
 ResearchMaterials = Dictionary[Object, int]({
@@ -19,5 +19,4 @@ ExtResource("4_vvaoj"): 10
 })
 UnlockBuildings = Array[Object]([ExtResource("6_mj824")])
 StationNeeded = ExtResource("5_tepfd")
-ResearchTime = 10.0
 metadata/_custom_type_script = "uid://r8t0anxp1ujk"

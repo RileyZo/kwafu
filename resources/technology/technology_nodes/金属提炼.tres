@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Technology" format=3 uid="uid://dw58q88cc2f0"]
+
+[ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_t2koc"]
+[ext_resource type="Resource" uid="uid://d1x57xm10rr27" path="res://resources/technology/technology_nodes/可控火化.tres" id="1_xjtck"]
+[ext_resource type="Resource" uid="uid://cn3xj0shvbgg8" path="res://resources/goods/matters/木芯.tres" id="2_u4neo"]
+[ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="3_rpmc4"]
+[ext_resource type="Resource" uid="uid://bquj7n2ditb0h" path="res://resources/goods/matters/点火工具.tres" id="4_8f0lw"]
+[ext_resource type="Resource" uid="uid://dqkexu4fmp6ic" path="res://resources/goods/matters/煅木工具.tres" id="5_li3nw"]
+[ext_resource type="Resource" uid="uid://bhrqmlsgxna8f" path="res://resources/goods/matters/煅炭.tres" id="6_5wemi"]
+[ext_resource type="Resource" uid="uid://bwacwbw05kug0" path="res://resources/buildings/research/离子研究所.tres" id="7_s23sx"]
+[ext_resource type="Resource" uid="uid://cy4m77fyixqx4" path="res://resources/buildings/production/精炼厂.tres" id="8_bbfav"]
+
+[resource]
+script = ExtResource("1_t2koc")
+Name = "金属提炼"
+FrontierTechnology = ExtResource("1_xjtck")
+ResearchMaterials = Dictionary[Object, int]({
+ExtResource("2_u4neo"): 20,
+ExtResource("3_rpmc4"): 10,
+ExtResource("4_8f0lw"): 10,
+ExtResource("5_li3nw"): 10,
+ExtResource("6_5wemi"): 10
+})
+UnlockBuildings = Array[Object]([ExtResource("8_bbfav")])
+StationNeeded = ExtResource("7_s23sx")
+metadata/_custom_type_script = "uid://r8t0anxp1ujk"
