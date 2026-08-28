@@ -5,28 +5,13 @@
 [ext_resource type="PackedScene" uid="uid://drvjc00dbkx17" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologyNode.tscn" id="2_6ixt3"]
 [ext_resource type="Script" uid="uid://ce7a6wo6xj5m7" path="res://components/MouseDragComponent.cs" id="3_sb4ha"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6ixt3"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sb4ha"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kqev8"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5uuh2"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_44t02"]
-
 [node name="TechnologContainer" type="ScrollContainer" unique_id=122109218]
 size_flags_vertical = 3
 script = ExtResource("1_6ixt3")
 
-[node name="TechnologyView" type="Button" parent="." unique_id=1672694562]
+[node name="TechnologyView" type="Control" parent="." unique_id=2044372297]
 clip_children = 1
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxEmpty_6ixt3")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_sb4ha")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_kqev8")
-theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_5uuh2")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_44t02")
 
 [node name="TechnologyTree" type="Control" parent="TechnologyView" unique_id=782876864]
 layout_mode = 1
@@ -48,8 +33,6 @@ ConnectLineColor = Color(1, 1, 1, 1)
 script = ExtResource("3_sb4ha")
 metadata/_custom_type_script = "uid://ce7a6wo6xj5m7"
 
-[connection signal="button_down" from="TechnologyView" to="." method="OnViewButtonDown"]
-[connection signal="button_up" from="TechnologyView" to="." method="OnViewButtonUp"]
 [connection signal="gui_input" from="TechnologyView" to="TechnologyView/MouseDragComponent" method="HandleInput"]
 [connection signal="TechnologNodeCreated" from="TechnologyView/TechnologyTree" to="." method="OnTechnologNodeCreated"]
 [connection signal="VisibleRectAdjusted" from="TechnologyView/TechnologyTree" to="TechnologyView" method="set_custom_minimum_size"]

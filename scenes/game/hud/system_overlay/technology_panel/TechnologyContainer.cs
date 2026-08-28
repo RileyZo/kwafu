@@ -9,11 +9,9 @@ namespace SunriseSunset
 		[Signal] public delegate void NodeSelectedEventHandler(Technology technology);
 		[Signal] public delegate void NodeSelectCancelEventHandler();
 
-        [Export(PropertyHint.None, "suffix:ms")] public ulong CancelSelectTime;
 
         private Vector2I _dragStartScroll;
         private TechnologyNode _lastSelectedNode = null;
-        private ulong _clickStartTime;
 
         public void OnTechnologNodeCreated(TechnologyNode node)
 		{
@@ -48,23 +46,6 @@ namespace SunriseSunset
         {
             ScrollHorizontal = _dragStartScroll.X - (int)offset.X;
             ScrollVertical = _dragStartScroll.Y - (int)offset.Y;
-        }
-
-        // 点击视野按钮时记录开始点击的时间
-        public void OnViewButtonDown()
-        {
-            _clickStartTime = Time.GetTicksMsec();
-        }
-
-        // 松开视野按钮时判断是否发出取消选中信号
-        public void OnViewButtonUp()
-        {
-            //ulong time = Time.GetTicksMsec() - _clickStartTime;
-            //if (time < CancelSelectTime)
-            //{
-            //    if (_lastSelectedNode != null) _lastSelectedNode.IsSelected = false;
-            //    EmitSignal(SignalName.NodeSelectCancel);
-            //}
         }
 	}
 }
