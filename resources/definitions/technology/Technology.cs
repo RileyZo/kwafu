@@ -13,5 +13,8 @@ namespace SunriseSunset.Definitions
 		[Export] public Dictionary<Good, int> ResearchMaterials;
 		[Export] public Array<Building> UnlockBuildings;
 		[Export] public ResearchBuilding StationNeeded;
-	}
+
+		public bool IsLocking = true;
+		public float UnlockProgress = 0;
+    }
 }

@@ -1,6 +1,7 @@
 using Godot;
 using SunriseSunset;
 using SunriseSunset.Definitions;
+using System.Collections.Generic;
 
 namespace SunriseSunset
 {
@@ -9,6 +10,10 @@ namespace SunriseSunset
 		[Signal] public delegate void SelectedStateChangedEventHandler(bool isSelect);
 
         [Export] private TextureRect Icon;
+
+		[ExportGroup("Unlock")]
+		[Export] private Color LockingModulate;
+		[Export] private Color UnlockColor;
 
         [ExportGroup("Outline")]
         [Export] public float OutlineRadius;
@@ -84,6 +89,22 @@ namespace SunriseSunset
 					filled: true
 				);
 			}
+
+			// 未解锁的染色
+			if (_resource.IsLocking) Icon.SelfModulate = LockingModulate;
+			else Icon.SelfModulate = Colors.White;
+
+			// 解锁进度
+			DrawArc(
+				center: Vector2.Zero,
+				radius: OutlineRadius,
+				startAngle: -float.Pi / 2,
+				endAngle: _resource.UnlockProgress * 2 * float.Pi - float.Pi / 2,
+				pointCount: 64,
+				color: UnlockColor,
+				width: OutlineWidth,
+				antialiased: true
+			);
 
 			// 选中框
 			if (_isSelected)

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://drvjc00dbkx17"]
 
 [ext_resource type="Script" uid="uid://oqsmcsmoc2hr" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologyNode.cs" id="1_0mp4b"]
-[ext_resource type="Texture2D" uid="uid://dxomg7vtyvo8s" path="res://resources/technology/icons/keji0.png" id="1_s0val"]
+[ext_resource type="Texture2D" uid="uid://bmd0c1p8d17hs" path="res://resources/technology/icons/keji2.png" id="2_0mp4b"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sbmf0"]
 
@@ -21,6 +21,8 @@ anchors_preset = 0
 mouse_filter = 1
 script = ExtResource("1_0mp4b")
 Icon = NodePath("MarginContainer/TextureRect")
+LockingModulate = Color(0.36157545, 0.3615755, 0.36157537, 1)
+UnlockColor = Color(0.9529412, 0.52156866, 0.09411765, 1)
 OutlineRadius = 48.0
 OutlineColor = Color(1, 1, 1, 1)
 OutlineWidth = 3.0
@@ -49,7 +51,7 @@ theme_override_constants/margin_bottom = 0
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=334617833]
 layout_mode = 2
-texture = ExtResource("1_s0val")
+texture = ExtResource("2_0mp4b")
 
 [node name="Button" type="Button" parent="MarginContainer" unique_id=296198757]
 layout_mode = 2
