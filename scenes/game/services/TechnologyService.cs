@@ -12,15 +12,33 @@ namespace SunriseSunset
 		[Export(PropertyHint.Dir)] private string TechnologyResourcePath;
 
 		public readonly List<Technology> Technologies = [];
-
-		private readonly Dictionary<Technology, Dictionary<Good, int>> technologyInReseaches = [];
+		public readonly HashSet<Technology> UnlockableTechnologies = [];
 
         public override void _EnterTree()
         {
 			string[] files = ResourceLoader.ListDirectory(TechnologyResourcePath);
 			foreach (string file in files)
 			{
-				Technologies.Add(ResourceLoader.Load<Technology>(TechnologyResourcePath.PathJoin(file)));
+				Technology technology = ResourceLoader.Load<Technology>(TechnologyResourcePath.PathJoin(file));
+                Technologies.Add(technology);
+
+				technology.OnUnlocked += () => UnlockableTechnologies.Remove(technology);
+
+				if (technology.FrontierTechnology != null)
+				{
+					// 前置科技节点解锁时，自身转为可解锁状态
+					technology.FrontierTechnology.OnUnlocked += () =>
+					{
+						technology.SetStateToUnlockable();
+						UnlockableTechnologies.Add(technology);
+					};
+				}
+				else
+				{
+					// 没有前置科技节点时，直接转为可解锁状态
+					technology.SetStateToUnlockable();
+					UnlockableTechnologies.Add(technology);
+				}
 			}
         }
 	}

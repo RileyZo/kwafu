@@ -9,15 +9,44 @@ namespace SunriseRunset
     {
         [Export] private PackedScene MaterialItemScene;
 
-        public void Apply(Dictionary<Good, int> goods)
+        public void ShowGoodsAndCount(Dictionary<Good, int> goods)
+        {
+            ClearChildren();
+            foreach ((Good good, int count) in goods)
+            {
+                MaterialItem item = InstantiateMaterialItem();
+                item.ShowGoodAndCount(good, count);
+            }
+        }
+
+        public void ShowDeliveryProgresses(Dictionary<Good, int> totalGoods, Dictionary<Good, int> undeliveredGoods)
+        {
+            ClearChildren();
+            foreach ((Good good, int totalCount) in totalGoods)
+            {
+                MaterialItem item = InstantiateMaterialItem();
+
+                int deliveredCount;
+
+                if (undeliveredGoods.TryGetValue(good, out int undeliveredCount))
+                    deliveredCount = totalCount - undeliveredCount;
+                else
+                    deliveredCount = totalCount;
+
+                item.ShowDeliveryProgress(good, totalCount, deliveredCount);
+            }
+        }
+
+        private void ClearChildren()
         {
             foreach (Node child in GetChildren()) child.QueueFree();
-            foreach (var (good, count) in goods)
-            {
-                MaterialItem item = MaterialItemScene.Instantiate<MaterialItem>();
-                AddChild(item);
-                item.Apply(good, count);
-            }
+        }
+
+        private MaterialItem InstantiateMaterialItem()
+        {
+            MaterialItem item = MaterialItemScene.Instantiate<MaterialItem>();
+            AddChild(item);
+            return item;
         }
     }
 }

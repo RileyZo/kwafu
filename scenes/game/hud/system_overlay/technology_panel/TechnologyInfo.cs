@@ -4,6 +4,7 @@ using SunriseRunset;
 using SunriseSunset;
 using SunriseSunset.Definitions;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace SunriseSunset
 {
@@ -14,19 +15,52 @@ namespace SunriseSunset
 		[Export] private Label StationLabel;
 		[Export] private VBoxContainer ResultContainer;
 
+		private Technology _currentShowTechnolgy = null;
+
+        public override void _EnterTree()
+        {
+			VisibilityChanged += () =>
+			{
+				if (IsVisibleInTree())
+				{
+					_currentShowTechnolgy.OnStateChanged += ShowTechnolgyMaterials;
+					_currentShowTechnolgy.OnDeliverySuccessed += ShowTechnolgyMaterials;
+				}
+				else
+				{
+					_currentShowTechnolgy.OnStateChanged -= ShowTechnolgyMaterials;
+					_currentShowTechnolgy.OnDeliverySuccessed -= ShowTechnolgyMaterials;
+					_currentShowTechnolgy = null;
+				}
+			};
+        }
+
 		public void ShowTechnologyData(Technology technology)
 		{
-			Show();
+			_currentShowTechnolgy = technology;
 			NameLabel.Text = technology.Name;
-			MaterialsList.Apply(technology.ResearchMaterials);
+			ShowTechnolgyMaterials();
 			StationLabel.Text = technology.StationNeeded.Name;
-			ApplyResult(technology.UnlockBuildings);
-		}
+			ShowTchnologyResults();
+            Show();
+        }
 
-		private void ApplyResult(Array<Building> buildings)
+		private void ShowTechnolgyMaterials()
+		{
+            if (_currentShowTechnolgy.State == Technology.LockState.Unlocking)
+            {
+                MaterialsList.ShowDeliveryProgresses(_currentShowTechnolgy.ResearchMaterials, _currentShowTechnolgy.UndeliveredMaterials);
+            }
+            else
+            {
+                MaterialsList.ShowGoodsAndCount(_currentShowTechnolgy.ResearchMaterials);
+            }
+        }
+
+		private void ShowTchnologyResults()
 		{
 			foreach (Node child in ResultContainer.GetChildren()) child.QueueFree();
-			foreach (Building building in buildings)
+			foreach (Building building in _currentShowTechnolgy.UnlockBuildings)
 			{
 				Label label = new Label();
 				ResultContainer.AddChild(label);

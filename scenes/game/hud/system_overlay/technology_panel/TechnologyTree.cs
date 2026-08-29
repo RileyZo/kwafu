@@ -18,7 +18,6 @@ namespace SunriseSunset
 
         private TechnologyService _technologyService;
         private readonly Dictionary<Technology, TechnologyNode> _technologyMap = [];
-        private TechnologyNode _lastSelectedNode = null;
 
         // 入节点树时就开始生成科技树
         public override void _EnterTree()

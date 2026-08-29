@@ -13,7 +13,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fsuek")
-ClickedSpaceJudgment = 200
 
 [node name="BackgroundPanel" type="PanelContainer" parent="." unique_id=397733245]
 layout_mode = 1

@@ -55,6 +55,8 @@ namespace SunriseSunset
 			set
 			{
 				_resource = value;
+				_resource.OnStateChanged += QueueRedraw;
+				_resource.OnDeliverySuccessed += QueueRedraw;
                 Icon.Texture = value.Icon;
 				Button.CustomMinimumSize = new(
 					OutlineRadius * 2,

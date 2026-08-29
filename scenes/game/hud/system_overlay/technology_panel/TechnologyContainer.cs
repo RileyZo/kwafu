@@ -11,7 +11,7 @@ namespace SunriseSunset
 
 
         private Vector2I _dragStartScroll;
-        private TechnologyNode _lastSelectedNode = null;
+        private TechnologyNode _currentSelectedNode = null;
 
         public void OnTechnologNodeCreated(TechnologyNode node)
 		{
@@ -20,13 +20,13 @@ namespace SunriseSunset
                 if (isSelect)
                 {
                     // 选中时取消上一个节点的选中
-                    if (_lastSelectedNode != null) _lastSelectedNode.IsSelected = false;
-                    _lastSelectedNode = node;
+                    if (_currentSelectedNode != null) _currentSelectedNode.IsSelected = false;
+                    _currentSelectedNode = node;
                     EmitSignal(SignalName.NodeSelected, node.Resource);
                 }
                 else
                 {
-                    _lastSelectedNode = null;
+                    _currentSelectedNode = null;
                     EmitSignal(SignalName.NodeSelectCancel);
                 }
             };

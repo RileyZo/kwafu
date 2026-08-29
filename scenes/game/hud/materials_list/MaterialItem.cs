@@ -1,4 +1,5 @@
 using Godot;
+using Godot.Collections;
 using SunriseSunset.Definitions;
 using System;
 
@@ -10,11 +11,22 @@ namespace SunriseRunset
         [Export] public Label NameLabel;
         [Export] public Label CountLabel;
 
-        public void Apply(Good good, int count)
+        public void ShowGoodAndCount(Good good, int count)
         {
-            Icon.Texture = good.Icon;
-            NameLabel.Text = good.Name;
+            ShowGoodName(good.Icon, good.Name);
             CountLabel.Text = count.ToString();
+        }
+
+        public void ShowDeliveryProgress(Good good, int totalCount, int deliveredCount)
+        {
+            ShowGoodName(good.Icon, good.Name);
+            CountLabel.Text = $"{deliveredCount}/{totalCount}";
+        }
+
+        private void ShowGoodName(Texture2D icon, string name)
+        {
+            Icon.Texture = icon;
+            NameLabel.Text = name;
         }
     }
 }
