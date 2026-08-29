@@ -47,5 +47,23 @@ namespace SunriseSunset
             ScrollHorizontal = _dragStartScroll.X - (int)offset.X;
             ScrollVertical = _dragStartScroll.Y - (int)offset.Y;
         }
+
+        // 模拟材料交付
+        public void OnDeliveredButtonPressed()
+        {
+            if (_currentSelectedNode != null)
+            {
+                Technology technology = _currentSelectedNode.Resource;
+                if (technology.State == Technology.LockState.Unlockable)
+                {
+                    technology.StartUnlock();
+                }
+
+                if (technology.State == Technology.LockState.Unlocking)
+                {
+                    technology.DeliveryMaterials(technology.NextDeliveryMaterial);
+                }
+            }
+        }
 	}
 }

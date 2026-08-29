@@ -98,7 +98,16 @@ theme_override_constants/separation = 16
 [node name="TechnologContainer" parent="BackgroundPanel/HBoxContainer/OperationLayout" unique_id=122109218 instance=ExtResource("4_60cjw")]
 layout_mode = 2
 
-[node name="Close" type="Button" parent="BackgroundPanel/HBoxContainer/OperationLayout" unique_id=21104625]
+[node name="HBoxContainer" type="HBoxContainer" parent="BackgroundPanel/HBoxContainer/OperationLayout" unique_id=736255980]
+layout_mode = 2
+alignment = 2
+
+[node name="DeliveryMaterial" type="Button" parent="BackgroundPanel/HBoxContainer/OperationLayout/HBoxContainer" unique_id=1187888962]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+text = "模拟交付材料"
+
+[node name="Close" type="Button" parent="BackgroundPanel/HBoxContainer/OperationLayout/HBoxContainer" unique_id=21104625]
 custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
 size_flags_horizontal = 8
@@ -106,4 +115,5 @@ text = "关闭"
 
 [connection signal="NodeSelectCancel" from="BackgroundPanel/HBoxContainer/OperationLayout/TechnologContainer" to="BackgroundPanel/HBoxContainer/TechnologyInfo" method="hide"]
 [connection signal="NodeSelected" from="BackgroundPanel/HBoxContainer/OperationLayout/TechnologContainer" to="BackgroundPanel/HBoxContainer/TechnologyInfo" method="ShowTechnologyData"]
-[connection signal="pressed" from="BackgroundPanel/HBoxContainer/OperationLayout/Close" to="." method="Close"]
+[connection signal="pressed" from="BackgroundPanel/HBoxContainer/OperationLayout/HBoxContainer/DeliveryMaterial" to="BackgroundPanel/HBoxContainer/OperationLayout/TechnologContainer" method="OnDeliveredButtonPressed"]
+[connection signal="pressed" from="BackgroundPanel/HBoxContainer/OperationLayout/HBoxContainer/Close" to="." method="Close"]
