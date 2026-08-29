@@ -78,7 +78,12 @@ namespace SunriseSunset
 			}
 			BasicsText += road.RoadMaterial.Name + " ";
 			BasicsText += road.Cost + "\n";
-			
+			if(!road.SearchUnlock()) // 连结
+			{
+				AllowBuildRoad = false;
+				BasicsText += TextColor(false);
+				BasicsText += "无法从迁入点到达该处\n";
+			}
 			BasicsText += "\n";
 			BuildRoad.Disabled = !AllowBuildRoad;
 			

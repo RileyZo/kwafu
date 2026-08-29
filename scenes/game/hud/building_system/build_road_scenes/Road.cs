@@ -18,8 +18,8 @@ namespace SunriseSunset
 		public bool AlreadyBuild = false; // 已建造
 		public bool ISBuildIng = false; // 正在建造
 		public int Cost = -1;
-		private Build NeighborBuildStart; // 无先后
-		private Build NeighborBuildEnd;
+		public Build NeighborBuildStart; // 无先后
+		public Build NeighborBuildEnd;
 		public Vector2 BuildCoordinatesStart = Vector2.Zero; // 此处代表绝对坐标，用于绘线（也代表节点间路程的绝对长度）
 		public Vector2 BuildCoordinatesEnd = Vector2.Zero;
 		public override void _Ready()
@@ -27,6 +27,13 @@ namespace SunriseSunset
 			_Button = GetNode<Button>("Button");
 
 			TopRightIcon.Visible = false;
+		}
+		public void StartPointSetRoad() // 迁入点特殊建造
+		{
+			AlreadyBuild = true;
+			EmitSignal(SignalName.UpdateInfo);
+			EmitSignal(SignalName.ReDraw);
+			UnlockToNeighborBuild();
 		}
 		public void BuildRoad() // 开始建造
 		{
@@ -43,6 +50,7 @@ namespace SunriseSunset
 			ISBuildIng = false;
 			EmitSignal(SignalName.UpdateInfo);
 			EmitSignal(SignalName.ReDraw);
+			UnlockToNeighborBuild();
 		}
 		public void OnGuiInput(InputEvent evt)
 		{
@@ -86,6 +94,17 @@ namespace SunriseSunset
 			TopRightIcon.Rotation = -Rotation;
 
 			Cost = 5 + (int)(BuildCoordinatesStart-BuildCoordinatesEnd).Length()/50;
+		}
+		public void UnlockToNeighborBuild()
+		{
+			NeighborBuildStart.Unlock = true;
+			NeighborBuildEnd.Unlock = true;
+			EmitSignal(SignalName.UpdateInfo);
+		}
+		public bool SearchUnlock() // 提供连结查询
+		{
+			if(!NeighborBuildStart.Unlock && !NeighborBuildEnd.Unlock){return false;}
+			return true;
 		}
 		public Vector2 SearchCoordinates(int k) // 提供两端坐标查询  0 -> 1
 		{

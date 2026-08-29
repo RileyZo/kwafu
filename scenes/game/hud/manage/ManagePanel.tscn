@@ -72,11 +72,10 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_kfctc")
-current_tab = 3
+current_tab = 0
 tabs_visible = false
 
 [node name="BuildingList" type="ScrollContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab" unique_id=84920619 node_paths=PackedStringArray("BuilingListContainer")]
-visible = false
 layout_mode = 2
 follow_focus = true
 horizontal_scroll_mode = 0
@@ -243,6 +242,7 @@ theme_override_font_sizes/font_size = 35
 text = "建造该路径"
 
 [node name="StartPoint" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab" unique_id=1558503194 node_paths=PackedStringArray("TheTitle", "TextBasics", "Selected")]
+visible = false
 layout_mode = 2
 script = ExtResource("7_u22cq")
 TheTitle = NodePath("Name")

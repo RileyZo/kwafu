@@ -105,6 +105,12 @@ namespace SunriseSunset
 			_Str += "需要承重 ";
 			_Str += _Res.Weight + " \n";
     		
+			if(build != null && !build.Unlock) // 连结
+			{
+				AllowBuilding = false;
+				_Str += TextColor(false);
+				_Str += "无法从迁入点到达该处\n";
+			}
 			if(false) // 科技
 			{
 				AllowBuilding = false;

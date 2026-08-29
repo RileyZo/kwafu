@@ -46,6 +46,20 @@ namespace SunriseSunset
 
 			_TopRightIcon.Visible = false;
 		}
+		public void SetBuildStartPoint(Definitions.Building building) // 新建迁入点
+		{
+			DefinitionsBuilding = building;
+			_Icon.Texture = DefinitionsBuilding.Texture;
+			_Icon.SelfModulate = new Color(1,1,1,1f);
+			Function = true;
+			Level = 1;
+			EmitSignal(SignalName.ReDraw);
+			EmitSignal(SignalName.UpdateInfo);
+			foreach (Road _road in NeighborLoad)
+			{
+				_road.OnTimerTimeout();
+			}
+		}
 		public void SetBuildBuilding(Definitions.Building building) // 新建建筑
 		{
 			DefinitionsBuilding = building;

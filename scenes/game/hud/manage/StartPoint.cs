@@ -18,7 +18,8 @@ namespace SunriseSunset
 		public void BuildStartPoint()
 		{
 			Definitions.Building building = GD.Load<Definitions.Building>(_StartPointScenePath);
-			Build.SetBuildBuilding(building);
+			Build.SetBuildStartPoint(building);
+			Build.Unlock = true;
 			EmitSignal(SignalName.BuildAStartPoint,Build);
 		}
 	}

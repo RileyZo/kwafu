@@ -95,6 +95,7 @@ namespace SunriseSunset
 				ShowTab.CurrentTab = 1;
 				BuildInformation.WriteNodeInformation(_build);
 			}
+			if(!_build.Unlock){SubTitle.Text += "	无法从迁入点到达该处";}
 		}
 		public void FocusChangeGiveRoad(Road _road)
 		{
@@ -102,6 +103,7 @@ namespace SunriseSunset
 			SubTitle.Text = "桥梁" + _road.Cost;
 			ShowTab.CurrentTab = 2;
 			RoadInformation.WriteNodeInformation(_road);
+			if(_road.SearchUnlock()){SubTitle.Text += "	无法从迁入点到达该处";}
 		}
 		public void SetStartingPoint(Build _build)
 		{
