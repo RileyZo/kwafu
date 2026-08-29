@@ -1,6 +1,7 @@
 using Godot;
 using Godot.Collections;
 using SunriseSunset;
+using SunriseSunset.Data;
 using System;
 using System.Linq;
 
@@ -113,6 +114,43 @@ namespace SunriseSunset.Definitions
 		/// 将状态设为可解锁状态
 		/// </summary>
 		public void SetStateToUnlockable() => State = LockState.Unlockable;
+
+		/// <summary>
+		/// 获取科技动态数据，用于存档。
+		/// </summary>
+		/// <returns>科技的动态数据</returns>
+		public TechnologyData GetData()
+		{
+			return new TechnologyData
+			{
+				State = State,
+				UndeliveredMaterials = UndeliveredMaterials.ToDictionary(kvp => kvp.Key.ResourcePath, kvp => kvp.Value)
+			};
+		}
+
+		/// <summary>
+		/// 应用存档数据
+		/// </summary>
+		/// <param name="state">科技的状态</param>
+		/// <param name="undeliveredMaterials">未交付的材料</param>
+		public void ApplyData(TechnologyData data)
+		{
+			if (data.State == LockState.Unlocking)
+			{
+				foreach ((string path, int count) in data.UndeliveredMaterials)
+				{
+					UndeliveredMaterials.Add(ResourceLoader.Load<Good>(path), count);
+				}
+				NextDeliveryMaterial = UndeliveredMaterials.First().Key;
+				UpdateProgress();
+				State = data.State;
+			}
+			else
+			{
+				UnlockProgress = data.State == LockState.Unlocked ? 1.0f : 0;
+				State = data.State;
+			}
+        }
 
 		// 更新解锁进度
         private void UpdateProgress()
