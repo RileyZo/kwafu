@@ -14,7 +14,9 @@ namespace SunriseSunset.Definitions
 		[Export] public Array<Building> UnlockBuildings;
 		[Export] public ResearchBuilding StationNeeded;
 
-		public bool IsLocking = true;
+		public enum LockState { Locking, Unlocked, Unlocking };
+
+		public LockState State = LockState.Locking;
 		public float UnlockProgress = 0;
     }
 }

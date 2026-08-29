@@ -14,12 +14,12 @@ namespace SunriseSunset
 
 		[ExportGroup("Unlock")]
 		[Export] private Color LockingModulate;
-		[Export] private Color UnlockColor;
+		[Export] private Color UnlockingColor;
 
         [ExportGroup("Outline")]
         [Export] public float OutlineRadius;
-		[Export] private Color OutlineColor;
-		[Export] private Color LockOutlineColor;
+		[Export] private Color UnlockedOutlineColor;
+		[Export] private Color LockingOutlineColor;
 		[Export] private float OutlineWidth;
 
 		[ExportGroup("Hover")]
@@ -87,11 +87,14 @@ namespace SunriseSunset
 
         public override void _Draw()
         {
-			// 外轮廓
-			DrawCircle(
+			Color outlineColor = _resource.State == Technology.LockState.Unlocked ?
+				UnlockedOutlineColor : LockingOutlineColor;
+
+            // 外轮廓
+            DrawCircle(
 				position: Vector2.Zero,
 				radius: OutlineRadius,
-				color: _resource.IsLocking ? LockOutlineColor : OutlineColor,
+				color: outlineColor,
 				filled: false,
 				width: OutlineWidth,
 				antialiased: true
@@ -101,7 +104,7 @@ namespace SunriseSunset
 			DrawLine(
 				from: Vector2.Zero.MoveToward(FrontierNodePosition, OutlineRadius),
 				to: FrontierNodePosition.MoveToward(Vector2.Zero, OutlineRadius),
-				color: _resource.IsLocking ? LockOutlineColor : OutlineColor,
+				color: outlineColor,
 				width: OutlineWidth,
 				antialiased: true
 			);
@@ -118,8 +121,10 @@ namespace SunriseSunset
 			}
 
 			// 未解锁的染色
-			if (_resource.IsLocking) Icon.Modulate = LockingModulate;
-			else Icon.Modulate = Colors.White;
+			if (_resource.State == Technology.LockState.Locking)
+				Icon.Modulate = LockingModulate;
+			else
+				Icon.Modulate = Colors.White;
 
 			// 解锁进度
 			DrawArc(
@@ -128,7 +133,7 @@ namespace SunriseSunset
 				startAngle: -float.Pi / 2,
 				endAngle: _resource.UnlockProgress * 2 * float.Pi - float.Pi / 2,
 				pointCount: 64,
-				color: UnlockColor,
+				color: UnlockingColor,
 				width: OutlineWidth,
 				antialiased: true
 			);
