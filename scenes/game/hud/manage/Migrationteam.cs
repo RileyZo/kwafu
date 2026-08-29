@@ -4,18 +4,17 @@ using System.Collections.Generic;
 
 namespace SunriseSunset
 {
-    /// <summary>
-    /// 迁徙队伍管理面板，负责显示队伍与区域相遇的UI，并支持物资交换。
-    /// </summary>
-    public partial class Migrationteam : HBoxContainer
+    public partial class Migrationteam : VBoxContainer
     {
         [Export] private Label RegionNameLabel;
         [Export] private Label RegionInfoLabel;
         [Export] private ItemList RegionSuppliesList;
         [Export] private ItemList TeamSuppliesList;
+        [Export] private Button _continueButton;
         private TabContainer _tabContainer;
         private RegionsService _regionsService;
         private MigrationRegion _currentMeetingRegion;
+        private TreeManagement _treeManagement;
 
         /// <summary>
         /// 队伍的物资字典。
@@ -41,6 +40,7 @@ namespace SunriseSunset
 
             RegionSuppliesList.ItemClicked += OnRegionSupplyClicked;
             TeamSuppliesList.ItemClicked += OnTeamSupplyClicked;
+            _regionsService.TreeManagementReady += OnTreeManagementReady;
 
             ClearRegionDisplay();
             UpdateTeamSuppliesList();
@@ -59,6 +59,19 @@ namespace SunriseSunset
             {
                 UnsubscribeCurrentRegion();
             }
+        }
+
+        private void OnTreeManagementReady(TreeManagement treeManagement)
+        {
+            _treeManagement = treeManagement;
+        }
+
+        /// <summary>
+        /// 继续迁徙按钮点击处理
+        /// </summary>
+        private void OnContinueButtonPressed()
+        {
+            _treeManagement.ContinueMigration();
         }
 
         /// <summary>
@@ -82,8 +95,6 @@ namespace SunriseSunset
         /// <summary>
         /// 当队伍与区域相遇时调用，显示相遇区域的信息和物资。
         /// </summary>
-        /// <param name="regionId">相遇的区域ID</param>
-        /// <param name="region">相遇的区域实例</param>
         private void OnRegionMet(int regionId, MigrationRegion region)
         {
             if (_currentMeetingRegion != null)
@@ -93,7 +104,7 @@ namespace SunriseSunset
             _currentMeetingRegion = region;
             _currentMeetingRegion.GoodsChanged += OnRegionGoodsChanged;
 
-            RegionNameLabel.Text = region.RegionName;
+            RegionNameLabel.Text = $"区域：{region.Id} {region.RegionName}";
             RegionInfoLabel.Text = $"人口: {region.Population}";
 
             UpdateRegionSuppliesList();
@@ -104,8 +115,6 @@ namespace SunriseSunset
         /// <summary>
         /// 当队伍与区域分离时调用，清空区域显示并取消订阅事件。
         /// </summary>
-        /// <param name="regionId">分离的区域ID</param>
-        /// <param name="region">分离的区域实例</param>
         private void OnRegionLeft(int regionId, MigrationRegion region)
         {
             UnsubscribeCurrentRegion();
@@ -124,9 +133,6 @@ namespace SunriseSunset
         /// <summary>
         /// 当点击区域物资列表项时调用，将物资从区域转移到队伍。
         /// </summary>
-        /// <param name="index">点击的列表项索引</param>
-        /// <param name="atPosition">点击位置</param>
-        /// <param name="mouseButtonIndex">鼠标按键索引</param>
         private void OnRegionSupplyClicked(long index, Vector2 atPosition, long mouseButtonIndex)
         {
             Good selectedGood = _regionGoodsByIndex[(int)index];
@@ -140,9 +146,6 @@ namespace SunriseSunset
         /// <summary>
         /// 当点击队伍物资列表项时调用，将物资从队伍转移到区域。
         /// </summary>
-        /// <param name="index">点击的列表项索引</param>
-        /// <param name="atPosition">点击位置</param>
-        /// <param name="mouseButtonIndex">鼠标按键索引</param>
         private void OnTeamSupplyClicked(long index, Vector2 atPosition, long mouseButtonIndex)
         {
             Good selectedGood = _teamGoodsByIndex[(int)index];
@@ -186,8 +189,6 @@ namespace SunriseSunset
         /// <summary>
         /// 向队伍添加物资。
         /// </summary>
-        /// <param name="good">要添加的物资类型</param>
-        /// <param name="amount">添加的数量，默认为1</param>
         private void AddTeamGood(Good good, int amount = 1)
         {
             if (_teamGoods.ContainsKey(good))
@@ -205,9 +206,6 @@ namespace SunriseSunset
         /// <summary>
         /// 尝试从队伍移除物资。
         /// </summary>
-        /// <param name="good">要移除的物资类型</param>
-        /// <param name="amount">移除的数量，默认为1</param>
-        /// <returns>移除成功返回true，否则返回false</returns>
         private bool TryRemoveTeamGood(Good good, int amount = 1)
         {
             if (!_teamGoods.TryGetValue(good, out int currentAmount) || currentAmount < amount)
@@ -234,8 +232,11 @@ namespace SunriseSunset
         /// </summary>
         private void UnsubscribeCurrentRegion()
         {
-            _currentMeetingRegion.GoodsChanged -= OnRegionGoodsChanged;
-            _currentMeetingRegion = null;
+            if (_currentMeetingRegion != null)
+            {
+                _currentMeetingRegion.GoodsChanged -= OnRegionGoodsChanged;
+                _currentMeetingRegion = null;
+            }
         }
 
         /// <summary>

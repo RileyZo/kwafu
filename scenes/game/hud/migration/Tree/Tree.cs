@@ -1,3 +1,5 @@
+// Tree.cs - 修改运动逻辑
+
 using Godot;
 using System;
 
@@ -6,17 +8,15 @@ namespace SunriseSunset
     public partial class Tree : Node2D
     {
         [Signal] public delegate void SelectedEventHandler(MigrationRegion region);
-
+        [Signal] public delegate void TreeReachedLeftBoundaryEventHandler(Tree tree);
         [Export] private Button TreeButton;
-
-        [Export]
-        private Godot.Collections.Dictionary<State, Texture2D> StateToTextureMap = [];
-
+        [Export] private Godot.Collections.Dictionary<State, Texture2D> StateToTextureMap = [];
         private float _moveSpeed = 10f;
         private float _minX;
         private float _maxX;
         private MigrationRegion _region;
-
+        private float _totalDistance;
+        private bool _isActive = true;
         /// <summary>
         /// 获取树木绑定的区域ID。
         /// </summary>
@@ -27,65 +27,85 @@ namespace SunriseSunset
         /// </summary>
         public enum State
         {
-            /// <summary>幼苗期</summary>
             Infant,
-            /// <summary>成长期</summary>
             Adult,
-            /// <summary>老年期</summary>
             Elder,
-            /// <summary>死亡</summary>
-            Dead,
-        }
-
-        public override void _Ready()
-        {
-            SetProcess(false);
-            //SetRandomState();
-            TreeButton.Position = new Vector2(-TreeButton.Size.X, -TreeButton.Size.Y * 0.5f);
-        }
-
-        public override void _Process(double delta)
-        {
-            Position += Vector2.Left * _moveSpeed * (float)delta;
-            if (Position.X <= _minX)
-            {
-                Position = new Vector2(_maxX, Position.Y);
-                SetRandomState();
-                TreeButton.Position = new Vector2(-TreeButton.Size.X, -TreeButton.Size.Y * 0.5f);
-            }
+            Dead
         }
 
         /// <summary>
-        /// 将树木绑定到指定区域。
+        /// 节点准备就绪时调用，初始化按钮位置并暂停处理。
         /// </summary>
-        /// <param name="region">要绑定的区域实例</param>
+        public override void _Ready()
+        {
+            SetProcess(false);
+            TreeButton.Position = new Vector2(-TreeButton.Size.X, -TreeButton.Size.Y * 0.5f);
+        }
+
+        /// <summary>
+        /// 每帧调用，更新树木位置并在超出左边界时销毁。
+        /// </summary>
+        /// <param name="delta">帧间隔时间（秒）</param>
+        public override void _Process(double delta)
+        {
+            if (!_isActive)
+            {
+                return;
+            }
+            Position += Vector2.Left * _moveSpeed * (float)delta;
+        
+            if (Position.X <= _minX)
+            {
+                _isActive = false;
+                EmitSignal(SignalName.TreeReachedLeftBoundary, this);
+                QueueFree();
+                return;
+            }
+            UpdateStateByPosition();
+        }
+
+        /// <summary>
+        /// 获取树木当前移动速度。
+        /// </summary>
+        /// <returns>移动速度（像素/秒）</returns>
+        public float GetSpeed()
+        {
+            return _moveSpeed;
+        }
+
+        /// <summary>
+        /// 将树木绑定到指定区域，并开始移动。
+        /// </summary>
+        /// <param name="region">绑定的区域实例</param>
         public void BindRegion(MigrationRegion region)
         {
             _region = region;
             RegionId = region.Id;
             RecalculateSpeed();
+            _isActive = true;
             SetProcess(true);
         }
 
-		/// <summary>
-		/// 获取树木绑定的区域。
-		/// </summary>
-		/// <returns>绑定的区域实例</returns>
-		public MigrationRegion GetRegion()
-		{
-			return _region;
-		}
+        /// <summary>
+        /// 获取树木绑定的区域。
+        /// </summary>
+        /// <returns>绑定的区域实例</returns>
+        public MigrationRegion GetRegion()
+        {
+            return _region;
+        }
 
         /// <summary>
         /// 设置树木的移动边界。
         /// </summary>
-        /// <param name="minX">左边界</param>
-        /// <param name="maxX">右边界</param>
-        /// <param name="resetPosition">是否将树木位置重置到右边界</param>
+        /// <param name="minX">最小X坐标</param>
+        /// <param name="maxX">最大X坐标</param>
+        /// <param name="resetPosition">是否重置位置到右边界</param>
         public void SetBounds(float minX, float maxX, bool resetPosition = false)
         {
             _minX = Mathf.Min(minX, maxX);
             _maxX = Mathf.Max(minX, maxX);
+            _totalDistance = _maxX - _minX;
             if (resetPosition)
             {
                 Position = new Vector2(_maxX, Position.Y);
@@ -94,51 +114,68 @@ namespace SunriseSunset
         }
 
         /// <summary>
-        /// 根据区域存活时间重新计算树木的移动速度。
+        /// 根据区域存活时间和移动距离重新计算移动速度。
         /// </summary>
         private void RecalculateSpeed()
         {
-            if (_region == null)
-            {
-                return;
-            }
             float distance = _maxX - _minX;
             float lifetimeSeconds = _region.MaxAliveTime;
             _moveSpeed = distance / lifetimeSeconds;
         }
 
         /// <summary>
-        /// 随机设置树木的状态。
+        /// 根据当前位置更新树木状态。
         /// </summary>
-        private void SetRandomState()
+        private void UpdateStateByPosition()
         {
-            var states = Enum.GetValues<State>();
-            var randomState = states[(int)(GD.Randi() % states.Length)];
-            SetState(randomState);
+            // 计算从右边界开始的进度 (0 到 1)
+            float progress = (_maxX - Position.X) / _totalDistance;
+            State newState;
+            if (progress < 0.25f) 
+            {
+                newState = State.Infant;
+            }
+            else if (progress < 0.5f)    
+            {
+                newState = State.Adult;
+            }
+            else if (progress < 0.75f)   
+            {
+                newState = State.Elder;
+            }
+            else                        
+            {
+                newState = State.Dead;
+            }
+            SetState(newState);
         }
 
         /// <summary>
-        /// 设置树木的状态并更新对应的纹理。
+        /// 设置树木状态并更新对应的纹理。
         /// </summary>
         /// <param name="state">目标状态</param>
         public void SetState(State state)
         {
-            var texture = StateToTextureMap[state];
+            if (!StateToTextureMap.ContainsKey(state))
+            {
+                return;
+            }
+            Texture2D texture = StateToTextureMap[state];
             TreeButton.Icon = texture;
             TreeButton.Position = new Vector2(-TreeButton.Size.X, -TreeButton.Size.Y * 0.5f);
         }
 
         /// <summary>
-        /// 手动设置树木的移动速度。
+        /// 手动设置树木移动速度。
         /// </summary>
-        /// <param name="speed">移动速度（像素/秒）</param>
+        /// <param name="speed">移动速度（像素/秒），不能小于0</param>
         public void SetSpeed(float speed)
         {
-            _moveSpeed = speed;
+            _moveSpeed = Mathf.Max(0f, speed);
         }
 
         /// <summary>
-        /// 树木按钮被按下时触发，发出选中信号。
+        /// 树木按钮被按下时触发 Selected 信号。
         /// </summary>
         private void OnTreeButtonPressed()
         {

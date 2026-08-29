@@ -14,7 +14,7 @@ namespace SunriseSunset
 		[Signal] public delegate void CurrentRegionChangedEventHandler(MigrationRegion region);
 		[Signal] public delegate void RegionMetEventHandler(int regionId, MigrationRegion region);//相遇信号
 		[Signal] public delegate void RegionLeftEventHandler(int regionId, MigrationRegion region);//分离信号
-
+		[Signal] public delegate void TreeManagementReadyEventHandler(TreeManagement treeManagement);
 		[Export] private PackedScene RegionScene;
 
 		/// <summary>
@@ -101,6 +101,20 @@ namespace SunriseSunset
 			{
 				Id = _nextRegionId++
 			};
+		}
+
+		private TreeManagement _treeManagement;
+		/// <summary>
+		/// 获取或设置树木管理节点引用
+		/// </summary>
+		public TreeManagement TreeManagement
+		{
+			get => _treeManagement;
+			set
+			{
+				_treeManagement = value;
+				EmitSignal(SignalName.TreeManagementReady, value);
+			}
 		}
 		/// <summary>
         /// 通知队伍与区域相遇。

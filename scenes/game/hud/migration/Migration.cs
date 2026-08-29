@@ -5,9 +5,7 @@ namespace SunriseSunset
     public partial class Migration : Control
     {
         [Export] public Vector2 ViewZoom;
-
         [Export] private TreeManagement _treeManagement;
-
         private CameraService _cameraService;
         private RegionsService _regionsService;
 
