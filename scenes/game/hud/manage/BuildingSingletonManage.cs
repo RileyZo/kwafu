@@ -15,6 +15,8 @@ namespace SunriseSunset
 		[Export] private PackedScene BuildSingletonScene;
         [Export] private VBoxContainer BuilingListContainer;
 
+		private readonly List<BuildingListSingleton> _BuildingGraphGroup = [];
+
 		[ExportGroup("Building Resource Paths")]
 		[Export(PropertyHint.Dir)] private string LivingBuildingDirectory;
 		[Export(PropertyHint.Dir)] private string WarehouseBuildingDirectory;
@@ -55,10 +57,18 @@ namespace SunriseSunset
 			foreach (var building in buildingList)
 			{
 				var item = BuildSingletonScene.Instantiate<BuildingListSingleton>();
-				item.GetResource(building);
 				container.AddChild(item);
+				_BuildingGraphGroup.Add(item);
+				item.GetResource(building);
 				// 转发建筑按钮信号
 				item.ButtonBuilding += (building) => EmitSignal(SignalName.ButtonBuilding, building);
+			}
+		}
+		public void UpdateInfo(Build _build)
+		{
+			foreach (BuildingListSingleton _buildingListSingleton in _BuildingGraphGroup)
+			{
+				_buildingListSingleton.TextSynthesize(_build);
 			}
 		}
     }

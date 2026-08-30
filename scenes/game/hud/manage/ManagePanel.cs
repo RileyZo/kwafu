@@ -6,8 +6,21 @@ namespace SunriseSunset
 {
 	public partial class ManagePanel : Control
 	{
+		[Export] public TabContainer PopoutTab;
+		[Export] public Label Title;
+		[Export] public Label SubTitle;
+		[Export] public TabContainer ShowTab;
+		[Export] public BuildingSingletonManage BuildingList;
+		[Export] public BuildInformation BuildInformation;
+		[Export] public RoadInformation RoadInformation;
+		[Export] public StartPoint StartPoint;
+
 		[Export] public Vector2 ViewOffset;
 		[Export] public Vector2 ViewZoom;
+		public Build Build;
+		public Road Road;
+		public int FocusStatus;
+		public bool DiscoverStartingPoint = false;
 
 		private CameraService _cameraService;
 		private RegionsService _regionService;
@@ -28,7 +41,86 @@ namespace SunriseSunset
 					_cameraService.SetCameraZoom(ViewZoom);
 				}
 			};
+			PopoutTab.CurrentTab = 0;
         }
+		public void _DiscoverStartingPoint()
+		{
+			DiscoverStartingPoint = true;
+		}
+		public void ButtonToBuilding(Building building)
+		{
+			Build.SetBuildBuilding(building);
+		}
+		public void FocusChange(Build _build,Road _road,int _focusStatus) // 伪焦点更改
+		{
+			if (!DiscoverStartingPoint) // 没有迁入点时
+			{
+				if(_focusStatus==1){_focusStatus = 3;}
+				else _focusStatus = 0;
+			}
+			Build = _build;
+			Road = _road;
+			FocusStatus = _focusStatus;
+			switch (_focusStatus)
+			{
+				case 0:
+					PopoutTab.CurrentTab = 0;
+					break;
+				case 1:
+					PopoutTab.CurrentTab = 1;
+					FocusChangeGiveBuild(_build); // 伪焦点设置
+					BuildingList.UpdateInfo(Build); // 信息更新
+					break;
+				case 2:
+					PopoutTab.CurrentTab = 1;
+					FocusChangeGiveRoad(_road);
+					break;
+				case 3:
+					PopoutTab.CurrentTab = 1;
+					SetStartingPoint(_build);
+					break;
+			}
+		}
+		public void FocusChangeGiveBuild(Build _build)
+		{
+			SubTitle.Text = "承重： " + _build.BearWeight;
+			if(_build.DefinitionsBuilding == null)
+			{
+				Title.Text = "可建造点";
+				ShowTab.CurrentTab = 0;
+			}
+			else
+			{
+				Title.Text = "建筑信息";
+				ShowTab.CurrentTab = 1;
+				BuildInformation.WriteNodeInformation(_build);
+			}
+			if(!_build.Unlock){SubTitle.Text += "	无法从迁入点到达该处";}
+		}
+		public void FocusChangeGiveRoad(Road _road)
+		{
+			Title.Text = "路径信息";
+			SubTitle.Text = "桥梁" + _road.Cost;
+			ShowTab.CurrentTab = 2;
+			RoadInformation.WriteNodeInformation(_road);
+			if(_road.SearchUnlock()){SubTitle.Text += "	无法从迁入点到达该处";}
+		}
+		public void SetStartingPoint(Build _build)
+		{
+			Title.Text = "发展之前";
+			SubTitle.Text = "";
+			ShowTab.CurrentTab = 3;
+			StartPoint.SetBuild(_build);
+		}
+		public void BuildAStartPoint(Build _build)
+		{
+			DiscoverStartingPoint = true;
+			_build.FocusRe();
+		}
+		public void _UpdateInfo()
+		{
+			FocusChange(Build,Road,FocusStatus);
+		}
 
     }
 }

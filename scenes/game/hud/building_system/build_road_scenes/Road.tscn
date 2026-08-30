@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://w2xhiwenpyi5"]
 
 [ext_resource type="Script" uid="uid://duhqjj2wlysku" path="res://scenes/game/hud/building_system/build_road_scenes/Road.cs" id="1_sy1ty"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="2_btgd6"]
+[ext_resource type="Texture2D" uid="uid://ceibfp86xw5cr" path="res://scenes/game/hud/building_system/chuiizi.png" id="2_je0q2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_je0q2"]
 bg_color = Color(0, 0, 0, 0)
@@ -17,10 +19,13 @@ bg_color = Color(0.78818816, 0.78818816, 0.78818816, 0.42600003)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ls6c"]
 bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
 
-[node name="Road" type="Control" unique_id=1502952305]
+[node name="Road" type="Control" unique_id=1502952305 node_paths=PackedStringArray("TopRightIcon", "_Timer")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_sy1ty")
+TopRightIcon = NodePath("TopRightIcon")
+_Timer = NodePath("Timer")
+RoadMaterial = ExtResource("2_btgd6")
 
 [node name="Button" type="Button" parent="." unique_id=1117460296]
 layout_mode = 0
@@ -32,4 +37,26 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_1qkmx")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_q0aai")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_8ls6c")
 
+[node name="TopRightIcon" type="TextureRect" parent="." unique_id=676758349]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(12, 12)
+texture = ExtResource("2_je0q2")
+expand_mode = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=2079098252]
+process_callback = 0
+one_shot = true
+
 [connection signal="gui_input" from="Button" to="." method="OnGuiInput"]
+[connection signal="timeout" from="Timer" to="." method="OnTimerTimeout"]

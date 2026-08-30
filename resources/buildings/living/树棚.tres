@@ -11,6 +11,7 @@ script = ExtResource("1_uo1uc")
 BaseResidence = 10
 MaxResidence = 10
 Icon = ExtResource("1_5rmid")
+Texture = ExtResource("1_5rmid")
 Name = "树棚"
 Summary = "增加人口上限"
 Description = "人口上限 + 10"
@@ -19,4 +20,5 @@ Materials = Dictionary[ExtResource("1_5p4eh"), int]({
 ExtResource("1_d3g0k"): 20,
 ExtResource("2_5p4eh"): 20
 })
+BonusCalculators = null
 metadata/_custom_type_script = "uid://chmituk7dto6l"

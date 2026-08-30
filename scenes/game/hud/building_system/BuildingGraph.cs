@@ -6,6 +6,8 @@ namespace SunriseSunset
 	public partial class BuildingGraph : Control
 	{
 		[Signal]public delegate void FocusChangeToRegionsManagerEventHandler(Build _build,Road _road,int _focusStatus);
+		[Signal]public delegate void UpdateInfoEventHandler();
+		[Signal]public delegate void DiscoverStartingPointEventHandler();
 		[Export]public MouseDragComponent MouseDragComponent;
 		[Export]public WheelZoomComponent WheelZoomComponent;
 		private BuildAndRoadManager BuildAndRoadManagerNode;
@@ -53,6 +55,15 @@ namespace SunriseSunset
 			_Road = road;
 			_Road.SetFocus(true);
 			BuildAndRoadManagerNode.FocusChange(_Build,_Road,2);
+			EmitSignal(SignalName.FocusChangeToRegionsManager,_Build,_Road,2); // 0无选中，1建造节点，2路径
+		}
+		public void _UpdateInfo()
+		{
+			EmitSignal(SignalName.UpdateInfo);
+		}
+		public void _DiscoverStartingPoint()
+		{
+			EmitSignal(SignalName.DiscoverStartingPoint);
 		}
 		public void SetScrollContainerMaxHV(Vector2 Vec,Vector2 offset)
 		{
