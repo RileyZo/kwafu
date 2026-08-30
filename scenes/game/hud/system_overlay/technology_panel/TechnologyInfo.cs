@@ -21,7 +21,7 @@ namespace SunriseSunset
         {
 			VisibilityChanged += () =>
 			{
-				if (IsVisibleInTree())
+				if (IsVisibleInTree() || _currentShowTechnolgy != null)
 				{
 					_currentShowTechnolgy.OnStateChanged += ShowTechnolgyMaterials;
 					_currentShowTechnolgy.OnDeliverySuccessed += ShowTechnolgyMaterials;

@@ -17,7 +17,7 @@ namespace SunriseSunset.Data
 		{
 			State = technology.State;
 			UndeliveredMaterials = technology.UndeliveredMaterials
-				.ToDictionary(kvp => kvp.Key.ResourcePath, kvp => kvp.Value);
+				?.ToDictionary(kvp => kvp.Key.ResourcePath, kvp => kvp.Value);
 		}
 	}
 }

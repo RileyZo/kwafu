@@ -20,7 +20,13 @@ namespace SunriseSunset.Definitions
 		/// <summary>
 		/// 科技的锁定、可解锁、解锁中、已解锁状态。
 		/// </summary>
-		public enum LockState { Locking, Unlockable, Unlocked, Unlocking };
+		public enum LockState
+		{
+			Locking,
+			Unlockable,
+			Unlocked,
+			Unlocking
+		};
 
 		/// <summary>
 		/// 科技的状态发生改变时触发。
@@ -45,9 +51,14 @@ namespace SunriseSunset.Definitions
 			get => _state;
 			set
 			{
+				if (_state == value) return;
+
+				LockState oldState = value;
 				_state = value;
+
 				OnStateChanged?.Invoke();
-				if (value == LockState.Unlocked) OnUnlocked?.Invoke();
+				if (_state == LockState.Unlocked)
+					OnUnlocked?.Invoke();
 			}
 		}
 		private LockState _state = LockState.Locking;
@@ -137,6 +148,7 @@ namespace SunriseSunset.Definitions
 		{
 			if (data.State == LockState.Unlocking)
 			{
+				UndeliveredMaterials = [];
 				foreach ((string path, int count) in data.UndeliveredMaterials)
 				{
 					UndeliveredMaterials.Add(ResourceLoader.Load<Good>(path), count);
@@ -151,6 +163,16 @@ namespace SunriseSunset.Definitions
 				State = data.State;
 			}
         }
+
+		/// <summary>
+		/// 清空资源所有事件的所有订阅。
+		/// </summary>
+		public void ClearAllSubscriptions()
+		{
+			OnStateChanged = null;
+			OnDeliverySuccessed = null;
+			OnUnlocked = null;
+		}
 
 		// 更新解锁进度
         private void UpdateProgress()

@@ -65,5 +65,8 @@ namespace SunriseSunset
                 }
             }
         }
+
+        // 关闭页面时取消选中
+        public void OnPanelClosed() => EmitSignal(SignalName.NodeSelectCancel);
 	}
 }

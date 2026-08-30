@@ -13,7 +13,6 @@ namespace SunriseSunset
 		[Export(PropertyHint.Dir)] private string TechnologyResourcePath;
 
 		public readonly List<Technology> Technologies = [];
-		public readonly HashSet<Technology> UnlockableTechnologies = [];
 
         public override void _EnterTree()
         {
@@ -21,43 +20,40 @@ namespace SunriseSunset
             InitTechnologyResources();
         }
 
+        // 加载并初始化科技资源
         private void InitTechnologyResources()
         {
             string[] files = ResourceLoader.ListDirectory(TechnologyResourcePath);
             foreach (string file in files)
             {
+                // 加载资源
                 Technology technology = ResourceLoader.Load<Technology>(TechnologyResourcePath.PathJoin(file));
                 Technologies.Add(technology);
 
-                technology.OnUnlocked += () => UnlockableTechnologies.Remove(technology);
-
                 if (technology.FrontierTechnology != null)
-                {
-                    // 前置科技节点解锁时，自身转为可解锁状态
-                    technology.FrontierTechnology.OnUnlocked += () =>
-                    {
-                        technology.SetStateToUnlockable();
-                        UnlockableTechnologies.Add(technology);
-                    };
-                }
+                    technology.FrontierTechnology.OnUnlocked += technology.SetStateToUnlockable;
                 else
-                {
-                    // 没有前置科技节点时，直接转为可解锁状态
                     technology.SetStateToUnlockable();
-                    UnlockableTechnologies.Add(technology);
+
+                // 应用存档数据
+                Dictionary<string, TechnologyData> datas = SaveService.CurrentSave?.Technologies;
+                if (datas != null)
+                {
+                    foreach ((string path, TechnologyData data) in datas)
+                    {
+                        Technologies
+                            .Where(tech => tech.ResourcePath == path)
+                            .ToList()
+                            .ForEach(tech => tech.ApplyData(data));
+                    } 
                 }
 
-                Dictionary<string, TechnologyData> datas = SaveService.CurrentSave?.Technologies;
-                foreach ((string path, TechnologyData data) in datas)
-                {
-                    Technologies
-                        .Where(tech => tech.ResourcePath == path)
-                        .ToList()
-                        .ForEach(tech => tech.ApplyData(data));
-                }
+                // 退出场景时清空资源实例的订阅
+                TreeExiting += () => technology.ClearAllSubscriptions();
             }
         }
 
+        // 获取科技数据
         private Dictionary<string, TechnologyData> GetTechnologyDatas()
         {
             return Technologies
