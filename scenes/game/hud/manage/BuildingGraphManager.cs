@@ -30,11 +30,11 @@ namespace SunriseSunset
         {
             EmitSignal(SignalName.FocusChangeToManagePanel,_build,_road,_focusStatus); // 0无选中，1建造节点，2路径
         }
-        public void _UpdateInfo()
+        public void OnUpdateInfo()
 		{
 			EmitSignal(SignalName.UpdateInfo);
 		}
-        public void _DiscoverStartingPoint()
+        public void OnDiscoverStartingPoint()
 		{
 			EmitSignal(SignalName.DiscoverStartingPoint);
 		}
@@ -46,14 +46,14 @@ namespace SunriseSunset
             region.BuildingGraph = BuildingGraph;
             _regionMap.Add(region, BuildingGraph);
             BuildingGraph.FocusChangeToRegionsManager += FocusChange;
-            BuildingGraph.UpdateInfo += _UpdateInfo;
-            BuildingGraph.DiscoverStartingPoint += _DiscoverStartingPoint;
+            BuildingGraph.UpdateInfo += OnUpdateInfo;
+            BuildingGraph.DiscoverStartingPoint += OnDiscoverStartingPoint;
         }
         private void RegionRemove(MigrationRegion region) // 销毁区域
         {
             region.BuildingGraph.FocusChangeToRegionsManager -= FocusChange;
-            region.BuildingGraph.UpdateInfo -= _UpdateInfo;
-            region.BuildingGraph.DiscoverStartingPoint -= _DiscoverStartingPoint;
+            region.BuildingGraph.UpdateInfo -= OnUpdateInfo;
+            region.BuildingGraph.DiscoverStartingPoint -= OnDiscoverStartingPoint;
             _regionMap.Remove(region);
         }
         

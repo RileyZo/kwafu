@@ -29,7 +29,7 @@ namespace SunriseSunset
 			Dictionary<Good, int> regionGoods = _regionService.CurrentRegion.Goods;
 			foreach (var (k,v) in _Build.DefinitionsBuilding.Materials) // 物资
 			{
-				regionGoods[k] -= v;
+				_regionService.CurrentRegion.TryRemoveGood(k,v);
 			}
 			_Build.UpgradeBuildBuilding();
 		}

@@ -42,8 +42,19 @@ namespace SunriseSunset
 				}
 			};
 			PopoutTab.CurrentTab = 0;
+			_regionService.RegionCreated += CreateRegion;
+			_regionService.RegionRemove += RemoveRegion;
+			
         }
-		public void _DiscoverStartingPoint()
+		public void CreateRegion(MigrationRegion migrationRegion)
+		{
+			migrationRegion.GoodsChanged += OnUpdateInfo;
+		}
+		public void RemoveRegion(MigrationRegion migrationRegion)
+		{
+			migrationRegion.GoodsChanged -= OnUpdateInfo;
+		}
+		public void OnDiscoverStartingPoint()
 		{
 			DiscoverStartingPoint = true;
 		}
@@ -117,7 +128,7 @@ namespace SunriseSunset
 			DiscoverStartingPoint = true;
 			_build.FocusRe();
 		}
-		public void _UpdateInfo()
+		public void OnUpdateInfo()
 		{
 			FocusChange(Build,Road,FocusStatus);
 		}

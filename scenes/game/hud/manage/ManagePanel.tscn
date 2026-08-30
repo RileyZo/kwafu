@@ -36,15 +36,15 @@ ViewZoom = Vector2(0.5, 0.5)
 custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_kfctc")
-current_tab = 0
+current_tab = 1
 tabs_visible = false
 
 [node name="Empty" type="Control" parent="PopoutTab" unique_id=1942886432]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
 [node name="BuildingInfo" type="PanelContainer" parent="PopoutTab" unique_id=15850211]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
@@ -74,10 +74,11 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_kfctc")
-current_tab = 0
+current_tab = 1
 tabs_visible = false
 
 [node name="BuildingList" type="ScrollContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab" unique_id=84920619 node_paths=PackedStringArray("BuilingListContainer")]
+visible = false
 layout_mode = 2
 follow_focus = true
 horizontal_scroll_mode = 0
@@ -99,11 +100,10 @@ visible = false
 layout_mode = 2
 
 [node name="BuildInformation" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab" unique_id=1674570687 node_paths=PackedStringArray("BuildIcon", "BuildName", "BuildBasics", "BuildUpgrade", "BuildButtonUpgrade", "BuildButtonDemolish")]
-visible = false
 layout_mode = 2
 script = ExtResource("2_qcr18")
-BuildIcon = NodePath("NameAndIcon/Icon")
-BuildName = NodePath("NameAndIcon/Name")
+BuildIcon = NodePath("NameAndIcon/MarginContainer/Icon")
+BuildName = NodePath("NameAndIcon/MarginContainer/Name")
 BuildBasics = NodePath("BuildInformation/List/Basics")
 BuildUpgrade = NodePath("BuildInformation/List/Upgrade")
 BuildButtonUpgrade = NodePath("DownButton/Upgrade")
@@ -112,23 +112,32 @@ metadata/_tab_index = 1
 
 [node name="NameAndIcon" type="HBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation" unique_id=1224029315]
 layout_mode = 2
-theme_override_constants/separation = 140
 
-[node name="Icon" type="TextureRect" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/NameAndIcon" unique_id=558804619]
-custom_minimum_size = Vector2(70, 70)
-custom_maximum_size = Vector2(70, 70)
+[node name="MarginContainer" type="MarginContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/NameAndIcon" unique_id=1020812815]
 layout_mode = 2
-size_flags_horizontal = 2
-texture = ExtResource("4_0ocji")
-expand_mode = 1
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
 
-[node name="Name" type="Label" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/NameAndIcon" unique_id=1515637960]
+[node name="Name" type="Label" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/NameAndIcon/MarginContainer" unique_id=1515637960]
 custom_minimum_size = Vector2(0, 70)
 custom_maximum_size = Vector2(-1, 70)
 layout_mode = 2
-size_flags_horizontal = 0
-theme_override_font_sizes/font_size = 60
+size_flags_horizontal = 6
+theme_override_font_sizes/font_size = 42
 text = "民居"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Icon" type="TextureRect" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/NameAndIcon/MarginContainer" unique_id=558804619]
+custom_minimum_size = Vector2(70, 70)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = ExtResource("4_0ocji")
+expand_mode = 1
 
 [node name="BuildInformation" type="ScrollContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation" unique_id=1639937376]
 layout_mode = 2
@@ -417,7 +426,7 @@ text = "继续迁徙"
 [connection signal="pressed" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/RoadInformation/BuildRoad" to="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/RoadInformation" method="BuildRoadButtonBuilding"]
 [connection signal="BuildAStartPoint" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPoint" to="." method="BuildAStartPoint"]
 [connection signal="pressed" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPoint/Selected" to="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPoint" method="BuildStartPoint"]
-[connection signal="DiscoverStartingPoint" from="MainOperationPanel/ManageTab/BuildingGraphManager" to="." method="_DiscoverStartingPoint"]
+[connection signal="DiscoverStartingPoint" from="MainOperationPanel/ManageTab/BuildingGraphManager" to="." method="OnDiscoverStartingPoint"]
 [connection signal="FocusChangeToManagePanel" from="MainOperationPanel/ManageTab/BuildingGraphManager" to="." method="FocusChange"]
-[connection signal="UpdateInfo" from="MainOperationPanel/ManageTab/BuildingGraphManager" to="." method="_UpdateInfo"]
+[connection signal="UpdateInfo" from="MainOperationPanel/ManageTab/BuildingGraphManager" to="." method="OnUpdateInfo"]
 [connection signal="pressed" from="MainOperationPanel/ManageTab/Migrationteam/Continue" to="MainOperationPanel/ManageTab/Migrationteam" method="OnContinueButtonPressed"]

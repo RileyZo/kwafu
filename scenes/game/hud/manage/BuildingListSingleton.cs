@@ -40,9 +40,10 @@ namespace SunriseSunset
 			var region = _regionService.CurrentRegion;
 			var goods = region.Goods;
 			Dictionary<Good, int> regionGoods = _regionService.CurrentRegion.Goods;
+			
 			foreach (var (k,v) in _Res.Materials) // 物资
 			{
-				regionGoods[k] -= v;
+				_regionService.CurrentRegion.TryRemoveGood(k,v);
 			}
 			EmitSignal(SignalName.ButtonBuilding,_Res);
 		}

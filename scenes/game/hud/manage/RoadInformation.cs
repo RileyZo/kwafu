@@ -22,7 +22,7 @@ namespace SunriseSunset
 			var region = _regionService.CurrentRegion;
 			var goods = region.Goods;
 			Dictionary<Good, int> regionGoods = _regionService.CurrentRegion.Goods;
-			regionGoods[_Road.RoadMaterial] -= _Road.Cost;
+			_regionService.CurrentRegion.TryRemoveGood(_Road.RoadMaterial,_Road.Cost);
 			_Road.BuildRoad();
 		}
 		public void WriteNodeInformation(Road road)

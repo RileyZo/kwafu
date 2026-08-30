@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="ResearchBuilding" format=3 uid="uid://bqi60kmnusntw"]
 
+[ext_resource type="Texture2D" uid="uid://dojwlwra85coj" path="res://resources/buildings/icon/shupeng.png" id="1_bv2xv"]
 [ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="1_gnfxa"]
 [ext_resource type="Script" uid="uid://d0go7kkwqfbyi" path="res://resources/definitions/buildings/ResearchBuilding.cs" id="1_rdwmd"]
 [ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="2_bv2xv"]
@@ -7,6 +8,7 @@
 
 [resource]
 script = ExtResource("1_rdwmd")
+Icon = ExtResource("1_bv2xv")
 Name = "芽间研究所"
 Summary = "进行关于树枝的基础研究"
 Materials = Dictionary[Object, int]({

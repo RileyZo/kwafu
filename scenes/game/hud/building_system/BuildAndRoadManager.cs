@@ -127,9 +127,15 @@ namespace SunriseSunset
 				}
 				else
 				{
-					DrawCircle(build.Position, build.SearchRadius() , new Color(1,1,1,1), false, 1.5f, true);// 圆心 半径 颜色 填充 线条宽度 抗锯齿
+					if (build.Unlock)
+					{
+						DrawCircle(build.Position, build.SearchRadius() , new Color(1,1,1,1), false, 1.5f, true);// 圆心 半径 颜色 填充 线条宽度 抗锯齿
+					}
+					else
+					{
+						DrawCircle(build.Position, build.SearchRadius() , new Color(0.6f,0.6f,0.6f,1), false, 1.5f, true);// 圆心 半径 颜色 填充 线条宽度 抗锯齿
+					}
 				}
-		        //if (child.Focus){DrawCircle(child.Position, child.IconRadius*1.71f , new Color(0.314f, 0.655f, 1.0f,1), false, 3f, true);}
 		    }
 			foreach (Road road in _RoadGroup)
 			{
@@ -139,7 +145,15 @@ namespace SunriseSunset
 				}
 				else
 				{
-					DrawDashedLine(road.BuildCoordinatesStart,road.BuildCoordinatesEnd,new Color(1f, 1f, 1f, 0.8f),2f,16f,true,true); // 起，终，颜色，线宽 , 每段虚线像素长度, ,虚线对齐线段首尾, 抗锯齿
+					if (road.SearchUnlock())
+					{
+						DrawDashedLine(road.BuildCoordinatesStart,road.BuildCoordinatesEnd,new Color(1f, 1f, 1f, 0.8f),2f,16f,true,true); // 起，终，颜色，线宽 , 每段虚线像素长度, ,虚线对齐线段首尾, 抗锯齿
+					}
+					else
+					{
+						DrawDashedLine(road.BuildCoordinatesStart,road.BuildCoordinatesEnd,new Color(0.6f,0.6f,0.6f, 0.8f),2f,16f,true,true); // 起，终，颜色，线宽 , 每段虚线像素长度, ,虚线对齐线段首尾, 抗锯齿
+					}
+					
 				}
 				
 			}
