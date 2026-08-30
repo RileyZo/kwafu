@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://doxxwtsoksevf"]
 
-[ext_resource type="Script" uid="uid://detjasil3nbiy" path="res://scenes/game/hud/materials_list/MaterialItem.cs" id="1_2dtfo"]
+[ext_resource type="Script" uid="uid://detjasil3nbiy" path="res://scenes/game/hud/good_list/GoodItem.cs" id="1_2dtfo"]
 [ext_resource type="Texture2D" uid="uid://dxomg7vtyvo8s" path="res://resources/technology/icons/keji0.png" id="2_sox3t"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sox3t"]
@@ -19,7 +19,7 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="PanelContainer" type="PanelContainer" unique_id=1603448615 node_paths=PackedStringArray("Icon", "NameLabel", "CountLabel")]
+[node name="GoodItem" type="PanelContainer" unique_id=1603448615 node_paths=PackedStringArray("Icon", "NameLabel", "CountLabel")]
 offset_right = 249.0
 offset_bottom = 33.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_sox3t")

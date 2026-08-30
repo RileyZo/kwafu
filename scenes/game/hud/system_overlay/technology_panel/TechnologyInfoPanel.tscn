@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cjxu0rophttb7"]
 
 [ext_resource type="Script" uid="uid://d1n1d3woy16m4" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologyInfo.cs" id="1_ee54h"]
-[ext_resource type="PackedScene" uid="uid://ek363mgeu6ui" path="res://scenes/game/hud/materials_list/MaterialsList.tscn" id="2_iyciq"]
+[ext_resource type="PackedScene" uid="uid://ek363mgeu6ui" path="res://scenes/game/hud/good_list/GoodList.tscn" id="2_iyciq"]
 
 [node name="TechnologyInfo" type="PanelContainer" unique_id=1199862357 node_paths=PackedStringArray("NameLabel", "MaterialsList", "ResearchProgress", "StationLabel", "ResultContainer")]
 visible = false
@@ -42,7 +42,6 @@ text = "研究消耗"
 
 [node name="MaterialsList" parent="MainLayout/Materials/VBoxContainer" unique_id=1918652846 instance=ExtResource("2_iyciq")]
 layout_mode = 2
-size_flags_vertical = 3
 
 [node name="ProgressBar" type="ProgressBar" parent="MainLayout/Materials/VBoxContainer" unique_id=1353715086]
 layout_mode = 2

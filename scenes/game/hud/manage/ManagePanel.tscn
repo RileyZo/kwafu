@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://dak1q3gxs5hat" path="res://scenes/game/hud/manage/SuppliesList.cs" id="7_emki0"]
 [ext_resource type="Script" uid="uid://dc76d4svxkfdh" path="res://scenes/game/hud/manage/StartPoint.cs" id="7_u22cq"]
 [ext_resource type="Script" uid="uid://b2k8xlxpbrx8a" path="res://scenes/game/hud/manage/Migrationteam.cs" id="8_u22cq"]
+[ext_resource type="PackedScene" uid="uid://ek363mgeu6ui" path="res://scenes/game/hud/good_list/GoodList.tscn" id="10_fbmga"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kfctc"]
 
@@ -326,7 +327,7 @@ size_flags_horizontal = 3
 
 [node name="ManageTab" type="TabContainer" parent="MainOperationPanel" unique_id=2118922607]
 layout_mode = 2
-current_tab = 2
+current_tab = 1
 tab_0/title = "建筑图"
 tab_1/title = "物资列表"
 tab_2/title = "迁徙队伍"
@@ -340,10 +341,9 @@ metadata/_tab_index = 0
 metadata/_tab_name = "建筑图"
 
 [node name="SuppliesList" type="VBoxContainer" parent="MainOperationPanel/ManageTab" unique_id=968036223 node_paths=PackedStringArray("SuppliesItemList", "RegionNameLabel", "PopulationLabel")]
-visible = false
 layout_mode = 2
 script = ExtResource("7_emki0")
-SuppliesItemList = NodePath("SuppliesPanel/SuppliesItemList")
+SuppliesItemList = NodePath("SuppliesPanel/MaterialsList")
 RegionNameLabel = NodePath("TitlePanel/RegionNameLabel")
 PopulationLabel = NodePath("TitlePanel/PopulationLabel")
 metadata/_tab_index = 1
@@ -366,13 +366,12 @@ text = "人口"
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="SuppliesItemList" type="ItemList" parent="MainOperationPanel/ManageTab/SuppliesList/SuppliesPanel" unique_id=534374136]
+[node name="MaterialsList" parent="MainOperationPanel/ManageTab/SuppliesList/SuppliesPanel" unique_id=1918652846 instance=ExtResource("10_fbmga")]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
-select_mode = 2
 
 [node name="Migrationteam" type="VBoxContainer" parent="MainOperationPanel/ManageTab" unique_id=312776037 node_paths=PackedStringArray("RegionNameLabel", "RegionInfoLabel", "RegionSuppliesList", "TeamSuppliesList", "_continueButton")]
+visible = false
 layout_mode = 2
 script = ExtResource("8_u22cq")
 RegionNameLabel = NodePath("Migrationteam/Region/VBoxContainer/RegionNameLabel")

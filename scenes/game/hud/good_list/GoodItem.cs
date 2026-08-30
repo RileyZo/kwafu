@@ -5,7 +5,7 @@ using System;
 
 namespace SunriseRunset
 {
-    public partial class MaterialItem : Control
+    public partial class GoodItem : Control
     {
         [Export] public TextureRect Icon;
         [Export] public Label NameLabel;

@@ -1,5 +1,6 @@
 using Godot;
 using Godot.Collections;
+using SunriseRunset;
 using SunriseSunset.Definitions;
 
 namespace SunriseSunset
@@ -12,7 +13,7 @@ namespace SunriseSunset
         /// <summary>
         /// 物资列表控件，用于显示物资名称和数量。
         /// </summary>
-        [Export] private ItemList SuppliesItemList;
+        [Export] private GoodList SuppliesItemList;
 
         /// <summary>
         /// 显示当前区域名称的标签。
@@ -88,31 +89,7 @@ namespace SunriseSunset
         /// <param name="goods">物资字典，键为物资定义，值为数量</param>
         private void UpdateSuppliesList(Dictionary<Good, int> goods)
         {
-            SuppliesItemList.Clear();
-
-            if (goods == null || goods.Count == 0)
-            {
-                SuppliesItemList.AddItem("物资为空");
-                return;
-            }
-
-            foreach (var kvp in goods)
-            {
-                string goodName = kvp.Key.Name;
-                string displayText = $"{goodName}: {kvp.Value}";
-                SuppliesItemList.AddItem(displayText);
-            }
-        }
-
-        /// <summary>
-        /// 清空所有显示内容，显示"未选择区域"状态。
-        /// </summary>
-        private void ClearDisplay()
-        {
-            RegionNameLabel.Text = "未选择区域";
-            PopulationLabel.Text = "人口: 0";
-            SuppliesItemList.Clear();
-            SuppliesItemList.AddItem("暂无区域");
+            SuppliesItemList.ShowGoodsAndCount(goods);
         }
     }
 }

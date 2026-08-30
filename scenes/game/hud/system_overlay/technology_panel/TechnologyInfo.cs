@@ -11,7 +11,7 @@ namespace SunriseSunset
 	public partial class TechnologyInfo : PanelContainer
 	{
 		[Export] private Label NameLabel;
-		[Export] private MaterialsList MaterialsList;
+		[Export] private GoodList MaterialsList;
 		[Export] private ProgressBar ResearchProgress;
 		[Export] private Label StationLabel;
 		[Export] private VBoxContainer ResultContainer;
