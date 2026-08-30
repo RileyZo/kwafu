@@ -113,7 +113,7 @@ layout_mode = 2
 size_flags_horizontal = 8
 text = "关闭"
 
-[connection signal="NodeSelectCancel" from="BackgroundPanel/HBoxContainer/OperationLayout/TechnologContainer" to="BackgroundPanel/HBoxContainer/TechnologyInfo" method="hide"]
+[connection signal="NodeSelectCancel" from="BackgroundPanel/HBoxContainer/OperationLayout/TechnologContainer" to="BackgroundPanel/HBoxContainer/TechnologyInfo" method="OnCancelSelectNode"]
 [connection signal="NodeSelected" from="BackgroundPanel/HBoxContainer/OperationLayout/TechnologContainer" to="BackgroundPanel/HBoxContainer/TechnologyInfo" method="ShowTechnologyData"]
 [connection signal="pressed" from="BackgroundPanel/HBoxContainer/OperationLayout/HBoxContainer/DeliveryMaterial" to="BackgroundPanel/HBoxContainer/OperationLayout/TechnologContainer" method="OnDeliveredButtonPressed"]
 [connection signal="pressed" from="BackgroundPanel/HBoxContainer/OperationLayout/HBoxContainer/Close" to="." method="Close"]

@@ -17,33 +17,31 @@ namespace SunriseSunset
 
 		private Technology _currentShowTechnolgy = null;
 
-        public override void _EnterTree()
-        {
-			VisibilityChanged += () =>
-			{
-				if (IsVisibleInTree() || _currentShowTechnolgy != null)
-				{
-					_currentShowTechnolgy.OnStateChanged += ShowTechnolgyMaterials;
-					_currentShowTechnolgy.OnDeliverySuccessed += ShowTechnolgyMaterials;
-				}
-				else
-				{
-					_currentShowTechnolgy.OnStateChanged -= ShowTechnolgyMaterials;
-					_currentShowTechnolgy.OnDeliverySuccessed -= ShowTechnolgyMaterials;
-					_currentShowTechnolgy = null;
-				}
-			};
-        }
-
 		public void ShowTechnologyData(Technology technology)
 		{
 			_currentShowTechnolgy = technology;
-			NameLabel.Text = technology.Name;
+            _currentShowTechnolgy.OnStateChanged += ShowTechnolgyMaterials;
+            _currentShowTechnolgy.OnDeliverySuccessed += ShowTechnolgyMaterials;
+
+            NameLabel.Text = technology.Name;
 			ShowTechnolgyMaterials();
 			StationLabel.Text = technology.StationNeeded.Name;
 			ShowTchnologyResults();
+
             Show();
         }
+
+		public void OnCancelSelectNode()
+		{
+			if (_currentShowTechnolgy != null)
+			{
+                _currentShowTechnolgy.OnStateChanged -= ShowTechnolgyMaterials;
+                _currentShowTechnolgy.OnDeliverySuccessed -= ShowTechnolgyMaterials;
+                _currentShowTechnolgy = null;
+            }
+
+			Hide();
+		}
 
 		private void ShowTechnolgyMaterials()
 		{

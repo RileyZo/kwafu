@@ -4,17 +4,19 @@ using SunriseSunset.Definitions;
 
 namespace SunriseSunset
 {
-	public partial class TechnologyContainer : ScrollContainer
-	{
-		[Signal] public delegate void NodeSelectedEventHandler(Technology technology);
-		[Signal] public delegate void NodeSelectCancelEventHandler();
+    public partial class TechnologyContainer : ScrollContainer
+    {
+        [Signal] public delegate void NodeSelectedEventHandler(Technology technology);
+        [Signal] public delegate void NodeSelectCancelEventHandler();
 
+        [Export] private ulong ClickThreshold = 200;
 
         private Vector2I _dragStartScroll;
         private TechnologyNode _currentSelectedNode = null;
+        private ulong _pressTime = 0;
 
-        public void OnTechnologNodeCreated(TechnologyNode node)
-		{
+        public void OnTechnologyNodeCreated(TechnologyNode node)
+        {
             node.SelectedStateChanged += (isSelect) =>
             {
                 if (isSelect)
@@ -48,6 +50,29 @@ namespace SunriseSunset
             ScrollVertical = _dragStartScroll.Y - (int)offset.Y;
         }
 
+        public override void _GuiInput(InputEvent @event)
+        {
+            // 左键按下时记录当前时间
+            if (@event is InputEventMouseButton mouseButton &&
+                mouseButton.ButtonIndex == MouseButton.Left)
+            {
+                if (mouseButton.Pressed)
+                {
+                    _pressTime = Time.GetTicksMsec();
+                }
+                else
+                {
+                    // 左键松开时比对当前时间与按下时间
+                    if (Time.GetTicksMsec() - _pressTime < ClickThreshold)
+                    {
+                        // 短按判定为单击，发出取消选中信号
+                        if (_currentSelectedNode != null) _currentSelectedNode.IsSelected = false;
+                        EmitSignal(SignalName.NodeSelectCancel);
+                    }
+                }
+            }
+        }
+
         // 模拟材料交付
         public void OnDeliveredButtonPressed()
         {
@@ -68,5 +93,5 @@ namespace SunriseSunset
 
         // 关闭页面时取消选中
         public void OnPanelClosed() => EmitSignal(SignalName.NodeSelectCancel);
-	}
+    }
 }

@@ -8,8 +8,8 @@ namespace SunriseSunset
 {
     public partial class TechnologyTree : Node2D
     {
-        [Signal] public delegate void TechnologNodeCreatedEventHandler(TechnologyNode node);
-        [Signal] public delegate void ChangeVisiblityRectEventHandler(Vector2 size);
+        [Signal] public delegate void TechnologyNodeCreatedEventHandler(TechnologyNode node);
+        [Signal] public delegate void TreeSizeChangedEventHandler(Vector2 size);
 
         [Export] private PackedScene TechnologyNodeScene;
         [Export] private float ViewMargin;
@@ -36,7 +36,7 @@ namespace SunriseSunset
                 AddChild(scene);
                 scene.Resource = resource;
                 _technologyMap.Add(resource, scene);
-                EmitSignal(SignalName.TechnologNodeCreated, scene);
+                EmitSignal(SignalName.TechnologyNodeCreated, scene);
             }
 
             // 实例化布局管理器并执行布局
@@ -49,11 +49,11 @@ namespace SunriseSunset
             layoutManager.ApplyLayout();
 
             // 调整容器可视大小
-            AdjustVisibaleRect();
+            UpdateTreeSize();
         }
 
         // 根据科技树极值大小调整容器的可视大小和中心位置
-        private void AdjustVisibaleRect()
+        private void UpdateTreeSize()
         {
             List<TechnologyNode> nodes = _technologyMap.Values.ToList();
 
@@ -70,9 +70,9 @@ namespace SunriseSunset
             Vector2 marginSize = new Vector2(ViewMargin * 2, ViewMargin * 2);
             Vector2 visibleSize = maxPosition - minPosition + marginSize;
 
-            EmitSignal(SignalName.ChangeVisiblityRect, visibleSize);
-
             Position = (visibleSize - maxPosition - minPosition) / 2;
+
+            EmitSignal(SignalName.TreeSizeChanged, visibleSize);
         }
 
         /// <summary>
