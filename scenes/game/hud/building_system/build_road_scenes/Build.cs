@@ -95,7 +95,6 @@ namespace SunriseSunset
 		public void DemolishBuildBuilding() // 销毁建筑
 		{
 			Level=0;
-			Unlock = false;
 			Function = false;
 			Upgrade = false;
 			DefinitionsBuilding = null;

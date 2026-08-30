@@ -20,5 +20,6 @@ Materials = Dictionary[ExtResource("1_5p4eh"), int]({
 ExtResource("1_d3g0k"): 20,
 ExtResource("2_5p4eh"): 20
 })
+BuildTime = 4.0
 BonusCalculators = null
 metadata/_custom_type_script = "uid://chmituk7dto6l"

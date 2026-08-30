@@ -13,6 +13,22 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kfctc"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pkvdi"]
+content_margin_left = 32.0
+content_margin_top = 16.0
+content_margin_right = 32.0
+content_margin_bottom = 16.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.43529412, 0.7647059, 0.8745098, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [node name="ManagePanel" type="HBoxContainer" unique_id=366021249 node_paths=PackedStringArray("PopoutTab", "Title", "SubTitle", "ShowTab", "BuildingList", "BuildInformation", "RoadInformation", "StartPoint")]
 anchors_preset = 15
 anchor_right = 1.0
@@ -53,13 +69,15 @@ layout_mode = 2
 
 [node name="TitlePanel" type="PanelContainer" parent="PopoutTab/BuildingInfo/Layout" unique_id=1588970654]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pkvdi")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/TitlePanel" unique_id=451595923]
 layout_mode = 2
+theme_override_constants/separation = 20
 
 [node name="Title" type="Label" parent="PopoutTab/BuildingInfo/Layout/TitlePanel/VBoxContainer" unique_id=696453657]
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 42
 text = "建筑信息"
 
 [node name="SubTitle" type="Label" parent="PopoutTab/BuildingInfo/Layout/TitlePanel/VBoxContainer" unique_id=532795405]
@@ -190,7 +208,7 @@ size_flags_vertical = 8
 custom_minimum_size = Vector2(0, 60)
 custom_maximum_size = Vector2(-1, 60)
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 2
 theme_override_font_sizes/font_size = 35
 text = "升级"
 
