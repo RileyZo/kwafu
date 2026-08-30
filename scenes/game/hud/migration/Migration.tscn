@@ -35,7 +35,9 @@ size_flags_vertical = 3
 mouse_filter = 2
 script = ExtResource("3_itkfh")
 TreeScene = ExtResource("2_ing16")
+SpawnYRatio = 0.35
 TeamSprite = NodePath("SubViewportContainer/SubViewport/Node2D/Migrationteam")
+_teamSpawY = 0.35
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="VBoxContainer/TreeManagement" unique_id=1378344702]
 layout_mode = 2
