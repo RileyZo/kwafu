@@ -12,38 +12,45 @@ namespace SunriseSunset
 	{
 		[Export] private Label NameLabel;
 		[Export] private MaterialsList MaterialsList;
+		[Export] private ProgressBar ResearchProgress;
 		[Export] private Label StationLabel;
 		[Export] private VBoxContainer ResultContainer;
 
 		private Technology _currentShowTechnolgy = null;
 
-		public void ShowTechnologyData(Technology technology)
+		public void OnTechnologyNodeSelected(Technology technology)
 		{
-			_currentShowTechnolgy = technology;
-            _currentShowTechnolgy.OnStateChanged += ShowTechnolgyMaterials;
-            _currentShowTechnolgy.OnDeliverySuccessed += ShowTechnolgyMaterials;
+            _currentShowTechnolgy = technology;
+            _currentShowTechnolgy.OnStateChanged += ShowTechnologyData;
+            _currentShowTechnolgy.OnDeliverySuccessed += ShowTechnologyData;
 
-            NameLabel.Text = technology.Name;
-			ShowTechnolgyMaterials();
-			StationLabel.Text = technology.StationNeeded.Name;
-			ShowTchnologyResults();
+			ShowTechnologyData();
 
             Show();
-        }
+		}
 
-		public void OnCancelSelectNode()
+		public void OnSelectCanceled()
 		{
 			if (_currentShowTechnolgy != null)
 			{
-                _currentShowTechnolgy.OnStateChanged -= ShowTechnolgyMaterials;
-                _currentShowTechnolgy.OnDeliverySuccessed -= ShowTechnolgyMaterials;
+                _currentShowTechnolgy.OnStateChanged -= ShowTechnologyData;
+                _currentShowTechnolgy.OnDeliverySuccessed -= ShowTechnologyData;
                 _currentShowTechnolgy = null;
             }
 
 			Hide();
 		}
 
-		private void ShowTechnolgyMaterials()
+        private void ShowTechnologyData()
+        {
+            NameLabel.Text = _currentShowTechnolgy.Name;
+            ShowTechnolgyMaterials();
+            ResearchProgress.Value = _currentShowTechnolgy.UnlockProgress;
+            StationLabel.Text = _currentShowTechnolgy.StationNeeded.Name;
+            ShowTchnologyResults();
+        }
+
+        private void ShowTechnolgyMaterials()
 		{
             if (_currentShowTechnolgy.State == Technology.LockState.Unlocking)
             {

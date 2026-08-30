@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b66bueqf6j210"]
 
-[ext_resource type="Script" uid="uid://dq3ou72ayt084" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologyContainer.cs" id="1_6ixt3"]
-[ext_resource type="Script" uid="uid://ddsdxutru1ypo" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologyTree.cs" id="1_fcgkp"]
-[ext_resource type="PackedScene" uid="uid://drvjc00dbkx17" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologyNode.tscn" id="2_6ixt3"]
+[ext_resource type="Script" uid="uid://dq3ou72ayt084" path="res://scenes/game/hud/system_overlay/technology_panel/technology_tree/TechnologyContainer.cs" id="1_6ixt3"]
+[ext_resource type="Script" uid="uid://ddsdxutru1ypo" path="res://scenes/game/hud/system_overlay/technology_panel/technology_tree/TechnologyTree.cs" id="1_fcgkp"]
+[ext_resource type="PackedScene" uid="uid://drvjc00dbkx17" path="res://scenes/game/hud/system_overlay/technology_panel/technology_tree/TechnologyNode.tscn" id="2_6ixt3"]
 [ext_resource type="Script" uid="uid://ce7a6wo6xj5m7" path="res://components/MouseDragComponent.cs" id="4_6ixt3"]
 
 [node name="TechnologContainer" type="ScrollContainer" unique_id=122109218]
