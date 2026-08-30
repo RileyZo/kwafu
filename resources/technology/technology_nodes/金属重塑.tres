@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Technology" format=3 uid="uid://do87ehbdwjaul"]
+
+[ext_resource type="Resource" uid="uid://dw58q88cc2f0" path="res://resources/technology/technology_nodes/金属提炼.tres" id="1_kb8m7"]
+[ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_oqxrn"]
+[ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="2_p63hg"]
+[ext_resource type="Resource" uid="uid://bquj7n2ditb0h" path="res://resources/goods/matters/点火工具.tres" id="3_lj2sr"]
+[ext_resource type="Resource" uid="uid://bwacwbw05kug0" path="res://resources/buildings/research/离子研究所.tres" id="4_1bnde"]
+[ext_resource type="Resource" uid="uid://bqmklum5jihya" path="res://resources/buildings/warehouse/木心存储.tres" id="5_s8vo0"]
+[ext_resource type="Resource" uid="uid://c0u3a1tkqtt6d" path="res://resources/buildings/living/镜面单元.tres" id="6_yfppb"]
+
+[resource]
+script = ExtResource("1_oqxrn")
+Name = "金属重塑"
+FrontierTechnology = ExtResource("1_kb8m7")
+ResearchMaterials = Dictionary[Object, int]({
+ExtResource("2_p63hg"): 10,
+ExtResource("3_lj2sr"): 10
+})
+UnlockBuildings = Array[Object]([ExtResource("5_s8vo0"), ExtResource("6_yfppb")])
+StationNeeded = ExtResource("4_1bnde")
+metadata/_custom_type_script = "uid://r8t0anxp1ujk"

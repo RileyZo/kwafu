@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Technology" format=3 uid="uid://dggxcpys07fcf"]
+
+[ext_resource type="Resource" uid="uid://duuxf3qkj6nj1" path="res://resources/technology/technology_nodes/划线菌槽.tres" id="1_4c5f2"]
+[ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_expy7"]
+[ext_resource type="Resource" uid="uid://btjg10dnjkaii" path="res://resources/goods/foods/菌类.tres" id="2_yiyqy"]
+[ext_resource type="Resource" uid="uid://chfs05ydssg6v" path="res://resources/goods/matters/藤蔓.tres" id="3_t8srt"]
+[ext_resource type="Resource" uid="uid://bqi60kmnusntw" path="res://resources/buildings/research/芽间研究所.tres" id="4_h6hyj"]
+[ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="4_yiyqy"]
+[ext_resource type="Resource" uid="uid://dsc5nyw5o37to" path="res://resources/buildings/production/集油房.tres" id="5_elxiw"]
+
+[resource]
+script = ExtResource("1_expy7")
+Name = "油菌分离"
+FrontierTechnology = ExtResource("1_4c5f2")
+ResearchMaterials = Dictionary[Object, int]({
+ExtResource("2_yiyqy"): 10,
+ExtResource("3_t8srt"): 10,
+ExtResource("4_yiyqy"): 5
+})
+UnlockBuildings = Array[Object]([ExtResource("5_elxiw")])
+StationNeeded = ExtResource("4_h6hyj")
+metadata/_custom_type_script = "uid://r8t0anxp1ujk"

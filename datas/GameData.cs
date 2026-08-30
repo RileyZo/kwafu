@@ -1,6 +1,7 @@
 using Godot;
 using SunriseSunset;
 using SunriseSunset.Data;
+using System.Collections.Generic;
 
 namespace SunriseSunset.Data
 {
@@ -8,5 +9,6 @@ namespace SunriseSunset.Data
     {
         public MigrationPlanet MigrationPlanet;
         public Region[] Regions;
+        public Dictionary<string, TechnologyData> Technologies;
     }
 }

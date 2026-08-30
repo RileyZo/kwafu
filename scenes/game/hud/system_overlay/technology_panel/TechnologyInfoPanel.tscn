@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://cjxu0rophttb7"]
+
+[ext_resource type="Script" uid="uid://d1n1d3woy16m4" path="res://scenes/game/hud/system_overlay/technology_panel/TechnologyInfo.cs" id="1_ee54h"]
+[ext_resource type="PackedScene" uid="uid://ek363mgeu6ui" path="res://scenes/game/hud/materials_list/MaterialsList.tscn" id="2_iyciq"]
+
+[node name="TechnologyInfo" type="PanelContainer" unique_id=1199862357 node_paths=PackedStringArray("NameLabel", "MaterialsList", "ResearchProgress", "StationLabel", "ResultContainer")]
+visible = false
+custom_minimum_size = Vector2(512, 0)
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 320.0
+grow_vertical = 2
+script = ExtResource("1_ee54h")
+NameLabel = NodePath("MainLayout/Name/Name")
+MaterialsList = NodePath("MainLayout/Materials/VBoxContainer/MaterialsList")
+ResearchProgress = NodePath("MainLayout/Materials/VBoxContainer/ProgressBar")
+StationLabel = NodePath("MainLayout/Station/VBoxContainer/Station")
+ResultContainer = NodePath("MainLayout/Result/VBoxContainer/VBoxContainer")
+
+[node name="MainLayout" type="VBoxContainer" parent="." unique_id=1321375823]
+layout_mode = 2
+
+[node name="Name" type="PanelContainer" parent="MainLayout" unique_id=1895547291]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="MainLayout/Name" unique_id=2050569301]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "科技名称"
+
+[node name="Materials" type="PanelContainer" parent="MainLayout" unique_id=1770839562]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainLayout/Materials" unique_id=1759874062]
+layout_mode = 2
+
+[node name="MaterialTitle" type="Label" parent="MainLayout/Materials/VBoxContainer" unique_id=155562393]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "研究消耗"
+
+[node name="MaterialsList" parent="MainLayout/Materials/VBoxContainer" unique_id=1918652846 instance=ExtResource("2_iyciq")]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ProgressBar" type="ProgressBar" parent="MainLayout/Materials/VBoxContainer" unique_id=1353715086]
+layout_mode = 2
+max_value = 1.0
+
+[node name="Station" type="PanelContainer" parent="MainLayout" unique_id=1498662116]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainLayout/Station" unique_id=164319416]
+layout_mode = 2
+
+[node name="StationTitle" type="Label" parent="MainLayout/Station/VBoxContainer" unique_id=1465359838]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "研究站"
+
+[node name="Station" type="Label" parent="MainLayout/Station/VBoxContainer" unique_id=595020447]
+layout_mode = 2
+
+[node name="Result" type="PanelContainer" parent="MainLayout" unique_id=583636163]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainLayout/Result" unique_id=948156721]
+layout_mode = 2
+
+[node name="ResultTitle" type="Label" parent="MainLayout/Result/VBoxContainer" unique_id=818326906]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "研究成果"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainLayout/Result/VBoxContainer" unique_id=2030267194]
+layout_mode = 2

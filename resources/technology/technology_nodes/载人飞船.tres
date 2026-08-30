@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Technology" format=3 uid="uid://bsdc8a4saubbx"]
+
+[ext_resource type="Resource" uid="uid://d07v7m8wlxg5n" path="res://resources/technology/technology_nodes/粒子激发.tres" id="1_aiuck"]
+[ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="2_oc346"]
+[ext_resource type="Resource" uid="uid://b61pafcfpdp3l" path="res://resources/goods/matters/光质.tres" id="3_s3kak"]
+[ext_resource type="Resource" uid="uid://qs7vh21v4qgk" path="res://resources/goods/matters/合金.tres" id="4_v05t7"]
+[ext_resource type="Resource" uid="uid://cfeqbo4uohfl5" path="res://resources/goods/matters/磁芯.tres" id="5_twxv1"]
+[ext_resource type="Resource" uid="uid://bj5u0gto3bg6s" path="res://resources/buildings/research/光质研究所.tres" id="6_7jdgo"]
+[ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="7_lmdau"]
+
+[resource]
+script = ExtResource("7_lmdau")
+Name = "载人飞船"
+FrontierTechnology = ExtResource("1_aiuck")
+ResearchMaterials = Dictionary[Object, int]({
+ExtResource("2_oc346"): 100,
+ExtResource("3_s3kak"): 100,
+ExtResource("4_v05t7"): 100,
+ExtResource("5_twxv1"): 100
+})
+UnlockBuildings = null
+StationNeeded = ExtResource("6_7jdgo")
+metadata/_custom_type_script = "uid://r8t0anxp1ujk"

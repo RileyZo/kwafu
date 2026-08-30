@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://bhrqmlsgxna8f" path="res://resources/goods/matters/煅炭.tres" id="3_u02m8"]
 [ext_resource type="Resource" uid="uid://dqkexu4fmp6ic" path="res://resources/goods/matters/煅木工具.tres" id="4_p6214"]
 [ext_resource type="Resource" uid="uid://cclproo2fyxaa" path="res://resources/goods/matters/煅木.tres" id="5_nrtwo"]
+[ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="6_uwpee"]
 
 [resource]
 script = ExtResource("1_yu5lu")
@@ -17,7 +18,9 @@ ExtResource("1_hhxqo"): 10,
 ExtResource("2_uwpee"): 10,
 ExtResource("3_u02m8"): 20
 })
-OutputMatters = Dictionary[Object, int]({})
+OutputMatters = Dictionary[Object, int]({
+ExtResource("6_uwpee"): 5
+})
 Name = "精炼厂"
 SortOrder = 3
 Summary = "精炼银锭"

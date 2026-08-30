@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Technology" format=3 uid="uid://cyps16wsu8kcl"]
+
+[ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_atk2a"]
+[ext_resource type="Resource" uid="uid://bc3fe4hdu8wdx" path="res://resources/technology/technology_nodes/煅木塑形.tres" id="1_fqyfi"]
+[ext_resource type="Resource" uid="uid://dqkexu4fmp6ic" path="res://resources/goods/matters/煅木工具.tres" id="2_u27gi"]
+[ext_resource type="Resource" uid="uid://cclproo2fyxaa" path="res://resources/goods/matters/煅木.tres" id="3_j2chh"]
+[ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/树木.tres" id="4_8v1bi"]
+[ext_resource type="Resource" uid="uid://dct68jdv0hhn5" path="res://resources/buildings/living/复合居所.tres" id="5_16rwd"]
+[ext_resource type="Resource" uid="uid://bwacwbw05kug0" path="res://resources/buildings/research/离子研究所.tres" id="5_u27gi"]
+[ext_resource type="Resource" uid="uid://cd3hoscrkuv2t" path="res://resources/buildings/warehouse/组合仓储.tres" id="6_nrjgf"]
+
+[resource]
+script = ExtResource("1_atk2a")
+Name = "榫卯结构"
+FrontierTechnology = ExtResource("1_fqyfi")
+ResearchMaterials = Dictionary[Object, int]({
+ExtResource("2_u27gi"): 5,
+ExtResource("3_j2chh"): 10,
+ExtResource("4_8v1bi"): 10
+})
+UnlockBuildings = Array[Object]([ExtResource("5_16rwd"), ExtResource("6_nrjgf")])
+StationNeeded = ExtResource("5_u27gi")
+metadata/_custom_type_script = "uid://r8t0anxp1ujk"

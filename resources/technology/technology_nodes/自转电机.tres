@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Technology" format=3 uid="uid://bqy8j335bxsd5"]
+
+[ext_resource type="Resource" uid="uid://cclproo2fyxaa" path="res://resources/goods/matters/煅木.tres" id="1_0vfd5"]
+[ext_resource type="Resource" uid="uid://dw58q88cc2f0" path="res://resources/technology/technology_nodes/金属提炼.tres" id="1_5wjd8"]
+[ext_resource type="Resource" uid="uid://d2u1rhfhk3gkh" path="res://resources/goods/matters/煅纤.tres" id="2_5wjd8"]
+[ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="3_0vfd5"]
+[ext_resource type="Resource" uid="uid://bwacwbw05kug0" path="res://resources/buildings/research/离子研究所.tres" id="4_mvoiq"]
+[ext_resource type="Resource" uid="uid://ckmwlongu6q1j" path="res://resources/buildings/production/升降梯.tres" id="5_ergos"]
+[ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="6_xkd50"]
+
+[resource]
+script = ExtResource("6_xkd50")
+Name = "自转电机"
+FrontierTechnology = ExtResource("1_5wjd8")
+ResearchMaterials = Dictionary[Object, int]({
+ExtResource("1_0vfd5"): 10,
+ExtResource("2_5wjd8"): 20,
+ExtResource("3_0vfd5"): 20
+})
+UnlockBuildings = Array[Object]([ExtResource("5_ergos")])
+StationNeeded = ExtResource("4_mvoiq")
+metadata/_custom_type_script = "uid://r8t0anxp1ujk"

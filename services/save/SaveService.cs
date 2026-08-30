@@ -15,6 +15,7 @@ namespace SunriseSunset
     {
         public static Func<MigrationPlanet> GetMigraionPlanet;
         public static Func<Region[]> GetRegions;
+        public static Func<Dictionary<string, TechnologyData>> GetTechnologies;
 
         public static GameData CurrentSave { get; private set; }
 
@@ -55,6 +56,7 @@ namespace SunriseSunset
                 {
                     MigrationPlanet = GetMigraionPlanet(),
                     Regions = GetRegions(),
+                    Technologies = GetTechnologies(),
                 };
 
                 // 创建存档对象
