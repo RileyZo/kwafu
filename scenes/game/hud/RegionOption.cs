@@ -13,9 +13,21 @@ namespace SunriseSunset
         {
             _regionsService = ServiceFinder.FindService<RegionsService>(this);
             _regionsService.RegionsListUpdated += UpdateRegionList;
-
+            _regionsService.CurrentRegionChanged += OnCurrentRegionChanged;
+				
             OptionButton.ItemSelected += (index) => _regionsService.CurrentRegionIndex = (int)index;
         }
+
+        private void OnCurrentRegionChanged(MigrationRegion region)
+		{
+			int index = _regionsService.CurrentRegionIndex;
+
+			if (index >= 0 && index < OptionButton.ItemCount)
+			{
+				OptionButton.Select(index);
+			}
+		}
+
 
         /// <summary>
         /// 更新区域列表并调整当前索引

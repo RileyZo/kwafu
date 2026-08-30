@@ -7,7 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://kkhsky7644m" path="res://scenes/game/hud/building_system/jianzai0.png" id="4_0ocji"]
 [ext_resource type="Script" uid="uid://dt7d0742uuw8l" path="res://scenes/game/hud/manage/RoadInformation.cs" id="6_emki0"]
 [ext_resource type="Script" uid="uid://c1qm2qb37k2qi" path="res://scenes/game/hud/manage/BuildingGraphManager.cs" id="6_qcr18"]
+[ext_resource type="Script" uid="uid://dak1q3gxs5hat" path="res://scenes/game/hud/manage/SuppliesList.cs" id="7_emki0"]
 [ext_resource type="Script" uid="uid://dc76d4svxkfdh" path="res://scenes/game/hud/manage/StartPoint.cs" id="7_u22cq"]
+[ext_resource type="Script" uid="uid://b2k8xlxpbrx8a" path="res://scenes/game/hud/manage/Migrationteam.cs" id="8_u22cq"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kfctc"]
 
@@ -34,15 +36,15 @@ ViewZoom = Vector2(0.5, 0.5)
 custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_kfctc")
-current_tab = 1
+current_tab = 0
 tabs_visible = false
 
 [node name="Empty" type="Control" parent="PopoutTab" unique_id=1942886432]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
 [node name="BuildingInfo" type="PanelContainer" parent="PopoutTab" unique_id=15850211]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
@@ -93,6 +95,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="BuildingListSingleton" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildingList/List" unique_id=409019727 instance=ExtResource("2_d2kkt")]
+visible = false
 layout_mode = 2
 
 [node name="BuildInformation" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab" unique_id=1674570687 node_paths=PackedStringArray("BuildIcon", "BuildName", "BuildBasics", "BuildUpgrade", "BuildButtonUpgrade", "BuildButtonDemolish")]
@@ -296,22 +299,117 @@ size_flags_horizontal = 3
 
 [node name="ManageTab" type="TabContainer" parent="MainOperationPanel" unique_id=2118922607]
 layout_mode = 2
-current_tab = 0
+current_tab = 2
 tab_0/title = "建筑图"
-tab_1/title = "其它页面"
+tab_1/title = "物资列表"
+tab_2/title = "迁徙队伍"
 
 [node name="BuildingGraphManager" type="TabContainer" parent="MainOperationPanel/ManageTab" unique_id=607605039]
+visible = false
 layout_mode = 2
 tabs_visible = false
 script = ExtResource("6_qcr18")
 metadata/_tab_index = 0
 metadata/_tab_name = "建筑图"
 
-[node name="PanelContainer" type="PanelContainer" parent="MainOperationPanel/ManageTab" unique_id=1927392023]
+[node name="SuppliesList" type="VBoxContainer" parent="MainOperationPanel/ManageTab" unique_id=968036223 node_paths=PackedStringArray("SuppliesItemList", "RegionNameLabel", "PopulationLabel")]
 visible = false
 layout_mode = 2
+script = ExtResource("7_emki0")
+SuppliesItemList = NodePath("SuppliesPanel/SuppliesItemList")
+RegionNameLabel = NodePath("TitlePanel/RegionNameLabel")
+PopulationLabel = NodePath("TitlePanel/PopulationLabel")
 metadata/_tab_index = 1
-metadata/_tab_name = "其它页面"
+metadata/_tab_name = "物资列表"
+
+[node name="TitlePanel" type="VBoxContainer" parent="MainOperationPanel/ManageTab/SuppliesList" unique_id=73073543]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="RegionNameLabel" type="Label" parent="MainOperationPanel/ManageTab/SuppliesList/TitlePanel" unique_id=987150680]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "区域名"
+
+[node name="PopulationLabel" type="Label" parent="MainOperationPanel/ManageTab/SuppliesList/TitlePanel" unique_id=573955353]
+layout_mode = 2
+text = "人口"
+
+[node name="SuppliesPanel" type="ScrollContainer" parent="MainOperationPanel/ManageTab/SuppliesList" unique_id=474386849]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SuppliesItemList" type="ItemList" parent="MainOperationPanel/ManageTab/SuppliesList/SuppliesPanel" unique_id=534374136]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+select_mode = 2
+
+[node name="Migrationteam" type="VBoxContainer" parent="MainOperationPanel/ManageTab" unique_id=312776037 node_paths=PackedStringArray("RegionNameLabel", "RegionInfoLabel", "RegionSuppliesList", "TeamSuppliesList", "_continueButton")]
+layout_mode = 2
+script = ExtResource("8_u22cq")
+RegionNameLabel = NodePath("Migrationteam/Region/VBoxContainer/RegionNameLabel")
+RegionInfoLabel = NodePath("Migrationteam/Region/VBoxContainer/RegionInfoLabel")
+RegionSuppliesList = NodePath("Migrationteam/Region/VBoxContainer/RegionSuppliesList/RegionSuppliesList")
+TeamSuppliesList = NodePath("Migrationteam/Team/VBoxContainer/TeamSuppliesList/TeamSuppliesList")
+_continueButton = NodePath("Continue")
+metadata/_tab_index = 2
+metadata/_tab_name = "迁徙队伍"
+
+[node name="Migrationteam" type="HBoxContainer" parent="MainOperationPanel/ManageTab/Migrationteam" unique_id=1634713326]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Region" type="PanelContainer" parent="MainOperationPanel/ManageTab/Migrationteam/Migrationteam" unique_id=2107912253]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainOperationPanel/ManageTab/Migrationteam/Migrationteam/Region" unique_id=1965971573]
+layout_mode = 2
+
+[node name="RegionNameLabel" type="Label" parent="MainOperationPanel/ManageTab/Migrationteam/Migrationteam/Region/VBoxContainer" unique_id=1396090130]
+layout_mode = 2
+
+[node name="RegionInfoLabel" type="Label" parent="MainOperationPanel/ManageTab/Migrationteam/Migrationteam/Region/VBoxContainer" unique_id=636564791]
+layout_mode = 2
+
+[node name="RegionSuppliesList" type="ScrollContainer" parent="MainOperationPanel/ManageTab/Migrationteam/Migrationteam/Region/VBoxContainer" unique_id=204317246]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RegionSuppliesList" type="ItemList" parent="MainOperationPanel/ManageTab/Migrationteam/Migrationteam/Region/VBoxContainer/RegionSuppliesList" unique_id=670862415]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+select_mode = 2
+
+[node name="Team" type="PanelContainer" parent="MainOperationPanel/ManageTab/Migrationteam/Migrationteam" unique_id=1180004351]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainOperationPanel/ManageTab/Migrationteam/Migrationteam/Team" unique_id=1923305818]
+layout_mode = 2
+
+[node name="TeamTitle" type="Label" parent="MainOperationPanel/ManageTab/Migrationteam/Migrationteam/Team/VBoxContainer" unique_id=1631576969]
+layout_mode = 2
+text = "迁徙队伍物资面板"
+
+[node name="empty" type="Label" parent="MainOperationPanel/ManageTab/Migrationteam/Migrationteam/Team/VBoxContainer" unique_id=985032884]
+layout_mode = 2
+
+[node name="TeamSuppliesList" type="ScrollContainer" parent="MainOperationPanel/ManageTab/Migrationteam/Migrationteam/Team/VBoxContainer" unique_id=1528944311]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TeamSuppliesList" type="ItemList" parent="MainOperationPanel/ManageTab/Migrationteam/Migrationteam/Team/VBoxContainer/TeamSuppliesList" unique_id=431712460]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+select_mode = 2
+
+[node name="Continue" type="Button" parent="MainOperationPanel/ManageTab/Migrationteam" unique_id=1396485179]
+layout_mode = 2
+text = "继续迁徙"
 
 [connection signal="ButtonBuilding" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildingList" to="." method="ButtonToBuilding"]
 [connection signal="pressed" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/DownButton/Upgrade" to="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation" method="UpgradeButtonBuilding"]
@@ -322,3 +420,4 @@ metadata/_tab_name = "其它页面"
 [connection signal="DiscoverStartingPoint" from="MainOperationPanel/ManageTab/BuildingGraphManager" to="." method="_DiscoverStartingPoint"]
 [connection signal="FocusChangeToManagePanel" from="MainOperationPanel/ManageTab/BuildingGraphManager" to="." method="FocusChange"]
 [connection signal="UpdateInfo" from="MainOperationPanel/ManageTab/BuildingGraphManager" to="." method="_UpdateInfo"]
+[connection signal="pressed" from="MainOperationPanel/ManageTab/Migrationteam/Continue" to="MainOperationPanel/ManageTab/Migrationteam" method="OnContinueButtonPressed"]

@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://b7smdeuj1osha" path="res://scenes/game/hud/system_overlay/SystemOverlay.tscn" id="6_x2qqe"]
 [ext_resource type="PackedScene" uid="uid://c4q5rphe4v51c" path="res://scenes/game/hud/explore/Explore.tscn" id="8_xh7x7"]
 [ext_resource type="PackedScene" uid="uid://bqamiotlbi1ig" path="res://scenes/game/hud/star_map/StarMapFloatBar.tscn" id="9_1kudp"]
+[ext_resource type="PackedScene" uid="uid://dib6a4vjjtto" path="res://scenes/game/hud/migration/Migration.tscn" id="9_8mr6c"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xh7x7"]
 
@@ -82,6 +83,11 @@ visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 metadata/_tab_name = "Explore"
+
+[node name="Migration" parent="MainMargin/VBoxContainer/CorePages" unique_id=966386713 instance=ExtResource("9_8mr6c")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
 
 [node name="SystemOverlay" parent="." unique_id=246298879 instance=ExtResource("6_x2qqe")]
 visible = false

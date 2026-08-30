@@ -14,6 +14,7 @@ namespace SunriseSunset
 			StarMap = 0,
 			Explore = 1,
 			ManagePanel = 2,
+			Migration = 3,
 		}
 
 		public void SwitchPageTo(int pageIndex)
