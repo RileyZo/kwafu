@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://c4q5rphe4v51c"]
+
+[ext_resource type="Script" uid="uid://dggfyfrupmyne" path="res://scenes/game/hud/core_pages/explore/Explore.cs" id="1_jatn3"]
+
+[node name="Explore" type="HBoxContainer" unique_id=1594089492]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+script = ExtResource("1_jatn3")
+ViewOffset = Vector2(-1024, 0)
+ViewZoom = Vector2(0.5, 0.5)
+metadata/_edit_pinned_properties_ = [&"ViewOffset", &"ViewZoom"]
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=569300389]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=282067194]
+layout_mode = 2
+
+[node name="TitlePanel" type="PanelContainer" parent="PanelContainer/VBoxContainer" unique_id=151372850]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/TitlePanel" unique_id=1546390151]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "任务列表"
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer" unique_id=56574961]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CreateRegion" type="Button" parent="PanelContainer/VBoxContainer" unique_id=361870133]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+text = "探索新区域"
+
+[node name="Empty" type="Control" parent="." unique_id=988286264]
+custom_minimum_size = Vector2(768, 0)
+layout_mode = 2
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/CreateRegion" to="." method="CreateNewRegion"]

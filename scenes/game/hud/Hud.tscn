@@ -1,15 +1,16 @@
 [gd_scene format=3 uid="uid://ctih10rniasjc"]
 
-[ext_resource type="PackedScene" uid="uid://c5mpn5w7p1ili" path="res://scenes/game/hud/star_map/StarMap.tscn" id="1_82pgo"]
+[ext_resource type="PackedScene" uid="uid://c5mpn5w7p1ili" path="res://scenes/game/hud/core_pages/star_map/StarMap.tscn" id="1_82pgo"]
 [ext_resource type="Script" uid="uid://ck382cd3w3sdj" path="res://scenes/game/hud/Hud.cs" id="1_qavvu"]
-[ext_resource type="PackedScene" uid="uid://bygnmp2cyxci" path="res://scenes/game/hud/manage/ManagePanel.tscn" id="2_q8al8"]
+[ext_resource type="PackedScene" uid="uid://bygnmp2cyxci" path="res://scenes/game/hud/core_pages/manage/ManagePanel.tscn" id="2_q8al8"]
 [ext_resource type="Theme" uid="uid://dn7p40ckwtuoj" path="res://scenes/game/hud/FloatBarTheme.tres" id="2_vn1cn"]
-[ext_resource type="PackedScene" uid="uid://cxpgr81vrjd6" path="res://scenes/game/hud/main_float_bar/main_float_bar.tscn" id="3_y80qm"]
-[ext_resource type="PackedScene" uid="uid://cantfo6plv1if" path="res://scenes/game/hud/region_optaion/RegionOption.tscn" id="4_q4hcu"]
-[ext_resource type="PackedScene" uid="uid://b7smdeuj1osha" path="res://scenes/game/hud/system_overlay/SystemOverlay.tscn" id="6_x2qqe"]
-[ext_resource type="PackedScene" uid="uid://c4q5rphe4v51c" path="res://scenes/game/hud/explore/Explore.tscn" id="8_xh7x7"]
-[ext_resource type="PackedScene" uid="uid://bqamiotlbi1ig" path="res://scenes/game/hud/star_map/StarMapFloatBar.tscn" id="9_1kudp"]
-[ext_resource type="PackedScene" uid="uid://dib6a4vjjtto" path="res://scenes/game/hud/migration/Migration.tscn" id="9_8mr6c"]
+[ext_resource type="PackedScene" uid="uid://cxpgr81vrjd6" path="res://scenes/game/hud/components/main_float_bar/main_float_bar.tscn" id="3_y80qm"]
+[ext_resource type="PackedScene" uid="uid://cantfo6plv1if" path="res://scenes/game/hud/components/region_optaion/RegionOption.tscn" id="4_q4hcu"]
+[ext_resource type="PackedScene" uid="uid://c4q5rphe4v51c" path="res://scenes/game/hud/core_pages/explore/Explore.tscn" id="8_xh7x7"]
+[ext_resource type="PackedScene" uid="uid://bqamiotlbi1ig" path="res://scenes/game/hud/core_pages/star_map/StarMapFloatBar.tscn" id="9_1kudp"]
+[ext_resource type="PackedScene" uid="uid://dib6a4vjjtto" path="res://scenes/game/hud/core_pages/migration/Migration.tscn" id="9_8mr6c"]
+[ext_resource type="PackedScene" uid="uid://djnydnao4q68c" path="res://scenes/game/hud/core_pages/technology/TechnologyPanel.tscn" id="10_1kudp"]
+[ext_resource type="PackedScene" uid="uid://bfkdfa041ct84" path="res://scenes/game/hud/menu/Menu.tscn" id="10_8mr6c"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xh7x7"]
 
@@ -78,7 +79,7 @@ layout_mode = 2
 metadata/_tab_index = 1
 metadata/_tab_name = "ManagePanel"
 
-[node name="ManagePanel" parent="MainMargin/VBoxContainer/CorePages" unique_id=725741688 instance=ExtResource("2_q8al8")]
+[node name="Manage" parent="MainMargin/VBoxContainer/CorePages" unique_id=725741688 instance=ExtResource("2_q8al8")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
@@ -89,9 +90,14 @@ visible = false
 layout_mode = 2
 metadata/_tab_index = 3
 
-[node name="SystemOverlay" parent="." unique_id=246298879 instance=ExtResource("6_x2qqe")]
+[node name="Technology" parent="MainMargin/VBoxContainer/CorePages" unique_id=466653287 instance=ExtResource("10_1kudp")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 4
+
+[node name="Menu" parent="." unique_id=143134872 instance=ExtResource("10_8mr6c")]
 visible = false
 layout_mode = 1
 
 [connection signal="CorePageSelected" from="MainMargin/VBoxContainer/FloatBarLayer/MainFloatBar" to="." method="SwitchPageTo"]
-[connection signal="OpenSystemOverlay" from="MainMargin/VBoxContainer/FloatBarLayer/MainFloatBar" to="SystemOverlay" method="ShowPage"]
+[connection signal="ShowMenu" from="MainMargin/VBoxContainer/FloatBarLayer/MainFloatBar" to="Menu" method="show"]

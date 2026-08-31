@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://cjxu0rophttb7"]
+
+[ext_resource type="Script" uid="uid://d1n1d3woy16m4" path="res://scenes/game/hud/core_pages/technology/TechnologyInfo.cs" id="1_s3jba"]
+[ext_resource type="PackedScene" uid="uid://ek363mgeu6ui" path="res://scenes/game/hud/components/good_list/GoodList.tscn" id="2_k56s1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ee54h"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.43529412, 0.7647059, 0.8745098, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="TechnologyInfo" type="PanelContainer" unique_id=1199862357 node_paths=PackedStringArray("NameLabel", "MaterialsList", "ResearchProgress", "StationLabel", "ResultContainer")]
+visible = false
+custom_minimum_size = Vector2(512, 0)
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 320.0
+grow_vertical = 2
+script = ExtResource("1_s3jba")
+NameLabel = NodePath("ScrollContainer/MainLayout/Name/Name")
+MaterialsList = NodePath("ScrollContainer/MainLayout/Materials/VBoxContainer/MaterialsList")
+ResearchProgress = NodePath("ScrollContainer/MainLayout/Materials/VBoxContainer/ProgressBar")
+StationLabel = NodePath("ScrollContainer/MainLayout/Station/VBoxContainer/Station")
+ResultContainer = NodePath("ScrollContainer/MainLayout/Result/VBoxContainer/VBoxContainer")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1246115107]
+layout_mode = 2
+
+[node name="MainLayout" type="VBoxContainer" parent="ScrollContainer" unique_id=1321375823]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Name" type="PanelContainer" parent="ScrollContainer/MainLayout" unique_id=1895547291]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ee54h")
+
+[node name="Name" type="Label" parent="ScrollContainer/MainLayout/Name" unique_id=2050569301]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "科技名称"
+
+[node name="Materials" type="PanelContainer" parent="ScrollContainer/MainLayout" unique_id=1770839562]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_ee54h")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/MainLayout/Materials" unique_id=1759874062]
+layout_mode = 2
+
+[node name="MaterialTitle" type="Label" parent="ScrollContainer/MainLayout/Materials/VBoxContainer" unique_id=155562393]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "研究消耗"
+
+[node name="MaterialsList" parent="ScrollContainer/MainLayout/Materials/VBoxContainer" unique_id=1918652846 instance=ExtResource("2_k56s1")]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ProgressBar" type="ProgressBar" parent="ScrollContainer/MainLayout/Materials/VBoxContainer" unique_id=1353715086]
+layout_mode = 2
+max_value = 1.0
+
+[node name="Station" type="PanelContainer" parent="ScrollContainer/MainLayout" unique_id=1498662116]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ee54h")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/MainLayout/Station" unique_id=164319416]
+layout_mode = 2
+
+[node name="StationTitle" type="Label" parent="ScrollContainer/MainLayout/Station/VBoxContainer" unique_id=1465359838]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "研究站"
+
+[node name="Station" type="Label" parent="ScrollContainer/MainLayout/Station/VBoxContainer" unique_id=595020447]
+layout_mode = 2
+
+[node name="Result" type="PanelContainer" parent="ScrollContainer/MainLayout" unique_id=583636163]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ee54h")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/MainLayout/Result" unique_id=948156721]
+layout_mode = 2
+
+[node name="ResultTitle" type="Label" parent="ScrollContainer/MainLayout/Result/VBoxContainer" unique_id=818326906]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "研究成果"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/MainLayout/Result/VBoxContainer" unique_id=2030267194]
+layout_mode = 2

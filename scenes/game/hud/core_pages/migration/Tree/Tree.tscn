@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bid5u542p2nht"]
+
+[ext_resource type="Script" uid="uid://djkbyd5noqwn2" path="res://scenes/game/hud/core_pages/migration/Tree/Tree.cs" id="1_l1iqg"]
+[ext_resource type="Texture2D" uid="uid://b8mjjxp7xugct" path="res://scenes/game/hud/core_pages/migration/Tree/textures/tree_infant.png" id="2_c6u0m"]
+[ext_resource type="Texture2D" uid="uid://bfiwaig71jrtn" path="res://scenes/game/hud/core_pages/migration/Tree/textures/tree_adult.png" id="3_7lgh7"]
+[ext_resource type="Texture2D" uid="uid://6u6571glym66" path="res://scenes/game/hud/core_pages/migration/Tree/textures/tree_elder.png" id="4_ttub8"]
+[ext_resource type="Texture2D" uid="uid://cligva245gkoq" path="res://scenes/game/hud/core_pages/migration/Tree/textures/tree_dead.png" id="5_lcvpo"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ttub8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ypgo6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_splxm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ljxfw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hrhns"]
+
+[node name="Tree" type="Node2D" unique_id=1711795429 node_paths=PackedStringArray("TreeButton")]
+script = ExtResource("1_l1iqg")
+TreeButton = NodePath("Button")
+StateToTextureMap = Dictionary[int, Texture2D]({
+0: ExtResource("2_c6u0m"),
+1: ExtResource("3_7lgh7"),
+2: ExtResource("4_ttub8"),
+3: ExtResource("5_lcvpo")
+})
+
+[node name="Button" type="Button" parent="." unique_id=1777802382]
+offset_right = 24.0
+offset_bottom = 24.0
+scale = Vector2(3, 3)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ttub8")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ypgo6")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_splxm")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_ljxfw")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hrhns")
+icon = ExtResource("3_7lgh7")
+icon_alignment = 1
+
+[connection signal="pressed" from="Button" to="." method="OnTreeButtonPressed"]

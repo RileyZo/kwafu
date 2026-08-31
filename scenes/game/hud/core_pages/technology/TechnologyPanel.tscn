@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://djnydnao4q68c"]
+
+[ext_resource type="Script" uid="uid://crd1bqwfwnwii" path="res://scenes/game/hud/core_pages/technology/TechnologyPanel.cs" id="1_trx47"]
+[ext_resource type="PackedScene" uid="uid://cjxu0rophttb7" path="res://scenes/game/hud/core_pages/technology/TechnologyInfoPanel.tscn" id="2_trx47"]
+[ext_resource type="PackedScene" uid="uid://b66bueqf6j210" path="res://scenes/game/hud/core_pages/technology/technology_tree/TechnologContainer.tscn" id="4_60cjw"]
+
+[node name="Technology" type="PanelContainer" unique_id=397733245]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_trx47")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1814707426]
+layout_mode = 2
+
+[node name="TechnologyInfo" parent="HBoxContainer" unique_id=1199862357 instance=ExtResource("2_trx47")]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="OperationLayout" type="VBoxContainer" parent="HBoxContainer" unique_id=1231796983]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="TechnologContainer" parent="HBoxContainer/OperationLayout" unique_id=122109218 instance=ExtResource("4_60cjw")]
+layout_mode = 2
+
+[node name="DeliveryMaterial" type="Button" parent="HBoxContainer/OperationLayout" unique_id=1187888962]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "模拟交付材料"
+
+[connection signal="NodeSelectCancel" from="HBoxContainer/OperationLayout/TechnologContainer" to="HBoxContainer/TechnologyInfo" method="OnSelectCanceled"]
+[connection signal="NodeSelected" from="HBoxContainer/OperationLayout/TechnologContainer" to="HBoxContainer/TechnologyInfo" method="OnTechnologyNodeSelected"]
+[connection signal="pressed" from="HBoxContainer/OperationLayout/DeliveryMaterial" to="HBoxContainer/OperationLayout/TechnologContainer" method="OnDeliveredButtonPressed"]

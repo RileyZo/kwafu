@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ek363mgeu6ui"]
+
+[ext_resource type="Script" uid="uid://8bqyq88plqny" path="res://scenes/game/hud/components/good_list/GoodList.cs" id="1_7k1kp"]
+[ext_resource type="PackedScene" uid="uid://doxxwtsoksevf" path="res://scenes/game/hud/components/good_list/GoodItem.tscn" id="2_0i07f"]
+
+[node name="MaterialsList" type="VBoxContainer" unique_id=1918652846]
+theme_override_constants/separation = 12
+script = ExtResource("1_7k1kp")
+MaterialItemScene = ExtResource("2_0i07f")
