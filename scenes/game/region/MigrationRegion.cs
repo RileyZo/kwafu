@@ -98,63 +98,86 @@ namespace SunriseSunset
 			CurrentAliveTime++;
 		}
 
-		/// <summary>
-		/// 增加区域物资。
-		/// </summary>
-		public void AddGood(Good good, int amount = 1)
-		{
-			if (good == null || amount <= 0)
-			{
-				return;
-			}
+        /// <summary>
+        /// 检查是否有足够数量的特定物资。
+        /// </summary>
+        public bool HasEnoughGood(Good good, int amount = 1)
+        {
+            if (good == null || amount <= 0)
+            {
+                return false;
+            }
 
-			if (Goods.TryGetValue(good, out int currentAmount))
-			{
-				Goods[good] = currentAmount + amount;
-			}
-			else
-			{
-				Goods.Add(good, amount);
-			}
+            return Goods.TryGetValue(good, out int currentAmount) && currentAmount >= amount;
+        }
 
-			EmitSignal(SignalName.GoodsChanged);
-		}
+        /// <summary>
+        /// 检查是否有足够数量的多种物资。
+        /// </summary>
+        public bool HasEnoughGoods(Dictionary<Good, int> goods)
+        {
+            if (goods == null || goods.Count == 0)
+            {
+                return false;
+            }
 
+            foreach ((Good good, int count) in goods)
+            {
+                if (!HasEnoughGood(good, count))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// 增加区域物资。
+        /// </summary>
+        public void AddGood(Good good, int amount = 1)
+        {
+            if (good == null || amount <= 0)
+            {
+                return;
+            }
+
+            if (Goods.TryGetValue(good, out int currentAmount))
+            {
+                Goods[good] = currentAmount + amount;
+            }
+            else
+            {
+                Goods.Add(good, amount);
+            }
+
+            EmitSignal(SignalName.GoodsChanged);
+        }
 
         /// <summary>
         /// 尝试减少区域物资。
         /// </summary>
         public bool TryRemoveGood(Good good, int amount = 1)
-		{
-			if (good == null || amount <= 0)
-			{
-				return false;
-			}
+        {
+            if (!HasEnoughGood(good, amount))
+            {
+                return false;
+            }
 
-			if (!Goods.TryGetValue(good, out int currentAmount))
-			{
-				return false;
-			}
+            int remainingAmount = Goods[good] - amount;
 
-			if (currentAmount < amount)
-			{
-				return false;
-			}
+            if (remainingAmount == 0)
+            {
+                Goods.Remove(good);
+            }
+            else
+            {
+                Goods[good] = remainingAmount;
+            }
 
-			int remainingAmount = currentAmount - amount;
-
-			if (remainingAmount == 0)
-			{
-				Goods.Remove(good);
-			}
-			else
-			{
-				Goods[good] = remainingAmount;
-			}
-
-			EmitSignal(SignalName.GoodsChanged);
-			return true;
-		}
+            EmitSignal(SignalName.GoodsChanged);
+            return true;
+        }
 
         /// <summary>
         /// 批量增加区域物资。
@@ -191,23 +214,9 @@ namespace SunriseSunset
         /// </summary>
         public bool TryRemoveGoods(Dictionary<Good, int> goods)
         {
-            if (goods == null || goods.Count == 0)
+            if (!HasEnoughGoods(goods))
             {
                 return false;
-            }
-
-            // 验证所有物资是否存在且数量足够
-            foreach ((Good good, int count) in goods)
-            {
-                if (good == null || count <= 0)
-                {
-                    return false;
-                }
-
-                if (!Goods.TryGetValue(good, out int currentAmount) || currentAmount < count)
-                {
-                    return false;
-                }
             }
 
             // 所有物资都足够，执行扣除
