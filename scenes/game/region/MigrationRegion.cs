@@ -155,5 +155,78 @@ namespace SunriseSunset
 			EmitSignal(SignalName.GoodsChanged);
 			return true;
 		}
+
+        /// <summary>
+        /// 批量增加区域物资。
+        /// </summary>
+        public void AddGoods(Dictionary<Good, int> good)
+        {
+            if (good == null || good.Count == 0)
+            {
+                return;
+            }
+
+            foreach (var kvp in good)
+            {
+                if (kvp.Key == null || kvp.Value <= 0)
+                {
+                    continue;
+                }
+
+                if (Goods.TryGetValue(kvp.Key, out int currentAmount))
+                {
+                    Goods[kvp.Key] = currentAmount + kvp.Value;
+                }
+                else
+                {
+                    Goods.Add(kvp.Key, kvp.Value);
+                }
+            }
+
+            EmitSignal(SignalName.GoodsChanged);
+        }
+
+        /// <summary>
+        /// 尝试批量扣除区域物资。只有所有物资都足够时才执行扣除。
+        /// </summary>
+        public bool TryRemoveGoods(Dictionary<Good, int> goods)
+        {
+            if (goods == null || goods.Count == 0)
+            {
+                return false;
+            }
+
+            // 验证所有物资是否存在且数量足够
+            foreach ((Good good, int count) in goods)
+            {
+                if (good == null || count <= 0)
+                {
+                    return false;
+                }
+
+                if (!Goods.TryGetValue(good, out int currentAmount) || currentAmount < count)
+                {
+                    return false;
+                }
+            }
+
+            // 所有物资都足够，执行扣除
+            foreach ((Good good, int count) in goods)
+            {
+                int remainingAmount = Goods[good] - count;
+
+                if (remainingAmount == 0)
+                {
+                    Goods.Remove(good);
+                }
+                else
+                {
+                    Goods[good] = remainingAmount;
+                }
+            }
+
+            EmitSignal(SignalName.GoodsChanged);
+            return true;
+        }
     }
 }
