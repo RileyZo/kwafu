@@ -119,7 +119,7 @@ size_flags_horizontal = 3
 visible = false
 layout_mode = 2
 
-[node name="BuildInformation" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab" unique_id=1674570687 node_paths=PackedStringArray("BuildIcon", "BuildName", "Production", "ProductionBar", "BuildProduction", "BuildBasics", "Upgrade", "BuildUpgrade", "Demolish", "BuildDemolish", "BuildExtra", "BuildButtonUpgrade", "BuildButtonDemolish")]
+[node name="BuildInformation" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab" unique_id=1674570687 node_paths=PackedStringArray("BuildIcon", "BuildName", "Production", "ProductionBar", "BuildProduction", "BuildBasics", "Demolish", "BuildDemolish", "BuildExtra", "BuildButtonDemolish")]
 layout_mode = 2
 script = ExtResource("2_qcr18")
 BuildIcon = NodePath("NameAndIcon/MarginContainer/Icon")
@@ -128,12 +128,9 @@ Production = NodePath("BuildInformation/List/ProductionTab/Production")
 ProductionBar = NodePath("BuildInformation/List/ProductionTab/Production/ProductionBar")
 BuildProduction = NodePath("BuildInformation/List/ProductionTab/Production/Production")
 BuildBasics = NodePath("BuildInformation/List/Basics")
-Upgrade = NodePath("BuildInformation/List/Upgrade")
-BuildUpgrade = NodePath("BuildInformation/List/Upgrade/Upgrade")
 Demolish = NodePath("BuildInformation/List/Demolish")
 BuildDemolish = NodePath("BuildInformation/List/Demolish/Demolish")
 BuildExtra = NodePath("BuildInformation/List/Extra")
-BuildButtonUpgrade = NodePath("BuildInformation/List/Upgrade/UpgradeButton")
 BuildButtonDemolish = NodePath("BuildInformation/List/Demolish/DemolishButton")
 metadata/_tab_index = 1
 
@@ -181,13 +178,18 @@ theme_override_constants/separation = 30
 
 [node name="ProductionTab" type="TabContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/BuildInformation/List" unique_id=946475847]
 layout_mode = 2
-current_tab = 0
+current_tab = 1
 tabs_visible = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/BuildInformation/List/ProductionTab" unique_id=1329687617]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
 
 [node name="Production" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/BuildInformation/List/ProductionTab" unique_id=303904312]
 layout_mode = 2
 theme_override_constants/separation = 30
-metadata/_tab_index = 0
+metadata/_tab_index = 1
 
 [node name="Production" type="RichTextLabel" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/BuildInformation/List/ProductionTab/Production" unique_id=1161717912]
 custom_minimum_size = Vector2(50, 50)
@@ -224,7 +226,7 @@ text = "生产中"
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 30
-metadata/_tab_index = 1
+metadata/_tab_index = 2
 
 [node name="Research" type="RichTextLabel" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/BuildInformation/List/ProductionTab/Research" unique_id=1285667997]
 custom_minimum_size = Vector2(50, 50)
@@ -249,37 +251,9 @@ layout_mode = 2
 mouse_filter = 1
 theme_override_font_sizes/normal_font_size = 34
 bbcode_enabled = true
-text = "基础信息：
-	等级：1
-	功能：人口上限加 5 
+text = "	功能：人口上限加 5 
 "
 fit_content = true
-
-[node name="Upgrade" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/BuildInformation/List" unique_id=150688078]
-layout_mode = 2
-theme_override_constants/separation = 30
-
-[node name="Upgrade" type="RichTextLabel" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/BuildInformation/List/Upgrade" unique_id=1968599475]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
-mouse_filter = 1
-theme_override_font_sizes/normal_font_size = 34
-bbcode_enabled = true
-text = "升级所需：
-[color=red]	- [/color]物资1 100
-[color=green]	- [/color]物资2 200
-[color=green]	- [/color]需要承重 140
-	用时 5 s
-"
-fit_content = true
-
-[node name="UpgradeButton" type="Button" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/BuildInformation/List/Upgrade" unique_id=1274339747]
-custom_minimum_size = Vector2(0, 60)
-custom_maximum_size = Vector2(-1, 60)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 35
-text = "升级"
 
 [node name="Demolish" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/BuildInformation/List" unique_id=1937005117]
 layout_mode = 2
@@ -535,7 +509,6 @@ layout_mode = 2
 text = "继续迁徙"
 
 [connection signal="ButtonBuilding" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildingList" to="." method="ButtonToBuilding"]
-[connection signal="pressed" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/BuildInformation/List/Upgrade/UpgradeButton" to="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation" method="UpgradeButtonBuilding"]
 [connection signal="pressed" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/BuildInformation/List/Demolish/DemolishButton" to="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation" method="DemolishButtonBuilding"]
 [connection signal="pressed" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/RoadInformation/BuildRoad" to="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/RoadInformation" method="BuildRoadButtonBuilding"]
 [connection signal="BuildAStartPoint" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPoint" to="." method="BuildAStartPoint"]

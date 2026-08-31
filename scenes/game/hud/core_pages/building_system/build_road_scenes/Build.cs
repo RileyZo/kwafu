@@ -15,11 +15,8 @@ namespace SunriseSunset
 		private bool _Focus = false;
 		public int ID = -1;
 		public int BearWeight = 100;
-		public int Level = 0;
 		public bool Unlock = false; // 解锁，即连接迁徙点
 		public bool Function = false; // 建筑功能可以启用
-		public bool Upgrade = false; // 正在升级(建造)
-		public int ToLevel = 0; // 预存升级
 		private TextureRect _Icon;
 		private Panel _Panel;
 		private TextureRect _TopRightIcon;
@@ -52,7 +49,6 @@ namespace SunriseSunset
 			_Icon.Texture = DefinitionsBuilding.Texture;
 			_Icon.SelfModulate = new Color(1,1,1,1f);
 			Function = true;
-			Level = 1;
 			EmitSignal(SignalName.ReDraw);
 			EmitSignal(SignalName.UpdateInfo);
 			foreach (Road _road in NeighborLoad)
@@ -64,39 +60,25 @@ namespace SunriseSunset
 		{
 			DefinitionsBuilding = building;
 			_Icon.Texture = DefinitionsBuilding.Texture;
-			StartUpgrade(1);
-			EmitSignal(SignalName.UpdateInfo);
-		}
-		public void UpgradeBuildBuilding() // 升级建筑
-		{
-			StartUpgrade(Level+1);
-			EmitSignal(SignalName.UpdateInfo);
-		}
-		public void StartUpgrade(int Tolevel) // 升级核心逻辑
-		{
-			ToLevel = Tolevel;
 			_Timer.WaitTime = DefinitionsBuilding.BuildTime;
-			Upgrade = true;
+			
+			Function = false;
 			_TopRightIcon.Visible = true;
 			_Icon.SelfModulate = new Color(1,1,1,0.5f);
 			_Timer.Start();
-			
+			EmitSignal(SignalName.UpdateInfo);
 		}
 		public void OnTimerTimeout()
 		{
 			_TopRightIcon.Visible = false;
 			_Icon.SelfModulate = new Color(1,1,1,1f);
 			Function = true;
-			Upgrade = false;
-			Level = ToLevel;
 			EmitSignal(SignalName.UpdateInfo);
 			EmitSignal(SignalName.ReDraw);
 		}
 		public void DemolishBuildBuilding() // 销毁建筑
 		{
-			Level=0;
 			Function = false;
-			Upgrade = false;
 			DefinitionsBuilding = null;
 			_Icon.Texture = null;
 			EmitSignal(SignalName.UpdateInfo);

@@ -121,7 +121,7 @@ namespace SunriseSunset
 			{
     			Build build = kv.Value;
     			if (build == null) continue;
-				if(build.DefinitionsBuilding != null && build.Level == build.DefinitionsBuilding.MaxLevel)
+				if(build.DefinitionsBuilding != null)
 				{
 					DrawCircle(build.Position, build.SearchRadius() , new Color(0.961f, 0.678f, 0.157f,1f), false, 1.5f, true);// 圆心 半径 颜色 填充 线条宽度 抗锯齿
 				}
