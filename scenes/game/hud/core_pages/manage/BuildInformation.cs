@@ -10,8 +10,15 @@ namespace SunriseSunset
 	{
 		[Export] public TextureRect BuildIcon;
 		[Export] public Label BuildName;
+		[Export] public VBoxContainer Production;
+		[Export] public ProgressBar ProductionBar;
+		[Export] public RichTextLabel BuildProduction;
 		[Export] public RichTextLabel BuildBasics;
+		[Export] public VBoxContainer Upgrade;
 		[Export] public RichTextLabel BuildUpgrade;
+		[Export] public VBoxContainer Demolish;
+		[Export] public RichTextLabel BuildDemolish;
+		[Export] public RichTextLabel BuildExtra;
 		[Export] public Button BuildButtonUpgrade;
 		[Export] public Button BuildButtonDemolish;
 		private RegionsService _regionService;
@@ -36,7 +43,14 @@ namespace SunriseSunset
 		public void DemolishButtonBuilding()
 		{
 			if(!DemolishTrue){DemolishTrue = true;BuildButtonDemolish.Text = "确定";return;}
-
+			var region = _regionService.CurrentRegion;
+			var goods = region.Goods;
+			Dictionary<Good, int> regionGoods = _regionService.CurrentRegion.Goods;
+			foreach (var (k,v) in _Build.DefinitionsBuilding.Materials) // 物资
+			{
+				_regionService.CurrentRegion.AddGood(k,v/2*_Build.Level);
+			}
+			
 			_Build.DemolishBuildBuilding();
 		}
 		public void WriteNodeInformation(Build build)
@@ -46,21 +60,64 @@ namespace SunriseSunset
 			if(_Build.Upgrade && _Build.Level==0){BuildName.Text = _Build.DefinitionsBuilding.Name + "(建设中)";}
 			else if (_Build.Upgrade){BuildName.Text = _Build.DefinitionsBuilding.Name + "(升级中)";}
 			else{BuildName.Text = _Build.DefinitionsBuilding.Name;}
+
+			BuildButtonDemolish.Disabled = false;
+			AllowUpgrade = true;
+			Production.Visible = true;
+			Upgrade.Visible = true;
+			Demolish.Visible = true;
 			
+			if (build.DefinitionsBuilding is ProductionBuilding productionBuilding)
+			{
+				Production.Visible = true;
+				BuildProduction.Text = ProductionTextSynthesize(_Build);
+			}
+			else
+			{
+				Production.Visible = false;
+			}
 			BuildBasics.Text = BasicsTextSynthesize(_Build);
 			BuildUpgrade.Text = UpgradeTextSynthesize(_Build);
+			BuildExtra.Text = ExtraTextSynthesize(_Build);
+			
+			BuildButtonUpgrade.Disabled = !AllowUpgrade;
 
 			if(build.Upgrade){BuildButtonUpgrade.Disabled = true;BuildButtonDemolish.Disabled = true;}
-			DemolishTrue = false;
+			DemolishTrue = false; // 上锁
 			BuildButtonDemolish.Text = "拆除";
 
-			if(build.Level==build.DefinitionsBuilding.MaxLevel){BuildButtonUpgrade.Disabled = true;}
-			if(build.DataBuilding != null)
+			if(build.Level==build.DefinitionsBuilding.MaxLevel){Upgrade.Visible = false;}
+			if(build.DefinitionsBuilding != null)
 			{
-				Definitions.Building building = GD.Load<Definitions.Building>(build.DataBuilding.ResourcePath);
-				if(building is AccessPoint){BuildButtonDemolish.Disabled = true;}
+				Definitions.Building building = GD.Load<Definitions.Building>(build.DefinitionsBuilding.ResourcePath);
+				if(building is AccessPoint)
+				{
+					Production.Visible = false;
+					Upgrade.Visible = false;
+					Demolish.Visible = false;
+				}
 			}
-			
+		}
+		public string ProductionTextSynthesize(Build build) // 生产配方的文本合成
+		{
+			if (build.DefinitionsBuilding is ProductionBuilding productionBuilding)
+			{
+				string Productiontext = "";
+            	Productiontext += "投入：\n";
+				foreach (var (k,v) in productionBuilding.InputMatters)
+				{
+					Productiontext += k.Name + " ";
+					Productiontext += v + "\n";
+				}
+				Productiontext += "产出：\n";
+				foreach (var (k,v) in productionBuilding.OutputMatters)
+				{
+					Productiontext += k.Name + " ";
+					Productiontext += v + "\n";
+				}
+				return Productiontext;
+			}
+			return "";
 		}
 		public string BasicsTextSynthesize(Build build)
 		{
@@ -75,8 +132,6 @@ namespace SunriseSunset
 				Basicstext += "	等级："+ build.Level +"\n";
 			}
 			Basicstext += "	功能："+ build.DefinitionsBuilding.Description +"\n\n";
-			Basicstext += "	"+build.DefinitionsBuilding.ExtraDescription +"\n";
-			Basicstext += "	最高 "+ build.DefinitionsBuilding.MaxLevel +" 级\n";
 			return Basicstext;
 		}
 		public string UpgradeTextSynthesize(Build build)
@@ -85,10 +140,7 @@ namespace SunriseSunset
 			var region = _regionService.CurrentRegion;
 			var goods = region.Goods;
 			Dictionary<Good, int> regionGoods = _regionService.CurrentRegion.Goods;
-			AllowUpgrade = true;
-			BuildButtonDemolish.Disabled = false;
 			string Upgradetext = "";
-
 			Upgradetext += "升级所需：\n";
 			foreach (var (k,v) in build.DefinitionsBuilding.Materials) // 物资
 			{
@@ -113,10 +165,27 @@ namespace SunriseSunset
 				Upgradetext += v + "\n";
 			}
 			Upgradetext += "\n";
-			BuildButtonUpgrade.Disabled = !AllowUpgrade;
 			return Upgradetext;
 			
 		}
+		public string DemolishTextSynthesize(Build build)
+		{
+			string Demolishtext = "";
+			foreach (var (k,v) in build.DefinitionsBuilding.Materials)
+			{
+				Demolishtext += k.Name + " ";
+				Demolishtext += v/2*build.Level + "\n";
+			}
+			return Demolishtext;
+		}
+		public string ExtraTextSynthesize(Build build)
+		{
+			string Extratext = "";
+			Extratext += "	"+build.DefinitionsBuilding.ExtraDescription +"\n";
+			Extratext += "	最高 "+ build.DefinitionsBuilding.MaxLevel +" 级\n";
+			return Extratext;
+		}
+
 		private string TextColor(bool _Condition)
 		{
 			if (_Condition)
