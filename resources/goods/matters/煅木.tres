@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="Matter" format=3 uid="uid://cclproo2fyxaa"]
 
+[ext_resource type="Texture2D" uid="uid://dgwc6rsta6wop" path="res://resources/goods/icons/煅木.png" id="1_tlbyf"]
 [ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_u3d86"]
 
 [resource]
 script = ExtResource("1_u3d86")
+Icon = ExtResource("1_tlbyf")
 Name = "煅木"
 Description = "通过让木枝在火上经过特定温度和时长的炙烤，木枝将收缩体积，具有更高的强度。将其制作成工具，可以大大提升各种材料的获取效率，以及在枝干上开凿洞口，建造承重更高的平台。"
 metadata/_custom_type_script = "uid://i7f4jumm3yid"

@@ -1,8 +1,10 @@
 [gd_resource type="Resource" script_class="Matter" format=3 uid="uid://bjq6un2cllyth"]
 
+[ext_resource type="Texture2D" uid="uid://cs0dlpuq4vbw6" path="res://resources/goods/icons/矿石.png" id="1_oe4g6"]
 [ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_vs2es"]
 
 [resource]
 script = ExtResource("1_vs2es")
+Icon = ExtResource("1_oe4g6")
 Name = "矿石"
 metadata/_custom_type_script = "uid://i7f4jumm3yid"

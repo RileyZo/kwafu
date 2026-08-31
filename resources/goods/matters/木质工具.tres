@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="Matter" format=3 uid="uid://kxomqeo0uvtb"]
 
 [ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_1nviw"]
+[ext_resource type="Texture2D" uid="uid://cf15rwq0k6bxx" path="res://resources/goods/icons/木质工具.png" id="1_qd2lh"]
 
 [resource]
 script = ExtResource("1_1nviw")
+Icon = ExtResource("1_qd2lh")
 Name = "木质工具"
 Description = "简陋且脆弱的工具，稍不留神就会变回材料的样子。"
 metadata/_custom_type_script = "uid://i7f4jumm3yid"

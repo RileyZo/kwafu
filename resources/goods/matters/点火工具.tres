@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="Matter" format=3 uid="uid://bquj7n2ditb0h"]
 
+[ext_resource type="Texture2D" uid="uid://cpsht7gtfccwd" path="res://resources/goods/icons/点火工具.png" id="1_6aor5"]
 [ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_oeftv"]
 
 [resource]
 script = ExtResource("1_oeftv")
+Icon = ExtResource("1_6aor5")
 Name = "点火工具"
 Description = "相传火一直被迁徙星人视为神迹。他们追逐神之神，逃离死之神，而火就是两个神在争斗时散发的怨气。对迁徙星人来说，火一半意味着生，一半意味着死。"
 metadata/_custom_type_script = "uid://i7f4jumm3yid"

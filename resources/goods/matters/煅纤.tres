@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="Matter" format=3 uid="uid://d2u1rhfhk3gkh"]
 
+[ext_resource type="Texture2D" uid="uid://deuinv5rb6lar" path="res://resources/goods/icons/煅纤.png" id="1_50bi6"]
 [ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_qnpno"]
 
 [resource]
 script = ExtResource("1_qnpno")
+Icon = ExtResource("1_50bi6")
 Name = "煅纤"
 Description = "点燃枝叶并待其燃尽后，吹去灰烬，剩下的经过燃烧的叶脉就是煅纤。煅纤具有非常可观的强度和韧性，编织成的绳子可以悬挂各种重物。"
 metadata/_custom_type_script = "uid://i7f4jumm3yid"

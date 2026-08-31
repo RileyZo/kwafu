@@ -1,8 +1,10 @@
 [gd_resource type="Resource" script_class="Matter" format=3 uid="uid://cn3xj0shvbgg8"]
 
+[ext_resource type="Texture2D" uid="uid://blcaggg1oklek" path="res://resources/goods/icons/木芯.png" id="1_41fi7"]
 [ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_sdkei"]
 
 [resource]
 script = ExtResource("1_sdkei")
+Icon = ExtResource("1_41fi7")
 Name = "木芯"
 metadata/_custom_type_script = "uid://i7f4jumm3yid"

@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="Matter" format=3 uid="uid://b61pafcfpdp3l"]
 
+[ext_resource type="Texture2D" uid="uid://cus4p1wd2w3l1" path="res://resources/goods/icons/光质.png" id="1_bd6g0"]
 [ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_e8pnu"]
 
 [resource]
 script = ExtResource("1_e8pnu")
+Icon = ExtResource("1_bd6g0")
 Name = "光质"
 Description = "从木心中提取，蕴含惊人的能量。迁徙星人没有视力，因此在整个文明科学史中阳光一直都是作为电磁波研究的。直到第一个到达向阳面的迁徙星人代表迁徙星人第一次见到太阳，阳光才从电磁波中作为一个独立的类别区分开来。"
 metadata/_custom_type_script = "uid://i7f4jumm3yid"

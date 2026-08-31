@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="Matter" format=3 uid="uid://b2v0cjpfksgt"]
 
 [ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_e2xr0"]
+[ext_resource type="Texture2D" uid="uid://dib4g1bcxs41o" path="res://resources/goods/icons/树脂.png" id="1_equf3"]
 
 [resource]
 script = ExtResource("1_e2xr0")
+Icon = ExtResource("1_equf3")
 Name = "木脂"
 Description = "凿穿迁徙树树干的表皮后，由木质分泌的用于愈合伤口的树脂。遇热会融化，凝固后可以让两个物体紧紧黏在一起。"
 metadata/_custom_type_script = "uid://i7f4jumm3yid"

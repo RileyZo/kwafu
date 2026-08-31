@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="Matter" format=3 uid="uid://o45n6rfadedn"]
 
+[ext_resource type="Texture2D" uid="uid://3e8mujo65ama" path="res://resources/goods/icons/银锭.png" id="1_0q05x"]
 [ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_y27km"]
 
 [resource]
 script = ExtResource("1_y27km")
+Icon = ExtResource("1_0q05x")
 Name = "银锭"
 Description = "从迁徙树的木心表面的银提取并进行熔炼、除杂、提纯等多道工序后的金属锭。具有良好的延展性和导电性。"
 metadata/_custom_type_script = "uid://i7f4jumm3yid"

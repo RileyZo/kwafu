@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="Matter" format=3 uid="uid://wwf0rqf36a00"]
 
 [ext_resource type="Script" uid="uid://i7f4jumm3yid" path="res://resources/definitions/foods/Matter.cs" id="1_bqif7"]
+[ext_resource type="Texture2D" uid="uid://cacx0hfewqerj" path="res://resources/goods/icons/枝芽.png" id="1_ctmvm"]
 
 [resource]
 script = ExtResource("1_bqif7")
+Icon = ExtResource("1_ctmvm")
 Name = "枝芽"
 Description = "从迁徙树枝干上砍下的细小树枝。说是细小，实则每个树枝都有半米粗、数米长。上面存在着天然的分叉结构，用来搭建棚屋非常合适。"
 metadata/_custom_type_script = "uid://i7f4jumm3yid"
