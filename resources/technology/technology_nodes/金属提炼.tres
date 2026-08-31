@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_t2koc"]
 [ext_resource type="Resource" uid="uid://d1x57xm10rr27" path="res://resources/technology/technology_nodes/可控火化.tres" id="1_xjtck"]
+[ext_resource type="Texture2D" uid="uid://b2lu1cyvv2lba" path="res://resources/technology/icons/金属提炼-gravisio.png" id="2_rpmc4"]
 [ext_resource type="Resource" uid="uid://cn3xj0shvbgg8" path="res://resources/goods/matters/木芯.tres" id="2_u4neo"]
 [ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="3_rpmc4"]
 [ext_resource type="Resource" uid="uid://bquj7n2ditb0h" path="res://resources/goods/matters/点火工具.tres" id="4_8f0lw"]
@@ -13,6 +14,7 @@
 [resource]
 script = ExtResource("1_t2koc")
 Name = "金属提炼"
+Icon = ExtResource("2_rpmc4")
 FrontierTechnology = ExtResource("1_xjtck")
 ResearchMaterials = Dictionary[Object, int]({
 ExtResource("2_u4neo"): 20,

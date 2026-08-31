@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Technology" format=3 uid="uid://dcih1rxp02whc"]
 
-[ext_resource type="Texture2D" uid="uid://y6bkmm7brdo8" path="res://resources/technology/icons/keji4.png" id="1_pd17j"]
+[ext_resource type="Texture2D" uid="uid://civf12vh6iguh" path="res://resources/technology/icons/手工木匠-Aranagraphics.png" id="1_pd17j"]
 [ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="2_qkatn"]
 [ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="3_54n3w"]
 [ext_resource type="Resource" uid="uid://chfs05ydssg6v" path="res://resources/goods/matters/藤蔓.tres" id="4_qv65c"]
@@ -19,5 +19,4 @@ ExtResource("4_qv65c"): 10
 })
 UnlockBuildings = Array[Object]([ExtResource("6_fp7dm")])
 StationNeeded = ExtResource("5_vjpjl")
-ResearchTime = 20.0
 metadata/_custom_type_script = "uid://r8t0anxp1ujk"

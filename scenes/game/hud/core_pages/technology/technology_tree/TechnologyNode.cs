@@ -10,6 +10,7 @@ namespace SunriseSunset
 		[Signal] public delegate void SelectedStateChangedEventHandler(bool isSelect);
 
 		[Export] private Sprite2D Icon;
+		[Export] private float IconSize;
 		[Export] private Button Button;
 
 		[ExportGroup("Unlock")]
@@ -58,6 +59,8 @@ namespace SunriseSunset
 				_resource.OnStateChanged += QueueRedraw;
 				_resource.OnDeliverySuccessed += QueueRedraw;
                 Icon.Texture = value.Icon;
+				float scale = IconSize / Icon.Texture?.GetSize().X ?? 1.0f;
+				Icon.Scale = new Vector2(scale, scale);
 				Button.CustomMinimumSize = new(
 					OutlineRadius * 2,
 					OutlineRadius * 2

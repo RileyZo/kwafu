@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dxomg7vtyvo8s"
-path="res://.godot/imported/keji0.png-a9f9e81ab70d30993ccad0498edf2ac6.ctex"
+uid="uid://cmprcpysgbqfb"
+path="res://.godot/imported/榫卯结构-juicy_fish.png-9c7940fdf77b30736c090cad95235ca4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/technology/icons/keji0.png"
-dest_files=["res://.godot/imported/keji0.png-a9f9e81ab70d30993ccad0498edf2ac6.ctex"]
+source_file="res://resources/technology/icons/榫卯结构-juicy_fish.png"
+dest_files=["res://.godot/imported/榫卯结构-juicy_fish.png-9c7940fdf77b30736c090cad95235ca4.ctex"]
 
 [params]
 

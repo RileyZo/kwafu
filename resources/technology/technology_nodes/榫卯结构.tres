@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_atk2a"]
 [ext_resource type="Resource" uid="uid://bc3fe4hdu8wdx" path="res://resources/technology/technology_nodes/煅木塑形.tres" id="1_fqyfi"]
+[ext_resource type="Texture2D" uid="uid://cmprcpysgbqfb" path="res://resources/technology/icons/榫卯结构-juicy_fish.png" id="2_j2chh"]
 [ext_resource type="Resource" uid="uid://dqkexu4fmp6ic" path="res://resources/goods/matters/煅木工具.tres" id="2_u27gi"]
 [ext_resource type="Resource" uid="uid://cclproo2fyxaa" path="res://resources/goods/matters/煅木.tres" id="3_j2chh"]
 [ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/树木.tres" id="4_8v1bi"]
@@ -12,6 +13,7 @@
 [resource]
 script = ExtResource("1_atk2a")
 Name = "榫卯结构"
+Icon = ExtResource("2_j2chh")
 FrontierTechnology = ExtResource("1_fqyfi")
 ResearchMaterials = Dictionary[Object, int]({
 ExtResource("2_u27gi"): 5,

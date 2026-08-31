@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_1exto"]
 [ext_resource type="Resource" uid="uid://cxsej76w6u1cs" path="res://resources/technology/technology_nodes/恒温种植.tres" id="1_oy5h1"]
+[ext_resource type="Texture2D" uid="uid://cpqdy1vhm2gu4" path="res://resources/technology/icons/生物诱捕-Magnific.png" id="2_k68js"]
 [ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="2_s88dd"]
 [ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="3_k68js"]
 [ext_resource type="Resource" uid="uid://b2v0cjpfksgt" path="res://resources/goods/matters/树脂.tres" id="4_gt71c"]
@@ -11,6 +12,7 @@
 [resource]
 script = ExtResource("1_1exto")
 Name = "生物诱捕"
+Icon = ExtResource("2_k68js")
 FrontierTechnology = ExtResource("1_oy5h1")
 ResearchMaterials = Dictionary[Object, int]({
 ExtResource("2_s88dd"): 10,

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_hl7w4"]
 [ext_resource type="Resource" uid="uid://q5nckdvddbb0" path="res://resources/technology/technology_nodes/长存火种.tres" id="1_joiif"]
 [ext_resource type="Resource" uid="uid://bquj7n2ditb0h" path="res://resources/goods/matters/点火工具.tres" id="2_cdmsh"]
+[ext_resource type="Texture2D" uid="uid://dholdfdfn4rdq" path="res://resources/technology/icons/煅烧工艺-Magnific.png" id="2_u2f2e"]
 [ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="3_u2f2e"]
 [ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/树木.tres" id="4_no5b6"]
 [ext_resource type="Resource" uid="uid://bwacwbw05kug0" path="res://resources/buildings/research/离子研究所.tres" id="5_tkio2"]
@@ -11,6 +12,7 @@
 [resource]
 script = ExtResource("1_hl7w4")
 Name = "煅烧工艺"
+Icon = ExtResource("2_u2f2e")
 FrontierTechnology = ExtResource("1_joiif")
 ResearchMaterials = Dictionary[Object, int]({
 ExtResource("2_cdmsh"): 10,

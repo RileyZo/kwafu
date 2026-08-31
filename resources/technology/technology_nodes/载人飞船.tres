@@ -2,6 +2,7 @@
 
 [ext_resource type="Resource" uid="uid://d07v7m8wlxg5n" path="res://resources/technology/technology_nodes/粒子激发.tres" id="1_aiuck"]
 [ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="2_oc346"]
+[ext_resource type="Texture2D" uid="uid://bkvyxgjtgolh6" path="res://resources/technology/icons/载人飞船-Magnific.png" id="2_s3kak"]
 [ext_resource type="Resource" uid="uid://b61pafcfpdp3l" path="res://resources/goods/matters/光质.tres" id="3_s3kak"]
 [ext_resource type="Resource" uid="uid://qs7vh21v4qgk" path="res://resources/goods/matters/合金.tres" id="4_v05t7"]
 [ext_resource type="Resource" uid="uid://cfeqbo4uohfl5" path="res://resources/goods/matters/磁芯.tres" id="5_twxv1"]
@@ -11,6 +12,7 @@
 [resource]
 script = ExtResource("7_lmdau")
 Name = "载人飞船"
+Icon = ExtResource("2_s3kak")
 FrontierTechnology = ExtResource("1_aiuck")
 ResearchMaterials = Dictionary[Object, int]({
 ExtResource("2_oc346"): 100,

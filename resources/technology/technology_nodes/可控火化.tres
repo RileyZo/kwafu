@@ -2,16 +2,19 @@
 
 [ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_0yl8w"]
 [ext_resource type="Resource" uid="uid://q5nckdvddbb0" path="res://resources/technology/technology_nodes/长存火种.tres" id="1_pi775"]
+[ext_resource type="Texture2D" uid="uid://h8r8napjsxb0" path="res://resources/technology/icons/可控火化-Magnific.png" id="2_607rf"]
 [ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/树木.tres" id="2_km1wo"]
 [ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="3_607rf"]
 [ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="4_a2iyl"]
 [ext_resource type="Resource" uid="uid://bquj7n2ditb0h" path="res://resources/goods/matters/点火工具.tres" id="5_yvaqj"]
 [ext_resource type="Resource" uid="uid://bwacwbw05kug0" path="res://resources/buildings/research/离子研究所.tres" id="6_4f35k"]
+[ext_resource type="Resource" uid="uid://b1t7dlrbm0ixl" path="res://resources/buildings/research/树上研究所.tres" id="7_607rf"]
 [ext_resource type="Resource" uid="uid://buver8c30gnr4" path="res://resources/buildings/production/焚化炉.tres" id="7_kv6yt"]
 
 [resource]
 script = ExtResource("1_0yl8w")
 Name = "可控火化"
+Icon = ExtResource("2_607rf")
 FrontierTechnology = ExtResource("1_pi775")
 ResearchMaterials = Dictionary[Object, int]({
 ExtResource("2_km1wo"): 10,
@@ -19,6 +22,6 @@ ExtResource("3_607rf"): 10,
 ExtResource("4_a2iyl"): 10,
 ExtResource("5_yvaqj"): 10
 })
-UnlockBuildings = Array[Object]([ExtResource("7_kv6yt")])
-StationNeeded = ExtResource("6_4f35k")
+UnlockBuildings = Array[Object]([ExtResource("7_kv6yt"), ExtResource("6_4f35k")])
+StationNeeded = ExtResource("7_607rf")
 metadata/_custom_type_script = "uid://r8t0anxp1ujk"

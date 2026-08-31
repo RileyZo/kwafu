@@ -3,6 +3,7 @@
 [ext_resource type="Resource" uid="uid://bv03nf6butyu7" path="res://resources/technology/technology_nodes/电路蚀刻.tres" id="1_brlwx"]
 [ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_gyn2u"]
 [ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="2_8tav3"]
+[ext_resource type="Texture2D" uid="uid://3pp0mp5pa8nw" path="res://resources/technology/icons/电弧冶炼-Magnific.png" id="2_xc5q6"]
 [ext_resource type="Resource" uid="uid://bjq6un2cllyth" path="res://resources/goods/matters/矿石.tres" id="3_xc5q6"]
 [ext_resource type="Resource" uid="uid://buauikwd50iqt" path="res://resources/buildings/research/电子研究所.tres" id="4_ksgwd"]
 [ext_resource type="Resource" uid="uid://g0dbocxli4it" path="res://resources/buildings/production/电弧熔炉.tres" id="5_hdvpj"]
@@ -10,6 +11,7 @@
 [resource]
 script = ExtResource("1_gyn2u")
 Name = "电弧冶炼"
+Icon = ExtResource("2_xc5q6")
 FrontierTechnology = ExtResource("1_brlwx")
 ResearchMaterials = Dictionary[Object, int]({
 ExtResource("2_8tav3"): 20,

@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="Technology" format=3 uid="uid://dfd4g7cxfswax"]
 
-[ext_resource type="Resource" uid="uid://p71ns3ybtebh" path="res://resources/technology/technology_nodes/垂直交通.tres" id="1_7vheb"]
+[ext_resource type="Resource" uid="uid://b75xmxqgy1rny" path="res://resources/technology/technology_nodes/矿石探查.tres" id="1_tjyvd"]
 [ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_uiixy"]
+[ext_resource type="Texture2D" uid="uid://jy6dkqa5d6p" path="res://resources/technology/icons/迁徙定位-Magnific.png" id="2_d2yar"]
 [ext_resource type="Resource" uid="uid://cclproo2fyxaa" path="res://resources/goods/matters/煅木.tres" id="2_tjyvd"]
 [ext_resource type="Resource" uid="uid://d2u1rhfhk3gkh" path="res://resources/goods/matters/煅纤.tres" id="3_d2yar"]
 [ext_resource type="Resource" uid="uid://bwacwbw05kug0" path="res://resources/buildings/research/离子研究所.tres" id="4_4ik0u"]
@@ -10,7 +11,8 @@
 [resource]
 script = ExtResource("1_uiixy")
 Name = "迁徙定位"
-FrontierTechnology = ExtResource("1_7vheb")
+Icon = ExtResource("2_d2yar")
+FrontierTechnology = ExtResource("1_tjyvd")
 ResearchMaterials = Dictionary[Object, int]({
 ExtResource("2_tjyvd"): 20,
 ExtResource("3_d2yar"): 20

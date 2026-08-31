@@ -3,6 +3,7 @@
 [ext_resource type="Resource" uid="uid://ccfb60l0g20fw" path="res://resources/technology/technology_nodes/电磁线圈.tres" id="1_dpil3"]
 [ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_hhun1"]
 [ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="2_7ruaq"]
+[ext_resource type="Texture2D" uid="uid://cgxahiyywfbiu" path="res://resources/technology/icons/粒子激发-FauzIDEA.png" id="2_qbyj6"]
 [ext_resource type="Resource" uid="uid://cfeqbo4uohfl5" path="res://resources/goods/matters/磁芯.tres" id="3_qbyj6"]
 [ext_resource type="Resource" uid="uid://qs7vh21v4qgk" path="res://resources/goods/matters/合金.tres" id="4_mlwrm"]
 [ext_resource type="Resource" uid="uid://cjuuwhs6vuvdh" path="res://resources/goods/matters/电路工具.tres" id="5_8igpp"]
@@ -13,6 +14,7 @@
 [resource]
 script = ExtResource("1_hhun1")
 Name = "粒子激发"
+Icon = ExtResource("2_qbyj6")
 FrontierTechnology = ExtResource("1_dpil3")
 ResearchMaterials = Dictionary[Object, int]({
 ExtResource("2_7ruaq"): 20,

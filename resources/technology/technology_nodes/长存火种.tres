@@ -2,20 +2,21 @@
 
 [ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_okt3k"]
 [ext_resource type="Resource" uid="uid://dggxcpys07fcf" path="res://resources/technology/technology_nodes/油菌分离.tres" id="1_pmxgp"]
+[ext_resource type="Texture2D" uid="uid://crpf628a0koq5" path="res://resources/technology/icons/长存火种-Magnific.png" id="2_ddrwa"]
 [ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="2_rkm1f"]
 [ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="3_ddrwa"]
-[ext_resource type="Resource" uid="uid://bqi60kmnusntw" path="res://resources/buildings/research/芽间研究所.tres" id="4_hdl7a"]
 [ext_resource type="Resource" uid="uid://cxy4e7unuto70" path="res://resources/buildings/production/烟火台.tres" id="5_f16cx"]
-[ext_resource type="Resource" uid="uid://bwacwbw05kug0" path="res://resources/buildings/research/离子研究所.tres" id="6_jf0hl"]
+[ext_resource type="Resource" uid="uid://b1t7dlrbm0ixl" path="res://resources/buildings/research/树上研究所.tres" id="5_pmxgp"]
 
 [resource]
 script = ExtResource("1_okt3k")
 Name = "长存火种"
+Icon = ExtResource("2_ddrwa")
 FrontierTechnology = ExtResource("1_pmxgp")
 ResearchMaterials = Dictionary[Object, int]({
 ExtResource("2_rkm1f"): 20,
 ExtResource("3_ddrwa"): 10
 })
-UnlockBuildings = Array[Object]([ExtResource("5_f16cx"), ExtResource("6_jf0hl")])
-StationNeeded = ExtResource("4_hdl7a")
+UnlockBuildings = Array[Object]([ExtResource("5_f16cx")])
+StationNeeded = ExtResource("5_pmxgp")
 metadata/_custom_type_script = "uid://r8t0anxp1ujk"

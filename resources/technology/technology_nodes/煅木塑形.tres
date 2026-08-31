@@ -2,6 +2,7 @@
 
 [ext_resource type="Resource" uid="uid://bw3vig46ot7m1" path="res://resources/technology/technology_nodes/煅烧工艺.tres" id="1_6noas"]
 [ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_n88pm"]
+[ext_resource type="Texture2D" uid="uid://d3wbel8mh7nws" path="res://resources/technology/icons/煅木塑形-surang.png" id="2_f1ad2"]
 [ext_resource type="Resource" uid="uid://cclproo2fyxaa" path="res://resources/goods/matters/煅木.tres" id="2_pjc7h"]
 [ext_resource type="Resource" uid="uid://d2u1rhfhk3gkh" path="res://resources/goods/matters/煅纤.tres" id="3_f1ad2"]
 [ext_resource type="Resource" uid="uid://bwacwbw05kug0" path="res://resources/buildings/research/离子研究所.tres" id="4_eu5a8"]
@@ -10,6 +11,7 @@
 [resource]
 script = ExtResource("1_n88pm")
 Name = "煅木塑形"
+Icon = ExtResource("2_f1ad2")
 FrontierTechnology = ExtResource("1_6noas")
 ResearchMaterials = Dictionary[Object, int]({
 ExtResource("2_pjc7h"): 10,

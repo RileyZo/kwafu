@@ -21,6 +21,12 @@ namespace SunriseSunset
                 EmitSignal(SignalName.ViewSizeChanged, new Vector2I((int)Size.X, (int)TextureSize.Y));
             };
 
+            UpdateContinueButtonState();
+        }
+
+        // 更新继续按钮状态
+        public void UpdateContinueButtonState()
+        {
             string saveId = SaveService.GetLatestAutoSaveId();
             if (saveId != null)
             {

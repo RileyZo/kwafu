@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://doxxwtsoksevf"]
 
 [ext_resource type="Script" uid="uid://detjasil3nbiy" path="res://scenes/game/hud/components/good_list/GoodItem.cs" id="1_2dtfo"]
-[ext_resource type="Texture2D" uid="uid://dxomg7vtyvo8s" path="res://resources/technology/icons/keji0.png" id="2_sox3t"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sox3t"]
 content_margin_left = 12.0
@@ -34,7 +33,6 @@ theme_override_constants/separation = 12
 
 [node name="Icon" type="TextureRect" parent="MaterialItem" unique_id=99143643]
 layout_mode = 2
-texture = ExtResource("2_sox3t")
 expand_mode = 3
 stretch_mode = 5
 

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_0idij"]
 [ext_resource type="Resource" uid="uid://kru2a2spx7d2" path="res://resources/technology/technology_nodes/牵引摘叶.tres" id="1_3kl6o"]
+[ext_resource type="Texture2D" uid="uid://dhui46a0rc01o" path="res://resources/technology/icons/垂直交通-Pop Vectors.png" id="2_ktoty"]
 [ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="2_lpxjp"]
 [ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="3_ktoty"]
 [ext_resource type="Resource" uid="uid://chfs05ydssg6v" path="res://resources/goods/matters/藤蔓.tres" id="4_gh2xn"]
@@ -12,6 +13,7 @@
 [resource]
 script = ExtResource("1_0idij")
 Name = "垂直交通"
+Icon = ExtResource("2_ktoty")
 FrontierTechnology = ExtResource("1_3kl6o")
 ResearchMaterials = Dictionary[Object, int]({
 ExtResource("2_lpxjp"): 10,

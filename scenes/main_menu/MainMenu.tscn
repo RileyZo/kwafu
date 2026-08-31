@@ -215,6 +215,7 @@ metadata/_tab_index = 3
 [connection signal="pressed" from="TabContainer/Menu/VBoxContainer/SettingButton" to="TabContainer" method="set_current_tab" binds= [2]]
 [connection signal="pressed" from="TabContainer/Menu/VBoxContainer/AboutButton" to="TabContainer" method="set_current_tab" binds= [3]]
 [connection signal="pressed" from="TabContainer/Menu/VBoxContainer/ExitButton" to="." method="ExitGame"]
+[connection signal="Cloed" from="TabContainer/SaveLoad" to="." method="UpdateContinueButtonState"]
 [connection signal="Cloed" from="TabContainer/SaveLoad" to="TabContainer" method="set_current_tab" binds= [0]]
 [connection signal="EnterGame" from="TabContainer/SaveLoad" to="." method="EnterGame"]
 [connection signal="PageClosed" from="TabContainer/SettingsPage" to="TabContainer" method="set_current_tab" binds= [0]]

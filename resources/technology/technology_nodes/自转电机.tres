@@ -3,6 +3,7 @@
 [ext_resource type="Resource" uid="uid://cclproo2fyxaa" path="res://resources/goods/matters/煅木.tres" id="1_0vfd5"]
 [ext_resource type="Resource" uid="uid://dw58q88cc2f0" path="res://resources/technology/technology_nodes/金属提炼.tres" id="1_5wjd8"]
 [ext_resource type="Resource" uid="uid://d2u1rhfhk3gkh" path="res://resources/goods/matters/煅纤.tres" id="2_5wjd8"]
+[ext_resource type="Texture2D" uid="uid://msjsce48hsnd" path="res://resources/technology/icons/自转电机-Good Ware.png" id="2_sve5e"]
 [ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="3_0vfd5"]
 [ext_resource type="Resource" uid="uid://bwacwbw05kug0" path="res://resources/buildings/research/离子研究所.tres" id="4_mvoiq"]
 [ext_resource type="Resource" uid="uid://ckmwlongu6q1j" path="res://resources/buildings/production/升降梯.tres" id="5_ergos"]
@@ -11,6 +12,7 @@
 [resource]
 script = ExtResource("6_xkd50")
 Name = "自转电机"
+Icon = ExtResource("2_sve5e")
 FrontierTechnology = ExtResource("1_5wjd8")
 ResearchMaterials = Dictionary[Object, int]({
 ExtResource("1_0vfd5"): 10,

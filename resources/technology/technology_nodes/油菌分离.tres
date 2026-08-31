@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="Technology" format=3 uid="uid://dggxcpys07fcf"]
 
-[ext_resource type="Resource" uid="uid://duuxf3qkj6nj1" path="res://resources/technology/technology_nodes/划线菌槽.tres" id="1_4c5f2"]
 [ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_expy7"]
+[ext_resource type="Resource" uid="uid://dcih1rxp02whc" path="res://resources/technology/technology_nodes/手工木匠.tres" id="1_t8srt"]
+[ext_resource type="Texture2D" uid="uid://brinodf8qis1y" path="res://resources/technology/icons/油菌分离-Pixelmeetup.png" id="2_t8srt"]
 [ext_resource type="Resource" uid="uid://btjg10dnjkaii" path="res://resources/goods/foods/菌类.tres" id="2_yiyqy"]
 [ext_resource type="Resource" uid="uid://chfs05ydssg6v" path="res://resources/goods/matters/藤蔓.tres" id="3_t8srt"]
 [ext_resource type="Resource" uid="uid://bqi60kmnusntw" path="res://resources/buildings/research/芽间研究所.tres" id="4_h6hyj"]
@@ -11,7 +12,8 @@
 [resource]
 script = ExtResource("1_expy7")
 Name = "油菌分离"
-FrontierTechnology = ExtResource("1_4c5f2")
+Icon = ExtResource("2_t8srt")
+FrontierTechnology = ExtResource("1_t8srt")
 ResearchMaterials = Dictionary[Object, int]({
 ExtResource("2_yiyqy"): 10,
 ExtResource("3_t8srt"): 10,

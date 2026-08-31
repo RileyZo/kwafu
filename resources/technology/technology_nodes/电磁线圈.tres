@@ -2,6 +2,7 @@
 
 [ext_resource type="Resource" uid="uid://bv03nf6butyu7" path="res://resources/technology/technology_nodes/电路蚀刻.tres" id="1_hqdxh"]
 [ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_j27hk"]
+[ext_resource type="Texture2D" uid="uid://crjd8mxx6l1ml" path="res://resources/technology/icons/电磁线圈-Icongeek26.png" id="2_5yhdt"]
 [ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="2_mry7n"]
 [ext_resource type="Resource" uid="uid://bjq6un2cllyth" path="res://resources/goods/matters/矿石.tres" id="3_5yhdt"]
 [ext_resource type="Resource" uid="uid://cjuuwhs6vuvdh" path="res://resources/goods/matters/电路工具.tres" id="4_cst5s"]
@@ -11,6 +12,7 @@
 [resource]
 script = ExtResource("1_j27hk")
 Name = "电磁线圈"
+Icon = ExtResource("2_5yhdt")
 FrontierTechnology = ExtResource("1_hqdxh")
 ResearchMaterials = Dictionary[Object, int]({
 ExtResource("2_mry7n"): 10,

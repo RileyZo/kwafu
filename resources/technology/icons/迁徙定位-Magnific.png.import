@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bmd0c1p8d17hs"
-path="res://.godot/imported/keji2.png-21fe7a444fc15a7c718d4d7d953ea645.ctex"
+uid="uid://jy6dkqa5d6p"
+path="res://.godot/imported/迁徙定位-Magnific.png-cd7f92fe8f3a668b8e23e9483e4d853d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/technology/icons/keji2.png"
-dest_files=["res://.godot/imported/keji2.png-21fe7a444fc15a7c718d4d7d953ea645.ctex"]
+source_file="res://resources/technology/icons/迁徙定位-Magnific.png"
+dest_files=["res://.godot/imported/迁徙定位-Magnific.png-cd7f92fe8f3a668b8e23e9483e4d853d.ctex"]
 
 [params]
 

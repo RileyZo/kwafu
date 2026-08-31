@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://vjyd5xw6baxk"
-path="res://.godot/imported/keji3.png-0c24cab52def0df68fa3421bed0533e7.ctex"
+uid="uid://ck1xd8mkihnf3"
+path="res://.godot/imported/矿石探查-Magnific.png-43f48d0b2bc5f9ed5eff982ecdd58758.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/technology/icons/keji3.png"
-dest_files=["res://.godot/imported/keji3.png-0c24cab52def0df68fa3421bed0533e7.ctex"]
+source_file="res://resources/technology/icons/矿石探查-Magnific.png"
+dest_files=["res://.godot/imported/矿石探查-Magnific.png-43f48d0b2bc5f9ed5eff982ecdd58758.ctex"]
 
 [params]
 

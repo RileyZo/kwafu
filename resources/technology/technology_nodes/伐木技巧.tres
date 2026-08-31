@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Technology" format=3 uid="uid://b0mjjbaxufhh1"]
 
 [ext_resource type="Resource" uid="uid://dcih1rxp02whc" path="res://resources/technology/technology_nodes/手工木匠.tres" id="1_nljav"]
-[ext_resource type="Texture2D" uid="uid://cchdmkuq6jr1n" path="res://resources/technology/icons/keji1.png" id="2_jpd41"]
+[ext_resource type="Texture2D" uid="uid://b3vkabsv8qf6x" path="res://resources/technology/icons/伐木技巧-Magnific.png" id="2_nljav"]
 [ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="3_tw1oj"]
 [ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="4_hjqir"]
 [ext_resource type="Resource" uid="uid://bqi60kmnusntw" path="res://resources/buildings/research/芽间研究所.tres" id="5_16oqj"]
@@ -11,7 +11,7 @@
 [resource]
 script = ExtResource("7_lba3h")
 Name = "伐木技巧"
-Icon = ExtResource("2_jpd41")
+Icon = ExtResource("2_nljav")
 FrontierTechnology = ExtResource("1_nljav")
 ResearchMaterials = Dictionary[Object, int]({
 ExtResource("3_tw1oj"): 5,
@@ -19,5 +19,4 @@ ExtResource("4_hjqir"): 5
 })
 UnlockBuildings = Array[Object]([ExtResource("6_hkqvd")])
 StationNeeded = ExtResource("5_16oqj")
-ResearchTime = 10.0
 metadata/_custom_type_script = "uid://r8t0anxp1ujk"

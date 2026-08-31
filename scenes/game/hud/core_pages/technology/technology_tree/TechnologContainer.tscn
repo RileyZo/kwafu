@@ -29,8 +29,8 @@ render_target_update_mode = 4
 script = ExtResource("1_fcgkp")
 TechnologyNodeScene = ExtResource("2_6ixt3")
 ViewMargin = 256.0
-VerticalSpacing = 128.0
-HorizontalSpacing = 128.0
+VerticalSpacing = 256.0
+HorizontalSpacing = 196.0
 
 [node name="MouseDragComponent" type="Node" parent="." unique_id=192912402]
 script = ExtResource("4_6ixt3")

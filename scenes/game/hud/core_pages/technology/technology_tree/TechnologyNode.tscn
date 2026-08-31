@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://drvjc00dbkx17"]
 
 [ext_resource type="Script" uid="uid://oqsmcsmoc2hr" path="res://scenes/game/hud/core_pages/technology/technology_tree/TechnologyNode.cs" id="1_0mp4b"]
-[ext_resource type="Texture2D" uid="uid://dxomg7vtyvo8s" path="res://resources/technology/icons/keji0.png" id="1_s0val"]
+[ext_resource type="Texture2D" uid="uid://civf12vh6iguh" path="res://resources/technology/icons/手工木匠-Aranagraphics.png" id="2_hw081"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ejbi6"]
 
@@ -16,20 +16,21 @@
 [node name="TechnologyNode" type="Node2D" unique_id=1322572589 node_paths=PackedStringArray("Icon", "Button")]
 script = ExtResource("1_0mp4b")
 Icon = NodePath("Sprite2D")
+IconSize = 64.0
 Button = NodePath("Button")
 LockingModulate = Color(0.38170338, 0.38170323, 0.3817031, 1)
 UnlockingColor = Color(0.9529412, 0.52156866, 0.09411765, 1)
-OutlineRadius = 32.0
+OutlineRadius = 54.0
 UnlockedOutlineColor = Color(0.9529412, 0.52156866, 0.09411765, 1)
 LockingOutlineColor = Color(0.63920635, 0.63920635, 0.6392063, 1)
 OutlineWidth = 3.0
 HoverColor = Color(1, 1, 1, 0.49803922)
-SelectRadius = 48.0
+SelectRadius = 64.0
 SelectColor = Color(0.43529412, 0.7647059, 0.8745098, 1)
 SelectWidth = 1.5
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2026322650]
-texture = ExtResource("1_s0val")
+texture = ExtResource("2_hw081")
 
 [node name="Button" type="Button" parent="." unique_id=1800227692]
 anchors_preset = 15

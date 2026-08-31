@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_mod83"]
 [ext_resource type="Resource" uid="uid://d1x57xm10rr27" path="res://resources/technology/technology_nodes/可控火化.tres" id="1_y5nqc"]
 [ext_resource type="Resource" uid="uid://bhrqmlsgxna8f" path="res://resources/goods/matters/煅炭.tres" id="2_a3au2"]
+[ext_resource type="Texture2D" uid="uid://c51w5ulf8uxid" path="res://resources/technology/icons/恒温种植-Magnific.png" id="2_mt1gi"]
 [ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="3_mt1gi"]
 [ext_resource type="Resource" uid="uid://bquj7n2ditb0h" path="res://resources/goods/matters/点火工具.tres" id="4_vhlcm"]
 [ext_resource type="Resource" uid="uid://bwacwbw05kug0" path="res://resources/buildings/research/离子研究所.tres" id="5_2714k"]
@@ -11,6 +12,7 @@
 [resource]
 script = ExtResource("1_mod83")
 Name = "恒温种植"
+Icon = ExtResource("2_mt1gi")
 FrontierTechnology = ExtResource("1_y5nqc")
 ResearchMaterials = Dictionary[Object, int]({
 ExtResource("2_a3au2"): 10,

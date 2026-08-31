@@ -2,6 +2,7 @@
 
 [ext_resource type="Resource" uid="uid://bv03nf6butyu7" path="res://resources/technology/technology_nodes/电路蚀刻.tres" id="1_bx6lt"]
 [ext_resource type="Script" uid="uid://r8t0anxp1ujk" path="res://resources/definitions/technology/Technology.cs" id="1_j568h"]
+[ext_resource type="Texture2D" uid="uid://bnqpf61ne8r5h" path="res://resources/technology/icons/人工智能-Grafixpoint.png" id="2_3ljwr"]
 [ext_resource type="Resource" uid="uid://cjuuwhs6vuvdh" path="res://resources/goods/matters/电路工具.tres" id="2_qqxx6"]
 [ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="3_3ljwr"]
 [ext_resource type="Resource" uid="uid://bjq6un2cllyth" path="res://resources/goods/matters/矿石.tres" id="4_wcicd"]
@@ -12,6 +13,7 @@
 [resource]
 script = ExtResource("1_j568h")
 Name = "人工智能"
+Icon = ExtResource("2_3ljwr")
 FrontierTechnology = ExtResource("1_bx6lt")
 ResearchMaterials = Dictionary[Object, int]({
 ExtResource("2_qqxx6"): 10,
