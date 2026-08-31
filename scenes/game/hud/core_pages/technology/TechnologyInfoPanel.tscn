@@ -35,6 +35,8 @@ ResultContainer = NodePath("ScrollContainer/MainLayout/Result/VBoxContainer/VBox
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1246115107]
 layout_mode = 2
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 3
 
 [node name="MainLayout" type="VBoxContainer" parent="ScrollContainer" unique_id=1321375823]
 layout_mode = 2
