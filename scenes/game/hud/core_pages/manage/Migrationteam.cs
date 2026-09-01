@@ -11,10 +11,13 @@ namespace SunriseSunset
         [Export] private ItemList RegionSuppliesList;
         [Export] private ItemList TeamSuppliesList;
         [Export] private Button _continueButton;
+        [Export] private PackedScene SliderPopupScene;
         private TabContainer _tabContainer;
         private RegionsService _regionsService;
         private MigrationRegion _currentMeetingRegion;
         private TreeManagement _treeManagement;
+        private Good _selectedGood;
+        private TransferDirection _currentDirection;
 
         /// <summary>
         /// 队伍的物资字典。
@@ -30,6 +33,12 @@ namespace SunriseSunset
         /// 队伍物资列表中每个项对应的Good索引，用于点击时获取物资类型。
         /// </summary>
         private readonly List<Good> _teamGoodsByIndex = [];
+
+        private enum TransferDirection
+        {
+            RegionToTeam,
+            TeamToRegion
+        }
 
         public override void _Ready()
         {
@@ -131,29 +140,66 @@ namespace SunriseSunset
         }
 
         /// <summary>
-        /// 当点击区域物资列表项时调用，将物资从区域转移到队伍。
+        /// 当点击区域物资列表项时调用，弹出滑块选择数量。
         /// </summary>
         private void OnRegionSupplyClicked(long index, Vector2 atPosition, long mouseButtonIndex)
         {
-            Good selectedGood = _regionGoodsByIndex[(int)index];
-            if (!_currentMeetingRegion.TryRemoveGood(selectedGood, 1))
-            {
-                return;
-            }
-            AddTeamGood(selectedGood, 1);
+            _selectedGood = _regionGoodsByIndex[(int)index];
+            _currentDirection = TransferDirection.RegionToTeam;
+
+            int maxAmount = _currentMeetingRegion.Goods[_selectedGood];
+            ShowSliderPopup(_selectedGood.Name, maxAmount);
         }
 
         /// <summary>
-        /// 当点击队伍物资列表项时调用，将物资从队伍转移到区域。
+        /// 当点击队伍物资列表项时调用，弹出滑块选择数量。
         /// </summary>
         private void OnTeamSupplyClicked(long index, Vector2 atPosition, long mouseButtonIndex)
         {
-            Good selectedGood = _teamGoodsByIndex[(int)index];
-            if (!TryRemoveTeamGood(selectedGood, 1))
+            _selectedGood = _teamGoodsByIndex[(int)index];
+            _currentDirection = TransferDirection.TeamToRegion;
+
+            int maxAmount = _teamGoods[_selectedGood];
+            ShowSliderPopup(_selectedGood.Name, maxAmount);
+        }
+
+        /// <summary>
+        /// 显示滑块弹窗。
+        /// </summary>
+        private void ShowSliderPopup(string title, int maxAmount)
+        {
+            SliderPopup popup = SliderPopupScene.Instantiate<SliderPopup>();
+            popup.Confirmed += OnSliderConfirmed;
+            popup.Canceled += OnSliderCanceled;
+            GetTree().Root.AddChild(popup);
+            popup.ShowPopup(title, maxAmount);
+        }
+
+        /// <summary>
+        /// 滑块确认回调，执行物资交换。
+        /// </summary>
+        private void OnSliderConfirmed(int amount)
+        {
+            if (_currentDirection == TransferDirection.RegionToTeam)
             {
-                return;
+                _currentMeetingRegion.TryRemoveGood(_selectedGood, amount);
+                AddTeamGood(_selectedGood, amount);
             }
-            _currentMeetingRegion.AddGood(selectedGood, 1);
+            else
+            {
+                TryRemoveTeamGood(_selectedGood, amount);
+                _currentMeetingRegion.AddGood(_selectedGood, amount);
+            }
+
+            _selectedGood = null;
+        }
+
+        /// <summary>
+        /// 滑块取消回调。
+        /// </summary>
+        private void OnSliderCanceled()
+        {
+            _selectedGood = null;
         }
 
         /// <summary>
@@ -189,7 +235,7 @@ namespace SunriseSunset
         /// <summary>
         /// 向队伍添加物资。
         /// </summary>
-        private void AddTeamGood(Good good, int amount = 1)
+        private void AddTeamGood(Good good, int amount)
         {
             if (_teamGoods.ContainsKey(good))
             {
@@ -206,13 +252,9 @@ namespace SunriseSunset
         /// <summary>
         /// 尝试从队伍移除物资。
         /// </summary>
-        private bool TryRemoveTeamGood(Good good, int amount = 1)
+        private bool TryRemoveTeamGood(Good good, int amount)
         {
-            if (!_teamGoods.TryGetValue(good, out int currentAmount) || currentAmount < amount)
-            {
-                return false;
-            }
-
+            int currentAmount = _teamGoods[good];
             int remainingAmount = currentAmount - amount;
             if (remainingAmount == 0)
             {
@@ -232,11 +274,8 @@ namespace SunriseSunset
         /// </summary>
         private void UnsubscribeCurrentRegion()
         {
-            if (_currentMeetingRegion != null)
-            {
-                _currentMeetingRegion.GoodsChanged -= OnRegionGoodsChanged;
-                _currentMeetingRegion = null;
-            }
+            _currentMeetingRegion.GoodsChanged -= OnRegionGoodsChanged;
+            _currentMeetingRegion = null;
         }
 
         /// <summary>

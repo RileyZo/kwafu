@@ -20,12 +20,14 @@ _treeManagement = NodePath("TreeManagement")
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="TreeManagement" type="PanelContainer" parent="." unique_id=963559229 node_paths=PackedStringArray("TeamSprite")]
+[node name="TreeManagement" type="PanelContainer" parent="." unique_id=963559229 node_paths=PackedStringArray("MigrationViewport", "MigrationWorld", "TeamSprite")]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 script = ExtResource("3_itkfh")
 TreeScene = ExtResource("2_ing16")
+MigrationViewport = NodePath("SubViewportContainer/SubViewport")
+MigrationWorld = NodePath("SubViewportContainer/SubViewport/Node2D")
 SpawnYRatio = 0.35
 TeamSprite = NodePath("SubViewportContainer/SubViewport/Node2D/Migrationteam")
 
@@ -36,7 +38,7 @@ stretch = true
 [node name="SubViewport" type="SubViewport" parent="TreeManagement/SubViewportContainer" unique_id=997556720]
 transparent_bg = true
 handle_input_locally = false
-size = Vector2i(1856, 464)
+size = Vector2i(1920, 538)
 render_target_update_mode = 4
 
 [node name="Node2D" type="Node2D" parent="TreeManagement/SubViewportContainer/SubViewport" unique_id=978688070]
