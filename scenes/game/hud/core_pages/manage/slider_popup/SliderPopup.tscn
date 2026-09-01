@@ -6,40 +6,43 @@
 [node name="SliderPopup" type="PopupPanel" unique_id=966371119 node_paths=PackedStringArray("SliderControl", "ConfirmButton", "CancelButton", "TitleLabel")]
 oversampling_override = 1.0
 initial_position = 4
-size = Vector2i(703, 147)
+size = Vector2i(767, 211)
 visible = true
 script = ExtResource("1_t5bbl")
-SliderControl = NodePath("VBoxContainer/SliderControl")
-ConfirmButton = NodePath("VBoxContainer/HBoxContainer2/confirmButton")
-CancelButton = NodePath("VBoxContainer/HBoxContainer2/cancelButton")
-TitleLabel = NodePath("VBoxContainer/Label")
+SliderControl = NodePath("PanelContainer/VBoxContainer/SliderControl")
+ConfirmButton = NodePath("PanelContainer/VBoxContainer/HBoxContainer2/confirmButton")
+CancelButton = NodePath("PanelContainer/VBoxContainer/HBoxContainer2/cancelButton")
+TitleLabel = NodePath("PanelContainer/VBoxContainer/Label")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=953215683]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1324093814]
 offset_left = 4.0
 offset_top = 4.0
-offset_right = 699.0
-offset_bottom = 143.0
+offset_right = 763.0
+offset_bottom = 207.0
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=599661502]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=953215683]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=599661502]
 layout_mode = 2
 horizontal_alignment = 1
 
-[node name="SliderControl" parent="VBoxContainer" unique_id=589398469 instance=ExtResource("1_2b0fo")]
+[node name="SliderControl" parent="PanelContainer/VBoxContainer" unique_id=589398469 instance=ExtResource("1_2b0fo")]
 layout_mode = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1848044022]
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1848044022]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="cancelButton" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=1882345873]
+[node name="cancelButton" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer2" unique_id=1882345873]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "取消"
 
-[node name="confirmButton" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=272548601]
+[node name="confirmButton" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer2" unique_id=272548601]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "确定"
 
-[connection signal="pressed" from="VBoxContainer/HBoxContainer2/cancelButton" to="." method="OnCancelPressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer2/confirmButton" to="." method="OnConfirmPressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/HBoxContainer2/cancelButton" to="." method="OnCancelPressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/HBoxContainer2/confirmButton" to="." method="OnConfirmPressed"]

@@ -11,7 +11,7 @@ namespace SunriseSunset
         [Export] private SubViewport MigrationViewport;
         [Export] private Node2D MigrationWorld;
         [Export(PropertyHint.Range, "0,1,0.01")]
-        private float SpawnYRatio = 0.5f;
+        private float SpawnYRatio = 0.32f;
         [Export] private float HorizontalMargin = 0f;
         [Export] private float TeamSpeed = 50f;
         [Export] private Sprite2D TeamSprite;
