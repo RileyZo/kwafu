@@ -27,6 +27,7 @@ namespace SunriseSunset
             _regionService.CurrentRegionChanged += RegionsChanged;
 
             _regionService.CreateRegion();
+            Visible = true;
         }
         public void FocusChange(Build _build,Road _road,int _focusStatus)
         {
