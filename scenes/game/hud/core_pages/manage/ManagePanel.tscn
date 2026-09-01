@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://b2k8xlxpbrx8a" path="res://scenes/game/hud/core_pages/manage/Migrationteam.cs" id="8_u22cq"]
 [ext_resource type="PackedScene" uid="uid://b8c2ob01fejyq" path="res://scenes/game/hud/core_pages/building_system/BuildingGraph.tscn" id="9_no484"]
 [ext_resource type="PackedScene" uid="uid://ek363mgeu6ui" path="res://scenes/game/hud/components/good_list/GoodList.tscn" id="10_fbmga"]
+[ext_resource type="PackedScene" uid="uid://d0cpf3skiv2cy" path="res://scenes/game/hud/core_pages/manage/slider_popup/SliderPopup.tscn" id="13_vih23"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kfctc"]
 
@@ -450,6 +451,7 @@ RegionInfoLabel = NodePath("Migrationteam/Region/VBoxContainer/RegionInfoLabel")
 RegionSuppliesList = NodePath("Migrationteam/Region/VBoxContainer/RegionSuppliesList/RegionSuppliesList")
 TeamSuppliesList = NodePath("Migrationteam/Team/VBoxContainer/TeamSuppliesList/TeamSuppliesList")
 _continueButton = NodePath("Continue")
+SliderPopupScene = ExtResource("13_vih23")
 metadata/_tab_index = 2
 metadata/_tab_name = "迁徙队伍"
 
@@ -478,7 +480,6 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-select_mode = 2
 
 [node name="Team" type="PanelContainer" parent="MainOperationPanel/ManageTab/Migrationteam/Migrationteam" unique_id=1180004351]
 layout_mode = 2
@@ -502,7 +503,6 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-select_mode = 2
 
 [node name="Continue" type="Button" parent="MainOperationPanel/ManageTab/Migrationteam" unique_id=1396485179]
 layout_mode = 2
