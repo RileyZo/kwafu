@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://c4q5rphe4v51c"]
 
 [ext_resource type="Script" uid="uid://dggfyfrupmyne" path="res://scenes/game/hud/core_pages/explore/Explore.cs" id="1_jatn3"]
+[ext_resource type="Script" uid="uid://bks2s3o0ed5je" path="res://scenes/game/hud/core_pages/explore/TaskListController.cs" id="2_j21uh"]
+[ext_resource type="PackedScene" uid="uid://8uad6g0yijlo" path="res://scenes/game/hud/core_pages/explore/TaskItem.tscn" id="3_oydaa"]
 
-[node name="Explore" type="HBoxContainer" unique_id=1594089492]
+[node name="Explore" type="HBoxContainer" unique_id=1594089492 node_paths=PackedStringArray("TaskListController")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -12,7 +14,13 @@ theme_override_constants/separation = 32
 script = ExtResource("1_jatn3")
 ViewOffset = Vector2(-1024, 0)
 ViewZoom = Vector2(0.5, 0.5)
+TaskListController = NodePath("TaskListController")
 metadata/_edit_pinned_properties_ = [&"ViewOffset", &"ViewZoom"]
+
+[node name="TaskListController" type="Node" parent="." unique_id=994585270 node_paths=PackedStringArray("_taskContainer")]
+script = ExtResource("2_j21uh")
+_taskContainer = NodePath("../PanelContainer/VBoxContainer/PanelContainer/TaskList")
+_taskItemScene = ExtResource("3_oydaa")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=569300389]
 layout_mode = 2
@@ -34,6 +42,9 @@ text = "任务列表"
 [node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer" unique_id=56574961]
 layout_mode = 2
 size_flags_vertical = 3
+
+[node name="TaskList" type="VBoxContainer" parent="PanelContainer/VBoxContainer/PanelContainer" unique_id=1748502621]
+layout_mode = 2
 
 [node name="CreateRegion" type="Button" parent="PanelContainer/VBoxContainer" unique_id=361870133]
 layout_mode = 2

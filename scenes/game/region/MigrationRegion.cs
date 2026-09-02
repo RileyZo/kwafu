@@ -73,6 +73,11 @@ namespace SunriseSunset
 
 		private int _currentAliveTime = 0;
 
+        public override void _Ready()
+		{
+            AliveTimer.Start();
+		}
+
 		/// <summary>
 		/// 实现比较接口方法，用于支持按照生命时长进行排序。
 		/// </summary>

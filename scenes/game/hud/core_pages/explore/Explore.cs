@@ -6,6 +6,8 @@ namespace SunriseSunset
     {
         [Export] public Vector2 ViewOffset;
         [Export] public Vector2 ViewZoom;
+        [Export] public TaskListController TaskListController;
+        [Export] public float MaxCreateTime = 180f;
 
         private RegionsService _regionService;
 
@@ -27,7 +29,12 @@ namespace SunriseSunset
 
         public void CreateNewRegion()
         {
+            MigrationRegion currentRegion = _regionService.CurrentRegion;
+            float aliveRatio = (float)currentRegion.CurrentAliveTime / currentRegion.MaxAliveTime;
+            float createTime = Mathf.Max(1f, MaxCreateTime * aliveRatio);
+
             _regionService.CreateRegion();
+            TaskListController.CreateExploreTask(createTime);
         }
     }
 }

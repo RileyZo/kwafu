@@ -8,8 +8,9 @@
 [ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/树木.tres" id="6_xfrtd"]
 [ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="7_0lkpr"]
 
-[node name="Region" type="Node" unique_id=1644781035]
+[node name="Region" type="Node" unique_id=1644781035 node_paths=PackedStringArray("AliveTimer")]
 script = ExtResource("1_315ce")
+AliveTimer = NodePath("UpdateTimer")
 Goods = Dictionary[ExtResource("2_qupv2"), int]({
 ExtResource("3_xfrtd"): 90,
 ExtResource("4_0lkpr"): 90,

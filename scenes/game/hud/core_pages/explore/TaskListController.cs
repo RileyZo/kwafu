@@ -12,7 +12,8 @@ namespace SunriseSunset
 
         [ExportGroup("Task Item Scene")]
         [Export] private PackedScene _taskItemScene;
-    	[Signal]public delegate void TaskItemToggledEventHandler(TaskData taskData,bool isExpanded);
+
+        [Signal] public delegate void TaskItemToggledEventHandler(TaskData taskData, bool isExpanded);
 
         private readonly List<TaskData> _tasks = new();
         private readonly List<TaskItem> _taskItems = new();
@@ -21,18 +22,64 @@ namespace SunriseSunset
         private int _taskCounter;
         private double _updateTimer;
 
-        public void AddTask(TaskData taskData)
+        private static TaskListController _instance;
+        public static TaskListController Instance => _instance;
+
+        public override void _Ready()
+        {
+            _instance = this;
+            CreateInitialCompletedTask();
+        }
+
+        public override void _ExitTree()
+        {
+            if (_instance == this)
+            {
+                _instance = null;
+            }
+        }
+
+        private void CreateInitialCompletedTask()
         {
             _taskCounter++;
 
-            taskData.Name = $"#{_taskCounter} . {taskData.Type}";
-            taskData.Progress = 0f;
-            taskData.IsCompleted = false;
+            var taskData = new TaskData
+            {
+                Name = $"#{_taskCounter} . 初始探索任务",
+                Type = "寻找新区域",
+                Progress = 1f,
+                ExecutionTime = 10,
+                IsCompleted = true,
+                Description = "探索未知区域，寻找周岚，获得招笑能量。\n推翻周岚暴政，世界属于三体。\n\n"
+            };
 
+            AddTaskToUI(taskData);
+        }
+
+        public void CreateExploreTask(float executionTime)
+        {
+            _taskCounter++;
+
+            int execTimeSeconds = (int)Mathf.Max(1f, executionTime);
+
+            var taskData = new TaskData
+            {
+                Name = $"#{_taskCounter} . 寻找新区域",
+                Type = "寻找新区域",
+                Progress = 0f,
+                ExecutionTime = execTimeSeconds,
+                IsCompleted = false,
+                Description = $"探索未知区域，寻找周岚，获得招笑能量。\n推翻周岚暴政，世界属于三体。\n\n⏱️ 预计时间: {execTimeSeconds}秒"
+            };
+
+            AddTaskToUI(taskData);
+        }
+
+        private void AddTaskToUI(TaskData taskData)
+        {
             var taskItem = _taskItemScene.Instantiate<TaskItem>();
-
             taskItem.Setup(taskData);
-			 taskItem.Toggled += OnTaskItemToggled;
+            taskItem.Toggled += OnTaskItemToggled;
 
             _tasks.Add(taskData);
             _taskItems.Add(taskItem);
@@ -65,19 +112,19 @@ namespace SunriseSunset
                     continue;
                 }
 
-                float executionTime = Mathf.Max(1f,task.ExecutionTime);
-                float progress = Mathf.Min(1f,task.Progress + elapsed / executionTime);
+                float executionTime = Mathf.Max(1f, task.ExecutionTime);
+                float progress = Mathf.Min(1f, task.Progress + elapsed / executionTime);
                 _taskItems[i].UpdateProgress(progress);
             }
         }
 
-        private void OnTaskItemToggled(TaskData taskData,bool isExpanded)
+        private void OnTaskItemToggled(TaskData taskData, bool isExpanded)
         {
             TaskItem selectedItem = GetTaskItemByData(taskData);
+
             if (isExpanded)
             {
-                if (_currentExpandedItem != null &&
-                    _currentExpandedItem != selectedItem)
+                if (_currentExpandedItem != null && _currentExpandedItem != selectedItem)
                 {
                     _currentExpandedItem.Collapse();
                 }
@@ -85,6 +132,7 @@ namespace SunriseSunset
                 _currentExpandedItem = selectedItem;
                 return;
             }
+
             if (_currentExpandedItem == selectedItem)
             {
                 _currentExpandedItem = null;
@@ -95,12 +143,18 @@ namespace SunriseSunset
         {
             foreach (TaskItem taskItem in _taskItems)
             {
-                if (ReferenceEquals(taskItem.GetTaskData(),taskData))
+                if (ReferenceEquals(taskItem.GetTaskData(), taskData))
                 {
                     return taskItem;
                 }
             }
+
             return null;
+        }
+
+        public List<TaskData> GetAllTasks()
+        {
+            return _tasks;
         }
     }
 }

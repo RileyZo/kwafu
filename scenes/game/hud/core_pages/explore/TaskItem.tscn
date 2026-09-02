@@ -24,7 +24,6 @@ _descLabel = NodePath("DetailPanel/DetailPanel1/Description")
 layout_mode = 2
 
 [node name="DetailPanel" type="MarginContainer" parent="." unique_id=1875196253]
-visible = false
 layout_mode = 2
 mouse_filter = 2
 
