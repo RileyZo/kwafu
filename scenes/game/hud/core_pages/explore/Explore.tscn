@@ -2,13 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dggfyfrupmyne" path="res://scenes/game/hud/core_pages/explore/Explore.cs" id="1_jatn3"]
 [ext_resource type="Script" uid="uid://bks2s3o0ed5je" path="res://scenes/game/hud/core_pages/explore/TaskListController.cs" id="2_j21uh"]
-[ext_resource type="Script" uid="uid://c4ltd26e5oyx5" path="res://resources/definitions/foods/Good.cs" id="2_lpx1l"]
-[ext_resource type="PackedScene" uid="uid://c528n6m4vywwn" path="res://scenes/game/hud/core_pages/explore/popup/popup.tscn" id="2_tww72"]
 [ext_resource type="PackedScene" uid="uid://bwd1userlapow" path="res://scenes/notice_window/NoticeWindow.tscn" id="3_o15bb"]
 [ext_resource type="PackedScene" uid="uid://8uad6g0yijlo" path="res://scenes/game/hud/core_pages/explore/TaskItem.tscn" id="3_oydaa"]
-[ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="3_vk0in"]
-[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="4_1bcxf"]
-[ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="5_tww72"]
 
 [node name="Explore" type="HBoxContainer" unique_id=1594089492 node_paths=PackedStringArray("TaskListController", "_coolDownTimer")]
 anchors_preset = 15
@@ -21,15 +16,9 @@ script = ExtResource("1_jatn3")
 ViewOffset = Vector2(-1024, 0)
 ViewZoom = Vector2(0.5, 0.5)
 TaskListController = NodePath("TaskListController")
-_popupScene = ExtResource("2_tww72")
 NoticeWindowScene = ExtResource("3_o15bb")
 CoolDownTime = 10.0
 _coolDownTimer = NodePath("CoolDownTime")
-_requiredGoods = Dictionary[ExtResource("2_lpx1l"), int]({
-ExtResource("3_vk0in"): 91,
-ExtResource("4_1bcxf"): 5,
-ExtResource("5_tww72"): 6
-})
 metadata/_edit_pinned_properties_ = [&"ViewOffset", &"ViewZoom"]
 
 [node name="TaskListController" type="Node" parent="." unique_id=994585270 node_paths=PackedStringArray("_taskContainer")]

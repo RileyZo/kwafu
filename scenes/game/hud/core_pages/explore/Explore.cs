@@ -10,7 +10,6 @@ namespace SunriseSunset
         [Export] public Vector2 ViewZoom;
         [Export] public TaskListController TaskListController;
         [Export] public float MaxCreateTime = 180f;
-        [Export] private PackedScene _popupScene;
         [Export] private PackedScene NoticeWindowScene;
 
         [ExportGroup("冷却时间")]
