@@ -220,7 +220,7 @@ namespace SunriseSunset
             }
             else if (_isFirstTimeCooling && _currentFirstCoolTime > 0)
             {
-                _countdownLabel.Text = $"准备中: {Mathf.CeilToInt(_currentFirstCoolTime)}s";
+                _countdownLabel.Text = "准备中: 请耐心等待";
             }
             else
             {
