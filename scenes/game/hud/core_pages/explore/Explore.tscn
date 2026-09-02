@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://bks2s3o0ed5je" path="res://scenes/game/hud/core_pages/explore/TaskListController.cs" id="2_j21uh"]
 [ext_resource type="PackedScene" uid="uid://8uad6g0yijlo" path="res://scenes/game/hud/core_pages/explore/TaskItem.tscn" id="3_oydaa"]
 
-[node name="Explore" type="HBoxContainer" unique_id=1594089492 node_paths=PackedStringArray("TaskListController")]
+[node name="Explore" type="HBoxContainer" unique_id=1594089492 node_paths=PackedStringArray("TaskListController", "_coolDownTimer")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -15,6 +15,8 @@ script = ExtResource("1_jatn3")
 ViewOffset = Vector2(-1024, 0)
 ViewZoom = Vector2(0.5, 0.5)
 TaskListController = NodePath("TaskListController")
+CoolDownTime = 10.0
+_coolDownTimer = NodePath("CoolDownTime")
 metadata/_edit_pinned_properties_ = [&"ViewOffset", &"ViewZoom"]
 
 [node name="TaskListController" type="Node" parent="." unique_id=994585270 node_paths=PackedStringArray("_taskContainer")]
@@ -55,5 +57,8 @@ text = "探索新区域"
 [node name="Empty" type="Control" parent="." unique_id=988286264]
 custom_minimum_size = Vector2(768, 0)
 layout_mode = 2
+
+[node name="CoolDownTime" type="Timer" parent="." unique_id=2019686032]
+one_shot = true
 
 [connection signal="pressed" from="PanelContainer/VBoxContainer/CreateRegion" to="." method="CreateNewRegion"]
