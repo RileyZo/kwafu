@@ -6,6 +6,9 @@ namespace SunriseSunset
 {
 	public partial class ManagePanel : Control
 	{
+		[Signal] public delegate void OpenTechnologyPageEventHandler(Technology technology);
+
+
 		[Export] public TabContainer PopoutTab;
 		[Export] public Label Title;
 		[Export] public Label SubTitle;
@@ -25,7 +28,11 @@ namespace SunriseSunset
 
 		private CameraService _cameraService;
 		private RegionsService _regionService;
-
+		private TechnologyService _technologyService;
+		public override void _EnterTree()
+        {
+			_technologyService = ServiceFinder.FindService<TechnologyService>(this);
+        }
         public override void _Ready()
         {
 			// 获取服务
@@ -61,6 +68,10 @@ namespace SunriseSunset
 		}
 		public void ButtonToBuilding(Building building)
 		{
+			if (building is ResearchBuilding researchBuilding)
+			{
+				_technologyService.RegisterResearchBuilding(Build);
+			}
 			Build.SetBuildBuilding(building);
 		}
 		public void FocusChange(Build _build,Road _road,int _focusStatus) // 伪焦点更改
@@ -139,10 +150,18 @@ namespace SunriseSunset
 			DiscoverStartingPoint = true;
 			_build.FocusRe();
 		}
+		private void RegionsChanged()
+		{
+			FocusChange(null,null,0);
+		}
 		public void OnUpdateInfo()
 		{
 			FocusChange(Build,Road,FocusStatus);
 		}
 
+		public void OpenTechnology(Technology tech)
+		{
+			EmitSignal(SignalName.OpenTechnologyPage, tech);
+		}
     }
 }

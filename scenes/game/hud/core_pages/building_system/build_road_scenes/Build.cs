@@ -29,8 +29,10 @@ namespace SunriseSunset
 		private float _BuildRadius = 0f; // 对外半径
 		public Vector2I Coordinates = Vector2I.Zero;
 		private RegionsService _regionService;
+		private MigrationRegion _region;
         public Data.Building DataBuilding;
 		public Definitions.Building DefinitionsBuilding;
+		public Technology CurrentTechnology;
 		public override void _EnterTree()
         {
             _regionService = ServiceFinder.FindService<RegionsService>(this);
@@ -61,7 +63,7 @@ namespace SunriseSunset
 				if (DefinitionsBuilding is ProductionBuilding productionBuilding)
 				{
 					_ProductionTimer.WaitTime = productionBuilding.BaseTimeConsuming;
-					_ProductionTimer.OneShot = false;
+					_ProductionTimer.OneShot = true;
 				}
 				else if(DefinitionsBuilding is AccessPoint accessPoint)
 				{
@@ -77,9 +79,6 @@ namespace SunriseSunset
 		}
 		public void TryToWork() // 尝试本次生产
 		{
-			var region = _regionService.CurrentRegion;
-			var goods = region.Goods;
-			Dictionary<Good, int> regionGoods = _regionService.CurrentRegion.Goods;
 			if (DefinitionsBuilding is ProductionBuilding productionBuilding)
 			{
 				if (_regionService.CurrentRegion.TryRemoveGoods(productionBuilding.InputMatters))
@@ -98,20 +97,13 @@ namespace SunriseSunset
 		{
 			if (DefinitionsBuilding is ProductionBuilding productionBuilding)
 			{
-				var region = _regionService.CurrentRegion;
-				var goods = region.Goods;
-				Dictionary<Good, int> regionGoods = _regionService.CurrentRegion.Goods;
-				_regionService.CurrentRegion.AddGoods(productionBuilding.InputMatters);
+				_region.AddGoods(productionBuilding.InputMatters);
 			}
 			Working = false;
 			_ProductionTimer.Stop();
 		}
 		public void OnProductionTimerTimeout() // 单次生产结算
 		{
-			var region = _regionService.CurrentRegion;
-			var goods = region.Goods;
-			Dictionary<Good, int> regionGoods = _regionService.CurrentRegion.Goods;
-			
 			if (DefinitionsBuilding is ProductionBuilding productionBuilding)
 			{
 				_regionService.CurrentRegion.AddGoods(productionBuilding.OutputMatters);
@@ -121,6 +113,7 @@ namespace SunriseSunset
 				_regionService.CurrentRegion.AddGoods(accessPoint.OutputMatters);
 				TryWork = false;
 			}
+			Working = false;
 		}
 		public double GetProductionTime() // 生产进度百分比
 		{
@@ -130,7 +123,11 @@ namespace SunriseSunset
 			}
 			return (_ProductionTimer.WaitTime-_ProductionTimer.TimeLeft)/_ProductionTimer.WaitTime;
 		}
-
+		public bool ResearchDeduct(Technology technology)
+		{
+			CurrentTechnology = technology;
+			return _region.TryRemoveGood(technology.NextDeliveryMaterial);
+		}
 		public void SetBuildStartPoint(Definitions.Building building) // 新建迁入点
 		{
 			DefinitionsBuilding = building;
@@ -149,7 +146,7 @@ namespace SunriseSunset
 			DefinitionsBuilding = building;
 			_Icon.Texture = DefinitionsBuilding.Texture;
 			_Timer.WaitTime = DefinitionsBuilding.BuildTime;
-			
+			_region = _regionService.CurrentRegion;
 			Function = false;
 			_TopRightIcon.Visible = true;
 			_Icon.SelfModulate = new Color(1,1,1,0.5f);
@@ -167,6 +164,7 @@ namespace SunriseSunset
 		}
 		public void DemolishBuildBuilding() // 销毁建筑
 		{
+			TryWork = false;
 			if (Working)
 			{
 				GiveUpToWork();

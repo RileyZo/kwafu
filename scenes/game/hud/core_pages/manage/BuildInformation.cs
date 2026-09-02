@@ -8,6 +8,8 @@ namespace SunriseSunset
 {
 	public partial class BuildInformation : VBoxContainer
 	{
+		[Signal] public delegate void OpenTechnologyPageEventHandler(Technology technology);
+
 		[Export] public TextureRect BuildIcon;
 		[Export] public Label BuildName;
 		[Export] public TabContainer ProductionTab;
@@ -52,15 +54,12 @@ namespace SunriseSunset
 		}
 		public void OnResearchButton()
 		{
-			
+			EmitSignal(SignalName.OpenTechnologyPage, _Build.CurrentTechnology);
 		}
 
 		public void DemolishButtonBuilding()
 		{
 			if(!DemolishTrue){DemolishTrue = true;BuildButtonDemolish.Text = "确定";return;}
-			var region = _regionService.CurrentRegion;
-			var goods = region.Goods;
-			Dictionary<Good, int> regionGoods = _regionService.CurrentRegion.Goods;
 			foreach (var (k,v) in _Build.DefinitionsBuilding.Materials) // 物资
 			{
 				_regionService.CurrentRegion.AddGood(k,v/2);

@@ -20,6 +20,7 @@ namespace SunriseSunset
 		private Road _Road;
 		private float UDMargin = 400;
 		private float LRMargin = 800;
+		public bool DiscoverStartingPoint = false;
 		public override void _Ready()
 		{
 			_ScrollContainer = GetNode<ScrollContainer>("ScrollContainer");

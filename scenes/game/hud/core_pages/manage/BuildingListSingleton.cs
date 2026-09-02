@@ -21,6 +21,7 @@ namespace SunriseSunset
 		private string _HalfText = "";
 		private RegionsService _regionService;
 
+
         public override void _EnterTree()
         {
             _regionService = ServiceFinder.FindService<RegionsService>(this);

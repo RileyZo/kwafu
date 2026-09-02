@@ -183,7 +183,7 @@ theme_override_constants/separation = 30
 
 [node name="ProductionTab" type="TabContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/BuildInformation/List" unique_id=946475847]
 layout_mode = 2
-current_tab = 1
+current_tab = 2
 tabs_visible = false
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/BuildInformation/List/ProductionTab" unique_id=1329687617]
@@ -192,6 +192,7 @@ layout_mode = 2
 metadata/_tab_index = 0
 
 [node name="Production" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/BuildInformation/List/ProductionTab" unique_id=303904312]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 30
 metadata/_tab_index = 1
@@ -228,7 +229,6 @@ theme_override_font_sizes/font_size = 35
 text = "..."
 
 [node name="Research" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/BuildInformation/List/ProductionTab" unique_id=861047504]
-visible = false
 layout_mode = 2
 theme_override_constants/separation = 30
 metadata/_tab_index = 2
@@ -613,5 +613,6 @@ text = "继续迁徙"
 [connection signal="pressed" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPointInformation/StartPointInformation/List/Production/ProductionButton" to="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPointInformation" method="ProductionAgainButton"]
 [connection signal="DiscoverStartingPoint" from="MainOperationPanel/ManageTab/BuildingGraphManager" to="." method="OnDiscoverStartingPoint"]
 [connection signal="FocusChangeToManagePanel" from="MainOperationPanel/ManageTab/BuildingGraphManager" to="." method="FocusChange"]
+[connection signal="RegionsChangedSignal" from="MainOperationPanel/ManageTab/BuildingGraphManager" to="." method="RegionsChanged"]
 [connection signal="UpdateInfo" from="MainOperationPanel/ManageTab/BuildingGraphManager" to="." method="OnUpdateInfo"]
 [connection signal="pressed" from="MainOperationPanel/ManageTab/Migrationteam/Continue" to="MainOperationPanel/ManageTab/Migrationteam" method="OnContinueButtonPressed"]

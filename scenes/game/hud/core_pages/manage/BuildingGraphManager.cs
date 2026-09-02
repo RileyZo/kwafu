@@ -9,6 +9,7 @@ namespace SunriseSunset
         [Signal]public delegate void FocusChangeToManagePanelEventHandler(Build _build,Road _road,int _focusStatus);
         [Signal]public delegate void UpdateInfoEventHandler();
         [Signal]public delegate void DiscoverStartingPointEventHandler();
+        [Signal]public delegate void RegionsChangedSignalEventHandler();
 
         [Export] private PackedScene BuildingGraphScene;
 
@@ -61,6 +62,7 @@ namespace SunriseSunset
         
         private void RegionsChanged(MigrationRegion currentRegion) // 切换当前区域
         {
+            EmitSignal(SignalName.RegionsChangedSignal);
             _regionMap[currentRegion].Show();
         }
 	}
