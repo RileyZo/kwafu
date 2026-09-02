@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://bwd1userlapow"]
+
+[ext_resource type="Script" uid="uid://cek5gassrlrdt" path="res://scenes/notice_window/NoticeWindow.cs" id="1_0u6tv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0u6tv"]
+content_margin_left = 32.0
+content_margin_top = 16.0
+content_margin_right = 32.0
+content_margin_bottom = 16.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.43529412, 0.7647059, 0.8745098, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="NoticeWindow" type="Control" unique_id=1970204537 node_paths=PackedStringArray("TitleLabel", "ContentContainer", "ButtonContainer")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0u6tv")
+TitleLabel = NodePath("Center/MainPanel/MainLayout/TitlePanel/Title")
+ContentContainer = NodePath("Center/MainPanel/MainLayout/ContentPanel/ContentLayout")
+ButtonContainer = NodePath("Center/MainPanel/MainLayout/ButtonLayout/CustomButtonLayout")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2128684646]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.2509804)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=25188330]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainPanel" type="PanelContainer" parent="Center" unique_id=1534483144]
+custom_minimum_size = Vector2(512, 512)
+layout_mode = 2
+
+[node name="MainLayout" type="VBoxContainer" parent="Center/MainPanel" unique_id=137028769]
+layout_mode = 2
+
+[node name="TitlePanel" type="PanelContainer" parent="Center/MainPanel/MainLayout" unique_id=930546597]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0u6tv")
+
+[node name="Title" type="Label" parent="Center/MainPanel/MainLayout/TitlePanel" unique_id=1283042618]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "通知标题"
+
+[node name="ContentPanel" type="PanelContainer" parent="Center/MainPanel/MainLayout" unique_id=704403381]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ContentLayout" type="VBoxContainer" parent="Center/MainPanel/MainLayout/ContentPanel" unique_id=369281503]
+layout_mode = 2
+
+[node name="ButtonLayout" type="HBoxContainer" parent="Center/MainPanel/MainLayout" unique_id=1027625433]
+layout_mode = 2
+
+[node name="CustomButtonLayout" type="HBoxContainer" parent="Center/MainPanel/MainLayout/ButtonLayout" unique_id=1659432338]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Confirm" type="Button" parent="Center/MainPanel/MainLayout/ButtonLayout" unique_id=628517735]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "确定"
+
+[connection signal="pressed" from="Center/MainPanel/MainLayout/ButtonLayout/Confirm" to="." method="OnConfirmButtonPressed"]

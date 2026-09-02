@@ -2,19 +2,22 @@
 
 [ext_resource type="PackedScene" uid="uid://c5mpn5w7p1ili" path="res://scenes/game/hud/core_pages/star_map/StarMap.tscn" id="1_82pgo"]
 [ext_resource type="Script" uid="uid://ck382cd3w3sdj" path="res://scenes/game/hud/Hud.cs" id="1_qavvu"]
+[ext_resource type="Script" uid="uid://bvwue75jiwkhf" path="res://scenes/game/services/NoticeService.cs" id="2_67tio"]
 [ext_resource type="PackedScene" uid="uid://bygnmp2cyxci" path="res://scenes/game/hud/core_pages/manage/ManagePanel.tscn" id="2_q8al8"]
 [ext_resource type="Theme" uid="uid://dn7p40ckwtuoj" path="res://scenes/game/hud/FloatBarTheme.tres" id="2_vn1cn"]
+[ext_resource type="PackedScene" uid="uid://bwd1userlapow" path="res://scenes/notice_window/NoticeWindow.tscn" id="3_tqdef"]
 [ext_resource type="PackedScene" uid="uid://cxpgr81vrjd6" path="res://scenes/game/hud/components/main_float_bar/main_float_bar.tscn" id="3_y80qm"]
 [ext_resource type="PackedScene" uid="uid://cantfo6plv1if" path="res://scenes/game/hud/components/region_optaion/RegionOption.tscn" id="4_q4hcu"]
 [ext_resource type="PackedScene" uid="uid://c4q5rphe4v51c" path="res://scenes/game/hud/core_pages/explore/Explore.tscn" id="8_xh7x7"]
 [ext_resource type="PackedScene" uid="uid://bqamiotlbi1ig" path="res://scenes/game/hud/core_pages/star_map/StarMapFloatBar.tscn" id="9_1kudp"]
 [ext_resource type="PackedScene" uid="uid://dib6a4vjjtto" path="res://scenes/game/hud/core_pages/migration/Migration.tscn" id="9_8mr6c"]
+[ext_resource type="Script" uid="uid://c4ltd26e5oyx5" path="res://resources/definitions/foods/Good.cs" id="9_tqdef"]
 [ext_resource type="PackedScene" uid="uid://djnydnao4q68c" path="res://scenes/game/hud/core_pages/technology/TechnologyPanel.tscn" id="10_1kudp"]
 [ext_resource type="PackedScene" uid="uid://bfkdfa041ct84" path="res://scenes/game/hud/menu/Menu.tscn" id="10_8mr6c"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xh7x7"]
 
-[node name="Hud" type="Control" unique_id=64361206 node_paths=PackedStringArray("PageConatiner")]
+[node name="Hud" type="Control" unique_id=64361206 node_paths=PackedStringArray("PageConatiner", "Services")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -24,6 +27,12 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_qavvu")
 PageConatiner = NodePath("MainMargin/VBoxContainer/CorePages")
+Services = [NodePath("NoticeService")]
+
+[node name="NoticeService" type="Node" parent="." unique_id=1948490149]
+script = ExtResource("2_67tio")
+NoticeWindowScene = ExtResource("3_tqdef")
+metadata/_custom_type_script = "uid://bvwue75jiwkhf"
 
 [node name="MainMargin" type="MarginContainer" parent="." unique_id=1070202683]
 layout_mode = 1
@@ -76,6 +85,9 @@ metadata/_tab_index = 0
 [node name="Explore" parent="MainMargin/VBoxContainer/CorePages" unique_id=1594089492 instance=ExtResource("8_xh7x7")]
 visible = false
 layout_mode = 2
+_popupScene = null
+CoolDownTime = 5.0
+_requiredGoods = Dictionary[ExtResource("9_tqdef"), int]({})
 metadata/_tab_index = 1
 metadata/_tab_name = "ManagePanel"
 
@@ -99,5 +111,6 @@ metadata/_tab_index = 4
 visible = false
 layout_mode = 1
 
+[connection signal="NoticeShown" from="NoticeService" to="." method="OnNoticeShown"]
 [connection signal="CorePageSelected" from="MainMargin/VBoxContainer/FloatBarLayer/MainFloatBar" to="." method="SwitchPageTo"]
 [connection signal="ShowMenu" from="MainMargin/VBoxContainer/FloatBarLayer/MainFloatBar" to="Menu" method="show"]

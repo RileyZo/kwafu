@@ -11,6 +11,7 @@ namespace SunriseSunset
         [Export] public TaskListController TaskListController;
         [Export] public float MaxCreateTime = 180f;
         [Export] private PackedScene _popupScene;
+        [Export] private PackedScene NoticeWindowScene;
 
         [ExportGroup("冷却时间")]
         [Export] public float CoolDownTime = 5f;
@@ -20,10 +21,12 @@ namespace SunriseSunset
         [Export] private Dictionary<Good, int> _requiredGoods = new();
 
         private RegionsService _regionService;
+        private NoticeService _noticeService;
 
         public override void _Ready()
         {
             _regionService = ServiceFinder.FindService<RegionsService>(this);
+            _noticeService = ServiceFinder.FindService<NoticeService>(this);
 
             _coolDownTimer.WaitTime = CoolDownTime;
 
@@ -54,9 +57,11 @@ namespace SunriseSunset
             // 检查物资是否足够
             if (!currentRegion.HasEnoughGoods(_requiredGoods))
             {
-                var popup = _popupScene.Instantiate<Popup>();
-                AddChild(popup);
-                popup.Show();
+                NoticeWindow notice = _noticeService.CreateNoticeWindow();
+                notice.ShowNotice(
+                    title: "物资不足",
+                    message: "当前区域的物资不足，无法创建新区域"
+                );
                 return;
             }
 
