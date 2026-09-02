@@ -81,6 +81,18 @@ namespace SunriseSunset
 			MouseDragComponent.HandleInput(@event);
 			WheelZoomComponent.HandleInput(@event);
 		}
+		public void OnGuiInput(InputEvent evt)
+		{
+			if (evt is InputEventMouseButton mb)
+		    {
+		        if (mb.Pressed && mb.ButtonIndex == MouseButton.Left)
+		        {
+					_Build = null;
+					_Road = null;
+					EmitSignal(SignalName.FocusChangeToRegionsManager,_Build,_Road,0);
+		        }
+		    }
+		}
 		public void MuseDragStart()               // 鼠标拖拽
 		{
 			_ScrollContainerHV = new Vector2(_ScrollContainer.ScrollHorizontal,_ScrollContainer.ScrollVertical);

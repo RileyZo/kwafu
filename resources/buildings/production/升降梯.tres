@@ -9,7 +9,7 @@
 [resource]
 script = ExtResource("1_3g5s1")
 InputMatters = Dictionary[Object, int]({})
-OutputMatters = null
+OutputMatters = Dictionary[Object, int]({})
 Name = "升降梯"
 SortOrder = 3
 Summary = "提供升降功能"

@@ -1,6 +1,8 @@
 using System.Data;
 using Godot;
+using Godot.Collections;
 using SunriseSunset;
+using SunriseSunset.Definitions;
 
 namespace SunriseSunset
 {
@@ -17,32 +19,118 @@ namespace SunriseSunset
 		public int BearWeight = 100;
 		public bool Unlock = false; // 解锁，即连接迁徙点
 		public bool Function = false; // 建筑功能可以启用
+		public bool TryWork = false; // 尝试生产（如果可以生产）
+		public bool Working = false; // 是否正在生产或研究（如果可以生产或研究）
 		private TextureRect _Icon;
 		private Panel _Panel;
 		private TextureRect _TopRightIcon;
 		private Timer _Timer;
+		public Timer _ProductionTimer;
 		private float _BuildRadius = 0f; // 对外半径
 		public Vector2I Coordinates = Vector2I.Zero;
+		private RegionsService _regionService;
         public Data.Building DataBuilding;
 		public Definitions.Building DefinitionsBuilding;
+		public override void _EnterTree()
+        {
+            _regionService = ServiceFinder.FindService<RegionsService>(this);
+        }
 		public override void _Ready()
 		{
 			_Icon = GetNode<TextureRect>("Icon");
 			_Panel = GetNode<Panel>("Panel");
 			_TopRightIcon = GetNode<TextureRect>("TopRightIcon");
 			_Timer = GetNode<Timer>("Timer");
+			_ProductionTimer = GetNode<Timer>("ProductionTimer");
+			Initialize();
 
-			if(Texture!=null)_Icon.Texture = Texture;
-			_Icon.Size = new Vector2(32,32);
-			_Icon.Position = _Icon.Size * -0.5f;
-			_Panel.Visible = false;
-			_Panel.Size = _Icon.Size * 1.41f;
-			_Panel.Position = _Panel.Size * -0.5f;
-
-			_BuildRadius = _Icon.Size.X * 0.5f * 1.41f;
-
-			_TopRightIcon.Visible = false;
 		}
+		public override void _Process(double delta)
+        {
+            base._Process(delta);
+			if (TryWork && !Working)
+			{
+				TryToWork();
+			}
+        }
+		public void ChangedWorking() // 更改工作状态
+		{
+			TryWork = !TryWork;
+			if (TryWork)
+			{
+				if (DefinitionsBuilding is ProductionBuilding productionBuilding)
+				{
+					_ProductionTimer.WaitTime = productionBuilding.BaseTimeConsuming;
+					_ProductionTimer.OneShot = false;
+				}
+				else if(DefinitionsBuilding is AccessPoint accessPoint)
+				{
+					_ProductionTimer.WaitTime = accessPoint.BaseTimeConsuming;
+					_ProductionTimer.OneShot = true;
+				}
+			}
+			else
+			{
+				if(Working){GiveUpToWork();}
+			}
+			EmitSignal(SignalName.UpdateInfo);
+		}
+		public void TryToWork() // 尝试本次生产
+		{
+			var region = _regionService.CurrentRegion;
+			var goods = region.Goods;
+			Dictionary<Good, int> regionGoods = _regionService.CurrentRegion.Goods;
+			if (DefinitionsBuilding is ProductionBuilding productionBuilding)
+			{
+				if (_regionService.CurrentRegion.TryRemoveGoods(productionBuilding.InputMatters))
+				{
+					Working = true;
+					_ProductionTimer.Start();
+				}
+			}
+			else
+			{
+				Working = true;
+				_ProductionTimer.Start();
+			}
+		}
+		public void GiveUpToWork() // 放弃本次生产
+		{
+			if (DefinitionsBuilding is ProductionBuilding productionBuilding)
+			{
+				var region = _regionService.CurrentRegion;
+				var goods = region.Goods;
+				Dictionary<Good, int> regionGoods = _regionService.CurrentRegion.Goods;
+				_regionService.CurrentRegion.AddGoods(productionBuilding.InputMatters);
+			}
+			Working = false;
+			_ProductionTimer.Stop();
+		}
+		public void OnProductionTimerTimeout() // 单次生产结算
+		{
+			var region = _regionService.CurrentRegion;
+			var goods = region.Goods;
+			Dictionary<Good, int> regionGoods = _regionService.CurrentRegion.Goods;
+			
+			if (DefinitionsBuilding is ProductionBuilding productionBuilding)
+			{
+				_regionService.CurrentRegion.AddGoods(productionBuilding.OutputMatters);
+			}
+			else if(DefinitionsBuilding is AccessPoint accessPoint)
+			{
+				_regionService.CurrentRegion.AddGoods(accessPoint.OutputMatters);
+				TryWork = false;
+			}
+		}
+		public double GetProductionTime() // 生产进度百分比
+		{
+			if (_ProductionTimer.IsStopped())
+			{
+				return 0;
+			}
+			return (_ProductionTimer.WaitTime-_ProductionTimer.TimeLeft)/_ProductionTimer.WaitTime;
+		}
+
 		public void SetBuildStartPoint(Definitions.Building building) // 新建迁入点
 		{
 			DefinitionsBuilding = building;
@@ -73,11 +161,16 @@ namespace SunriseSunset
 			_TopRightIcon.Visible = false;
 			_Icon.SelfModulate = new Color(1,1,1,1f);
 			Function = true;
+			ChangedWorking();
 			EmitSignal(SignalName.UpdateInfo);
 			EmitSignal(SignalName.ReDraw);
 		}
 		public void DemolishBuildBuilding() // 销毁建筑
 		{
+			if (Working)
+			{
+				GiveUpToWork();
+			}
 			Function = false;
 			DefinitionsBuilding = null;
 			_Icon.Texture = null;
@@ -130,6 +223,19 @@ namespace SunriseSunset
 		public new void MouseExited() // 鼠标离开
 		{
 			_Panel.Visible = false;
+		}
+		public void Initialize()
+		{
+			if(Texture!=null)_Icon.Texture = Texture;
+			_Icon.Size = new Vector2(32,32);
+			_Icon.Position = _Icon.Size * -0.5f;
+			_Panel.Visible = false;
+			_Panel.Size = _Icon.Size * 1.41f;
+			_Panel.Position = _Panel.Size * -0.5f;
+
+			_BuildRadius = _Icon.Size.X * 0.5f * 1.41f;
+
+			_TopRightIcon.Visible = false;
 		}
 	}
 }

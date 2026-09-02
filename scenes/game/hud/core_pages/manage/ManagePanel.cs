@@ -14,6 +14,7 @@ namespace SunriseSunset
 		[Export] public BuildInformation BuildInformation;
 		[Export] public RoadInformation RoadInformation;
 		[Export] public StartPoint StartPoint;
+		[Export] public StartPointInformation StartPointInformation;
 
 		[Export] public Vector2 ViewOffset;
 		[Export] public Vector2 ViewZoom;
@@ -91,6 +92,7 @@ namespace SunriseSunset
 					SetStartingPoint(_build);
 					break;
 			}
+
 		}
 		public void FocusChangeGiveBuild(Build _build)
 		{
@@ -103,10 +105,19 @@ namespace SunriseSunset
 			else
 			{
 				Title.Text = "建筑信息";
-				ShowTab.CurrentTab = 1;
-				BuildInformation.WriteNodeInformation(_build);
+				if (_build.DefinitionsBuilding is AccessPoint accessPoint)
+				{
+					ShowTab.CurrentTab = 4;
+					StartPointInformation.WriteNodeInformation(_build);
+				}
+				else
+				{
+					ShowTab.CurrentTab = 1;
+					BuildInformation.WriteNodeInformation(_build);
+				}
 			}
-			if(!_build.Unlock){SubTitle.Text += "	无法从迁入点到达该处";}
+			
+			if(!_build.Unlock){SubTitle.Text += "  无法从迁入点到达该处";}
 		}
 		public void FocusChangeGiveRoad(Road _road)
 		{
@@ -114,7 +125,7 @@ namespace SunriseSunset
 			SubTitle.Text = "桥梁" + _road.Cost;
 			ShowTab.CurrentTab = 2;
 			RoadInformation.WriteNodeInformation(_road);
-			if(_road.SearchUnlock()){SubTitle.Text += "	无法从迁入点到达该处";}
+			if(!_road.SearchUnlock()){SubTitle.Text += "  无法从迁入点到达该处";}
 		}
 		public void SetStartingPoint(Build _build)
 		{

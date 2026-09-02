@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://dak1q3gxs5hat" path="res://scenes/game/hud/core_pages/manage/SuppliesList.cs" id="7_emki0"]
 [ext_resource type="Script" uid="uid://dc76d4svxkfdh" path="res://scenes/game/hud/core_pages/manage/StartPoint.cs" id="7_u22cq"]
 [ext_resource type="Script" uid="uid://b2k8xlxpbrx8a" path="res://scenes/game/hud/core_pages/manage/Migrationteam.cs" id="8_u22cq"]
+[ext_resource type="Script" uid="uid://dotqc61crlcmt" path="res://scenes/game/hud/core_pages/manage/StartPointInformation.cs" id="8_vih23"]
 [ext_resource type="PackedScene" uid="uid://b8c2ob01fejyq" path="res://scenes/game/hud/core_pages/building_system/BuildingGraph.tscn" id="9_no484"]
 [ext_resource type="PackedScene" uid="uid://ek363mgeu6ui" path="res://scenes/game/hud/components/good_list/GoodList.tscn" id="10_fbmga"]
 
@@ -31,7 +32,7 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="Manage" type="HBoxContainer" unique_id=366021249 node_paths=PackedStringArray("PopoutTab", "Title", "SubTitle", "ShowTab", "BuildingList", "BuildInformation", "RoadInformation", "StartPoint")]
+[node name="Manage" type="HBoxContainer" unique_id=366021249 node_paths=PackedStringArray("PopoutTab", "Title", "SubTitle", "ShowTab", "BuildingList", "BuildInformation", "RoadInformation", "StartPoint", "StartPointInformation")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -47,6 +48,7 @@ BuildingList = NodePath("PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/Buil
 BuildInformation = NodePath("PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation")
 RoadInformation = NodePath("PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/RoadInformation")
 StartPoint = NodePath("PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPoint")
+StartPointInformation = NodePath("PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPointInformation")
 ViewOffset = Vector2(1024, 0)
 ViewZoom = Vector2(0.5, 0.5)
 
@@ -119,18 +121,21 @@ size_flags_horizontal = 3
 visible = false
 layout_mode = 2
 
-[node name="BuildInformation" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab" unique_id=1674570687 node_paths=PackedStringArray("BuildIcon", "BuildName", "Production", "ProductionBar", "BuildProduction", "BuildBasics", "Demolish", "BuildDemolish", "BuildExtra", "BuildButtonDemolish")]
+[node name="BuildInformation" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab" unique_id=1674570687 node_paths=PackedStringArray("BuildIcon", "BuildName", "ProductionTab", "Production", "ProductionBar", "BuildProduction", "BuildBasics", "Demolish", "BuildDemolish", "BuildExtra", "ProductionButton", "ResearchButton", "BuildButtonDemolish")]
 layout_mode = 2
 script = ExtResource("2_qcr18")
 BuildIcon = NodePath("NameAndIcon/MarginContainer/Icon")
 BuildName = NodePath("NameAndIcon/MarginContainer/Name")
+ProductionTab = NodePath("BuildInformation/List/ProductionTab")
 Production = NodePath("BuildInformation/List/ProductionTab/Production")
 ProductionBar = NodePath("BuildInformation/List/ProductionTab/Production/ProductionBar")
 BuildProduction = NodePath("BuildInformation/List/ProductionTab/Production/Production")
-BuildBasics = NodePath("BuildInformation/List/Basics")
+BuildBasics = NodePath("BuildInformation/List/ProductionTab/Basics")
 Demolish = NodePath("BuildInformation/List/Demolish")
 BuildDemolish = NodePath("BuildInformation/List/Demolish/Demolish")
 BuildExtra = NodePath("BuildInformation/List/Extra")
+ProductionButton = NodePath("BuildInformation/List/ProductionTab/Production/ProductionButton")
+ResearchButton = NodePath("BuildInformation/List/ProductionTab/Research/ResearchButton")
 BuildButtonDemolish = NodePath("BuildInformation/List/Demolish/DemolishButton")
 metadata/_tab_index = 1
 
@@ -220,7 +225,7 @@ custom_maximum_size = Vector2(-1, 60)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 35
-text = "生产中"
+text = "..."
 
 [node name="Research" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/BuildInformation/List/ProductionTab" unique_id=861047504]
 visible = false
@@ -234,7 +239,7 @@ layout_mode = 2
 mouse_filter = 1
 theme_override_font_sizes/normal_font_size = 34
 bbcode_enabled = true
-text = "	请前往科技页面查看进度"
+text = "	请前往科技页面查看研究状态"
 fit_content = true
 
 [node name="ResearchButton" type="Button" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/BuildInformation/List/ProductionTab/Research" unique_id=437343143]
@@ -243,17 +248,18 @@ custom_maximum_size = Vector2(-1, 60)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 35
-text = "研究中"
+text = "空闲"
 
-[node name="Basics" type="RichTextLabel" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/BuildInformation/List" unique_id=2076696977]
+[node name="Basics" type="RichTextLabel" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/BuildInformation/List/ProductionTab" unique_id=2076696977]
+visible = false
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 mouse_filter = 1
 theme_override_font_sizes/normal_font_size = 34
 bbcode_enabled = true
-text = "	功能：人口上限加 5 
-"
+text = "	功能：人口上限加 5 "
 fit_content = true
+metadata/_tab_index = 3
 
 [node name="Demolish" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/BuildInformation/List" unique_id=1937005117]
 layout_mode = 2
@@ -283,13 +289,8 @@ layout_mode = 2
 mouse_filter = 1
 theme_override_font_sizes/normal_font_size = 34
 bbcode_enabled = true
-text = "	遮风挡雨，可以住。
-	最高3级。"
+text = "	遮风挡雨，可以住。"
 fit_content = true
-
-[node name="DownButton" type="HBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation" unique_id=304161387]
-layout_mode = 2
-size_flags_vertical = 8
 
 [node name="RoadInformation" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab" unique_id=514093535 node_paths=PackedStringArray("RoadName", "RoadBasics", "BuildRoad")]
 visible = false
@@ -390,6 +391,100 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 35
 text = "选中该点"
+
+[node name="StartPointInformation" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab" unique_id=1691226930 node_paths=PackedStringArray("BuildIcon", "BuildProduction", "ProductionBar", "ProductionButton", "BuildExtra")]
+visible = false
+layout_mode = 2
+script = ExtResource("8_vih23")
+BuildIcon = NodePath("NameAndIcon/MarginContainer/Icon")
+BuildProduction = NodePath("StartPointInformation/List/Production/Production")
+ProductionBar = NodePath("StartPointInformation/List/Production/ProductionBar")
+ProductionButton = NodePath("StartPointInformation/List/Production/ProductionButton")
+BuildExtra = NodePath("StartPointInformation/List/Extra")
+metadata/_tab_index = 4
+
+[node name="NameAndIcon" type="HBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPointInformation" unique_id=1800862380]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPointInformation/NameAndIcon" unique_id=1266725846]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="Name" type="Label" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPointInformation/NameAndIcon/MarginContainer" unique_id=1789269416]
+custom_minimum_size = Vector2(0, 70)
+custom_maximum_size = Vector2(-1, 70)
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_font_sizes/font_size = 42
+text = "迁入点"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Icon" type="TextureRect" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPointInformation/NameAndIcon/MarginContainer" unique_id=1420638914]
+custom_minimum_size = Vector2(70, 70)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = ExtResource("4_0ocji")
+expand_mode = 1
+
+[node name="StartPointInformation" type="ScrollContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPointInformation" unique_id=2029503906]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="List" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPointInformation/StartPointInformation" unique_id=617652282]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 30
+
+[node name="Production" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPointInformation/StartPointInformation/List" unique_id=803143382]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Production" type="RichTextLabel" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPointInformation/StartPointInformation/List/Production" unique_id=1549740823]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+mouse_filter = 1
+theme_override_font_sizes/normal_font_size = 34
+bbcode_enabled = true
+text = "生产时长 5s：
+产出：
+	物资 10
+	物资 10
+"
+fit_content = true
+
+[node name="ProductionBar" type="ProgressBar" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPointInformation/StartPointInformation/List/Production" unique_id=1571887379]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 35
+show_percentage = false
+
+[node name="ProductionButton" type="Button" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPointInformation/StartPointInformation/List/Production" unique_id=854542638]
+custom_minimum_size = Vector2(0, 60)
+custom_maximum_size = Vector2(-1, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 35
+text = "生产一次"
+
+[node name="Extra" type="RichTextLabel" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPointInformation/StartPointInformation/List" unique_id=1186015488]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+mouse_filter = 1
+theme_override_font_sizes/normal_font_size = 34
+bbcode_enabled = true
+text = "	遮风挡雨，可以住。"
+fit_content = true
 
 [node name="MainOperationPanel" type="PanelContainer" parent="." unique_id=1231549252]
 layout_mode = 2
@@ -509,10 +604,13 @@ layout_mode = 2
 text = "继续迁徙"
 
 [connection signal="ButtonBuilding" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildingList" to="." method="ButtonToBuilding"]
+[connection signal="pressed" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/BuildInformation/List/ProductionTab/Production/ProductionButton" to="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation" method="OnProductionButton"]
+[connection signal="pressed" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/BuildInformation/List/ProductionTab/Research/ResearchButton" to="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation" method="OnResearchButton"]
 [connection signal="pressed" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation/BuildInformation/List/Demolish/DemolishButton" to="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/BuildInformation" method="DemolishButtonBuilding"]
 [connection signal="pressed" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/RoadInformation/BuildRoad" to="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/RoadInformation" method="BuildRoadButtonBuilding"]
 [connection signal="BuildAStartPoint" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPoint" to="." method="BuildAStartPoint"]
 [connection signal="pressed" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPoint/Selected" to="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPoint" method="BuildStartPoint"]
+[connection signal="pressed" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPointInformation/StartPointInformation/List/Production/ProductionButton" to="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPointInformation" method="ProductionAgainButton"]
 [connection signal="DiscoverStartingPoint" from="MainOperationPanel/ManageTab/BuildingGraphManager" to="." method="OnDiscoverStartingPoint"]
 [connection signal="FocusChangeToManagePanel" from="MainOperationPanel/ManageTab/BuildingGraphManager" to="." method="FocusChange"]
 [connection signal="UpdateInfo" from="MainOperationPanel/ManageTab/BuildingGraphManager" to="." method="OnUpdateInfo"]
