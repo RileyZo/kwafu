@@ -15,6 +15,8 @@
 [ext_resource type="PackedScene" uid="uid://djnydnao4q68c" path="res://scenes/game/hud/core_pages/technology/TechnologyPanel.tscn" id="10_1kudp"]
 [ext_resource type="PackedScene" uid="uid://bfkdfa041ct84" path="res://scenes/game/hud/menu/Menu.tscn" id="10_8mr6c"]
 [ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="11_qky86"]
+[ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="12_s32v6"]
+[ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="13_yflb0"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xh7x7"]
 
@@ -86,9 +88,13 @@ metadata/_tab_index = 0
 [node name="Explore" parent="MainMargin/VBoxContainer/CorePages" unique_id=1594089492 instance=ExtResource("8_xh7x7")]
 visible = false
 layout_mode = 2
-CoolDownTime = 5.0
 _requiredGoods = Dictionary[ExtResource("9_tqdef"), int]({
-ExtResource("11_qky86"): 100
+ExtResource("11_qky86"): 20
+})
+_preparationGoods = Dictionary[ExtResource("9_tqdef"), int]({
+ExtResource("11_qky86"): 10,
+ExtResource("12_s32v6"): 10,
+ExtResource("13_yflb0"): 10
 })
 metadata/_tab_index = 1
 metadata/_tab_name = "ManagePanel"

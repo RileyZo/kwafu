@@ -1,11 +1,10 @@
 [gd_scene format=3 uid="uid://c4q5rphe4v51c"]
 
 [ext_resource type="Script" uid="uid://dggfyfrupmyne" path="res://scenes/game/hud/core_pages/explore/Explore.cs" id="1_jatn3"]
-[ext_resource type="Script" uid="uid://bks2s3o0ed5je" path="res://scenes/game/hud/core_pages/explore/TaskListController.cs" id="2_j21uh"]
+[ext_resource type="PackedScene" uid="uid://ek363mgeu6ui" path="res://scenes/game/hud/components/good_list/GoodList.tscn" id="2_j21uh"]
 [ext_resource type="PackedScene" uid="uid://bwd1userlapow" path="res://scenes/notice_window/NoticeWindow.tscn" id="3_o15bb"]
-[ext_resource type="PackedScene" uid="uid://8uad6g0yijlo" path="res://scenes/game/hud/core_pages/explore/TaskItem.tscn" id="3_oydaa"]
 
-[node name="Explore" type="HBoxContainer" unique_id=1594089492 node_paths=PackedStringArray("TaskListController", "_coolDownTimer")]
+[node name="Explore" type="HBoxContainer" unique_id=1594089492 node_paths=PackedStringArray("_regionIdLabel", "_countdownLabel", "_createButton", "_updateTimer", "_cooldownTimer", "_preparationGoodsDisplay")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -15,52 +14,125 @@ theme_override_constants/separation = 32
 script = ExtResource("1_jatn3")
 ViewOffset = Vector2(-1024, 0)
 ViewZoom = Vector2(0.5, 0.5)
-TaskListController = NodePath("TaskListController")
-NoticeWindowScene = ExtResource("3_o15bb")
-CoolDownTime = 10.0
-_coolDownTimer = NodePath("CoolDownTime")
+_regionIdLabel = NodePath("PanelContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/PanelContainer3/VBoxContainer/regionID")
+_countdownLabel = NodePath("PanelContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/HBoxContainer/PanelContainer4/VBoxContainer/time")
+_createButton = NodePath("PanelContainer/ScrollContainer/VBoxContainer/CreateRegion")
+_updateTimer = NodePath("PanelContainer/UpdateTimer")
+_cooldownTimer = NodePath("PanelContainer/CooldownTimer")
+_noticeWindowScene = ExtResource("3_o15bb")
+_preparationGoodsDisplay = NodePath("PanelContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/PanelContainer2/VBoxContainer/MaterialsList")
 metadata/_edit_pinned_properties_ = [&"ViewOffset", &"ViewZoom"]
-
-[node name="TaskListController" type="Node" parent="." unique_id=994585270 node_paths=PackedStringArray("_taskContainer")]
-script = ExtResource("2_j21uh")
-_taskContainer = NodePath("../PanelContainer/VBoxContainer/PanelContainer/TaskList")
-_taskItemScene = ExtResource("3_oydaa")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=569300389]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=282067194]
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer" unique_id=1944230464]
 layout_mode = 2
 
-[node name="TitlePanel" type="PanelContainer" parent="PanelContainer/VBoxContainer" unique_id=151372850]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/ScrollContainer" unique_id=282067194]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TitlePanel" type="PanelContainer" parent="PanelContainer/ScrollContainer/VBoxContainer" unique_id=151372850]
 layout_mode = 2
 size_flags_vertical = 0
 
-[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/TitlePanel" unique_id=1546390151]
+[node name="Label" type="Label" parent="PanelContainer/ScrollContainer/VBoxContainer/TitlePanel" unique_id=1546390151]
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 32
-text = "任务列表"
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 48
+text = "探索新区域"
 
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer" unique_id=56574961]
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/ScrollContainer/VBoxContainer" unique_id=56574961]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="TaskList" type="VBoxContainer" parent="PanelContainer/VBoxContainer/PanelContainer" unique_id=1748502621]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/ScrollContainer/VBoxContainer/PanelContainer" unique_id=286870813]
 layout_mode = 2
 
-[node name="CreateRegion" type="Button" parent="PanelContainer/VBoxContainer" unique_id=361870133]
+[node name="Label" type="Label" parent="PanelContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1333322087]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "组建区域探索先遣队"
+
+[node name="PanelContainer3" type="PanelContainer" parent="PanelContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1854357964]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/PanelContainer3" unique_id=1492954886]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/PanelContainer3/VBoxContainer" unique_id=547364349]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "整备区域"
+
+[node name="regionID" type="Label" parent="PanelContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/PanelContainer3/VBoxContainer" unique_id=833216959]
+layout_mode = 2
+text = "区域10086"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=367194625]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=475160]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/HBoxContainer/PanelContainer" unique_id=658048077]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="PanelContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer2" unique_id=2093584601]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "加油加油gogogo"
+
+[node name="Label2" type="Label" parent="PanelContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer2" unique_id=409580907]
+layout_mode = 2
+text = "你的一小步，是人类的一大步"
+
+[node name="PanelContainer4" type="PanelContainer" parent="PanelContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=334896373]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/HBoxContainer/PanelContainer4" unique_id=1893081433]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="PanelContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/HBoxContainer/PanelContainer4/VBoxContainer" unique_id=149155234]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "预计用时"
+
+[node name="time" type="Label" parent="PanelContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/HBoxContainer/PanelContainer4/VBoxContainer" unique_id=1521026615]
+layout_mode = 2
+text = "134秒"
+
+[node name="PanelContainer2" type="PanelContainer" parent="PanelContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1934578914]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/PanelContainer2" unique_id=422365156]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/PanelContainer2/VBoxContainer" unique_id=746129909]
+layout_mode = 2
+text = "整备物资"
+
+[node name="MaterialsList" parent="PanelContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/PanelContainer2/VBoxContainer" unique_id=1918652846 instance=ExtResource("2_j21uh")]
+layout_mode = 2
+
+[node name="CreateRegion" type="Button" parent="PanelContainer/ScrollContainer/VBoxContainer" unique_id=361870133]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 8
 text = "探索新区域"
 
+[node name="UpdateTimer" type="Timer" parent="PanelContainer" unique_id=1335404574]
+
+[node name="CooldownTimer" type="Timer" parent="PanelContainer" unique_id=1374708289]
+
 [node name="Empty" type="Control" parent="." unique_id=988286264]
 custom_minimum_size = Vector2(768, 0)
 layout_mode = 2
 
-[node name="CoolDownTime" type="Timer" parent="." unique_id=2019686032]
-one_shot = true
-
-[connection signal="pressed" from="PanelContainer/VBoxContainer/CreateRegion" to="." method="CreateNewRegion"]
+[connection signal="pressed" from="PanelContainer/ScrollContainer/VBoxContainer/CreateRegion" to="." method="OnCreateButtonPressed"]
