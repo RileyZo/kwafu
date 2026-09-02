@@ -32,7 +32,7 @@ namespace SunriseSunset
 		/// <summary>
 		/// 区域的最大生命时长。
 		/// </summary>
-		public int MaxAliveTime { get; set; } = 3600;
+		public float MaxAliveTime { get; set; } = 3600.0f;
 
 		/// <summary>
 		/// 区域的当前人口。
@@ -42,7 +42,7 @@ namespace SunriseSunset
 		/// <summary>
 		/// 区域的当前生命时长。
 		/// </summary>
-		public int CurrentAliveTime
+		public float CurrentAliveTime
 		{
 			get => _currentAliveTime;
 			set
@@ -71,7 +71,7 @@ namespace SunriseSunset
 		/// </summary>
 		[Export] public Dictionary<Good, int> Goods = [];
 
-		private int _currentAliveTime = 0;
+		private float _currentAliveTime = 0;
 
         public override void _Ready()
 		{

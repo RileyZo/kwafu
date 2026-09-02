@@ -6,29 +6,24 @@ using SunriseSunset.Definitions;
 namespace SunriseSunset
 {
     public partial class Explore : Control
-    {   
-        [ExportGroup("摄像头相关")]
+    {
+        [Export] private PackedScene _noticeWindowScene;
         [Export] public Vector2 ViewOffset;
         [Export] public Vector2 ViewZoom;
-        [ExportGroup("UI 引用")]
-        [Export] private Label _regionIdLabel;
-        [Export] private Label _countdownLabel;
-        [Export] private Button _createButton;
 
-        [ExportGroup("Timer 引用")]
+        [ExportGroup("Config")]
+        [Export] private float _firstCoolTime = 600f;
+        [Export] private float _maxCreateTime = 180f;
         [Export] private Timer _updateTimer;
         [Export] private Timer _cooldownTimer;
 
-        [ExportGroup("最大创建时间")]
-        [Export] private float _maxCreateTime = 180f;
-
-        [ExportGroup("提示弹窗")]
-        [Export] private PackedScene _noticeWindowScene;
-        [ExportGroup("整备物资")]
-        [Export] private GoodList _preparationGoodsDisplay;
+        [ExportGroup("Data Show")]
         [Export] private Dictionary<Good, int> _preparationGoods = new();
-        [ExportGroup("第一次进游戏冷却时间")]
-        [Export] private float _firstCoolTime = 600f;
+        [Export] private Label _regionIdLabel;
+        [Export] private Label _countdownLabel;
+        [Export] private Label _logitudeLabel;
+        [Export] private Button _createButton;
+        [Export] private GoodList _preparationGoodsDisplay;
 
         private RegionsService _regionService;
         private NoticeService _noticeService;
@@ -112,6 +107,7 @@ namespace SunriseSunset
             {
                 return;
             }
+            UpdateLogitudeDisplay();
             UpdateCountdownDisplay();
             UpdateButtonState();
         }
@@ -207,6 +203,13 @@ namespace SunriseSunset
         {
             MigrationRegion region = _regionService.CurrentRegion;
             _regionIdLabel.Text = $"区域 {region.Id}";
+        }
+
+        private void UpdateLogitudeDisplay()
+        {
+            MigrationRegion region = _regionService.CurrentRegion;
+            float longitude = region.CurrentAliveTime / region.MaxAliveTime * 180.0f;
+            _logitudeLabel.Text = $"{longitude:F2}°";
         }
 
         /// <summary>
