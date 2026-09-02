@@ -1,15 +1,18 @@
 using Godot;
+using Godot.Collections;
 using SunriseSunset;
 
 namespace SunriseSunset
 {
-	public partial class Hud : Control
+	public partial class Hud : Control, IServicesContainer
 	{
 		[Signal] public delegate void StarMapInputEventHandler(InputEvent @event);
 
 		[Export] public TabContainer PageConatiner;
 
-		public enum Page
+        [Export] public Array<Node> Services { get; set; }
+
+        public enum Page
 		{
 			StarMap = 0,
 			Explore = 1,
@@ -27,5 +30,10 @@ namespace SunriseSunset
 			if ((Page)PageConatiner?.CurrentTab == Page.StarMap)
 				EmitSignal(SignalName.StarMapInput, @event);
         }
-	}
+
+		public void OnNoticeShown(NoticeWindow window)
+        {
+			AddChild(window);
+        }
+    }
 }
