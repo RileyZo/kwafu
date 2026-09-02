@@ -1,4 +1,6 @@
 using Godot;
+using Godot.Collections;
+using SunriseSunset.Definitions;
 
 namespace SunriseSunset
 {
@@ -8,16 +10,21 @@ namespace SunriseSunset
         [Export] public Vector2 ViewZoom;
         [Export] public TaskListController TaskListController;
         [Export] public float MaxCreateTime = 180f;
+        [Export] private PackedScene _popupScene;
 
         [ExportGroup("冷却时间")]
         [Export] public float CoolDownTime = 5f;
         [Export] private Timer _coolDownTimer;
+
+        [ExportGroup("创建区域消耗")]
+        [Export] private Dictionary<Good, int> _requiredGoods = new();
 
         private RegionsService _regionService;
 
         public override void _Ready()
         {
             _regionService = ServiceFinder.FindService<RegionsService>(this);
+
             _coolDownTimer.WaitTime = CoolDownTime;
 
             var cameraService = ServiceFinder.FindService<CameraService>(this);
@@ -32,6 +39,9 @@ namespace SunriseSunset
             };
         }
 
+        /// <summary>
+        /// 创建新区域，并生成对应的探索任务
+        /// </summary>
         public void CreateNewRegion()
         {
             if (_coolDownTimer.TimeLeft > 0)
@@ -40,6 +50,22 @@ namespace SunriseSunset
             }
 
             MigrationRegion currentRegion = _regionService.CurrentRegion;
+
+            // 检查物资是否足够
+            if (!currentRegion.HasEnoughGoods(_requiredGoods))
+            {
+                var popup = _popupScene.Instantiate<Popup>();
+                AddChild(popup);
+                popup.Show();
+                return;
+            }
+
+            // 消耗物资
+            foreach (var kvp in _requiredGoods)
+            {
+                currentRegion.TryRemoveGood(kvp.Key, kvp.Value);
+            }
+
             float aliveRatio = (float)currentRegion.CurrentAliveTime / currentRegion.MaxAliveTime;
             float createTime = Mathf.Max(1f, MaxCreateTime * aliveRatio);
 
