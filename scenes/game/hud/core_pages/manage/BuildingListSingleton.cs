@@ -21,6 +21,7 @@ namespace SunriseSunset
 		private string _HalfText = "";
 		private RegionsService _regionService;
 
+
         public override void _EnterTree()
         {
             _regionService = ServiceFinder.FindService<RegionsService>(this);
@@ -55,10 +56,9 @@ namespace SunriseSunset
 			BuildName.Text = _Res.Name;
 			BuildSummary.Text = _Res.Summary;
 
-			_HalfText += "	用时 "+_Res.BuildTime+"s\n";
+			_HalfText += "	建造用时 "+_Res.BuildTime+"s\n";
 			_HalfText += "	"+_Res.Description+"\n\n";
 			_HalfText += "	"+_Res.ExtraDescription+"\n";
-			_HalfText += "	最高"+_Res.MaxLevel+"级";
 
 			TextSynthesize(null);
 		}
@@ -120,10 +120,7 @@ namespace SunriseSunset
 			}
 			_Str += "\n"+_HalfText;
 			BuildText.Text = _Str;
-
 			BuildButton.Disabled = !AllowBuilding;
-
-
 		}
 		private string TextColor(bool _Condition)
 		{

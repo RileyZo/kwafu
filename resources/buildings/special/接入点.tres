@@ -1,12 +1,24 @@
 [gd_resource type="Resource" script_class="AccessPoint" format=3 uid="uid://dmxu68o2se3ci"]
 
 [ext_resource type="Script" uid="uid://hrmebhbbeb2c" path="res://resources/definitions/buildings/AccessPoint.cs" id="1_i5l8b"]
+[ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="1_y3qty"]
+[ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="2_tyxxv"]
+[ext_resource type="Resource" uid="uid://chfs05ydssg6v" path="res://resources/goods/matters/藤蔓.tres" id="3_mnmor"]
 
 [resource]
 script = ExtResource("1_i5l8b")
+BaseTimeConsuming = 15.0
+MinTimeConsuming = 5.0
+InputMatters = Dictionary[Object, int]({})
+OutputMatters = Dictionary[Object, int]({
+ExtResource("1_y3qty"): 10,
+ExtResource("2_tyxxv"): 10,
+ExtResource("3_mnmor"): 10
+})
 Name = "接入点"
 Summary = "建筑图的初始节点"
-Description = "所有建筑必须能够到达接入点"
+Description = "繁荣的起点！"
+ExtraDescription = "所有建筑必须能够到达接入点"
 Materials = null
 Weight = 0.0
 BuildTime = 0.1

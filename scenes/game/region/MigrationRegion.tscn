@@ -15,7 +15,7 @@ ExtResource("3_xfrtd"): 90,
 ExtResource("4_0lkpr"): 90,
 ExtResource("5_j3170"): 100,
 ExtResource("6_xfrtd"): 99,
-ExtResource("7_0lkpr"): 100
+ExtResource("7_0lkpr"): 6
 })
 
 [node name="UpdateTimer" type="Timer" parent="." unique_id=344436103]

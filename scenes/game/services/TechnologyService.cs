@@ -14,10 +14,22 @@ namespace SunriseSunset
 
 		public readonly List<Technology> Technologies = [];
 
+        private readonly HashSet<Build> _reaserchBuildings = [];
+
         public override void _EnterTree()
         {
             SaveService.GetTechnologies = GetTechnologyDatas;
             InitTechnologyResources();
+        }
+
+        public void RegisterResearchBuilding(Build building)
+        {
+            _reaserchBuildings.Add(building);
+        }
+
+        public void RemoveResearchBuilding(Build building)
+        {
+            _reaserchBuildings.Remove(building);
         }
 
         // 加载并初始化科技资源

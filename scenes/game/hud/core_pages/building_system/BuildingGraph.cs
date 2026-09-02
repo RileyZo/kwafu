@@ -20,6 +20,7 @@ namespace SunriseSunset
 		private Road _Road;
 		private float UDMargin = 400;
 		private float LRMargin = 800;
+		public bool DiscoverStartingPoint = false;
 		public override void _Ready()
 		{
 			_ScrollContainer = GetNode<ScrollContainer>("ScrollContainer");
@@ -80,6 +81,18 @@ namespace SunriseSunset
 		{
 			MouseDragComponent.HandleInput(@event);
 			WheelZoomComponent.HandleInput(@event);
+		}
+		public void OnGuiInput(InputEvent evt)
+		{
+			if (evt is InputEventMouseButton mb)
+		    {
+		        if (mb.Pressed && mb.ButtonIndex == MouseButton.Left)
+		        {
+					_Build = null;
+					_Road = null;
+					EmitSignal(SignalName.FocusChangeToRegionsManager,_Build,_Road,0);
+		        }
+		    }
 		}
 		public void MuseDragStart()               // 鼠标拖拽
 		{
