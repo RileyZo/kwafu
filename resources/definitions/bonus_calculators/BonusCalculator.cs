@@ -5,11 +5,8 @@ using SunriseSunset;
 namespace SunriseSunset.Definitions
 {
 	[GlobalClass]
-	public partial class BonusCalculator : Resource
+	public abstract partial class BonusCalculator : Resource
 	{
-		public virtual float CalculateBonus(MigrationRegion region)
-		{
-			return 1.0f;
-		}
+		public abstract float CalculateBonus(MigrationRegion region, Building[] adjacentBuildings);
 	}
 }

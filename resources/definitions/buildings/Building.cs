@@ -62,11 +62,6 @@ namespace SunriseSunset.Definitions
         /// </summary>
         [Export] public float BuildTime = 20.0f;
 
-        /// <summary>
-        /// 最大等级。
-        /// </summary>
-        [Export] public int MaxLevel = 3;
-
 		/// <summary>
 		/// 加成计算器与权重值。权重值之和应为1.0。
 		/// </summary>
