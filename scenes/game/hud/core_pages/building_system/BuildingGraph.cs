@@ -7,7 +7,6 @@ namespace SunriseSunset
 	{
 		[Signal]public delegate void FocusChangeToRegionsManagerEventHandler(Build _build,Road _road,int _focusStatus);
 		[Signal]public delegate void UpdateInfoEventHandler();
-		[Signal]public delegate void DiscoverStartingPointEventHandler();
 		[Export]public MouseDragComponent MouseDragComponent;
 		[Export]public WheelZoomComponent WheelZoomComponent;
 		private BuildAndRoadManager BuildAndRoadManagerNode;
@@ -64,7 +63,11 @@ namespace SunriseSunset
 		}
 		public void _DiscoverStartingPoint()
 		{
-			EmitSignal(SignalName.DiscoverStartingPoint);
+			DiscoverStartingPoint = true;
+		}
+		public bool AskDiscoverStartingPoint()
+		{
+			return DiscoverStartingPoint;
 		}
 		public void SetScrollContainerMaxHV(Vector2 Vec,Vector2 offset)
 		{
