@@ -52,6 +52,7 @@ namespace SunriseSunset
 			PopoutTab.CurrentTab = 0;
 			_regionService.RegionCreated += CreateRegion;
 			_regionService.RegionRemove += RemoveRegion;
+			_regionService.CurrentRegionChanged += RegionsChanged;
 			
         }
 		public void CreateRegion(MigrationRegion migrationRegion)
@@ -150,8 +151,11 @@ namespace SunriseSunset
 			DiscoverStartingPoint = true;
 			_build.FocusRe();
 		}
-		private void RegionsChanged()
+		private void RegionsChanged(MigrationRegion currentRegion) // 切换区域
 		{
+			Build.SetFocus(false);
+			Road.SetFocus(false);
+			DiscoverStartingPoint = currentRegion.BuildingGraph.AskDiscoverStartingPoint();
 			FocusChange(null,null,0);
 		}
 		public void OnUpdateInfo()

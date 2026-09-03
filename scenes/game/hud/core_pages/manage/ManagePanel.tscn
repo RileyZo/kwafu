@@ -13,7 +13,6 @@
 [ext_resource type="Script" uid="uid://dotqc61crlcmt" path="res://scenes/game/hud/core_pages/manage/StartPointInformation.cs" id="8_vih23"]
 [ext_resource type="PackedScene" uid="uid://b8c2ob01fejyq" path="res://scenes/game/hud/core_pages/building_system/BuildingGraph.tscn" id="9_no484"]
 [ext_resource type="PackedScene" uid="uid://ek363mgeu6ui" path="res://scenes/game/hud/components/good_list/GoodList.tscn" id="10_fbmga"]
-[ext_resource type="PackedScene" uid="uid://d0cpf3skiv2cy" path="res://scenes/game/hud/core_pages/manage/slider_popup/SliderPopup.tscn" id="13_vih23"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kfctc"]
 
@@ -546,7 +545,6 @@ RegionInfoLabel = NodePath("Migrationteam/Region/VBoxContainer/RegionInfoLabel")
 RegionSuppliesList = NodePath("Migrationteam/Region/VBoxContainer/RegionSuppliesList/RegionSuppliesList")
 TeamSuppliesList = NodePath("Migrationteam/Team/VBoxContainer/TeamSuppliesList/TeamSuppliesList")
 _continueButton = NodePath("Continue")
-SliderPopupScene = ExtResource("13_vih23")
 metadata/_tab_index = 2
 metadata/_tab_name = "迁徙队伍"
 
@@ -613,6 +611,5 @@ text = "继续迁徙"
 [connection signal="pressed" from="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPointInformation/StartPointInformation/List/Production/ProductionButton" to="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab/StartPointInformation" method="ProductionAgainButton"]
 [connection signal="DiscoverStartingPoint" from="MainOperationPanel/ManageTab/BuildingGraphManager" to="." method="OnDiscoverStartingPoint"]
 [connection signal="FocusChangeToManagePanel" from="MainOperationPanel/ManageTab/BuildingGraphManager" to="." method="FocusChange"]
-[connection signal="RegionsChangedSignal" from="MainOperationPanel/ManageTab/BuildingGraphManager" to="." method="RegionsChanged"]
 [connection signal="UpdateInfo" from="MainOperationPanel/ManageTab/BuildingGraphManager" to="." method="OnUpdateInfo"]
 [connection signal="pressed" from="MainOperationPanel/ManageTab/Migrationteam/Continue" to="MainOperationPanel/ManageTab/Migrationteam" method="OnContinueButtonPressed"]

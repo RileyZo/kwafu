@@ -34,10 +34,14 @@ namespace SunriseSunset
 			{
 				NewBuild.DataBuilding = (Data.Building)graphNode.Building;
 				Definitions.Building building = GD.Load<Definitions.Building>(graphNode.Building.ResourcePath);
-				if(building is AccessPoint){EmitSignal(SignalName.DiscoverStartingPoint);}
+				if(building is AccessPoint){SendDiscoverStartingPoint();}
 			}
 			IDToBuild.Add(graphNode.Id,NewBuild);
 			return NewBuild;
+		}
+		public void SendDiscoverStartingPoint()
+		{
+			EmitSignal(SignalName.DiscoverStartingPoint);
 		}
 		public void SetInformation(Build NewBuild,int BearWeight)
 		{
@@ -55,6 +59,7 @@ namespace SunriseSunset
 				_Build.FocusChangeToBuild += _FocusChangeToBuild;
 				_Build.UpdateInfo += _UpdateInfo;
 				_Build.ReDraw += _ReDraw;
+				_Build.DiscoverStartingPoint += SendDiscoverStartingPoint;
 			}
 		}
 		public override void _ExitTree()
@@ -65,6 +70,7 @@ namespace SunriseSunset
 				_Build.FocusChangeToBuild -= _FocusChangeToBuild;
 				_Build.UpdateInfo -= _UpdateInfo;
 				_Build.ReDraw -= _ReDraw;
+				_Build.DiscoverStartingPoint -= SendDiscoverStartingPoint;
 			}
 		}
 	}

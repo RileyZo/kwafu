@@ -51,19 +51,16 @@ namespace SunriseSunset
             _regionMap.Add(region, BuildingGraph);
             BuildingGraph.FocusChangeToRegionsManager += FocusChange;
             BuildingGraph.UpdateInfo += OnUpdateInfo;
-            BuildingGraph.DiscoverStartingPoint += OnDiscoverStartingPoint;
         }
         private void RegionRemove(MigrationRegion region) // 销毁区域
         {
             region.BuildingGraph.FocusChangeToRegionsManager -= FocusChange;
             region.BuildingGraph.UpdateInfo -= OnUpdateInfo;
-            region.BuildingGraph.DiscoverStartingPoint -= OnDiscoverStartingPoint;
             _regionMap.Remove(region);
         }
         
         private void RegionsChanged(MigrationRegion currentRegion) // 切换当前区域
         {
-            EmitSignal(SignalName.RegionsChangedSignal);
             _regionMap[currentRegion].Show();
         }
 	}

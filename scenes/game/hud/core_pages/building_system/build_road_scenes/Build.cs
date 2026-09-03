@@ -11,6 +11,7 @@ namespace SunriseSunset
 		[Signal]public delegate void FocusChangeToBuildEventHandler(Build build);
 		[Signal]public delegate void UpdateInfoEventHandler();
 		[Signal]public delegate void ReDrawEventHandler();
+		[Signal]public delegate void DiscoverStartingPointEventHandler();
 		[Export] public Texture2D Texture;
 		public Godot.Collections.Array<Build> NeighborBuild = [];
 		public Godot.Collections.Array<Road> NeighborLoad = [];
@@ -134,6 +135,7 @@ namespace SunriseSunset
 			_Icon.Texture = DefinitionsBuilding.Texture;
 			_Icon.SelfModulate = new Color(1,1,1,1f);
 			Function = true;
+			EmitSignal(SignalName.DiscoverStartingPoint);
 			EmitSignal(SignalName.ReDraw);
 			EmitSignal(SignalName.UpdateInfo);
 			foreach (Road _road in NeighborLoad)
