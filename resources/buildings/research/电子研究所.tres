@@ -15,5 +15,5 @@ ExtResource("1_rtu1n"): 20,
 ExtResource("2_8h3tc"): 20,
 ExtResource("3_eajy4"): 20
 })
-BonusCalculators = null
+BonusCalculators = Dictionary[Object, float]({})
 metadata/_custom_type_script = "uid://d0go7kkwqfbyi"

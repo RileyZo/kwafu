@@ -82,5 +82,6 @@ namespace SunriseSunset.Definitions
         {
 			return SortOrder.CompareTo(other.SortOrder);
         }
+
     }
 }
