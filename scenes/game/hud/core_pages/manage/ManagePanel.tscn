@@ -96,11 +96,10 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_kfctc")
-current_tab = 1
+current_tab = 0
 tabs_visible = false
 
 [node name="BuildingList" type="ScrollContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab" unique_id=84920619 node_paths=PackedStringArray("BuilingListContainer")]
-visible = false
 layout_mode = 2
 follow_focus = true
 horizontal_scroll_mode = 0
@@ -122,6 +121,7 @@ visible = false
 layout_mode = 2
 
 [node name="BuildInformation" type="VBoxContainer" parent="PopoutTab/BuildingInfo/Layout/ContentPanel/ShowTab" unique_id=1674570687 node_paths=PackedStringArray("BuildIcon", "BuildName", "ProductionTab", "Production", "ProductionBar", "BuildProduction", "BuildBasics", "Demolish", "BuildDemolish", "BuildExtra", "ProductionButton", "ResearchButton", "BuildButtonDemolish")]
+visible = false
 layout_mode = 2
 script = ExtResource("2_qcr18")
 BuildIcon = NodePath("NameAndIcon/MarginContainer/Icon")

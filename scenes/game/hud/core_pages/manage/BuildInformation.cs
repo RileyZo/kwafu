@@ -71,8 +71,8 @@ namespace SunriseSunset
 		{
 			_Build = build;
 			BuildIcon.Texture = _Build.DefinitionsBuilding.Icon;
-			if(!_Build.Function){BuildName.Text = _Build.DefinitionsBuilding.Name + "(建设中)";BuildButtonDemolish.Disabled = true;ProductionButton.Disabled = true;}
-			else{BuildName.Text = _Build.DefinitionsBuilding.Name;BuildButtonDemolish.Disabled = false;ProductionButton.Disabled = false;}
+			if(!_Build.Function){BuildName.Text = _Build.DefinitionsBuilding.Name + "(建设中)";BuildButtonDemolish.Disabled = true;ProductionButton.Disabled = true;ResearchButton.Disabled = true;}
+			else{BuildName.Text = _Build.DefinitionsBuilding.Name;BuildButtonDemolish.Disabled = false;ProductionButton.Disabled = false;ResearchButton.Disabled = false;}
 			if (_Build.TryWork){ProductionButton.Text = "已启用生产";}
 			else{ProductionButton.Text = "已暂停生产";}
 
