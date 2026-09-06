@@ -82,7 +82,7 @@ namespace SunriseSunset
             _currentRegion = region;
 
             RegionNameLabel.Text = $"区域 {region.Id}";
-            PopulationLabel.Text = $"人口: {region.Population}";
+            PopulationLabel.Text = $"人口: {region.MaxPopulation}";
             UpdateSuppliesList(region.Goods);
         }
 

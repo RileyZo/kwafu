@@ -14,7 +14,7 @@ InputMatters = Dictionary[Object, int]({
 ExtResource("1_a5djc"): 1
 })
 OutputMatters = Dictionary[Object, int]({
-ExtResource("2_enlhx"): 20
+ExtResource("2_enlhx"): 200
 })
 Name = "伐木小屋"
 Summary = "获取枝芽"

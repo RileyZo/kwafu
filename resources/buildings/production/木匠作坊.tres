@@ -9,14 +9,14 @@
 [resource]
 script = ExtResource("1_8iyxr")
 MaxWoker = 5
-BaseTimeConsuming = 20.0
+BaseTimeConsuming = 10.0
 MinTimeConsuming = 5.0
 InputMatters = Dictionary[Object, int]({
 ExtResource("1_pokwy"): 5,
 ExtResource("2_y6pvb"): 5
 })
 OutputMatters = Dictionary[Object, int]({
-ExtResource("3_ixv0a"): 1
+ExtResource("3_ixv0a"): 30
 })
 Name = "木匠作坊"
 Summary = "制作木质工具"

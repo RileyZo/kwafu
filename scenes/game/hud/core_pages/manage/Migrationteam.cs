@@ -114,7 +114,7 @@ namespace SunriseSunset
             _currentMeetingRegion.GoodsChanged += OnRegionGoodsChanged;
 
             RegionNameLabel.Text = $"区域：{region.Id} {region.RegionName}";
-            RegionInfoLabel.Text = $"人口: {region.Population}";
+            RegionInfoLabel.Text = $"人口: {region.MaxPopulation}";
 
             UpdateRegionSuppliesList();
             UpdateTeamSuppliesList();

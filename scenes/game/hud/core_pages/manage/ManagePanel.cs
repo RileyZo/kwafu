@@ -153,8 +153,8 @@ namespace SunriseSunset
 		}
 		private void RegionsChanged(MigrationRegion currentRegion) // 切换区域
 		{
-			Build.SetFocus(false);
-			Road.SetFocus(false);
+			Build?.SetFocus(false);
+			Road?.SetFocus(false);
 			DiscoverStartingPoint = currentRegion.BuildingGraph.AskDiscoverStartingPoint();
 			FocusChange(null,null,0);
 		}

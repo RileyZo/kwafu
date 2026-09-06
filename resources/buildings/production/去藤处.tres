@@ -8,14 +8,14 @@
 [resource]
 script = ExtResource("1_lh4dr")
 MaxWoker = 3
-BaseTimeConsuming = 20.0
+BaseTimeConsuming = 10.0
 MinTimeConsuming = 5.0
 InputMatters = Dictionary[Object, int]({
-ExtResource("1_u3p7j"): 5
+ExtResource("1_u3p7j"): 1
 })
 OutputMatters = Dictionary[Object, int]({
-ExtResource("1_u3p7j"): 3,
-ExtResource("3_clfdq"): 1
+ExtResource("1_u3p7j"): 200,
+ExtResource("3_clfdq"): 50
 })
 Name = "去藤处"
 Summary = "从枝芽上取下藤蔓"

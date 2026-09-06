@@ -48,6 +48,7 @@ namespace SunriseSunset
             AddChild(BuildingGraph);
             BuildingGraph.CallDeferred(nameof(BuildingGraph.CreateBuildGraph),20);
             region.BuildingGraph = BuildingGraph;
+            BuildingGraph._region = region;
             _regionMap.Add(region, BuildingGraph);
             BuildingGraph.FocusChangeToRegionsManager += FocusChange;
             BuildingGraph.UpdateInfo += OnUpdateInfo;

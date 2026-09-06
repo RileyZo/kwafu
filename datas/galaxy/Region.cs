@@ -15,18 +15,12 @@ namespace SunriseSunset.Data
         /// </summary>
         public int Id;
 
-        /// <summary>
-        /// 区域当前的人口数量。
-        /// </summary>
-        public int Population;
-
         public Region() { }
 
         public Region(MigrationRegion runningRegion)
         {
             Name = runningRegion.Name;
             Id = runningRegion.Id;
-            Population = runningRegion.Population;
         }
     }
 }
