@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://b4h0wd1lm1bom"]
+
+[ext_resource type="PackedScene" uid="uid://ek363mgeu6ui" path="res://scenes/game/hud/components/good_list/GoodList.tscn" id="1_dchyi"]
+[ext_resource type="Script" uid="uid://ddn25wft21wdh" path="res://scenes/game/hud/core_pages/technology/technology_info/materials_display/TechnologyMaterialsDisplay.cs" id="1_nhtx4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ee54h"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.43529412, 0.7647059, 0.8745098, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="MaterialsDisplay" type="PanelContainer" unique_id=1787240751 node_paths=PackedStringArray("MaterialsList")]
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_ee54h")
+script = ExtResource("1_nhtx4")
+MaterialsList = NodePath("MainLayout/MaterialsList")
+
+[node name="MainLayout" type="VBoxContainer" parent="." unique_id=1581433793]
+layout_mode = 2
+
+[node name="MaterialTitle" type="Label" parent="MainLayout" unique_id=1292531778]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "研究消耗"
+
+[node name="MaterialsList" parent="MainLayout" unique_id=1918652846 instance=ExtResource("1_dchyi")]
+layout_mode = 2
+size_flags_vertical = 3

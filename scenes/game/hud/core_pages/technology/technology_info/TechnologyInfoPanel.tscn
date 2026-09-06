@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cjxu0rophttb7"]
+
+[ext_resource type="Script" uid="uid://d1n1d3woy16m4" path="res://scenes/game/hud/core_pages/technology/technology_info/TechnologyInfo.cs" id="1_452tf"]
+[ext_resource type="PackedScene" uid="uid://b4h0wd1lm1bom" path="res://scenes/game/hud/core_pages/technology/technology_info/materials_display/MaterialsDisplay.tscn" id="3_bd4q6"]
+[ext_resource type="PackedScene" uid="uid://cpwk6tspia26a" path="res://scenes/game/hud/core_pages/technology/technology_info/research_panel/ResearchPanel.tscn" id="4_bd4q6"]
+[ext_resource type="PackedScene" uid="uid://8jo1j05ou6h0" path="res://scenes/game/hud/core_pages/technology/technology_info/result_display/ResultDisplay.tscn" id="4_lp1b0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ee54h"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.43529412, 0.7647059, 0.8745098, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="TechnologyInfo" type="PanelContainer" unique_id=1199862357 node_paths=PackedStringArray("NameLabel", "MaterialsDisplay", "ResultsDisplay", "ResearchPanel")]
+custom_minimum_size = Vector2(512, 0)
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 320.0
+grow_vertical = 2
+script = ExtResource("1_452tf")
+NameLabel = NodePath("ScrollContainer/MainLayout/Name/Name")
+MaterialsDisplay = NodePath("ScrollContainer/MainLayout/MaterialsDisplay")
+ResultsDisplay = NodePath("ScrollContainer/MainLayout/ResultDisplay")
+ResearchPanel = NodePath("ScrollContainer/MainLayout/ResearchPanel")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1246115107]
+layout_mode = 2
+horizontal_scroll_mode = 5
+
+[node name="MainLayout" type="VBoxContainer" parent="ScrollContainer" unique_id=1321375823]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Name" type="PanelContainer" parent="ScrollContainer/MainLayout" unique_id=1895547291]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ee54h")
+
+[node name="Name" type="Label" parent="ScrollContainer/MainLayout/Name" unique_id=2050569301]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "科技名称"
+
+[node name="MaterialsDisplay" parent="ScrollContainer/MainLayout" unique_id=1787240751 instance=ExtResource("3_bd4q6")]
+layout_mode = 2
+
+[node name="ResearchPanel" parent="ScrollContainer/MainLayout" unique_id=1345143337 instance=ExtResource("4_bd4q6")]
+layout_mode = 2
+
+[node name="ResultDisplay" parent="ScrollContainer/MainLayout" unique_id=808444547 instance=ExtResource("4_lp1b0")]
+layout_mode = 2
+
+[connection signal="CancelResearchButtonPressed" from="ScrollContainer/MainLayout/ResearchPanel" to="." method="OnCancelResearchButtonPressed"]
+[connection signal="ResearchButtonPressed" from="ScrollContainer/MainLayout/ResearchPanel" to="." method="OnResearchButtonPressed"]

@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://cpwk6tspia26a"]
+
+[ext_resource type="Script" uid="uid://cecabi0uw4ig7" path="res://scenes/game/hud/core_pages/technology/technology_info/research_panel/TechnologyResearchPanel.cs" id="1_ynuoe"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k853w"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.43529412, 0.7647059, 0.8745098, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_io2ex"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.43529412, 0.7647059, 0.8745098, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="ResearchPanel" type="PanelContainer" unique_id=1345143337 node_paths=PackedStringArray("NecessaryStationIcon", "NecessaryStationName", "StationOption", "ResearchButton", "CancelResearchButton", "ResearchProgress")]
+theme_override_styles/panel = SubResource("StyleBoxFlat_k853w")
+script = ExtResource("1_ynuoe")
+NecessaryStationIcon = NodePath("MainLayout/NecessaryStation/Layout/NecessaryStation/StationIcon")
+NecessaryStationName = NodePath("MainLayout/NecessaryStation/Layout/NecessaryStation/StationName")
+StationOption = NodePath("MainLayout/Research/Layout/ResearchButtonLayout/StationOption")
+ResearchButton = NodePath("MainLayout/Research/Layout/ResearchButtonLayout/ResearchButton")
+CancelResearchButton = NodePath("MainLayout/Research/Layout/CancelResearch")
+ResearchProgress = NodePath("MainLayout/Research/Layout/ResearchProgress")
+
+[node name="MainLayout" type="VBoxContainer" parent="." unique_id=822249245]
+layout_mode = 2
+
+[node name="StationTitle" type="Label" parent="MainLayout" unique_id=855204403]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "研究站"
+
+[node name="NecessaryStation" type="PanelContainer" parent="MainLayout" unique_id=19726906]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_io2ex")
+
+[node name="Layout" type="VBoxContainer" parent="MainLayout/NecessaryStation" unique_id=2109171511]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MainLayout/NecessaryStation/Layout" unique_id=687817994]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "需要研究站"
+
+[node name="NecessaryStation" type="HBoxContainer" parent="MainLayout/NecessaryStation/Layout" unique_id=1865801835]
+layout_mode = 2
+
+[node name="StationIcon" type="TextureRect" parent="MainLayout/NecessaryStation/Layout/NecessaryStation" unique_id=842698984]
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5
+
+[node name="StationName" type="Label" parent="MainLayout/NecessaryStation/Layout/NecessaryStation" unique_id=2079559429]
+layout_mode = 2
+
+[node name="Research" type="PanelContainer" parent="MainLayout" unique_id=1530585734]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_io2ex")
+
+[node name="Layout" type="VBoxContainer" parent="MainLayout/Research" unique_id=1067109410]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MainLayout/Research/Layout" unique_id=777184070]
+layout_mode = 2
+text = "科技研究"
+
+[node name="ResearchProgress" type="ProgressBar" parent="MainLayout/Research/Layout" unique_id=1466220717]
+visible = false
+layout_mode = 2
+max_value = 1.0
+
+[node name="ResearchButtonLayout" type="HBoxContainer" parent="MainLayout/Research/Layout" unique_id=1300040655]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StationOption" type="OptionButton" parent="MainLayout/Research/Layout/ResearchButtonLayout" unique_id=530718945]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ResearchButton" type="Button" parent="MainLayout/Research/Layout/ResearchButtonLayout" unique_id=153953871]
+layout_mode = 2
+text = "开始研究"
+
+[node name="CancelResearch" type="Button" parent="MainLayout/Research/Layout" unique_id=924628770]
+visible = false
+layout_mode = 2
+text = "取消研究"
+
+[connection signal="pressed" from="MainLayout/Research/Layout/ResearchButtonLayout/ResearchButton" to="." method="OnResearchButtonPressed"]
+[connection signal="pressed" from="MainLayout/Research/Layout/CancelResearch" to="." method="OnCancelResearchButtonPressed"]

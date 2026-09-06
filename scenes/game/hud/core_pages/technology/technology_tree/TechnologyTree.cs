@@ -19,6 +19,15 @@ namespace SunriseSunset
         private TechnologyService _technologyService;
         private readonly Dictionary<Technology, TechnologyNode> _technologyMap = [];
 
+        // 查询并选中科技节点
+        public void SelectTechnologyNode(Technology technology)
+        {
+            if (_technologyMap.TryGetValue(technology, out TechnologyNode node))
+            {
+                node.IsSelected = true;
+            }
+        }
+
         // 入节点树时就开始生成科技树
         public override void _EnterTree()
         {

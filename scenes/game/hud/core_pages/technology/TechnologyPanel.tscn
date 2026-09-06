@@ -1,22 +1,24 @@
 [gd_scene format=3 uid="uid://djnydnao4q68c"]
 
 [ext_resource type="Script" uid="uid://crd1bqwfwnwii" path="res://scenes/game/hud/core_pages/technology/TechnologyPanel.cs" id="1_trx47"]
-[ext_resource type="PackedScene" uid="uid://cjxu0rophttb7" path="res://scenes/game/hud/core_pages/technology/TechnologyInfoPanel.tscn" id="2_trx47"]
+[ext_resource type="PackedScene" uid="uid://cjxu0rophttb7" path="res://scenes/game/hud/core_pages/technology/technology_info/TechnologyInfoPanel.tscn" id="2_trx47"]
 [ext_resource type="PackedScene" uid="uid://b66bueqf6j210" path="res://scenes/game/hud/core_pages/technology/technology_tree/TechnologContainer.tscn" id="4_60cjw"]
 
-[node name="Technology" type="PanelContainer" unique_id=397733245]
+[node name="Technology" type="PanelContainer" unique_id=397733245 node_paths=PackedStringArray("TechnologyContainer")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_trx47")
+TechnologyContainer = NodePath("HBoxContainer/OperationLayout/TechnologContainer")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1814707426]
 layout_mode = 2
 theme_override_constants/separation = 0
 
 [node name="TechnologyInfo" parent="HBoxContainer" unique_id=1199862357 instance=ExtResource("2_trx47")]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 0
 

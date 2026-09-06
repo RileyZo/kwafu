@@ -8,7 +8,6 @@ namespace SunriseSunset
 	{
 		[Signal] public delegate void OpenTechnologyPageEventHandler(Technology technology);
 
-
 		[Export] public TabContainer PopoutTab;
 		[Export] public Label Title;
 		[Export] public Label SubTitle;
@@ -69,12 +68,12 @@ namespace SunriseSunset
 		}
 		public void ButtonToBuilding(Building building)
 		{
-			if (building is ResearchBuilding researchBuilding)
-			{
-				_technologyService.RegisterResearchBuilding(Build);
-			}
 			Build.SetBuildBuilding(building);
-		}
+            if (building is ResearchBuilding researchBuilding)
+            {
+                _technologyService.RegisterResearchBuilding(Build);
+            }
+        }
 		public void FocusChange(Build _build,Road _road,int _focusStatus) // 伪焦点更改
 		{
 			if (!DiscoverStartingPoint) // 没有迁入点时

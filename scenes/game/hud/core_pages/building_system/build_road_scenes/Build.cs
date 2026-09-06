@@ -30,7 +30,7 @@ namespace SunriseSunset
 		private float _BuildRadius = 0f; // 对外半径
 		public Vector2I Coordinates = Vector2I.Zero;
 		private RegionsService _regionService;
-		private MigrationRegion _region;
+		public MigrationRegion _region;
         public Data.Building DataBuilding;
 		public Definitions.Building DefinitionsBuilding;
 		public Technology CurrentTechnology;

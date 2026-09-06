@@ -10,6 +10,8 @@ namespace SunriseSunset
 	[GlobalClass]
 	public partial class TechnologyService : Node
 	{
+        [Signal] public delegate void ResearchBuidlingListChangedEventHandler(Build[] builds);
+
 		[Export(PropertyHint.Dir)] private string TechnologyResourcePath;
 
 		public readonly List<Technology> Technologies = [];
@@ -22,14 +24,24 @@ namespace SunriseSunset
             InitTechnologyResources();
         }
 
+        /// <summary>
+        /// 注册科技建筑。
+        /// </summary>
+        /// <param name="building">要注册的建筑</param>
         public void RegisterResearchBuilding(Build building)
         {
             _reaserchBuildings.Add(building);
+            EmitSignal(SignalName.ResearchBuidlingListChanged, _reaserchBuildings.ToArray());
         }
 
+        /// <summary>
+        /// 移除科技建筑。
+        /// </summary>
+        /// <param name="building">要移除的建筑</param>
         public void RemoveResearchBuilding(Build building)
         {
             _reaserchBuildings.Remove(building);
+            EmitSignal(SignalName.ResearchBuidlingListChanged, _reaserchBuildings.ToArray());
         }
 
         // 加载并初始化科技资源

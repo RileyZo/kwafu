@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://lecpwq4un5it"]
+
+[ext_resource type="Script" uid="uid://bskg4bcc5qqcf" path="res://scenes/game/hud/core_pages/technology/technology_info/BuildingInfo.cs" id="1_a0s62"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a0s62"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.43529412, 0.7647059, 0.8745098, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="BuildingInfo" type="PanelContainer" unique_id=646577961 node_paths=PackedStringArray("Icon", "NameLabel", "DescriptionLabel")]
+theme_override_styles/panel = SubResource("StyleBoxFlat_a0s62")
+script = ExtResource("1_a0s62")
+Icon = NodePath("MainLayout/TitleLayout/Icon")
+NameLabel = NodePath("MainLayout/TitleLayout/Name")
+DescriptionLabel = NodePath("MainLayout/Descript")
+
+[node name="MainLayout" type="VBoxContainer" parent="." unique_id=1797578539]
+layout_mode = 2
+
+[node name="TitleLayout" type="HBoxContainer" parent="MainLayout" unique_id=1567050697]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="MainLayout/TitleLayout" unique_id=374685581]
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="MainLayout/TitleLayout" unique_id=6093509]
+layout_mode = 2
+text = "建筑名称"
+
+[node name="Descript" type="Label" parent="MainLayout" unique_id=132908625]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "这是建筑的描述，通常建筑的名称都有很多各个字。"
+autowrap_mode = 3

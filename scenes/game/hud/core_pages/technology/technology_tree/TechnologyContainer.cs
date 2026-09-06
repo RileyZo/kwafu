@@ -9,6 +9,7 @@ namespace SunriseSunset
         [Signal] public delegate void NodeSelectedEventHandler(Technology technology);
         [Signal] public delegate void NodeSelectCancelEventHandler();
 
+        [Export] private TechnologyTree TechnologyTree;
         [Export] private ulong ClickThreshold = 200;
 
         private Vector2I _dragStartScroll;
@@ -93,5 +94,8 @@ namespace SunriseSunset
 
         // 关闭页面时取消选中
         public void OnPanelClosed() => EmitSignal(SignalName.NodeSelectCancel);
+
+        // 选中科技节点
+        public void SelectTechnologyNode(Technology technology) => TechnologyTree.SelectTechnologyNode(technology);
     }
 }

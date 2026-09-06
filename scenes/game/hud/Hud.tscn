@@ -88,9 +88,6 @@ metadata/_tab_index = 0
 [node name="Explore" parent="MainMargin/VBoxContainer/CorePages" unique_id=1594089492 instance=ExtResource("8_xh7x7")]
 visible = false
 layout_mode = 2
-_requiredGoods = Dictionary[ExtResource("9_tqdef"), int]({
-ExtResource("11_qky86"): 20
-})
 _preparationGoods = Dictionary[ExtResource("9_tqdef"), int]({
 ExtResource("11_qky86"): 10,
 ExtResource("12_s32v6"): 10,
@@ -122,3 +119,4 @@ layout_mode = 1
 [connection signal="NoticeShown" from="NoticeService" to="." method="OnNoticeShown"]
 [connection signal="CorePageSelected" from="MainMargin/VBoxContainer/FloatBarLayer/MainFloatBar" to="." method="SwitchPageTo"]
 [connection signal="ShowMenu" from="MainMargin/VBoxContainer/FloatBarLayer/MainFloatBar" to="Menu" method="show"]
+[connection signal="OpenTechnologyPage" from="MainMargin/VBoxContainer/CorePages/Manage" to="MainMargin/VBoxContainer/CorePages/Technology" method="OnOpenTechnologyPanel"]

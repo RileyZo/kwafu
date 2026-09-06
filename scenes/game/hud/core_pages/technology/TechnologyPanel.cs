@@ -1,10 +1,13 @@
 using Godot;
 using SunriseSunset;
+using SunriseSunset.Definitions;
 
 namespace SunriseSunset
 {
 	public partial class TechnologyPanel : Control
 	{
+        [Export] private TechnologyContainer TechnologyContainer;
+
         public override void _EnterTree()
         {
             CameraService cameraService = ServiceFinder.FindService<CameraService>(this);
@@ -22,6 +25,12 @@ namespace SunriseSunset
                     cameraService.UnlockTargetRotation();
                 }
             };
+        }
+
+        public void OnOpenTechnologyPanel(Technology technology)
+        {
+            Show();
+            TechnologyContainer.SelectTechnologyNode(technology);
         }
 	}
 }

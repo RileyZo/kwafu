@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://drvjc00dbkx17" path="res://scenes/game/hud/core_pages/technology/technology_tree/TechnologyNode.tscn" id="2_6ixt3"]
 [ext_resource type="Script" uid="uid://ce7a6wo6xj5m7" path="res://components/MouseDragComponent.cs" id="4_6ixt3"]
 
-[node name="TechnologContainer" type="ScrollContainer" unique_id=122109218]
+[node name="TechnologContainer" type="ScrollContainer" unique_id=122109218 node_paths=PackedStringArray("TechnologyTree")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -13,6 +13,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
 script = ExtResource("1_6ixt3")
+TechnologyTree = NodePath("SubViewportContainer/SubViewport/TechnologyTree")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=892020605]
 layout_mode = 2

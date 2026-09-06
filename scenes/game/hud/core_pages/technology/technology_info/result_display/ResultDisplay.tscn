@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://8jo1j05ou6h0"]
+
+[ext_resource type="Script" uid="uid://dcmsnqhjmjbnu" path="res://scenes/game/hud/core_pages/technology/technology_info/result_display/TechnologyResultsDisplay.cs" id="1_hg28d"]
+[ext_resource type="PackedScene" uid="uid://lecpwq4un5it" path="res://scenes/game/hud/core_pages/technology/technology_info/BuildingInfo.tscn" id="2_1hl34"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ee54h"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.43529412, 0.7647059, 0.8745098, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="ResultDisplay" type="PanelContainer" unique_id=808444547 node_paths=PackedStringArray("ResultContainer")]
+theme_override_styles/panel = SubResource("StyleBoxFlat_ee54h")
+script = ExtResource("1_hg28d")
+BuildingInfoScene = ExtResource("2_1hl34")
+ResultContainer = NodePath("MainLayout/ResultContainer")
+
+[node name="MainLayout" type="VBoxContainer" parent="." unique_id=1446421439]
+layout_mode = 2
+
+[node name="ResultTitle" type="Label" parent="MainLayout" unique_id=746091641]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "研究成果"
+
+[node name="ResultContainer" type="VBoxContainer" parent="MainLayout" unique_id=1698767377]
+layout_mode = 2
