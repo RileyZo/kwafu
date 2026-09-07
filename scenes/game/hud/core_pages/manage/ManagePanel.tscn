@@ -492,7 +492,7 @@ size_flags_horizontal = 3
 
 [node name="ManageTab" type="TabContainer" parent="MainOperationPanel" unique_id=2118922607]
 layout_mode = 2
-current_tab = 2
+current_tab = 1
 tab_0/title = "建筑图"
 tab_1/title = "物资列表"
 tab_2/title = "迁徙队伍"
@@ -507,7 +507,6 @@ metadata/_tab_index = 0
 metadata/_tab_name = "建筑图"
 
 [node name="SuppliesList" type="VBoxContainer" parent="MainOperationPanel/ManageTab" unique_id=968036223 node_paths=PackedStringArray("SuppliesItemList", "RegionNameLabel", "PopulationLabel")]
-visible = false
 layout_mode = 2
 script = ExtResource("7_emki0")
 SuppliesItemList = NodePath("SuppliesPanel/MaterialsList")
@@ -538,6 +537,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="Migrationteam" type="VBoxContainer" parent="MainOperationPanel/ManageTab" unique_id=312776037 node_paths=PackedStringArray("RegionNameLabel", "RegionInfoLabel", "RegionSuppliesList", "TeamSuppliesList", "_continueButton")]
+visible = false
 layout_mode = 2
 script = ExtResource("8_u22cq")
 RegionNameLabel = NodePath("Migrationteam/Region/VBoxContainer/RegionNameLabel")

@@ -92,7 +92,7 @@ namespace SunriseSunset
 					{
 						case LivingBuilding livingBuilding:
 							float Lresult = 0;
-							foreach(var (_k,_v) in v.DefinitionsBuilding.BonusCalculators)
+							foreach(var (_k,_v) in v.DefinitionsBuilding?.BonusCalculators)
 							{
 								Lresult += _k.CalculateBonus(_region,v.NeighborBuild.Select(build => build.DefinitionsBuilding).ToArray()) * _v;
 							}
@@ -100,6 +100,7 @@ namespace SunriseSunset
 							break;
 						case WarehouseBuilding warehouseBuilding:
 							float Wresult = 0;
+							if(v.DefinitionsBuilding.BonusCalculators == null){_Capacity += 100;continue;}
 							foreach(var (_k,_v) in v.DefinitionsBuilding.BonusCalculators)
 							{
 								Wresult += _k.CalculateBonus(_region,v.NeighborBuild.Select(build => build.DefinitionsBuilding).ToArray()) * _v;

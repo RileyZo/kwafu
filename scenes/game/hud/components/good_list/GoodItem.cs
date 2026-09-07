@@ -16,6 +16,11 @@ namespace SunriseRunset
             ShowGoodName(good.Icon, good.Name);
             CountLabel.Text = count.ToString();
         }
+        public void ShowGoodAndCountMax(Good good, int count,int MaxCapacity)
+        {
+            ShowGoodName(good.Icon, good.Name);
+            CountLabel.Text = count + "/" + MaxCapacity;
+        }
 
         public void ShowDeliveryProgress(Good good, int totalCount, int deliveredCount)
         {

@@ -23,6 +23,20 @@ namespace SunriseRunset
                 item.ShowGoodAndCount(good, count);
             }
         }
+        /// <summary>
+        /// 显示物品图标、名称和数量。
+        /// </summary>
+        /// <param name="goods"></param>
+        public void ShowGoodsAndCountMax(Dictionary<Good, int> goods,int MaxCapacity)
+        {
+            if (goods == null) return;
+            ClearChildren();
+            foreach ((Good good, int count) in goods)
+            {
+                GoodItem item = InstantiateMaterialItem();
+                item.ShowGoodAndCountMax(good, count,MaxCapacity);
+            }
+        }
 
         /// <summary>
         /// 显示物品的提交情况。未提交字典或其键为空时视为提交完成。

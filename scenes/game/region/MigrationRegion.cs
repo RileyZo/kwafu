@@ -43,12 +43,12 @@ namespace SunriseSunset
 		/// <summary>
 		/// 区域的当前最大人口。
 		/// </summary>
-		public int MaxPopulation { get; set; } = 0;
+		public int MaxPopulation { get; set; } = 3;
 
         /// <summary>
 		/// 区域的资源上限。
 		/// </summary>
-        public int MaxCapacity { get; set; } = 0;
+        public int MaxCapacity { get; set; } = 100;
 
 		/// <summary>
 		/// 区域的当前生命时长。

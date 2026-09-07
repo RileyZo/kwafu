@@ -92,7 +92,7 @@ namespace SunriseSunset
         /// <param name="goods">物资字典，键为物资定义，值为数量</param>
         private void UpdateSuppliesList(Dictionary<Good, int> goods)
         {
-            SuppliesItemList.ShowGoodsAndCount(goods);
+            SuppliesItemList.ShowGoodsAndCountMax(goods,_currentRegion.MaxCapacity);
         }
     }
 }
