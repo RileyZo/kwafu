@@ -44,7 +44,7 @@ namespace SunriseSunset
         }
         public override void _Process(double delta)
         {
-            UpdateSuppliesDisplay(); // 每帧都执行，60fps就是每秒60次
+            UpdateSuppliesDisplay();
         }
         public override void _ExitTree()
         {
@@ -82,7 +82,7 @@ namespace SunriseSunset
             _currentRegion = region;
 
             RegionNameLabel.Text = $"区域 {region.Id}";
-            PopulationLabel.Text = $"人口: {region.Population}";
+            PopulationLabel.Text = $"人口: {region.MaxPopulation}";
             UpdateSuppliesList(region.Goods);
         }
 

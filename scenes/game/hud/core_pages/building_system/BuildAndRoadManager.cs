@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Godot;
 using SunriseSunset;
+using SunriseSunset.Definitions;
 using static SunriseSunset.MainInteraction;
 
 namespace SunriseSunset
@@ -27,6 +29,7 @@ namespace SunriseSunset
 		private float MaxLeftPosition;
 		private float MaxRightPosition;
 		private float MaxDownPosition;
+		public MigrationRegion _region;
 		public override void _Ready()
 		{
 			_BuildPool = GetNode<BuildPool>("BuildPool");
@@ -75,6 +78,58 @@ namespace SunriseSunset
 			
 			_BuildPool.SubscribeChildSignal();
 			_RoadPool.SubscribeChildSignal();
+		}
+		public void UpdateAreaInformation(MigrationRegion _region)
+		{
+			int _Population = _region.BasePopulation; // 计算提供
+			int _Capacity = _region.BaseCapacity;
+			foreach (var (k,v) in IDToBuild)
+			{
+				if(!v.Function)continue;
+				if(v.DefinitionsBuilding != null)
+				{
+					switch (v.DefinitionsBuilding)
+					{
+						case LivingBuilding livingBuilding:
+							float Lresult = 0;
+							foreach(var (_k,_v) in v.DefinitionsBuilding.BonusCalculators)
+							{
+								Lresult += _k.CalculateBonus(_region,v.NeighborBuild.Select(build => build.DefinitionsBuilding).ToArray()) * _v;
+							}
+							_Population += (int)Mathf.Lerp(livingBuilding.BaseResidence, livingBuilding.MaxResidence, Lresult);
+							break;
+						case WarehouseBuilding warehouseBuilding:
+							float Wresult = 0;
+							foreach(var (_k,_v) in v.DefinitionsBuilding.BonusCalculators)
+							{
+								Wresult += _k.CalculateBonus(_region,v.NeighborBuild.Select(build => build.DefinitionsBuilding).ToArray()) * _v;
+							}
+							_Capacity += (int)Mathf.Lerp(warehouseBuilding.BaseCapacity, warehouseBuilding.MaxCapacity, Wresult);
+							break;
+						default:
+							break;
+					}
+				}
+			}
+			_region.MaxPopulation = _Population;
+			_region.MaxCapacity = _Capacity;
+
+			int _UsedPopulation = 0; // 计算消耗
+			foreach (var (k,v) in IDToBuild)
+			{
+				if(v.DefinitionsBuilding != null)
+				{
+					switch (v.DefinitionsBuilding)
+					{
+						case ProductionBuilding productionBuilding:
+							_UsedPopulation += productionBuilding.MaxWoker;
+							break;
+						default:
+							break;
+					}
+				}
+			}
+			_region.UsedPopulation = _UsedPopulation;
 		}
 		public void MaxPositon(Vector2 Vec) // 收集最远点，用于适配视角
 		{

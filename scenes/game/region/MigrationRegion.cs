@@ -13,6 +13,8 @@ namespace SunriseSunset
 		[Signal] public delegate void GoodsChangedEventHandler();
 
 		[Export] private Timer AliveTimer;
+        [Export] public int BasePopulation;
+        [Export] public int BaseCapacity;
 
 		/// <summary>
 		/// 建造节点图。
@@ -34,10 +36,19 @@ namespace SunriseSunset
 		/// </summary>
 		public float MaxAliveTime { get; set; } = 3600.0f;
 
-		/// <summary>
-		/// 区域的当前人口。
+        /// <summary>
+		/// 区域的当前已使用人口。
 		/// </summary>
-		public int Population { get; private set; }
+		public int UsedPopulation { get; set; } = 0;
+		/// <summary>
+		/// 区域的当前最大人口。
+		/// </summary>
+		public int MaxPopulation { get; set; } = 0;
+
+        /// <summary>
+		/// 区域的资源上限。
+		/// </summary>
+        public int MaxCapacity { get; set; } = 0;
 
 		/// <summary>
 		/// 区域的当前生命时长。
@@ -92,7 +103,6 @@ namespace SunriseSunset
 		{
 			RegionName = data.Name;
 			Id = data.Id;
-			Population = data.Population;
 		}
 
 		/// <summary>
@@ -102,6 +112,14 @@ namespace SunriseSunset
 		{
 			CurrentAliveTime++;
 		}
+
+        /// <summary>
+        /// 更新区域信息。
+        /// </summary>
+        public void UpdateAreaInformation()
+        {
+            BuildingGraph.UpdateAreaInformation();
+        }
 
         /// <summary>
         /// 检查是否有足够数量的特定物资。
@@ -140,23 +158,42 @@ namespace SunriseSunset
         /// <summary>
         /// 增加区域物资。
         /// </summary>
-        public void AddGood(Good good, int amount = 1)
+        public bool AddGood(Good good, int amount = 1)
         {
+            bool isOverflow;
             if (good == null || amount <= 0)
             {
-                return;
+                return false;
             }
-
             if (Goods.TryGetValue(good, out int currentAmount))
             {
-                Goods[good] = currentAmount + amount;
+                if(currentAmount + amount <= MaxCapacity)
+                {
+                    Goods[good] = currentAmount + amount;
+                    isOverflow = true;
+                }
+                else
+                {
+                    Goods[good] = MaxCapacity;
+                    isOverflow = false;
+                }
             }
             else
             {
-                Goods.Add(good, amount);
+                if(amount <= MaxCapacity)
+                {
+                    Goods.Add(good, amount);
+                    isOverflow = true;
+                }
+                else
+                {
+                    Goods.Add(good, MaxCapacity);
+                    isOverflow = false;
+                }
+                
             }
-
             EmitSignal(SignalName.GoodsChanged);
+            return isOverflow;
         }
 
         /// <summary>
@@ -187,11 +224,12 @@ namespace SunriseSunset
         /// <summary>
         /// 批量增加区域物资。
         /// </summary>
-        public void AddGoods(Dictionary<Good, int> good)
+        public bool AddGoods(Dictionary<Good, int> good)
         {
+            bool isOverflow = true;
             if (good == null || good.Count == 0)
             {
-                return;
+                return false;
             }
 
             foreach (var kvp in good)
@@ -200,18 +238,34 @@ namespace SunriseSunset
                 {
                     continue;
                 }
-
                 if (Goods.TryGetValue(kvp.Key, out int currentAmount))
                 {
-                    Goods[kvp.Key] = currentAmount + kvp.Value;
+                    
+                    if(currentAmount + kvp.Value <= MaxCapacity)
+                    {
+                        Goods[kvp.Key] = currentAmount + kvp.Value;
+                    }
+                    else
+                    {
+                        Goods[kvp.Key] = MaxCapacity;
+                        isOverflow = false;
+                    }
                 }
                 else
                 {
-                    Goods.Add(kvp.Key, kvp.Value);
+                    if(kvp.Value <= MaxCapacity)
+                    {
+                        Goods.Add(kvp.Key, kvp.Value);
+                    }
+                    else
+                    {
+                        Goods.Add(kvp.Key, MaxCapacity);
+                        isOverflow = false;
+                    }
                 }
             }
-
             EmitSignal(SignalName.GoodsChanged);
+            return isOverflow;
         }
 
         /// <summary>

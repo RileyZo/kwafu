@@ -22,6 +22,7 @@ namespace SunriseSunset
 		public bool Function = false; // 建筑功能可以启用
 		public bool TryWork = false; // 尝试生产（如果可以生产）
 		public bool Working = false; // 是否正在生产或研究（如果可以生产或研究）
+		public bool NeedSingleSettlement = false; // 是否需要进行结算
 		private TextureRect _Icon;
 		private Panel _Panel;
 		private TextureRect _TopRightIcon;
@@ -105,13 +106,18 @@ namespace SunriseSunset
 		}
 		public void OnProductionTimerTimeout() // 单次生产结算
 		{
+			NeedSingleSettlement = true; // 资源是否需要结算
 			if (DefinitionsBuilding is ProductionBuilding productionBuilding)
 			{
-				_regionService.CurrentRegion.AddGoods(productionBuilding.OutputMatters);
+				if (!_region.AddGoods(productionBuilding.OutputMatters))
+				{
+					TryWork = false;
+					EmitSignal(SignalName.UpdateInfo);
+				}
 			}
 			else if(DefinitionsBuilding is AccessPoint accessPoint)
 			{
-				_regionService.CurrentRegion.AddGoods(accessPoint.OutputMatters);
+				_region.AddGoods(accessPoint.OutputMatters);
 				TryWork = false;
 			}
 			Working = false;
@@ -135,6 +141,7 @@ namespace SunriseSunset
 			_Icon.Texture = DefinitionsBuilding.Texture;
 			_Icon.SelfModulate = new Color(1,1,1,1f);
 			Function = true;
+			_region = _regionService.CurrentRegion;
 			EmitSignal(SignalName.DiscoverStartingPoint);
 			EmitSignal(SignalName.ReDraw);
 			EmitSignal(SignalName.UpdateInfo);
@@ -142,6 +149,7 @@ namespace SunriseSunset
 			{
 				_road.OnTimerTimeout();
 			}
+			_region.UpdateAreaInformation();
 		}
 		public void SetBuildBuilding(Definitions.Building building) // 新建建筑
 		{
@@ -154,6 +162,7 @@ namespace SunriseSunset
 			_Icon.SelfModulate = new Color(1,1,1,0.5f);
 			_Timer.Start();
 			EmitSignal(SignalName.UpdateInfo);
+			_region.UpdateAreaInformation();
 		}
 		public void OnTimerTimeout()
 		{
@@ -163,6 +172,7 @@ namespace SunriseSunset
 			ChangedWorking();
 			EmitSignal(SignalName.UpdateInfo);
 			EmitSignal(SignalName.ReDraw);
+			_region.UpdateAreaInformation();
 		}
 		public void DemolishBuildBuilding() // 销毁建筑
 		{
@@ -176,6 +186,7 @@ namespace SunriseSunset
 			_Icon.Texture = null;
 			EmitSignal(SignalName.UpdateInfo);
 			EmitSignal(SignalName.ReDraw);
+			_region.UpdateAreaInformation();
 		}
 		public void OnGuiInput(InputEvent evt)
 		{

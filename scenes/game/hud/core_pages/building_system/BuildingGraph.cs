@@ -20,6 +20,7 @@ namespace SunriseSunset
 		private float UDMargin = 400;
 		private float LRMargin = 800;
 		public bool DiscoverStartingPoint = false;
+		public MigrationRegion _region;
 		public override void _Ready()
 		{
 			_ScrollContainer = GetNode<ScrollContainer>("ScrollContainer");
@@ -36,6 +37,10 @@ namespace SunriseSunset
 		public void SetBuildGraph(string json) // 载入指定的建造节点图
 		{
 			BuildAndRoadManagerNode.SetBuildGraph(json);
+		}
+		public void UpdateAreaInformation()
+		{
+			BuildAndRoadManagerNode.UpdateAreaInformation(_region);
 		}
 		public void FocusChangeToBuild(Build build) // 更改伪焦点
 		{

@@ -65,23 +65,13 @@ namespace SunriseSunset
 		public void TextSynthesize(Build build)
 		{
 			var region = _regionService.CurrentRegion;
-			var goods = region.Goods;
-			Dictionary<Good, int> regionGoods = _regionService.CurrentRegion.Goods;
 			AllowBuilding = true;
 			string _Str ="";
 			foreach (var (k,v) in _Res.Materials) // 物资
 			{
-				if(regionGoods.TryGetValue(k, out int count))
+				if(region.HasEnoughGood(k,v))
 				{
-					if(count>v)
-					{
-						_Str += TextColor(true);
-					}
-					else 
-					{
-						AllowBuilding = false;
-						_Str += TextColor(false);
-					}
+					_Str += TextColor(true);
 				}
 				else
 				{
@@ -111,6 +101,20 @@ namespace SunriseSunset
 				AllowBuilding = false;
 				_Str += TextColor(false);
 				_Str += "无法从迁入点到达该处\n";
+			}
+			if(_Res is ProductionBuilding productionBuilding) // 人口
+			{
+				if (productionBuilding.MaxWoker + region.UsedPopulation > region.MaxPopulation)
+				{
+					AllowBuilding = false;
+					_Str += TextColor(false);
+					_Str += "可用人口不足 "+productionBuilding.MaxWoker+"\n";
+				}
+				else
+				{
+					_Str += TextColor(true);
+					_Str += "占用人口 "+productionBuilding.MaxWoker+"\n";
+				}
 			}
 			if(false) // 科技
 			{

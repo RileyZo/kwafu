@@ -11,6 +11,8 @@
 [node name="Region" type="Node" unique_id=1644781035 node_paths=PackedStringArray("AliveTimer")]
 script = ExtResource("1_315ce")
 AliveTimer = NodePath("UpdateTimer")
+BasePopulation = 3
+BaseCapacity = 100
 Goods = Dictionary[ExtResource("2_qupv2"), int]({
 ExtResource("3_xfrtd"): 90,
 ExtResource("4_0lkpr"): 90,
