@@ -142,6 +142,7 @@ namespace SunriseSunset
 			_Icon.SelfModulate = new Color(1,1,1,1f);
 			Function = true;
 			_region = _regionService.CurrentRegion;
+			_region.UpdateAreaInformation();
 			EmitSignal(SignalName.DiscoverStartingPoint);
 			EmitSignal(SignalName.ReDraw);
 			EmitSignal(SignalName.UpdateInfo);
@@ -149,7 +150,6 @@ namespace SunriseSunset
 			{
 				_road.OnTimerTimeout();
 			}
-			_region.UpdateAreaInformation();
 		}
 		public void SetBuildBuilding(Definitions.Building building) // 新建建筑
 		{
@@ -161,8 +161,8 @@ namespace SunriseSunset
 			_TopRightIcon.Visible = true;
 			_Icon.SelfModulate = new Color(1,1,1,0.5f);
 			_Timer.Start();
-			EmitSignal(SignalName.UpdateInfo);
 			_region.UpdateAreaInformation();
+			EmitSignal(SignalName.UpdateInfo);
 		}
 		public void OnTimerTimeout()
 		{
@@ -170,9 +170,9 @@ namespace SunriseSunset
 			_Icon.SelfModulate = new Color(1,1,1,1f);
 			Function = true;
 			ChangedWorking();
+			_region.UpdateAreaInformation();
 			EmitSignal(SignalName.UpdateInfo);
 			EmitSignal(SignalName.ReDraw);
-			_region.UpdateAreaInformation();
 		}
 		public void DemolishBuildBuilding() // 销毁建筑
 		{
@@ -184,9 +184,9 @@ namespace SunriseSunset
 			Function = false;
 			DefinitionsBuilding = null;
 			_Icon.Texture = null;
+			_region.UpdateAreaInformation();
 			EmitSignal(SignalName.UpdateInfo);
 			EmitSignal(SignalName.ReDraw);
-			_region.UpdateAreaInformation();
 		}
 		public void OnGuiInput(InputEvent evt)
 		{

@@ -1,3 +1,4 @@
+using System.Linq;
 using Godot;
 using Godot.Collections;
 using SunriseSunset;
@@ -109,7 +110,21 @@ namespace SunriseSunset
 
 			DemolishTrue = false; // 上锁
 			BuildButtonDemolish.Text = "拆除";
-
+			
+			if(build.DefinitionsBuilding is LivingBuilding _livingBuilding)
+			{
+				float result = 0;
+				foreach(var (_k,_v) in build.DefinitionsBuilding?.BonusCalculators)
+				{
+					result += _k.CalculateBonus(build._region,build.NeighborBuild.Select(build => build.DefinitionsBuilding).ToArray()) * _v;
+				}
+				result = (int)Mathf.Lerp(_livingBuilding.BaseResidence, _livingBuilding.MaxResidence, result);
+				if (build._region.MaxPopulation - result < build._region.UsedPopulation)
+				{
+					BuildButtonDemolish.Disabled = true;
+					BuildButtonDemolish.Text = "人口占用";
+				}
+			}
 		}
 		public string ProductionTextSynthesize(Build build) // 生产配方的文本合成
 		{
