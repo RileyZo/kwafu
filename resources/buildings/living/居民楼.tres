@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://chmituk7dto6l" path="res://resources/definitions/buildings/LivingBuilding.cs" id="1_gv3wn"]
 [ext_resource type="Resource" uid="uid://bquj7n2ditb0h" path="res://resources/goods/matters/点火工具.tres" id="1_okxhu"]
+[ext_resource type="Texture2D" uid="uid://c21lq1msagpud" path="res://resources/buildings/icon/居民楼.png" id="1_qrqdb"]
 [ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/树木.tres" id="2_qrqdb"]
 [ext_resource type="Resource" uid="uid://b2v0cjpfksgt" path="res://resources/goods/matters/树脂.tres" id="3_llqkr"]
 
@@ -9,6 +10,7 @@
 script = ExtResource("1_gv3wn")
 BaseResidence = 30
 MaxResidence = 60
+Icon = ExtResource("1_qrqdb")
 Name = "居民楼"
 Summary = "增加人口上限"
 Description = "无法在热段建造；
