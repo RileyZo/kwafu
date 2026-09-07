@@ -11,6 +11,8 @@ namespace SunriseSunset
 	public partial class TechnologyService : Node
 	{
         [Signal] public delegate void ResearchBuidlingListChangedEventHandler(Build[] builds);
+        [Signal] public delegate void StartResearchEventHandler(Technology technology, Build building);
+        [Signal] public delegate void CancelResearchEventHandler(Technology technology);
 
 		[Export(PropertyHint.Dir)] private string TechnologyResourcePath;
 
@@ -42,6 +44,16 @@ namespace SunriseSunset
         {
             _reaserchBuildings.Remove(building);
             EmitSignal(SignalName.ResearchBuidlingListChanged, _reaserchBuildings.ToArray());
+        }
+
+        public void StartResearchTechnology(Technology technology, Build building)
+        {
+            EmitSignal(SignalName.StartResearch, technology, building);
+        }
+
+        public void CancelResearchTechnology(Technology technology)
+        {
+            EmitSignal(SignalName.CancelResearch, technology);
         }
 
         // 加载并初始化科技资源

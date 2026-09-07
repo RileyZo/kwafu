@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://drvjc00dbkx17"]
 
 [ext_resource type="Script" uid="uid://oqsmcsmoc2hr" path="res://scenes/game/hud/core_pages/technology/technology_tree/TechnologyNode.cs" id="1_0mp4b"]
-[ext_resource type="Texture2D" uid="uid://civf12vh6iguh" path="res://resources/technology/icons/手工木匠-Aranagraphics.png" id="2_hw081"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ejbi6"]
 
@@ -13,11 +12,12 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dkblj"]
 
-[node name="TechnologyNode" type="Node2D" unique_id=1322572589 node_paths=PackedStringArray("Icon", "Button")]
+[node name="TechnologyNode" type="Node2D" unique_id=1322572589 node_paths=PackedStringArray("Icon", "Button", "DeliveryTimer")]
 script = ExtResource("1_0mp4b")
 Icon = NodePath("Sprite2D")
 IconSize = 64.0
 Button = NodePath("Button")
+DeliveryTimer = NodePath("DeliveryTimer")
 LockingModulate = Color(0.38170338, 0.38170323, 0.3817031, 1)
 UnlockingColor = Color(0.9529412, 0.52156866, 0.09411765, 1)
 OutlineRadius = 54.0
@@ -30,7 +30,6 @@ SelectColor = Color(0.43529412, 0.7647059, 0.8745098, 1)
 SelectWidth = 1.5
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2026322650]
-texture = ExtResource("2_hw081")
 
 [node name="Button" type="Button" parent="." unique_id=1800227692]
 anchors_preset = 15
@@ -43,3 +42,7 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_5k70r")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_s7tb3")
 theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_q1evr")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_dkblj")
+
+[node name="DeliveryTimer" type="Timer" parent="." unique_id=698846745]
+
+[connection signal="timeout" from="DeliveryTimer" to="." method="OnDeliveryTimerTimeout"]

@@ -34,14 +34,19 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="ResearchPanel" type="PanelContainer" unique_id=1345143337 node_paths=PackedStringArray("NecessaryStationIcon", "NecessaryStationName", "StationOption", "ResearchButton", "CancelResearchButton", "ResearchProgress")]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ejbi6"]
+
+[node name="ResearchPanel" type="PanelContainer" unique_id=1345143337 node_paths=PackedStringArray("NecessaryStationIcon", "NecessaryStationName", "StationOption", "LockingPormpt", "ResearchButtonContainer", "CancelResearchButton", "ContinueResearchButton", "UnlockedPrompt", "ResearchProgress")]
 theme_override_styles/panel = SubResource("StyleBoxFlat_k853w")
 script = ExtResource("1_ynuoe")
 NecessaryStationIcon = NodePath("MainLayout/NecessaryStation/Layout/NecessaryStation/StationIcon")
 NecessaryStationName = NodePath("MainLayout/NecessaryStation/Layout/NecessaryStation/StationName")
-StationOption = NodePath("MainLayout/Research/Layout/ResearchButtonLayout/StationOption")
-ResearchButton = NodePath("MainLayout/Research/Layout/ResearchButtonLayout/ResearchButton")
-CancelResearchButton = NodePath("MainLayout/Research/Layout/CancelResearch")
+StationOption = NodePath("MainLayout/Research/Layout/OperationTab/ResearchButtonLayout/StationOption")
+LockingPormpt = NodePath("MainLayout/Research/Layout/OperationTab/LockingPrompt")
+ResearchButtonContainer = NodePath("MainLayout/Research/Layout/OperationTab/ResearchButtonLayout")
+CancelResearchButton = NodePath("MainLayout/Research/Layout/OperationTab/CancelResearch")
+ContinueResearchButton = NodePath("MainLayout/Research/Layout/OperationTab/ContinueResearch")
+UnlockedPrompt = NodePath("MainLayout/Research/Layout/OperationTab/UnlockedPrompt")
 ResearchProgress = NodePath("MainLayout/Research/Layout/ResearchProgress")
 
 [node name="MainLayout" type="VBoxContainer" parent="." unique_id=822249245]
@@ -91,22 +96,55 @@ visible = false
 layout_mode = 2
 max_value = 1.0
 
-[node name="ResearchButtonLayout" type="HBoxContainer" parent="MainLayout/Research/Layout" unique_id=1300040655]
+[node name="OperationTab" type="TabContainer" parent="MainLayout/Research/Layout" unique_id=1130723691]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ejbi6")
+current_tab = 0
+tabs_visible = false
+
+[node name="LockingPrompt" type="Button" parent="MainLayout/Research/Layout/OperationTab" unique_id=1517097821]
+layout_mode = 2
+disabled = true
+text = "未研究前置科技"
+metadata/_tab_index = 0
+
+[node name="ResearchButtonLayout" type="HBoxContainer" parent="MainLayout/Research/Layout/OperationTab" unique_id=1300040655]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 12
+metadata/_tab_index = 1
 
-[node name="StationOption" type="OptionButton" parent="MainLayout/Research/Layout/ResearchButtonLayout" unique_id=530718945]
+[node name="StationOption" type="OptionButton" parent="MainLayout/Research/Layout/OperationTab/ResearchButtonLayout" unique_id=530718945]
 layout_mode = 2
 size_flags_horizontal = 3
+selected = 0
+item_count = 1
+popup/item_0/text = "无可用建筑"
+popup/item_0/id = 0
 
-[node name="ResearchButton" type="Button" parent="MainLayout/Research/Layout/ResearchButtonLayout" unique_id=153953871]
+[node name="ResearchButton" type="Button" parent="MainLayout/Research/Layout/OperationTab/ResearchButtonLayout" unique_id=153953871]
 layout_mode = 2
 text = "开始研究"
 
-[node name="CancelResearch" type="Button" parent="MainLayout/Research/Layout" unique_id=924628770]
+[node name="CancelResearch" type="Button" parent="MainLayout/Research/Layout/OperationTab" unique_id=924628770]
 visible = false
 layout_mode = 2
 text = "取消研究"
+metadata/_tab_index = 2
 
-[connection signal="pressed" from="MainLayout/Research/Layout/ResearchButtonLayout/ResearchButton" to="." method="OnResearchButtonPressed"]
-[connection signal="pressed" from="MainLayout/Research/Layout/CancelResearch" to="." method="OnCancelResearchButtonPressed"]
+[node name="ContinueResearch" type="Button" parent="MainLayout/Research/Layout/OperationTab" unique_id=1271522822]
+visible = false
+layout_mode = 2
+text = "继续研究"
+metadata/_tab_index = 3
+
+[node name="UnlockedPrompt" type="Button" parent="MainLayout/Research/Layout/OperationTab" unique_id=1617324224]
+visible = false
+layout_mode = 2
+disabled = true
+text = "科技已研究"
+metadata/_tab_index = 4
+
+[connection signal="pressed" from="MainLayout/Research/Layout/OperationTab/ResearchButtonLayout/ResearchButton" to="." method="OnResearchButtonPressed"]
+[connection signal="pressed" from="MainLayout/Research/Layout/OperationTab/CancelResearch" to="." method="OnCancelResearchButtonPressed"]
+[connection signal="pressed" from="MainLayout/Research/Layout/OperationTab/ContinueResearch" to="." method="OnResearchButtonPressed"]

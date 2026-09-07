@@ -32,6 +32,20 @@ namespace SunriseSunset
         public override void _EnterTree()
         {
             _technologyService = ServiceFinder.FindService<TechnologyService>(this);
+            _technologyService.StartResearch += (technology, building) =>
+            {
+                if (_technologyMap.TryGetValue(technology, out TechnologyNode node))
+                {
+                    node.ResearchStart(building);
+                }
+            };
+            _technologyService.CancelResearch += (technology) =>
+            {
+                if (_technologyMap.TryGetValue(technology, out TechnologyNode node))
+                {
+                    node.ResearchCancel();
+                }
+            };
             DrawTechnologyTree();
         }
 

@@ -12,6 +12,7 @@ namespace SunriseSunset
 		[Export] private Sprite2D Icon;
 		[Export] private float IconSize;
 		[Export] private Button Button;
+		[Export] private Timer DeliveryTimer;
 
 		[ExportGroup("Unlock")]
 		[Export] private Color LockingModulate;
@@ -58,6 +59,7 @@ namespace SunriseSunset
 				_resource = value;
 				_resource.OnStateChanged += QueueRedraw;
 				_resource.OnDeliverySuccessed += QueueRedraw;
+				_resource.OnUnlocked += OnResearchCompleted;
                 Icon.Texture = value.Icon;
 				float scale = IconSize / Icon.Texture?.GetSize().X ?? 1.0f;
 				Icon.Scale = new Vector2(scale, scale);
@@ -81,6 +83,7 @@ namespace SunriseSunset
 		private bool _isHover = false;
 		private bool _isSelected = false;
 		private Technology _resource;
+		private Build _researchBuilding;
 		private Vector2 _frontierNodePosition;
 
         public override void _EnterTree()
@@ -165,5 +168,39 @@ namespace SunriseSunset
 				);
 			}
         }
+
+		public void ResearchStart(Build building)
+		{
+			_researchBuilding = building;
+			building.CurrentTechnology = _resource;
+			_resource.StartUnlock();
+			DeliveryTimer.Start();
+		}
+
+		public void OnDeliveryTimerTimeout()
+		{
+			if (_researchBuilding.ResearchDeduct(_resource))
+			{
+				_resource.DeliveryMaterials(_resource.NextDeliveryMaterial);
+			}
+		}
+
+		public void OnResearchCompleted()
+		{
+			QueueRedraw();
+			DeliveryTimer.Stop();
+			_researchBuilding.CurrentTechnology = null;
+			_researchBuilding = null;
+		}
+
+		public void ResearchCancel()
+		{
+			if (_researchBuilding != null)
+			{
+				DeliveryTimer.Stop();
+				_researchBuilding.CurrentTechnology = null;
+				_researchBuilding = null;
+			}
+		}
 	}
 }

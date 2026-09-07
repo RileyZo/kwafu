@@ -7,9 +7,6 @@ namespace SunriseSunset
 {
     public partial class TechnologyInfo : PanelContainer
     {
-        [Signal] public delegate void ResearchStartEventHandler(Technology technology, Build building);
-        [Signal] public delegate void ResearchCancelEventHandler(Technology technology, Build building);
-
         [Export] private Label NameLabel;
         [Export] private TechnologyMaterialsDisplay MaterialsDisplay { get; set; }
         [Export] private TechnologyResultsDisplay ResultsDisplay { get; set; }
@@ -90,7 +87,7 @@ namespace SunriseSunset
                 return;
             }
 
-            EmitSignal(SignalName.ResearchStart, _currentShowTechnolgy, building);
+            _technologyService.StartResearchTechnology(_currentShowTechnolgy, building);
         }
 
         /// <summary>
@@ -101,7 +98,7 @@ namespace SunriseSunset
             Build building = ResearchPanel?.GetSelectedBuilding();
             if (building == null) return;
 
-            EmitSignal(SignalName.ResearchCancel, _currentShowTechnolgy, building);
+            _technologyService.CancelResearchTechnology(_currentShowTechnolgy);
         }
     }
 }

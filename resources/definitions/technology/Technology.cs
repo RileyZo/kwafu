@@ -83,9 +83,12 @@ namespace SunriseSunset.Definitions
 		/// </summary>
 		public void StartUnlock()
 		{
-            UndeliveredMaterials = ResearchMaterials.Duplicate();
-			NextDeliveryMaterial = UndeliveredMaterials.First().Key;
-            State = LockState.Unlocking;
+			if (State == LockState.Unlockable)
+			{
+				UndeliveredMaterials = ResearchMaterials.Duplicate();
+				NextDeliveryMaterial = UndeliveredMaterials.First().Key;
+				State = LockState.Unlocking; 
+			}
         }
 
 		/// <summary>

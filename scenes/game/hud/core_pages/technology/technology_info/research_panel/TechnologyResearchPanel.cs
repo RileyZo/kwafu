@@ -13,12 +13,16 @@ namespace SunriseSunset
         [Export] private TextureRect NecessaryStationIcon;
         [Export] private Label NecessaryStationName;
         [Export] private OptionButton StationOption;
-        [Export] private Button ResearchButton;
+        [Export] private Button LockingPormpt;
+        [Export] private HBoxContainer ResearchButtonContainer;
         [Export] private Button CancelResearchButton;
+        [Export] private Button ContinueResearchButton;
+        [Export] private Button UnlockedPrompt;
         [Export] private ProgressBar ResearchProgress;
 
         private Build[] _researchBuildings;
         private Technology _currentTechnology;
+        private bool _isResearching;
 
         /// <summary>
         /// 显示研究相关信息。
@@ -28,41 +32,29 @@ namespace SunriseSunset
             _currentTechnology = technology;
             NecessaryStationIcon.Texture = technology.StationNeeded.Icon;
             NecessaryStationName.Text = technology.StationNeeded.Name;
-
-            // 更新UI元素可见性
-            var state = technology.State;
-
-            StationOption.Visible = state == Technology.LockState.Unlockable;
-            ResearchProgress.Visible = state == Technology.LockState.Unlocking;
             ResearchProgress.Value = technology.UnlockProgress;
-            ResearchButton.Visible = state != Technology.LockState.Unlocking;
-            CancelResearchButton.Visible = state == Technology.LockState.Unlocking;
-
-            // 更新研究按钮状态
-            UpdateResearchButton(state);
+            UpdateControlVisible();
         }
 
-        /// <summary>
-        /// 更新研究按钮的状态。
-        /// </summary>
-        private void UpdateResearchButton(Technology.LockState state)
+        // 更新UI元素的可见性
+        private void UpdateControlVisible()
         {
+            Technology.LockState state = _currentTechnology.State;
+            ResearchProgress.Visible = state == Technology.LockState.Unlocking;
             switch (state)
             {
                 case Technology.LockState.Locking:
-                    ResearchButton.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-                    ResearchButton.Disabled = true;
-                    ResearchButton.Text = "未解锁前置科技";
+                    LockingPormpt.Show();
                     break;
                 case Technology.LockState.Unlockable:
-                    ResearchButton.SizeFlagsHorizontal = SizeFlags.Fill;
-                    ResearchButton.Disabled = false;
-                    ResearchButton.Text = "开始研究";
+                    ResearchButtonContainer.Show();
+                    break;
+                case Technology.LockState.Unlocking:
+                    if (_isResearching) CancelResearchButton.Show();
+                    else ContinueResearchButton.Show();
                     break;
                 case Technology.LockState.Unlocked:
-                    ResearchButton.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-                    ResearchButton.Disabled = true;
-                    ResearchButton.Text = "已研究";
+                    UnlockedPrompt.Show();
                     break;
             }
         }
@@ -83,21 +75,28 @@ namespace SunriseSunset
 
             // 清空当前选项并添加新的建筑选项
             StationOption.Clear();
-            for (int index = 0; index < _researchBuildings.Length; index++)
+            if (_researchBuildings.Length == 0)
             {
-                Build build = _researchBuildings[index];
-                Building building = build.DefinitionsBuilding;
-
-                StationOption.AddIconItem(
-                    texture: building.Icon,
-                    label: $"{building.Name}-区域{build._region.Id}",
-                    id: index
-                );
-
-                // 若建筑不符合当前科技的研究站要求，则禁用该选项
-                if (currentTechnology != null && building != currentTechnology.StationNeeded)
+                StationOption.AddItem("无可用研究站");
+            }
+            else
+            {
+                for (int index = 0; index < _researchBuildings.Length; index++)
                 {
-                    StationOption.SetItemDisabled(index, true);
+                    Build build = _researchBuildings[index];
+                    Building building = build.DefinitionsBuilding;
+
+                    StationOption.AddIconItem(
+                        texture: building.Icon,
+                        label: $"{building.Name}-区域{build._region.Id}",
+                        id: index
+                    );
+
+                    // 若建筑不符合当前科技的研究站要求，则禁用该选项
+                    if (currentTechnology != null && building != currentTechnology.StationNeeded)
+                    {
+                        StationOption.SetItemDisabled(index, true);
+                    }
                 }
             }
         }
@@ -118,11 +117,15 @@ namespace SunriseSunset
         private void OnResearchButtonPressed()
         {
             EmitSignal(SignalName.ResearchButtonPressed);
+            _isResearching = true;
+            UpdateControlVisible();
         }
 
         private void OnCancelResearchButtonPressed()
         {
             EmitSignal(SignalName.CancelResearchButtonPressed);
+            _isResearching = false;
+            UpdateControlVisible();
         }
     }
 }
