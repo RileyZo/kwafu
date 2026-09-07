@@ -81,10 +81,11 @@ namespace SunriseSunset
 		}
 		public void UpdateAreaInformation(MigrationRegion _region)
 		{
-			int _Population = _region.BasePopulation;
+			int _Population = _region.BasePopulation; // 计算提供
 			int _Capacity = _region.BaseCapacity;
 			foreach (var (k,v) in IDToBuild)
 			{
+				if(!v.Function)continue;
 				if(v.DefinitionsBuilding != null)
 				{
 					switch (v.DefinitionsBuilding)
@@ -112,6 +113,23 @@ namespace SunriseSunset
 			}
 			_region.MaxPopulation = _Population;
 			_region.MaxCapacity = _Capacity;
+
+			int _UsedPopulation = 0; // 计算消耗
+			foreach (var (k,v) in IDToBuild)
+			{
+				if(v.DefinitionsBuilding != null)
+				{
+					switch (v.DefinitionsBuilding)
+					{
+						case ProductionBuilding productionBuilding:
+							_UsedPopulation += productionBuilding.MaxWoker;
+							break;
+						default:
+							break;
+					}
+				}
+			}
+			_region.UsedPopulation = _UsedPopulation;
 		}
 		public void MaxPositon(Vector2 Vec) // 收集最远点，用于适配视角
 		{

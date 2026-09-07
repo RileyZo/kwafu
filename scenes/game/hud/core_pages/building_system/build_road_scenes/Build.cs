@@ -112,6 +112,7 @@ namespace SunriseSunset
 				if (!_region.AddGoods(productionBuilding.OutputMatters))
 				{
 					TryWork = false;
+					EmitSignal(SignalName.UpdateInfo);
 				}
 			}
 			else if(DefinitionsBuilding is AccessPoint accessPoint)
@@ -171,6 +172,7 @@ namespace SunriseSunset
 			ChangedWorking();
 			EmitSignal(SignalName.UpdateInfo);
 			EmitSignal(SignalName.ReDraw);
+			_region.UpdateAreaInformation();
 		}
 		public void DemolishBuildBuilding() // 销毁建筑
 		{

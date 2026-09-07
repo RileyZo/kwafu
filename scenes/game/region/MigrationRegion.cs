@@ -36,6 +36,10 @@ namespace SunriseSunset
 		/// </summary>
 		public float MaxAliveTime { get; set; } = 3600.0f;
 
+        /// <summary>
+		/// 区域的当前已使用人口。
+		/// </summary>
+		public int UsedPopulation { get; set; } = 0;
 		/// <summary>
 		/// 区域的当前最大人口。
 		/// </summary>
