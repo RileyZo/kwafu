@@ -67,9 +67,8 @@ namespace SunriseSunset
 			MigrationRegion region = RegionScene.Instantiate<MigrationRegion>();
             AddChild(region);
 
-			// 添加到区域列表并排序
+			// 添加到区域列表
             _regions.Add(region);
-			_regions.Sort();
 
 			// 若区域数据不为空就导入数据
 			region.ApplyData(regionData ?? GetDefaultRegionData());
