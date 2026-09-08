@@ -19,6 +19,7 @@ ExtResource("2_enlhx"): 200
 Name = "伐木小屋"
 Summary = "获取枝芽"
 Description = "建筑所在位置承重越高，效率越高"
+ExtraDescription = "在迁徙星人只有木质工具的原始时代，他们能够使用的材料只有木头和硬一些的木头。因此树枝的砍伐一直没有很好的方法，只能集中工具和人力进行低效采伐、"
 Materials = Dictionary[Object, int]({
 ExtResource("1_a5djc"): 5,
 ExtResource("2_enlhx"): 20,

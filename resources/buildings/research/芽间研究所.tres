@@ -11,6 +11,7 @@ script = ExtResource("1_rdwmd")
 Icon = ExtResource("1_bv2xv")
 Name = "芽间研究所"
 Summary = "进行关于树枝的基础研究"
+ExtraDescription = "迁徙星人最早的研究所。"
 Materials = Dictionary[Object, int]({
 ExtResource("1_gnfxa"): 20,
 ExtResource("2_bv2xv"): 20,

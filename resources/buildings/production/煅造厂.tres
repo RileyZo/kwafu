@@ -25,6 +25,7 @@ ExtResource("6_4owcq"): 5
 Name = "锻造厂"
 SortOrder = 2
 Summary = "锻造煅木"
+ExtraDescription = "设有多个并联窑炉和连续冷却通道，可同时处理大量木材。原料从一端送入，经过烘干、预热、煅烧、冷却四道工序后从另一端产出成品煅木。煅造厂的出现标志着群落进入了以煅木为主要工程材料的时代。厂区还附设煅纤搓制和煅炭分装车间，将副产品一并加工利用。"
 Materials = Dictionary[Object, int]({
 ExtResource("1_rngnv"): 5,
 ExtResource("3_t7xc8"): 20,

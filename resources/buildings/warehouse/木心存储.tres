@@ -12,6 +12,7 @@ BaseCapacity = 500
 MaxCapacity = 750
 Name = "木心存储"
 Summary = "增加物资容量上限"
+ExtraDescription = "在凿穿并开采迁徙树的树木后，在留下的坑道进行加固处理的用于堆放物资建筑。"
 Materials = Dictionary[Object, int]({
 ExtResource("1_tyie5"): 20,
 ExtResource("2_r1jwy"): 20,

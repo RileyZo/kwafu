@@ -22,6 +22,7 @@ ExtResource("5_34dkm"): 20
 Name = "陷阱区"
 SortOrder = 1
 Summary = "捕猎肉类"
+ExtraDescription = "布置在树干下段和地表交界处的捕猎陷阱群。利用动物在地表与树干间往返的习性和必经路径，设置落穴、套索和压网等多种机关。陷阱区以低密度方式布置，避免对迁徙树根部和真菌层造成严重破坏。区内的陷阱每日由专人巡查，将捕获的猎物解下运回兽圈或居民区。陷阱区是补充肉类来源的重要设施，也是研究地标动物行为的前沿观察点。"
 Materials = Dictionary[Object, int]({
 ExtResource("1_ee33v"): 5,
 ExtResource("3_e25e0"): 10,

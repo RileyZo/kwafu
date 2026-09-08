@@ -12,6 +12,7 @@ MaxResidence = 240
 Name = "智能家居"
 SortOrder = 4
 Summary = "增加人口上限"
+ExtraDescription = "将继承电路封装到建筑中，并通过信号线将各个建筑链接起来，统一管理和调整，极大改善了迁徙星人的生活条件。"
 Materials = Dictionary[Object, int]({
 ExtResource("1_jxp2h"): 5,
 ExtResource("2_td0op"): 20,

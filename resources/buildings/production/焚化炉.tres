@@ -23,6 +23,7 @@ ExtResource("6_tfhaa"): 5
 })
 Name = "焚化炉"
 Summary = "生产煅纤"
+ExtraDescription = "将迁徙树的树叶点燃，燃尽之后树叶的叶脉就化成了具有极高强度和韧性的煅纤。但是如果要大规模焚烧制取煅纤，就要考虑许多问题。"
 Materials = Dictionary[Object, int]({
 ExtResource("1_5kv0j"): 5,
 ExtResource("4_g13on"): 30,

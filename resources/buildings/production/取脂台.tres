@@ -21,6 +21,7 @@ ExtResource("4_prnlj"): 5
 Name = "取脂台"
 SortOrder = 1
 Summary = "获取树脂"
+ExtraDescription = "迁徙树的木质被凿穿后会分泌一种脂状物质愈合伤口。这种物资会在高温下融化， 低温下凝固，因此是极好的建筑材料。"
 Materials = Dictionary[Object, int]({
 ExtResource("1_tolbt"): 10,
 ExtResource("3_q8dri"): 10,

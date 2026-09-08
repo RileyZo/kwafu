@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dcmsnqhjmjbnu" path="res://scenes/game/hud/core_pages/technology/technology_info/result_display/TechnologyResultsDisplay.cs" id="1_hg28d"]
 [ext_resource type="PackedScene" uid="uid://lecpwq4un5it" path="res://scenes/game/hud/core_pages/technology/technology_info/BuildingInfo.tscn" id="2_1hl34"]
+[ext_resource type="Resource" uid="uid://bsdc8a4saubbx" path="res://resources/technology/technology_nodes/载人飞船.tres" id="3_2popo"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ee54h"]
 content_margin_left = 24.0
@@ -24,6 +25,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_ee54h")
 script = ExtResource("1_hg28d")
 BuildingInfoScene = ExtResource("2_1hl34")
 ResultContainer = NodePath("MainLayout/ResultContainer")
+FinalTechnology = ExtResource("3_2popo")
 
 [node name="MainLayout" type="VBoxContainer" parent="." unique_id=1446421439]
 layout_mode = 2

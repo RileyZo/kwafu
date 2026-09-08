@@ -21,6 +21,7 @@ ExtResource("5_24v5a"): 30
 Name = "兽圈"
 SortOrder = 2
 Summary = "圈养动物获取肉类"
+ExtraDescription = "使用围栏将动物围困在固定的区域中，定期喂食树油，人工控制繁衍和屠宰，便可得到稳定的肉质来源。迁徙星人终于实现了肉类自由，肉类不再是曾经那样的珍贵食物。"
 Materials = Dictionary[Object, int]({
 ExtResource("2_tbc6m"): 5,
 ExtResource("3_y2jch"): 20,

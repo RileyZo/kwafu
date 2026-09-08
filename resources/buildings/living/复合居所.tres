@@ -12,6 +12,7 @@ MaxResidence = 160
 Name = "复合居所"
 SortOrder = 2
 Summary = "增加人口上限"
+ExtraDescription = "得益于椴木和榫卯结构的强度，迁徙星人成功设计出了可以相互组合的建筑。分布在多个树枝上的建筑通过榫卯结构相互连接，互相支撑并极大扩展了可用面积。"
 Materials = Dictionary[Object, int]({
 ExtResource("1_uqe8w"): 20,
 ExtResource("2_5v42a"): 20,

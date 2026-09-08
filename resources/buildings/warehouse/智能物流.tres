@@ -12,6 +12,7 @@ MaxCapacity = 1000
 Name = "智能物流"
 SortOrder = 4
 Summary = "增加物资容量上限"
+ExtraDescription = "以电磁驱动轨道和自动分拣装置为核心，连接仓库、工坊、研究所和居民区。物资从一端放入标准容器后，系统通过识别容器上的磁芯标签自动规划路径，将货物送至目的地。智能物流彻底改变了群落内部的物资流通方式，将大量人力从搬运劳动中解放出来。交错在树枝间的物流轨道也成为迁徙树上独特的景观。"
 Materials = Dictionary[Object, int]({
 ExtResource("1_fp56u"): 5,
 ExtResource("2_c8dj5"): 20,

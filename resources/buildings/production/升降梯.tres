@@ -13,6 +13,7 @@ OutputMatters = Dictionary[Object, int]({})
 Name = "升降梯"
 SortOrder = 3
 Summary = "提供升降功能"
+ExtraDescription = "煅纤的强度足够吊起非常重的平台和大量人或物资。因此迁徙星人在迁徙树上修建了可以从迁徙树的树冠曾一路下到底层的升降梯。拥有了升降梯，迁徙星人总算可以稳定到达灌木层进行真菌开采和矿石开采。也可以上升到树冠曾进行感应发电和风力采能。"
 Materials = Dictionary[Object, int]({
 ExtResource("1_ly612"): 10,
 ExtResource("2_nliit"): 5,

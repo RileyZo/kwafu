@@ -21,6 +21,7 @@ ExtResource("5_5be7n"): 5
 Name = "采矿站"
 SortOrder = 3
 Summary = "采集矿石"
+ExtraDescription = "迁徙星活跃的地质运动使大量有用矿物被推至地表浅层，采矿站便建迁徙星的灌木层。站体以煅木和银合金结构加固，防止地质活动造成的塌方。站内设有矿石初碎和分拣装置，采出的矿石经初步处理后通过垂直提升系统送往树上。采矿站的工作环境最为艰苦，高温、潮湿和不时发生的轻微地动是常态。"
 Materials = Dictionary[Object, int]({
 ExtResource("1_udobu"): 5,
 ExtResource("2_q1fkq"): 20,

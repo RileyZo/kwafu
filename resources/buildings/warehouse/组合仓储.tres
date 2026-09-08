@@ -13,6 +13,7 @@ MaxCapacity = 500
 Name = "组合仓储"
 SortOrder = 2
 Summary = "增加物资容量上限"
+ExtraDescription = "模块化设计的仓储系统。由若干个标准尺寸的储柜单元组成，每个单元可独立密封和搬运。储柜单元可通过锁扣和滑轨组合成不同规模的仓储阵列，适应不同地形和树枝布局。组合仓储的出现使物资管理更加规范，每个储柜都有编号和标签，方便查找和盘点。迁徙时，储柜单元可直接整体搬走，极大提高了物资转移效率。"
 Materials = Dictionary[Object, int]({
 ExtResource("1_0cp0j"): 20,
 ExtResource("2_g6mor"): 20,

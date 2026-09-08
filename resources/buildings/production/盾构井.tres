@@ -25,6 +25,7 @@ ExtResource("7_qdqwf"): 5
 Name = "盾构井"
 SortOrder = 3
 Summary = "挖取木芯"
+ExtraDescription = "凿穿迁徙树的木质直达木心的井，用于开采木芯。一旦破开木心的表皮，木心就会失活。这是迁徙星人第一次人工使迁徙树死亡。"
 Materials = Dictionary[Object, int]({
 ExtResource("1_0cdq8"): 20,
 ExtResource("4_gmur2"): 40,

@@ -22,6 +22,7 @@ ExtResource("6_sedq0"): 120
 })
 Name = "温室"
 Summary = "种植菌类"
+ExtraDescription = "自古以来，温度一直是制约迁徙星人粮食产量的主要因素。在温室大棚发明后，这个问题得到了完美解决。通过煅炭的缓慢燃烧使温室在寒带升温；通过气体抽吸使问世在热带降温，种植在其中的真菌会一直保持高产。"
 Materials = Dictionary[Object, int]({
 ExtResource("3_m6rl8"): 20,
 ExtResource("4_6slk3"): 5,

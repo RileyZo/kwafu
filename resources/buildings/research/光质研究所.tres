@@ -10,6 +10,7 @@ script = ExtResource("1_ylawt")
 Name = "光质研究所"
 SortOrder = 4
 Summary = "进行关于光质的终极研究"
+ExtraDescription = "光质时代最高级别的科研设施。用于研究木心中光质的提取、储存和转化。所内分为木心处理区、光质合成区、能量测试区三大板块，配备精密仪器和防护装置。研究人员穿着特制防护服在此操作，因为光质的不稳定反应可能释放出致命能量。光质研究所的终极目标是理解光质的本质，并探索其作为飞船燃料和星际航行能源的可能性。这是整个文明最尖端的智力活动场所。"
 Materials = Dictionary[Object, int]({
 ExtResource("1_h4jxh"): 20,
 ExtResource("2_00mvy"): 20,

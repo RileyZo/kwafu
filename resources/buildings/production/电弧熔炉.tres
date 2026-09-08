@@ -22,6 +22,7 @@ ExtResource("5_0nmsj"): 20
 Name = "电弧熔炉"
 SortOrder = 4
 Summary = "生产合金"
+ExtraDescription = "电力时代的重要冶金设施。利用高强度电流在电极间产生持续电弧，产生远超火焰的高温，足以熔化银锭和部分矿石。炉体由多层隔热材料包裹，核心坩埚可更换。电弧熔炉的投用使迁徙星人第一次能够对金属进行熔炼和铸造，为后续的电路工具和精密机械制造奠定了基础。熔炉工作时电光闪烁，轰鸣不断，是电力时代最直观的力量象征。"
 Materials = Dictionary[Object, int]({
 ExtResource("3_b0427"): 5,
 ExtResource("2_207fh"): 20,

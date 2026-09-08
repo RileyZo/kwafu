@@ -12,6 +12,7 @@ MaxResidence = 200
 Name = "镜面单元"
 SortOrder = 3
 Summary = "增加人口上限"
+ExtraDescription = "使用高纯度的单只银在建筑表面镀膜，十建筑拥有极高反射率的镜面，这样的建筑足以抵御向阳面的阳光直射。再使用六边形的蜂窝结构将各个单元相互连接，分布在迁徙树表面，迁徙星人的城市开始浮现雏形。"
 Materials = Dictionary[Object, int]({
 ExtResource("1_axf1h"): 5,
 ExtResource("2_5gyft"): 10,

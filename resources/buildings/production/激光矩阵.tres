@@ -22,6 +22,7 @@ ExtResource("6_1hg0k"): 1
 Name = "激光矩阵"
 SortOrder = 4
 Summary = "提取光质"
+ExtraDescription = "迁徙树的木芯液中蕴含光质。而光质中则蕴含着惊人的能量。迁徙星人第一次提取光质时用尽了数十个区域的材料，搭建了大规模的激光聚焦矩阵，将光质从木芯中提取出来。"
 Materials = Dictionary[Object, int]({
 ExtResource("2_4o0ru"): 5,
 ExtResource("3_puek4"): 40,

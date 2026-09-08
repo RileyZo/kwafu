@@ -19,6 +19,7 @@ OutputMatters = Dictionary[Object, int]({})
 Name = "播菌站"
 SortOrder = 3
 Summary = "在灌木层播撒菌类"
+ExtraDescription = "灌木层本就生长着大量的真菌。通过真菌的品种选育和特定的催生，可以进一步增加真菌的生长量。"
 Materials = Dictionary[Object, int]({
 ExtResource("2_ucll6"): 5,
 ExtResource("3_jmrfl"): 10,

@@ -10,6 +10,7 @@ script = ExtResource("1_joqxj")
 Name = "离子研究所"
 SortOrder = 2
 Summary = "进行关于火焰的正统研究"
+ExtraDescription = "研究火焰与电磁场机构。设立于背阳面中部磁场异常强烈的区域，利用天然的高磁通量环境进行实验。所内拥有强磁场实验舱、等离子体观测台和材料磁学分析室。研究人员在此研究合金与磁芯的制备，探索磁场对生物迁徙的影响机制，以及利用磁场进行长距离能量传输的可能。离子研究所是迁徙星文明从地面走向太空的桥梁。"
 Materials = Dictionary[Object, int]({
 ExtResource("1_jtt4k"): 20,
 ExtResource("2_o0qfh"): 20,

@@ -20,6 +20,7 @@ ExtResource("4_80q4t"): 5
 Name = "钻木井"
 SortOrder = 1
 Summary = "钻取树木"
+ExtraDescription = "切开迁徙树的树皮后，通过特定结构引流走流下的树油，然后用淬油工具挖取内部的树木。"
 Materials = Dictionary[Object, int]({
 ExtResource("1_xjlir"): 5,
 ExtResource("2_x4yfg"): 20,

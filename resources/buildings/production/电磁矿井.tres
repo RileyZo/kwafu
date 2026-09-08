@@ -23,6 +23,7 @@ ExtResource("5_v8y2u"): 20
 Name = "电磁矿井"
 SortOrder = 4
 Summary = "生产磁芯"
+ExtraDescription = "利用电磁技术开采磁性矿物的矿井。井口设于灌木层，井道内铺设轨道，矿车由电磁驱动往返运输。电磁矿井的投产使迁徙星人能够从地表获取金属和磁性矿石。"
 Materials = Dictionary[Object, int]({
 ExtResource("3_yhasq"): 5,
 ExtResource("2_3w7s7"): 20,

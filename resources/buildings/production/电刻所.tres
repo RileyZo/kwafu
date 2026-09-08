@@ -22,6 +22,7 @@ ExtResource("5_mk6mr"): 1
 Name = "电刻所"
 SortOrder = 4
 Summary = "生产电路工具"
+ExtraDescription = "利用电流在材料表面刻写和加工的专业工坊。电力时代初期最重要的技术创新之一。所内设有可调节功率的刻写设备，通过控制电流强度在煅木、银板等材料表面烧蚀出精密图案和线路。电路板的雏形就是在电刻所中诞生的——技师在银皮上刻出导线纹路，再用树脂涂层固定。电刻所也是制作标识、铭牌和艺术品的地方，刻写精准度远非手工雕刻可比。"
 Materials = Dictionary[Object, int]({
 ExtResource("3_b4qxt"): 5,
 ExtResource("1_h7svj"): 40,

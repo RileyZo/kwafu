@@ -16,7 +16,7 @@ Texture = ExtResource("1_5rmid")
 Name = "树棚"
 Summary = "增加人口上限"
 Description = "人口上限 + 10"
-ExtraDescription = "用木枝和木皮搭建的小棚屋，能住人……吗？"
+ExtraDescription = "最基础的栖身之所。用迁徙树的枝条与树皮简单捆扎而成，架设在树干上段的粗枝分叉处，呈半球形或巢状。树棚没有严格的墙与顶之分，只求在树林的大气扰动中提供一个遮风避雨的角落。地面铺着几层压实的树皮，缝隙填塞藤蔓碎屑和干燥真菌，勉强隔开夜间的寒气。一扇用细枝编成的活板门朝向树干一侧，方便居住者随时攀入攀出。树棚虽简陋，却是群落成员在漫长迁徙周期中最初的庇护。"
 Materials = Dictionary[ExtResource("1_5p4eh"), int]({
 ExtResource("1_d3g0k"): 20,
 ExtResource("2_5p4eh"): 20

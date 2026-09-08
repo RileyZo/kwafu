@@ -22,6 +22,7 @@ ExtResource("5_7js3x"): 1
 Name = "淬具场"
 SortOrder = 1
 Summary = "淬油木质工具"
+ExtraDescription = "曾经有一个迁徙星人在俊槽农场工作时意外发现了被油包裹的木质工具有独特的韧性，后来他发明了木质工具淬油工艺。"
 Materials = Dictionary[Object, int]({
 ExtResource("2_w6yx6"): 5,
 ExtResource("3_46mnx"): 30,

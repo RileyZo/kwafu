@@ -10,6 +10,7 @@ script = ExtResource("1_40mt3")
 Name = "树上研究所"
 SortOrder = 1
 Summary = "进行关于树的进阶研究"
+ExtraDescription = "以观察迁徙树和树林生态为主要任务。研究所设有伸向树冠各层的观察栈道、记录室和标本陈列架。研究人员在此长期监测迁徙树的生长速度、移动轨迹、树冠形态变化，以及栖息在树上的各种生物行为。墙上挂满了用炭笔绘制的树木形态图和迁徙路线图。树上研究所积累的观测数据为人类理解行星运行规律和生物迁徙机制提供了基础。"
 Materials = Dictionary[Object, int]({
 ExtResource("1_mtf8j"): 20,
 ExtResource("2_xq34c"): 20,

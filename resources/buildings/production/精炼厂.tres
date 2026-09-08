@@ -24,6 +24,7 @@ ExtResource("6_uwpee"): 5
 Name = "精炼厂"
 SortOrder = 3
 Summary = "精炼银锭"
+ExtraDescription = "对矿石和粗金属进行提纯的综合设施。厂内设有破碎、研磨、筛分、熔炼和电解等多个工序单元。从电磁矿井运来的矿石在此被逐步分离出高纯度金属和可用矿物。精炼厂对银的提纯尤其关键，因为银的纯度直接影响电磁感应的发电效率。厂区高度依赖电力驱动，是电力时代工业体系的核心环节。"
 Materials = Dictionary[Object, int]({
 ExtResource("4_p6214"): 5,
 ExtResource("5_nrtwo"): 10,

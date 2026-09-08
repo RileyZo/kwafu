@@ -10,6 +10,7 @@ script = ExtResource("1_8uryf")
 Name = "电子研究所"
 SortOrder = 3
 Summary = "进行关于电子的高级研究"
+ExtraDescription = "电力时代成立的研究机构，专注于电磁感应、电路原理和电力应用的研究。所内建有实验台、元件库和精密测量室，墙上走满各种线路。研究人员在此测试不同材料的导电性能、设计新型发电装置、改进稳压稳流技术。电子研究所的成果直接推动了从木质工具文明向电力文明的跨越，是迁徙星工业革命的思想源头。"
 Materials = Dictionary[Object, int]({
 ExtResource("1_rtu1n"): 20,
 ExtResource("2_8h3tc"): 20,

@@ -21,6 +21,7 @@ ExtResource("4_rs0p1"): 5
 Name = "煅具坊"
 SortOrder = 2
 Summary = "生产煅木工具"
+ExtraDescription = "煅木从发明到后来的很长一段时间都是迁徙星人能够接触到的材料最高的材料。是来各种工具和建筑的最佳材料。然而作为强度最高的材料，它的加工成了大问题。迁徙星人花了很长的时间才研究出榫卯结构这样的不需要大幅改动材料就能使材料相互组装和连接的方法。"
 Materials = Dictionary[Object, int]({
 ExtResource("3_w5ffo"): 5,
 ExtResource("1_47eu6"): 20,
