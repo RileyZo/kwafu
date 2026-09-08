@@ -15,9 +15,9 @@ Name = "恒温种植"
 Icon = ExtResource("2_mt1gi")
 FrontierTechnology = ExtResource("1_y5nqc")
 ResearchMaterials = Dictionary[Object, int]({
-ExtResource("2_a3au2"): 10,
-ExtResource("3_mt1gi"): 10,
-ExtResource("4_vhlcm"): 5
+ExtResource("2_a3au2"): 80,
+ExtResource("3_mt1gi"): 80,
+ExtResource("4_vhlcm"): 80
 })
 UnlockBuildings = Array[Object]([ExtResource("6_5qitm")])
 StationNeeded = ExtResource("5_2714k")

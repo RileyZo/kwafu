@@ -28,7 +28,7 @@ ExtResource("1_h7svj"): 40,
 ExtResource("2_w4rs6"): 10,
 ExtResource("4_vo3wn"): 20
 })
-Weight = 160.0
+Weight = 245.0
 BuildTime = 40.0
 BonusCalculators = null
 metadata/_custom_type_script = "uid://cpqpm5avg5hwd"

@@ -16,10 +16,10 @@ Name = "垂直交通"
 Icon = ExtResource("2_ktoty")
 FrontierTechnology = ExtResource("1_3kl6o")
 ResearchMaterials = Dictionary[Object, int]({
-ExtResource("2_lpxjp"): 10,
-ExtResource("3_ktoty"): 10,
-ExtResource("4_gh2xn"): 10,
-ExtResource("5_igds1"): 10
+ExtResource("2_lpxjp"): 30,
+ExtResource("3_ktoty"): 30,
+ExtResource("4_gh2xn"): 30,
+ExtResource("5_igds1"): 30
 })
 UnlockBuildings = Array[Object]([ExtResource("7_f14s6")])
 StationNeeded = ExtResource("6_c7h65")

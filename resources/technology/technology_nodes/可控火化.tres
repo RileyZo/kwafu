@@ -17,10 +17,10 @@ Name = "可控火化"
 Icon = ExtResource("2_607rf")
 FrontierTechnology = ExtResource("1_pi775")
 ResearchMaterials = Dictionary[Object, int]({
-ExtResource("2_km1wo"): 10,
-ExtResource("3_607rf"): 10,
-ExtResource("4_a2iyl"): 10,
-ExtResource("5_yvaqj"): 10
+ExtResource("2_km1wo"): 60,
+ExtResource("3_607rf"): 60,
+ExtResource("4_a2iyl"): 60,
+ExtResource("5_yvaqj"): 60
 })
 UnlockBuildings = Array[Object]([ExtResource("7_kv6yt"), ExtResource("6_4f35k")])
 StationNeeded = ExtResource("7_607rf")

@@ -14,8 +14,8 @@ Name = "螺旋去藤"
 Icon = ExtResource("2_tqwm0")
 FrontierTechnology = ExtResource("1_tqwm0")
 ResearchMaterials = Dictionary[Object, int]({
-ExtResource("3_dy0vb"): 5,
-ExtResource("4_vvaoj"): 10
+ExtResource("3_dy0vb"): 30,
+ExtResource("4_vvaoj"): 30
 })
 UnlockBuildings = Array[Object]([ExtResource("6_mj824")])
 StationNeeded = ExtResource("5_tepfd")

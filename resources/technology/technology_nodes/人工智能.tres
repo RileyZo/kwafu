@@ -16,9 +16,9 @@ Name = "人工智能"
 Icon = ExtResource("2_3ljwr")
 FrontierTechnology = ExtResource("1_bx6lt")
 ResearchMaterials = Dictionary[Object, int]({
-ExtResource("2_qqxx6"): 10,
-ExtResource("3_3ljwr"): 10,
-ExtResource("4_wcicd"): 10
+ExtResource("2_qqxx6"): 150,
+ExtResource("3_3ljwr"): 150,
+ExtResource("4_wcicd"): 150
 })
 UnlockBuildings = Array[Object]([ExtResource("6_8r6oe"), ExtResource("7_hw8u3")])
 StationNeeded = ExtResource("5_jahkr")

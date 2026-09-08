@@ -17,11 +17,11 @@ Name = "金属提炼"
 Icon = ExtResource("2_rpmc4")
 FrontierTechnology = ExtResource("1_xjtck")
 ResearchMaterials = Dictionary[Object, int]({
-ExtResource("2_u4neo"): 20,
-ExtResource("3_rpmc4"): 10,
-ExtResource("4_8f0lw"): 10,
-ExtResource("5_li3nw"): 10,
-ExtResource("6_5wemi"): 10
+ExtResource("2_u4neo"): 80,
+ExtResource("3_rpmc4"): 80,
+ExtResource("4_8f0lw"): 80,
+ExtResource("5_li3nw"): 80,
+ExtResource("6_5wemi"): 80
 })
 UnlockBuildings = Array[Object]([ExtResource("8_bbfav")])
 StationNeeded = ExtResource("7_s23sx")

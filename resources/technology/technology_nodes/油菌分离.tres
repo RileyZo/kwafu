@@ -15,9 +15,9 @@ Name = "油菌分离"
 Icon = ExtResource("2_t8srt")
 FrontierTechnology = ExtResource("1_t8srt")
 ResearchMaterials = Dictionary[Object, int]({
-ExtResource("2_yiyqy"): 10,
-ExtResource("3_t8srt"): 10,
-ExtResource("4_yiyqy"): 5
+ExtResource("2_yiyqy"): 15,
+ExtResource("3_t8srt"): 15,
+ExtResource("4_yiyqy"): 10
 })
 UnlockBuildings = Array[Object]([ExtResource("5_elxiw")])
 StationNeeded = ExtResource("4_h6hyj")

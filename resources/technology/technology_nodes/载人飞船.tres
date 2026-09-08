@@ -15,10 +15,10 @@ Name = "载人飞船"
 Icon = ExtResource("2_s3kak")
 FrontierTechnology = ExtResource("1_aiuck")
 ResearchMaterials = Dictionary[Object, int]({
-ExtResource("2_oc346"): 100,
-ExtResource("3_s3kak"): 100,
-ExtResource("4_v05t7"): 100,
-ExtResource("5_twxv1"): 100
+ExtResource("2_oc346"): 200,
+ExtResource("3_s3kak"): 200,
+ExtResource("4_v05t7"): 200,
+ExtResource("5_twxv1"): 200
 })
 UnlockBuildings = null
 StationNeeded = ExtResource("6_7jdgo")

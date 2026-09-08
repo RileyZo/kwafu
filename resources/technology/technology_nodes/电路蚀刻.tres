@@ -15,8 +15,8 @@ Name = "电路蚀刻"
 Icon = ExtResource("2_rga3y")
 FrontierTechnology = ExtResource("1_rn7dx")
 ResearchMaterials = Dictionary[Object, int]({
-ExtResource("2_ld0jr"): 20,
-ExtResource("3_rga3y"): 20
+ExtResource("2_ld0jr"): 130,
+ExtResource("3_rga3y"): 130
 })
 UnlockBuildings = Array[Object]([ExtResource("5_1q0iw"), ExtResource("6_u8eyy")])
 StationNeeded = ExtResource("4_4flyd")

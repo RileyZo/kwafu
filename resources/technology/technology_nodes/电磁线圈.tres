@@ -15,9 +15,9 @@ Name = "电磁线圈"
 Icon = ExtResource("2_5yhdt")
 FrontierTechnology = ExtResource("1_hqdxh")
 ResearchMaterials = Dictionary[Object, int]({
-ExtResource("2_mry7n"): 10,
-ExtResource("3_5yhdt"): 10,
-ExtResource("4_cst5s"): 10
+ExtResource("2_mry7n"): 150,
+ExtResource("3_5yhdt"): 150,
+ExtResource("4_cst5s"): 150
 })
 UnlockBuildings = Array[Object]([ExtResource("6_7cd0q")])
 StationNeeded = ExtResource("5_6l3es")

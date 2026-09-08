@@ -14,8 +14,8 @@ Name = "迁徙定位"
 Icon = ExtResource("2_d2yar")
 FrontierTechnology = ExtResource("1_tjyvd")
 ResearchMaterials = Dictionary[Object, int]({
-ExtResource("2_tjyvd"): 20,
-ExtResource("3_d2yar"): 20
+ExtResource("2_tjyvd"): 150,
+ExtResource("3_d2yar"): 150
 })
 UnlockBuildings = Array[Object]([ExtResource("5_wxcnv")])
 StationNeeded = ExtResource("4_4ik0u")

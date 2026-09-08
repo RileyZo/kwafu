@@ -15,9 +15,9 @@ Name = "牵引摘叶"
 Icon = ExtResource("2_mic1a")
 FrontierTechnology = ExtResource("1_mic1a")
 ResearchMaterials = Dictionary[Object, int]({
-ExtResource("3_wfpe5"): 5,
-ExtResource("4_g0xi4"): 5,
-ExtResource("5_ogjt3"): 5
+ExtResource("3_wfpe5"): 15,
+ExtResource("4_g0xi4"): 15,
+ExtResource("5_ogjt3"): 15
 })
 UnlockBuildings = Array[Object]([ExtResource("7_jlfer")])
 StationNeeded = ExtResource("6_fyver")

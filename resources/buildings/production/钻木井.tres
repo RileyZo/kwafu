@@ -25,5 +25,6 @@ ExtResource("1_xjlir"): 5,
 ExtResource("2_x4yfg"): 20,
 ExtResource("3_2dv8g"): 20
 })
+Weight = 234.0
 BonusCalculators = null
 metadata/_custom_type_script = "uid://cpqpm5avg5hwd"

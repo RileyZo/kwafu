@@ -15,9 +15,9 @@ Name = "煅烧工艺"
 Icon = ExtResource("2_u2f2e")
 FrontierTechnology = ExtResource("1_joiif")
 ResearchMaterials = Dictionary[Object, int]({
-ExtResource("2_cdmsh"): 10,
-ExtResource("3_u2f2e"): 10,
-ExtResource("4_no5b6"): 10
+ExtResource("2_cdmsh"): 60,
+ExtResource("3_u2f2e"): 60,
+ExtResource("4_no5b6"): 60
 })
 UnlockBuildings = Array[Object]([ExtResource("6_7rx2j")])
 StationNeeded = ExtResource("5_tkio2")

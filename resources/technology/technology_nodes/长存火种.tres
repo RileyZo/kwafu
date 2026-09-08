@@ -14,8 +14,8 @@ Name = "长存火种"
 Icon = ExtResource("2_ddrwa")
 FrontierTechnology = ExtResource("1_pmxgp")
 ResearchMaterials = Dictionary[Object, int]({
-ExtResource("2_rkm1f"): 20,
-ExtResource("3_ddrwa"): 10
+ExtResource("2_rkm1f"): 30,
+ExtResource("3_ddrwa"): 30
 })
 UnlockBuildings = Array[Object]([ExtResource("5_f16cx")])
 StationNeeded = ExtResource("5_pmxgp")

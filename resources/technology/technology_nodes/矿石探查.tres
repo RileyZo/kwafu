@@ -15,9 +15,9 @@ Name = "矿石探查"
 Icon = ExtResource("2_b403h")
 FrontierTechnology = ExtResource("1_fr0ov")
 ResearchMaterials = Dictionary[Object, int]({
-ExtResource("2_8egm7"): 10,
-ExtResource("3_b403h"): 10,
-ExtResource("4_xq7co"): 10
+ExtResource("2_8egm7"): 130,
+ExtResource("3_b403h"): 130,
+ExtResource("4_xq7co"): 130
 })
 UnlockBuildings = Array[Object]([ExtResource("6_clcdt")])
 StationNeeded = ExtResource("5_b8y54")

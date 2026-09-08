@@ -17,10 +17,10 @@ Name = "粒子激发"
 Icon = ExtResource("2_qbyj6")
 FrontierTechnology = ExtResource("1_dpil3")
 ResearchMaterials = Dictionary[Object, int]({
-ExtResource("2_7ruaq"): 20,
-ExtResource("3_qbyj6"): 20,
-ExtResource("4_mlwrm"): 20,
-ExtResource("5_8igpp"): 10
+ExtResource("2_7ruaq"): 180,
+ExtResource("3_qbyj6"): 180,
+ExtResource("4_mlwrm"): 180,
+ExtResource("5_8igpp"): 180
 })
 UnlockBuildings = Array[Object]([ExtResource("7_68pum"), ExtResource("8_7ruaq")])
 StationNeeded = ExtResource("6_h1ypk")

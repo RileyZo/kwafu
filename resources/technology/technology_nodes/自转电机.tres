@@ -15,9 +15,9 @@ Name = "自转电机"
 Icon = ExtResource("2_sve5e")
 FrontierTechnology = ExtResource("1_5wjd8")
 ResearchMaterials = Dictionary[Object, int]({
-ExtResource("1_0vfd5"): 10,
-ExtResource("2_5wjd8"): 20,
-ExtResource("3_0vfd5"): 20
+ExtResource("1_0vfd5"): 100,
+ExtResource("2_5wjd8"): 100,
+ExtResource("3_0vfd5"): 100
 })
 UnlockBuildings = Array[Object]([ExtResource("5_ergos")])
 StationNeeded = ExtResource("4_mvoiq")

@@ -17,5 +17,6 @@ ExtResource("1_fp56u"): 5,
 ExtResource("2_c8dj5"): 20,
 ExtResource("3_8hxbr"): 20
 })
+Weight = 264.0
 BonusCalculators = Dictionary[Object, float]({})
 metadata/_custom_type_script = "uid://dpgdi1smjpme0"

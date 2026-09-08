@@ -15,9 +15,9 @@ Name = "生物诱捕"
 Icon = ExtResource("2_k68js")
 FrontierTechnology = ExtResource("1_oy5h1")
 ResearchMaterials = Dictionary[Object, int]({
-ExtResource("2_s88dd"): 10,
-ExtResource("3_k68js"): 10,
-ExtResource("4_gt71c"): 10
+ExtResource("2_s88dd"): 100,
+ExtResource("3_k68js"): 100,
+ExtResource("4_gt71c"): 100
 })
 UnlockBuildings = Array[Object]([ExtResource("6_58oul")])
 StationNeeded = ExtResource("5_8ion4")

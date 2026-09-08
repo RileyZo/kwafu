@@ -14,8 +14,8 @@ Name = "划线菌槽"
 Icon = ExtResource("2_ula33")
 FrontierTechnology = ExtResource("1_ula33")
 ResearchMaterials = Dictionary[Object, int]({
-ExtResource("3_l2rok"): 10,
-ExtResource("4_2tvut"): 10
+ExtResource("3_l2rok"): 30,
+ExtResource("4_2tvut"): 30
 })
 UnlockBuildings = Array[Object]([ExtResource("6_5o4wo")])
 StationNeeded = ExtResource("5_f5ygi")

@@ -14,8 +14,8 @@ Name = "伐木技巧"
 Icon = ExtResource("2_nljav")
 FrontierTechnology = ExtResource("1_nljav")
 ResearchMaterials = Dictionary[Object, int]({
-ExtResource("3_tw1oj"): 5,
-ExtResource("4_hjqir"): 5
+ExtResource("3_tw1oj"): 15,
+ExtResource("4_hjqir"): 15
 })
 UnlockBuildings = Array[Object]([ExtResource("6_hkqvd")])
 StationNeeded = ExtResource("5_16oqj")
