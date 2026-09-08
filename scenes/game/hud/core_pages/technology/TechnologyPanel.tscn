@@ -31,6 +31,7 @@ theme_override_constants/separation = 16
 layout_mode = 2
 
 [node name="DeliveryMaterial" type="Button" parent="HBoxContainer/OperationLayout" unique_id=1187888962]
+visible = false
 custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
 size_flags_horizontal = 8

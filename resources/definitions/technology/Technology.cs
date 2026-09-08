@@ -78,6 +78,8 @@ namespace SunriseSunset.Definitions
 		/// </summary>
 		public Good NextDeliveryMaterial { get; private set; } = null;
 
+		public bool IsPause { get; set; } = false;
+
 		/// <summary>
 		/// 开始解锁。更改状态并初始化交付相关属性。
 		/// </summary>

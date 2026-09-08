@@ -22,7 +22,6 @@ namespace SunriseSunset
 
         private Build[] _researchBuildings;
         private Technology _currentTechnology;
-        private bool _isResearching;
 
         /// <summary>
         /// 显示研究相关信息。
@@ -50,8 +49,8 @@ namespace SunriseSunset
                     ResearchButtonContainer.Show();
                     break;
                 case Technology.LockState.Unlocking:
-                    if (_isResearching) CancelResearchButton.Show();
-                    else ContinueResearchButton.Show();
+                    if (_currentTechnology.IsPause) ContinueResearchButton.Show();
+                    else CancelResearchButton.Show();
                     break;
                 case Technology.LockState.Unlocked:
                     UnlockedPrompt.Show();
@@ -117,14 +116,14 @@ namespace SunriseSunset
         private void OnResearchButtonPressed()
         {
             EmitSignal(SignalName.ResearchButtonPressed);
-            _isResearching = true;
+            _currentTechnology.IsPause = false;
             UpdateControlVisible();
         }
 
         private void OnCancelResearchButtonPressed()
         {
             EmitSignal(SignalName.CancelResearchButtonPressed);
-            _isResearching = false;
+            _currentTechnology.IsPause = true;
             UpdateControlVisible();
         }
     }

@@ -132,7 +132,6 @@ namespace SunriseSunset
 		}
 		public bool ResearchDeduct(Technology technology)
 		{
-			CurrentTechnology = technology;
 			return _region.TryRemoveGood(technology.NextDeliveryMaterial);
 		}
 		public void SetBuildStartPoint(Definitions.Building building) // 新建迁入点
