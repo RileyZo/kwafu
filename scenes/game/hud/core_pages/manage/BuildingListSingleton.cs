@@ -20,11 +20,14 @@ namespace SunriseSunset
 		private Building _Res;
 		private string _HalfText = "";
 		private RegionsService _regionService;
+		private TechnologyService _technologyService;
 
 
         public override void _EnterTree()
         {
             _regionService = ServiceFinder.FindService<RegionsService>(this);
+			_technologyService = ServiceFinder.FindService<TechnologyService>(this);
+			_technologyService.UnlockBuildingListUpdateed += ReInformation;
         }
 
 
@@ -35,6 +38,13 @@ namespace SunriseSunset
 			BGBase.BgColor = new Color(0.0f, 0.0f, 0.0f);
 
 			BuildText.Visible = false;
+		}
+		public void ReInformation()
+		{
+			if(_Res!=null)
+			{
+				GetResource(_Res);
+			}
 		}
 		public void OnButtonBuilding()
 		{
@@ -116,7 +126,7 @@ namespace SunriseSunset
 					_Str += "占用人口 "+productionBuilding.MaxWoker+"\n";
 				}
 			}
-			if(false) // 科技
+			if(!_technologyService.HasUnlockBuilding(_Res)) // 科技
 			{
 				AllowBuilding = false;
 				_Str += TextColor(false);

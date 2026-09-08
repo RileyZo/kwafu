@@ -13,7 +13,7 @@ namespace SunriseSunset
         [Signal] public delegate void ResearchBuidlingListChangedEventHandler(Build[] builds);
         [Signal] public delegate void StartResearchEventHandler(Technology technology, Build building);
         [Signal] public delegate void CancelResearchEventHandler(Technology technology);
-        [Signal] public delegate void UnlockBuildingListUpdateedEventHandler(Definitions.Building[] buildings);
+        [Signal] public delegate void UnlockBuildingListUpdateedEventHandler();
 
 		[Export(PropertyHint.Dir)] private string TechnologyResourcePath;
         [Export] private Definitions.Building[] DefaultBuildings;
@@ -60,6 +60,11 @@ namespace SunriseSunset
             EmitSignal(SignalName.CancelResearch, technology);
         }
 
+        public bool HasUnlockBuilding(Definitions.Building building)
+        {
+            return _unlockBuildings.Contains(building);
+        }
+
         // 加载并初始化科技资源
         private void InitTechnologyResources()
         {
@@ -96,7 +101,7 @@ namespace SunriseSunset
                 TreeExiting += () =>
                 {
                     _unlockBuildings.AddRange(technology.UnlockBuildings);
-                    EmitSignal(SignalName.UnlockBuildingListUpdateed, _unlockBuildings.ToArray());
+                    EmitSignal(SignalName.UnlockBuildingListUpdateed);
                 };
             }
         }
