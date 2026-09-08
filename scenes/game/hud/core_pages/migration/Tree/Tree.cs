@@ -29,8 +29,7 @@ namespace SunriseSunset
         {
             Infant,
             Adult,
-            Elder,
-            Dead
+            Elder
         }
 
         /// <summary>
@@ -131,21 +130,17 @@ namespace SunriseSunset
             // 计算从右边界开始的进度 (0 到 1)
             float progress = (_maxX - Position.X) / _totalDistance;
             State newState;
-            if (progress < 0.25f) 
+            if (progress < 0.2f) 
             {
                 newState = State.Infant;
             }
-            else if (progress < 0.5f)    
+            else if (progress < 0.8f)    
             {
                 newState = State.Adult;
             }
-            else if (progress < 0.75f)   
-            {
-                newState = State.Elder;
-            }
             else                        
             {
-                newState = State.Dead;
+                newState = State.Elder;
             }
             SetState(newState);
         }
