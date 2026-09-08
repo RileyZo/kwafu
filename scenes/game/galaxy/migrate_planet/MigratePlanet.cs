@@ -5,9 +5,9 @@ using System;
 
 namespace SunriseSunset
 {
-	public partial class MigratePlanet : Planet
-	{
-		[Export] public MigrateManager MigrateManager;
+    public partial class MigratePlanet : Planet
+    {
+        [Export] public MigrateManager MigrateManager;
 
         public override void _Ready()
         {
@@ -34,7 +34,9 @@ namespace SunriseSunset
         // 每物理帧更新状态
         public override void _PhysicsProcess(double delta)
         {
-            UpdateState(delta);
+            base.UpdateState(delta);
+            // 更新树的光照状态
+            MigrateManager?.UpdateTreesLightState(LightDirection, Rotation);
         }
-	}
+    }
 }

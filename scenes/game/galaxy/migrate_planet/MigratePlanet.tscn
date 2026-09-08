@@ -8,12 +8,12 @@
 [ext_resource type="Script" uid="uid://bb8v273qbbtpj" path="res://scenes/game/galaxy/migrate_planet/MigrateManager.cs" id="5_jh6mw"]
 [ext_resource type="PackedScene" uid="uid://dusosf4wpuq3x" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/MigrateTree.tscn" id="6_o2io1"]
 
-[sub_resource type="Resource" id="Resource_hj0wo"]
+[sub_resource type="Resource" id="Resource_k36i8"]
 script = ExtResource("2_k36i8")
 Radius = 8192.0
 Speed = -0.001
-Width = 3.0
-Color = Color(0.29803923, 0.29803923, 0.29803923, 1)
+Width = 1.0
+Color = Color(0.3019608, 0.3019608, 0.3019608, 1)
 metadata/_custom_type_script = "uid://dcbb280ocdnkd"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v2ub0"]
@@ -45,7 +45,7 @@ Radius = 512.0
 RotateSpeed = -0.01
 PlanetDrawer = NodePath("PlanetDrawer")
 PlanetTexture = NodePath("PlanetTexture")
-Orbit = SubResource("Resource_hj0wo")
+Orbit = SubResource("Resource_k36i8")
 
 [node name="PlanetTexture" type="Sprite2D" parent="." unique_id=1504679205]
 material = SubResource("ShaderMaterial_v2ub0")

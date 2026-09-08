@@ -1,11 +1,42 @@
 [gd_scene format=3 uid="uid://dusosf4wpuq3x"]
 
+[ext_resource type="Texture2D" uid="uid://dyeu1ab1q8cec" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/tree_adult.png" id="1_fr0lp"]
 [ext_resource type="Script" uid="uid://irystrh6vxrd" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/MigrateTree.cs" id="1_mvk5n"]
+[ext_resource type="Script" uid="uid://c0fvyfuqooy1e" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/LifeStateData.cs" id="2_c1f87"]
 [ext_resource type="Texture2D" uid="uid://bm812eq6svuox" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/tree_infant.png" id="3_2l7q7"]
+[ext_resource type="Texture2D" uid="uid://6u6571glym66" path="res://scenes/game/hud/core_pages/migration/Tree/textures/tree_elder.png" id="4_adpct"]
+[ext_resource type="Texture2D" uid="uid://cligva245gkoq" path="res://scenes/game/hud/core_pages/migration/Tree/textures/tree_dead.png" id="5_2l7q7"]
+
+[sub_resource type="Resource" id="Resource_r7hvr"]
+script = ExtResource("2_c1f87")
+Texture = ExtResource("3_2l7q7")
+metadata/_custom_type_script = "uid://c0fvyfuqooy1e"
+
+[sub_resource type="Resource" id="Resource_2l7q7"]
+script = ExtResource("2_c1f87")
+Texture = ExtResource("1_fr0lp")
+metadata/_custom_type_script = "uid://c0fvyfuqooy1e"
+
+[sub_resource type="Resource" id="Resource_mcuj5"]
+script = ExtResource("2_c1f87")
+Texture = ExtResource("4_adpct")
+metadata/_custom_type_script = "uid://c0fvyfuqooy1e"
+
+[sub_resource type="Resource" id="Resource_n63fe"]
+script = ExtResource("2_c1f87")
+Texture = ExtResource("5_2l7q7")
+metadata/_custom_type_script = "uid://c0fvyfuqooy1e"
 
 [node name="MigrateTree" type="Node2D" unique_id=1460040336 node_paths=PackedStringArray("Sprite")]
 script = ExtResource("1_mvk5n")
+MaxSpeed = 0.007
 Sprite = NodePath("Sprite2D")
+LifeStateDatas = Dictionary[int, ExtResource("2_c1f87")]({
+0: SubResource("Resource_r7hvr"),
+1: SubResource("Resource_2l7q7"),
+2: SubResource("Resource_mcuj5"),
+3: SubResource("Resource_n63fe")
+})
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1267976097]
 rotation = 1.5707964
