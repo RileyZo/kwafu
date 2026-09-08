@@ -13,15 +13,19 @@ namespace SunriseSunset
         [Signal] public delegate void ResearchBuidlingListChangedEventHandler(Build[] builds);
         [Signal] public delegate void StartResearchEventHandler(Technology technology, Build building);
         [Signal] public delegate void CancelResearchEventHandler(Technology technology);
+        [Signal] public delegate void UnlockBuildingListUpdateedEventHandler(Definitions.Building[] buildings);
 
 		[Export(PropertyHint.Dir)] private string TechnologyResourcePath;
+        [Export] private Definitions.Building[] DefaultBuildings;
 
 		public readonly List<Technology> Technologies = [];
 
         private readonly HashSet<Build> _reaserchBuildings = [];
+        private readonly List<Definitions.Building> _unlockBuildings = [];
 
         public override void _EnterTree()
         {
+            _unlockBuildings.AddRange(DefaultBuildings);
             SaveService.GetTechnologies = GetTechnologyDatas;
             InitTechnologyResources();
         }
@@ -66,10 +70,14 @@ namespace SunriseSunset
                 Technology technology = ResourceLoader.Load<Technology>(TechnologyResourcePath.PathJoin(file));
                 Technologies.Add(technology);
 
+                // 科技会在前置科技解锁后变为可解锁状态
                 if (technology.FrontierTechnology != null)
                     technology.FrontierTechnology.OnUnlocked += technology.SetStateToUnlockable;
                 else
                     technology.SetStateToUnlockable();
+
+                // 科技介绍后的建筑解锁
+                technology.OnUnlocked += () => _unlockBuildings.AddRange(technology.UnlockBuildings);
 
                 // 应用存档数据
                 Dictionary<string, TechnologyData> datas = SaveService.CurrentSave?.Technologies;
@@ -85,7 +93,11 @@ namespace SunriseSunset
                 }
 
                 // 退出场景时清空资源实例的订阅
-                TreeExiting += () => technology.ClearAllSubscriptions();
+                TreeExiting += () =>
+                {
+                    _unlockBuildings.AddRange(technology.UnlockBuildings);
+                    EmitSignal(SignalName.UnlockBuildingListUpdateed, _unlockBuildings.ToArray());
+                };
             }
         }
 

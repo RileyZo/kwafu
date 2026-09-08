@@ -9,7 +9,10 @@
 [ext_resource type="PackedScene" uid="uid://gllwgcj6gfos" path="res://scenes/game/region/MigrationRegion.tscn" id="4_56wml"]
 [ext_resource type="Script" uid="uid://d12aqr7ko6gco" path="res://scenes/game/services/TechnologyService.cs" id="5_aptqa"]
 [ext_resource type="Script" uid="uid://ce7a6wo6xj5m7" path="res://components/MouseDragComponent.cs" id="5_lyhax"]
+[ext_resource type="Resource" uid="uid://bqi60kmnusntw" path="res://resources/buildings/research/芽间研究所.tres" id="6_5xhyk"]
 [ext_resource type="Script" uid="uid://dyvh8wudgal8v" path="res://components/WheelZoomComponent.cs" id="6_365ku"]
+[ext_resource type="Resource" uid="uid://vws7vauxavoe" path="res://resources/buildings/living/树棚.tres" id="7_2iokk"]
+[ext_resource type="Resource" uid="uid://crf4uatgfx8mv" path="res://resources/buildings/warehouse/物资平台.tres" id="8_vg8p7"]
 [ext_resource type="PackedScene" uid="uid://ctih10rniasjc" path="res://scenes/game/hud/Hud.tscn" id="8_wnrko"]
 
 [node name="Game" type="Node" unique_id=2146128999 node_paths=PackedStringArray("Services")]
@@ -29,6 +32,7 @@ metadata/_custom_type_script = "uid://tdfj6alig316"
 [node name="TechnologyService" type="Node" parent="." unique_id=1554471533]
 script = ExtResource("5_aptqa")
 TechnologyResourcePath = "res://resources/technology/technology_nodes/"
+DefaultBuildings = Array[Object]([ExtResource("6_5xhyk"), ExtResource("7_2iokk"), ExtResource("8_vg8p7")])
 metadata/_custom_type_script = "uid://d12aqr7ko6gco"
 
 [node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=1169152213]
