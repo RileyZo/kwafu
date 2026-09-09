@@ -2,11 +2,14 @@
 
 [ext_resource type="Script" uid="uid://d0go7kkwqfbyi" path="res://resources/definitions/buildings/ResearchBuilding.cs" id="1_40mt3"]
 [ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/树木.tres" id="1_mtf8j"]
+[ext_resource type="Texture2D" uid="uid://d18myy5p07v26" path="res://resources/buildings/icon/树上研究所.png" id="1_xq34c"]
 [ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="2_xq34c"]
 [ext_resource type="Resource" uid="uid://b2v0cjpfksgt" path="res://resources/goods/matters/树脂.tres" id="3_ixnrh"]
 
 [resource]
 script = ExtResource("1_40mt3")
+Icon = ExtResource("1_xq34c")
+Texture = ExtResource("1_xq34c")
 Name = "树上研究所"
 SortOrder = 1
 Summary = "进行关于树的进阶研究"

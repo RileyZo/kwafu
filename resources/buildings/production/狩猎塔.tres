@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://dlvqb25mivwmk"]
 
 [ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_bt36l"]
+[ext_resource type="Texture2D" uid="uid://myhfam6lu352" path="res://resources/buildings/icon/狩猎塔.png" id="1_cyww2"]
 [ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="1_mi8t1"]
 [ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="2_cyww2"]
 [ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="3_ar7y3"]
@@ -18,6 +19,8 @@ ExtResource("1_mi8t1"): 10
 OutputMatters = Dictionary[Object, int]({
 ExtResource("5_3cjo1"): 30
 })
+Icon = ExtResource("1_cyww2")
+Texture = ExtResource("1_cyww2")
 Name = "狩猎塔"
 Summary = "狩猎动物产出肉类"
 Description = "相邻的空节点越多，效率越高"

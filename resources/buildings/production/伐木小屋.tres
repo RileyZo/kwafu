@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://4gproq6txjfr"]
 
 [ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="1_a5djc"]
+[ext_resource type="Texture2D" uid="uid://qir0hi25a2u0" path="res://resources/buildings/icon/伐木小屋.png" id="1_qn2hq"]
 [ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_u8fd8"]
 [ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="2_enlhx"]
 [ext_resource type="Resource" uid="uid://chfs05ydssg6v" path="res://resources/goods/matters/藤蔓.tres" id="3_enlhx"]
@@ -16,6 +17,8 @@ ExtResource("1_a5djc"): 10
 OutputMatters = Dictionary[Object, int]({
 ExtResource("2_enlhx"): 30
 })
+Icon = ExtResource("1_qn2hq")
+Texture = ExtResource("1_qn2hq")
 Name = "伐木小屋"
 Summary = "获取枝芽"
 Description = "建筑所在位置承重越高，效率越高"

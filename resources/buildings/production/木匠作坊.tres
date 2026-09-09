@@ -20,6 +20,7 @@ OutputMatters = Dictionary[Object, int]({
 ExtResource("3_ixv0a"): 30
 })
 Icon = ExtResource("1_ixv0a")
+Texture = ExtResource("1_ixv0a")
 Name = "木匠作坊"
 Summary = "制作木质工具"
 ExtraDescription = "将枝芽削尖，即可刺穿动物的护甲；只保留枝芽带着分叉的一小节，即可大大提升建造和制作的效率……工具的使用是迁徙星人脱离部落时代的重要标志。"

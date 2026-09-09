@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_lh4dr"]
 [ext_resource type="Resource" uid="uid://wwf0rqf36a00" path="res://resources/goods/matters/枝芽.tres" id="1_u3p7j"]
+[ext_resource type="Texture2D" uid="uid://d15c3efgammj4" path="res://resources/buildings/icon/去藤处.png" id="1_x5cx7"]
 [ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="2_x5cx7"]
 [ext_resource type="Resource" uid="uid://chfs05ydssg6v" path="res://resources/goods/matters/藤蔓.tres" id="3_clfdq"]
 
@@ -17,6 +18,8 @@ OutputMatters = Dictionary[Object, int]({
 ExtResource("1_u3p7j"): 5,
 ExtResource("3_clfdq"): 30
 })
+Icon = ExtResource("1_x5cx7")
+Texture = ExtResource("1_x5cx7")
 Name = "去藤处"
 Summary = "从枝芽上取下藤蔓"
 Description = "距离伐木小屋越近，效率越高；"

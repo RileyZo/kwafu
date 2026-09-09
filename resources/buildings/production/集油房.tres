@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_0d36g"]
 [ext_resource type="Resource" uid="uid://btjg10dnjkaii" path="res://resources/goods/foods/菌类.tres" id="1_bj80p"]
+[ext_resource type="Texture2D" uid="uid://w7m7gco6lgq0" path="res://resources/buildings/icon/集油房.png" id="1_i75bb"]
 [ext_resource type="Resource" uid="uid://kxomqeo0uvtb" path="res://resources/goods/matters/木质工具.tres" id="2_ogmau"]
 [ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="2_rlfe8"]
 [ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="3_i75bb"]
@@ -19,6 +20,8 @@ OutputMatters = Dictionary[Object, int]({
 ExtResource("1_bj80p"): 30,
 ExtResource("2_rlfe8"): 20
 })
+Icon = ExtResource("1_i75bb")
+Texture = ExtResource("1_i75bb")
 Name = "集油房"
 SortOrder = 1
 Summary = "提取树油"

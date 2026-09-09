@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dojwlwra85coj"
-path="res://.godot/imported/shupeng.png-97802018058df8122fd0aa8d17a482a5.ctex"
+uid="uid://vcdb5frubjmh"
+path="res://.godot/imported/钻木井.png-f24962653563a344cc3951bbd3571740.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/buildings/icon/shupeng.png"
-dest_files=["res://.godot/imported/shupeng.png-97802018058df8122fd0aa8d17a482a5.ctex"]
+source_file="res://resources/buildings/icon/钻木井.png"
+dest_files=["res://.godot/imported/钻木井.png-f24962653563a344cc3951bbd3571740.ctex"]
 
 [params]
 
