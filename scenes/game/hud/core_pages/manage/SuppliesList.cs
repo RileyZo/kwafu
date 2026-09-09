@@ -16,16 +16,6 @@ namespace SunriseSunset
         [Export] private GoodList SuppliesItemList;
 
         /// <summary>
-        /// 显示当前区域名称的标签。
-        /// </summary>
-        [Export] private Label RegionNameLabel;
-
-        /// <summary>
-        /// 显示当前区域人口的标签。
-        /// </summary>
-        [Export] private Label PopulationLabel;
-
-        /// <summary>
         /// 区域管理服务的引用。
         /// </summary>
         private RegionsService _regionsService;
@@ -81,8 +71,6 @@ namespace SunriseSunset
             var region = _regionsService.CurrentRegion;
             _currentRegion = region;
 
-            RegionNameLabel.Text = $"区域 {region.Id}";
-            PopulationLabel.Text = $"人口: {region.MaxPopulation}";
             UpdateSuppliesList(region.Goods);
         }
 

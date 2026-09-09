@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bllbptnrenugv"]
+
+[ext_resource type="Script" uid="uid://dlnb35oqjt28w" path="res://scenes/game/hud/components/region_info/RegionInfo.cs" id="1_aneug"]
+
+[node name="RegionInfo" type="PanelContainer" unique_id=1790919663 node_paths=PackedStringArray("MaxPopulationLabel", "AvailablePopulationLabel")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -964.0
+offset_bottom = -967.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_aneug")
+MaxPopulationLabel = NodePath("HBoxContainer/MaxPopulationLabel")
+AvailablePopulationLabel = NodePath("HBoxContainer/AvailablePopulationLabel")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=153526316]
+layout_mode = 2
+
+[node name="MaxPopulationLabel" type="Label" parent="HBoxContainer" unique_id=1373158488]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "区域人口"
+
+[node name="AvailablePopulationLabel" type="Label" parent="HBoxContainer" unique_id=1534549763]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "区域生命周期"

@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bwd1userlapow" path="res://scenes/notice_window/NoticeWindow.tscn" id="3_tqdef"]
 [ext_resource type="PackedScene" uid="uid://cxpgr81vrjd6" path="res://scenes/game/hud/components/main_float_bar/main_float_bar.tscn" id="3_y80qm"]
 [ext_resource type="PackedScene" uid="uid://cantfo6plv1if" path="res://scenes/game/hud/components/region_optaion/RegionOption.tscn" id="4_q4hcu"]
+[ext_resource type="PackedScene" uid="uid://bllbptnrenugv" path="res://scenes/game/hud/components/region_info/RegionInfo.tscn" id="6_s32v6"]
 [ext_resource type="PackedScene" uid="uid://c4q5rphe4v51c" path="res://scenes/game/hud/core_pages/explore/Explore.tscn" id="8_xh7x7"]
 [ext_resource type="PackedScene" uid="uid://bqamiotlbi1ig" path="res://scenes/game/hud/core_pages/star_map/StarMapFloatBar.tscn" id="9_1kudp"]
 [ext_resource type="PackedScene" uid="uid://dib6a4vjjtto" path="res://scenes/game/hud/core_pages/migration/Migration.tscn" id="9_8mr6c"]
@@ -19,7 +20,7 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xh7x7"]
 
-[node name="Hud" type="Control" unique_id=64361206 node_paths=PackedStringArray("PageConatiner", "Services")]
+[node name="Hud" type="Control" unique_id=64361206 node_paths=PackedStringArray("PageConatiner", "Services", "ManagePanelScene", "RegionInfoScene")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -30,6 +31,8 @@ grow_vertical = 2
 script = ExtResource("1_qavvu")
 PageConatiner = NodePath("MainMargin/VBoxContainer/CorePages")
 Services = [NodePath("NoticeService")]
+ManagePanelScene = NodePath("MainMargin/VBoxContainer/CorePages/Manage")
+RegionInfoScene = NodePath("MainMargin/VBoxContainer/FloatBarLayer/RegionInfo")
 
 [node name="NoticeService" type="Node" parent="." unique_id=1948490149]
 script = ExtResource("2_67tio")
@@ -60,6 +63,9 @@ theme_override_constants/separation = 16
 [node name="MainFloatBar" parent="MainMargin/VBoxContainer/FloatBarLayer" unique_id=2033954004 instance=ExtResource("3_y80qm")]
 layout_mode = 2
 size_flags_horizontal = 2
+
+[node name="RegionInfo" parent="MainMargin/VBoxContainer/FloatBarLayer" unique_id=1790919663 instance=ExtResource("6_s32v6")]
+layout_mode = 2
 
 [node name="StarMapFloatBar" parent="MainMargin/VBoxContainer/FloatBarLayer" unique_id=243725854 instance=ExtResource("9_1kudp")]
 layout_mode = 2
