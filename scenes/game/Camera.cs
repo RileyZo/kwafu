@@ -163,6 +163,7 @@ namespace SunriseSunset
         public new void SetZoom(Vector2 value)
         {
             _aimZoom = ClampZoom(value);
+            StartZoomLerp();
         }
 
         /// <summary>

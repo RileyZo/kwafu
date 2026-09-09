@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://de67n57tl3vmc"]
+
+[ext_resource type="Script" uid="uid://brlnpi17eetqg" path="res://scenes/game/guide/Guide.cs" id="1_uc7ti"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6rob7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_npmfu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_33cd3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3lynd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v2g0j"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yqghj"]
+
+[node name="Guide" type="Button" unique_id=1725210148 node_paths=PackedStringArray("InfoContainer", "Title", "Content")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_6rob7")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_npmfu")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_33cd3")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_3lynd")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_v2g0j")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_yqghj")
+script = ExtResource("1_uc7ti")
+InfoContainer = NodePath("MarginContainer/InfoContainer")
+Title = NodePath("MarginContainer/InfoContainer/Title")
+Content = NodePath("MarginContainer/InfoContainer/Content")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1229916357]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -65.0
+offset_top = -89.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="InfoContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1872353015]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MarginContainer/InfoContainer" unique_id=1335879303]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "文字标题"
+horizontal_alignment = 2
+
+[node name="Content" type="Label" parent="MarginContainer/InfoContainer" unique_id=1803860637]
+layout_mode = 2
+text = "这是文字的内容。
+这是另一条文字的内容。"
+horizontal_alignment = 2
