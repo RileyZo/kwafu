@@ -13,7 +13,7 @@ MaxWoker = 5
 BaseTimeConsuming = 120.0
 MinTimeConsuming = 20.0
 InputMatters = Dictionary[Object, int]({
-ExtResource("1_ae30m"): 20
+ExtResource("1_ae30m"): 10
 })
 OutputMatters = Dictionary[Object, int]({
 ExtResource("5_24v5a"): 30

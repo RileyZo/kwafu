@@ -14,12 +14,12 @@ MaxWoker = 5
 BaseTimeConsuming = 50.0
 MinTimeConsuming = 10.0
 InputMatters = Dictionary[Object, int]({
-ExtResource("1_5kv0j"): 1,
+ExtResource("1_5kv0j"): 5,
 ExtResource("2_83738"): 10,
 ExtResource("3_8lx4b"): 20
 })
 OutputMatters = Dictionary[Object, int]({
-ExtResource("6_tfhaa"): 5
+ExtResource("6_tfhaa"): 30
 })
 Name = "焚化炉"
 Summary = "生产煅纤"

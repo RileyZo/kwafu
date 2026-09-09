@@ -16,8 +16,8 @@ InputMatters = Dictionary[Object, int]({
 ExtResource("1_bj80p"): 20
 })
 OutputMatters = Dictionary[Object, int]({
-ExtResource("1_bj80p"): 10,
-ExtResource("2_rlfe8"): 5
+ExtResource("1_bj80p"): 30,
+ExtResource("2_rlfe8"): 20
 })
 Name = "集油房"
 SortOrder = 1

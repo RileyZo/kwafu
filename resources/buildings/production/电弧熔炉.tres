@@ -14,10 +14,10 @@ BaseTimeConsuming = 60.0
 MinTimeConsuming = 30.0
 InputMatters = Dictionary[Object, int]({
 ExtResource("1_xf21k"): 20,
-ExtResource("2_207fh"): 20
+ExtResource("2_207fh"): 15
 })
 OutputMatters = Dictionary[Object, int]({
-ExtResource("5_0nmsj"): 20
+ExtResource("5_0nmsj"): 30
 })
 Name = "电弧熔炉"
 SortOrder = 4

@@ -12,11 +12,11 @@ MaxWoker = 5
 BaseTimeConsuming = 25.0
 MinTimeConsuming = 5.0
 InputMatters = Dictionary[Object, int]({
-ExtResource("1_etgr6"): 1,
-ExtResource("2_3v7d1"): 5
+ExtResource("1_etgr6"): 5,
+ExtResource("2_3v7d1"): 10
 })
 OutputMatters = Dictionary[Object, int]({
-ExtResource("4_odp57"): 20
+ExtResource("4_odp57"): 30
 })
 Name = "摘叶亭"
 Summary = "采摘枝叶"

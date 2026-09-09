@@ -12,11 +12,11 @@ MaxWoker = 5
 BaseTimeConsuming = 20.0
 MinTimeConsuming = 10.0
 InputMatters = Dictionary[Object, int]({
-ExtResource("1_tolbt"): 5,
-ExtResource("2_1xowg"): 10
+ExtResource("1_tolbt"): 10,
+ExtResource("2_1xowg"): 20
 })
 OutputMatters = Dictionary[Object, int]({
-ExtResource("4_prnlj"): 5
+ExtResource("4_prnlj"): 15
 })
 Name = "取脂台"
 SortOrder = 1

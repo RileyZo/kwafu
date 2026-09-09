@@ -19,7 +19,7 @@ ExtResource("2_uwpee"): 10,
 ExtResource("3_u02m8"): 20
 })
 OutputMatters = Dictionary[Object, int]({
-ExtResource("6_uwpee"): 5
+ExtResource("6_uwpee"): 30
 })
 Name = "精炼厂"
 SortOrder = 3

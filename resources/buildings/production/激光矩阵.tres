@@ -17,7 +17,7 @@ InputMatters = Dictionary[Object, int]({
 ExtResource("1_rw6o8"): 60
 })
 OutputMatters = Dictionary[Object, int]({
-ExtResource("6_1hg0k"): 1
+ExtResource("6_1hg0k"): 20
 })
 Name = "激光矩阵"
 SortOrder = 4

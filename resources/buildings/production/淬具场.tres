@@ -13,11 +13,11 @@ MaxWoker = 3
 BaseTimeConsuming = 40.0
 MinTimeConsuming = 10.0
 InputMatters = Dictionary[Object, int]({
-ExtResource("1_108j0"): 5,
-ExtResource("2_w6yx6"): 1
+ExtResource("1_108j0"): 10,
+ExtResource("2_w6yx6"): 5
 })
 OutputMatters = Dictionary[Object, int]({
-ExtResource("5_7js3x"): 1
+ExtResource("5_7js3x"): 20
 })
 Name = "淬具场"
 SortOrder = 1

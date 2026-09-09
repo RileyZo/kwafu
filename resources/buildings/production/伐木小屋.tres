@@ -11,10 +11,10 @@ MaxWoker = 5
 BaseTimeConsuming = 30.0
 MinTimeConsuming = 6.0
 InputMatters = Dictionary[Object, int]({
-ExtResource("1_a5djc"): 1
+ExtResource("1_a5djc"): 10
 })
 OutputMatters = Dictionary[Object, int]({
-ExtResource("2_enlhx"): 200
+ExtResource("2_enlhx"): 30
 })
 Name = "伐木小屋"
 Summary = "获取枝芽"

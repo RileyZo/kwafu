@@ -13,10 +13,10 @@ MaxWoker = 10
 BaseTimeConsuming = 180.0
 MinTimeConsuming = 80.0
 InputMatters = Dictionary[Object, int]({
-ExtResource("1_udobu"): 5
+ExtResource("1_udobu"): 20
 })
 OutputMatters = Dictionary[Object, int]({
-ExtResource("5_5be7n"): 5
+ExtResource("5_5be7n"): 30
 })
 Name = "采矿站"
 SortOrder = 3

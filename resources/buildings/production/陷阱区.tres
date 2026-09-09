@@ -17,7 +17,7 @@ ExtResource("1_ee33v"): 5,
 ExtResource("2_nmips"): 10
 })
 OutputMatters = Dictionary[Object, int]({
-ExtResource("5_34dkm"): 20
+ExtResource("5_34dkm"): 30
 })
 Name = "陷阱区"
 SortOrder = 1

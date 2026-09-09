@@ -11,11 +11,11 @@ MaxWoker = 3
 BaseTimeConsuming = 10.0
 MinTimeConsuming = 5.0
 InputMatters = Dictionary[Object, int]({
-ExtResource("1_u3p7j"): 1
+ExtResource("1_u3p7j"): 10
 })
 OutputMatters = Dictionary[Object, int]({
-ExtResource("1_u3p7j"): 200,
-ExtResource("3_clfdq"): 50
+ExtResource("1_u3p7j"): 5,
+ExtResource("3_clfdq"): 30
 })
 Name = "去藤处"
 Summary = "从枝芽上取下藤蔓"

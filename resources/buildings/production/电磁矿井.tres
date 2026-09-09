@@ -15,10 +15,10 @@ BaseTimeConsuming = 120.0
 MinTimeConsuming = 20.0
 InputMatters = Dictionary[Object, int]({
 ExtResource("1_b76g2"): 10,
-ExtResource("2_3w7s7"): 10
+ExtResource("2_3w7s7"): 15
 })
 OutputMatters = Dictionary[Object, int]({
-ExtResource("5_v8y2u"): 20
+ExtResource("5_v8y2u"): 30
 })
 Name = "电磁矿井"
 SortOrder = 4

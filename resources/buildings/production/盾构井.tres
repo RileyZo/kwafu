@@ -16,11 +16,11 @@ BaseTimeConsuming = 300.0
 MinTimeConsuming = 150.0
 InputMatters = Dictionary[Object, int]({
 ExtResource("1_0cdq8"): 20,
-ExtResource("2_opol8"): 40,
+ExtResource("2_opol8"): 30,
 ExtResource("3_2nmgc"): 10
 })
 OutputMatters = Dictionary[Object, int]({
-ExtResource("7_qdqwf"): 5
+ExtResource("7_qdqwf"): 30
 })
 Name = "盾构井"
 SortOrder = 3

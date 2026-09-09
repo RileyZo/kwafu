@@ -12,10 +12,10 @@ MaxWoker = 5
 BaseTimeConsuming = 60.0
 MinTimeConsuming = 10.0
 InputMatters = Dictionary[Object, int]({
-ExtResource("1_xjlir"): 5
+ExtResource("1_xjlir"): 15
 })
 OutputMatters = Dictionary[Object, int]({
-ExtResource("4_80q4t"): 5
+ExtResource("4_80q4t"): 30
 })
 Name = "钻木井"
 SortOrder = 1

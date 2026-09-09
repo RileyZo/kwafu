@@ -13,7 +13,7 @@ MaxWoker = 5
 BaseTimeConsuming = 120.0
 MinTimeConsuming = 20.0
 InputMatters = Dictionary[Object, int]({
-ExtResource("1_vnnk8"): 60
+ExtResource("1_vnnk8"): 30
 })
 OutputMatters = Dictionary[Object, int]({})
 Name = "播菌站"
