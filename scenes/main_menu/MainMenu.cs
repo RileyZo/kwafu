@@ -11,6 +11,11 @@ namespace SunriseSunset
         [Export] private Button ContinueButton;
         [Export] private Vector2 TextureSize;
 
+        public override void _Ready()
+        {
+            AudioService.Instance.PlayMusic(AudioID.gameBGM, true);
+        }
+
         public override void _EnterTree()
         {
             // 更改大小时调整SubViewport的大小和视差滚动背景层的重复次数

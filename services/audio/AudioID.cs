@@ -5,6 +5,6 @@ namespace SunriseSunset
 {
     public enum AudioID
     {
-        Example,
+        gameBGM,
     }
 }
