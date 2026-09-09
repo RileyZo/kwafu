@@ -8,7 +8,6 @@ namespace SunriseSunset
 		[Signal]public delegate void FocusChangeToRegionsManagerEventHandler(Build _build,Road _road,int _focusStatus);
 		[Signal]public delegate void UpdateInfoEventHandler();
 		[Export]public MouseDragComponent MouseDragComponent;
-		[Export]public WheelZoomComponent WheelZoomComponent;
 		private BuildAndRoadManager BuildAndRoadManagerNode;
 		private ScrollContainer _ScrollContainer;
 		private BuildPool _BuildPool;
@@ -21,6 +20,9 @@ namespace SunriseSunset
 		private float LRMargin = 800;
 		public bool DiscoverStartingPoint = false;
 		public MigrationRegion _region;
+		private float T1;
+		private float T2;
+
 		public override void _Ready()
 		{
 			_ScrollContainer = GetNode<ScrollContainer>("ScrollContainer");
@@ -85,26 +87,15 @@ namespace SunriseSunset
 			_ScrollContainer.ScrollHorizontal = (int)(BuildAndRoadManagerNode.CustomMinimumSize.X/2 - Size.X/2);
 			_ScrollContainer.ScrollVertical = (int)(BuildAndRoadManagerNode.CustomMinimumSize.Y/2 -Size.Y/2);
 		}
-		public override void _GuiInput(InputEvent @event)
+		public override void _GuiInput(InputEvent evt)
 		{
-			MouseDragComponent.HandleInput(@event);
-			WheelZoomComponent.HandleInput(@event);
-		}
-		public void OnGuiInput(InputEvent evt)
-		{
-			if (evt is InputEventMouseButton mb)
-		    {
-		        if (mb.Pressed && mb.ButtonIndex == MouseButton.Left)
-		        {
-					_Build = null;
-					_Road = null;
-					EmitSignal(SignalName.FocusChangeToRegionsManager,_Build,_Road,0);
-		        }
-		    }
+			MouseDragComponent.HandleInput(evt);
 		}
 		public void MuseDragStart()               // 鼠标拖拽
 		{
 			_ScrollContainerHV = new Vector2(_ScrollContainer.ScrollHorizontal,_ScrollContainer.ScrollVertical);
+			T1 = Time.GetTicksMsec();
+
 		}
 		public void MouseDragMove(Vector2 Offset) // 鼠标拖拽
 		{
@@ -115,6 +106,16 @@ namespace SunriseSunset
 		public void MuseDragEnd()                 // 鼠标拖拽
 		{
 			MouseOffset = Vector2.Zero;
+			T2 = Time.GetTicksMsec();
+			if (T2 - T1 < 200)
+			{
+				_Build?.SetFocus(false);
+				_Road?.SetFocus(false);
+				_Build = null;
+				_Road = null;
+				EmitSignal(SignalName.FocusChangeToRegionsManager,_Build,_Road,0);
+				BuildAndRoadManagerNode.FocusChange(_Build,_Road,0);
+			}
 		}
 	}
 }
