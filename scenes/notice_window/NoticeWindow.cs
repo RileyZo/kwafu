@@ -59,7 +59,8 @@ namespace SunriseSunset
         {
             Label messageLabel = new()
             {
-                Text = message
+                Text = message,
+                AutowrapMode = TextServer.AutowrapMode.WordSmart
             };
             ContentContainer.AddChild(messageLabel);
         }

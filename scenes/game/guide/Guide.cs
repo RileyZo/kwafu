@@ -7,9 +7,11 @@ namespace SunriseSunset
 {
     public partial class Guide : Button
     {
+        [Export] private Hud HUD;
         [Export] private Container InfoContainer;
         [Export] private Label Title;
         [Export] private Label Content;
+        [Export] private Label Prompt;
 
         private CameraService _cameraService;
         private bool _isReady;
@@ -20,11 +22,13 @@ namespace SunriseSunset
         {
             _cameraService = ServiceFinder.FindService<CameraService>(this);
             _ = RunGuideSequence();
+            Prompt.Modulate = Colors.Transparent;
 
             Pressed += async () =>
             {
                 if (_isReady && !_isSwitching)
                 {
+                    Prompt.Modulate = Colors.Transparent;
                     _isSwitching = true;
                     await SwitchToNextStep();
                     _isSwitching = false;
@@ -35,6 +39,7 @@ namespace SunriseSunset
         private async Task RunGuideSequence()
         {
             await ShowPlanetIntroduction();
+            _ = ShowPrompt();
             _isReady = true;
         }
 
@@ -48,15 +53,19 @@ namespace SunriseSunset
                     await HidePlanetIntroduction();
                     _currentStep = 1;
                     await ShowEnvironmentIntroduction();
+                    _ = ShowPrompt();
                     break;
                 case 1:
                     await HideEnvironmentIntroduction();
                     _currentStep = 2;
                     await ShowCivilizationIntroduction();
+                    _ = ShowPrompt();
                     break;
                 case 2:
                     await HideCivilizationIntroduction();
                     _currentStep = 3;
+                    await ShowStarMapIntroduction();
+                    QueueFree();
                     break;
             }
 
@@ -64,6 +73,13 @@ namespace SunriseSunset
             {
                 _isReady = true;
             }
+        }
+
+        private async Task ShowPrompt()
+        {
+            Tween tween = GetTree().CreateTween();
+            tween.TweenInterval(1.0f);
+            tween.TweenProperty(Prompt, PropertyName.Modulate.ToString(), Colors.White, 1.0f);
         }
 
         private async Task ShowPlanetIntroduction()
@@ -77,6 +93,8 @@ namespace SunriseSunset
 			""";
 
             InfoContainer.Modulate = Colors.Transparent;
+            Prompt.Modulate = Colors.Transparent;
+            HUD.Modulate = Colors.Transparent;
 
             Tween tween = GetTree().CreateTween();
             tween.TweenProperty(InfoContainer, PropertyName.Modulate.ToString(), Colors.White, 3.0f);
@@ -113,7 +131,7 @@ namespace SunriseSunset
         {
             Engine.TimeScale = 1.0f;
             Tween tween = GetTree().CreateTween();
-            tween.TweenProperty(InfoContainer, PropertyName.Modulate.ToString(), Colors.Transparent, 3.0f);
+            tween.TweenProperty(InfoContainer, PropertyName.Modulate.ToString(), Colors.Transparent, 1.0f);
             await ToSignal(tween, Tween.SignalName.Finished);
         }
 
@@ -139,6 +157,14 @@ namespace SunriseSunset
         {
             Tween tween = GetTree().CreateTween();
             tween.TweenProperty(InfoContainer, PropertyName.Modulate.ToString(), Colors.Transparent, 1.0f);
+            await ToSignal(tween, Tween.SignalName.Finished);
+        }
+
+        private async Task ShowStarMapIntroduction()
+        {
+            _cameraService.SetCameraZoom(new Vector2(0.5f, 0.5f));
+            Tween tween = GetTree().CreateTween();
+            tween.TweenProperty(HUD, PropertyName.Modulate.ToString(), Colors.White, 3.0f);
             await ToSignal(tween, Tween.SignalName.Finished);
         }
     }

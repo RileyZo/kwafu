@@ -27,7 +27,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0u6tv")
 TitleLabel = NodePath("Center/MainPanel/MainLayout/TitlePanel/Title")
-ContentContainer = NodePath("Center/MainPanel/MainLayout/ContentPanel/ContentLayout")
+ContentContainer = NodePath("Center/MainPanel/MainLayout/ContentPanel/ScrollContainer/ContentLayout")
 ButtonContainer = NodePath("Center/MainPanel/MainLayout/ButtonLayout/CustomButtonLayout")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2128684646]
@@ -48,7 +48,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="MainPanel" type="PanelContainer" parent="Center" unique_id=1534483144]
-custom_minimum_size = Vector2(512, 512)
+custom_minimum_size = Vector2(768, 512)
 layout_mode = 2
 
 [node name="MainLayout" type="VBoxContainer" parent="Center/MainPanel" unique_id=137028769]
@@ -67,8 +67,12 @@ text = "通知标题"
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ContentLayout" type="VBoxContainer" parent="Center/MainPanel/MainLayout/ContentPanel" unique_id=369281503]
+[node name="ScrollContainer" type="ScrollContainer" parent="Center/MainPanel/MainLayout/ContentPanel" unique_id=1251352107]
 layout_mode = 2
+
+[node name="ContentLayout" type="VBoxContainer" parent="Center/MainPanel/MainLayout/ContentPanel/ScrollContainer" unique_id=369281503]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="ButtonLayout" type="HBoxContainer" parent="Center/MainPanel/MainLayout" unique_id=1027625433]
 layout_mode = 2

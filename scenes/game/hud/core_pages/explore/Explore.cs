@@ -32,6 +32,7 @@ namespace SunriseSunset
 
         private bool _isCreating = false;
         private bool _isFirstTimeCooling = false;
+        private bool _isFirstShow = true;
 
         public override void _Ready()
         {
@@ -62,8 +63,19 @@ namespace SunriseSunset
                 if (IsVisibleInTree())
                 {
                     cameraService.LockTargetPosition(ViewOffset);
+                    cameraService.UnlockTargetRotation();
+                    cameraService.UnlockTargetShadow();
                     cameraService.ResetCameraZoom();
                     cameraService.SetCameraZoom(ViewZoom);
+                    if (_isFirstShow)
+                    {
+                        _isFirstShow = false;
+                        NoticeWindow window = _noticeService.CreateNoticeWindow();
+                        window.ShowNotice(
+                            title: "区域探索",
+                            messages: ["你可以在区域探索界面消耗资源组件探索队伍，探索并创建新区域。",
+                        "探索队伍将从当前区域出发，前往日落先附近寻找新迁徙树并定居。"]);
+                    }
                 }
             };
         }

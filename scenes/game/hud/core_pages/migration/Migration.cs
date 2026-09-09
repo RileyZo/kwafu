@@ -10,6 +10,8 @@ namespace SunriseSunset
 
         private CameraService _cameraService;
         private RegionsService _regionsService;
+        private NoticeService _noticeService;
+        private bool _isFirstShow = true;
 
         private readonly HashSet<int> _boundRegionIds = new();
         private bool _hasOpenedMigrationPanel = false;
@@ -19,6 +21,7 @@ namespace SunriseSunset
         {
             _cameraService = ServiceFinder.FindService<CameraService>(this);
             _regionsService = ServiceFinder.FindService<RegionsService>(this);
+            _noticeService = ServiceFinder.FindService<NoticeService>(this);
 
             _regionsService.RegionCreated += OnRegionCreated;
             _regionsService.RegionsListUpdated += OnRegionsListUpdated;
@@ -76,6 +79,17 @@ namespace SunriseSunset
                 _cameraService.LockTargetShadow();
                 _cameraService.ResetCameraZoom();
                 _cameraService.SetCameraZoom(ViewZoom);
+                if (_isFirstShow)
+                {
+                    _isFirstShow = false;
+                    NoticeWindow window = _noticeService.CreateNoticeWindow();
+                    window.ShowNotice(
+                        title: "迁徙进度",
+                        messages: ["你可以在迁徙进度面板中查看所有区域在背阳面的相对位置。",
+                    "迁徙队伍出发后也会显示在此处，并实时显示在背阳面的相对迁徙进度。",
+                    "迁徙队伍将从日出线附近出发，向日落线前进并依次在各个区域停留。",
+                    "迁徙队伍在区域停留时，你可以切换到那个区域并在管理面板中让区域和迁徙队伍交换物资。"]);
+                }
             }
             else
             {

@@ -57,7 +57,7 @@ script = ExtResource("1_7qcb4")
 [node name="Camera2D" type="Camera2D" parent="World" unique_id=685013332]
 ignore_rotation = false
 script = ExtResource("1_vrspl")
-ZoomLerpFactor = 1.0
+ZoomLerpFactor = 3.0
 PositionLerpFactor = 1.0
 RotationLerpFactor = 1.0
 
@@ -72,9 +72,9 @@ metadata/_custom_type_script = "uid://dyvh8wudgal8v"
 [node name="GUILayer" type="CanvasLayer" parent="." unique_id=378049667]
 
 [node name="Hud" parent="GUILayer" unique_id=64361206 instance=ExtResource("8_wnrko")]
-visible = false
 
-[node name="Guide" parent="GUILayer" unique_id=1725210148 instance=ExtResource("15_2iokk")]
+[node name="Guide" parent="GUILayer" unique_id=1725210148 node_paths=PackedStringArray("HUD") instance=ExtResource("15_2iokk")]
+HUD = NodePath("../Hud")
 
 [connection signal="PositionChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraPositionChanged"]
 [connection signal="RotationChanged" from="World/Camera2D" to="World/GridDrawer" method="OnCameraRotationChanged"]

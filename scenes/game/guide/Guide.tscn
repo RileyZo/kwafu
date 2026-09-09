@@ -14,7 +14,7 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yqghj"]
 
-[node name="Guide" type="Button" unique_id=1725210148 node_paths=PackedStringArray("InfoContainer", "Title", "Content")]
+[node name="Guide" type="Button" unique_id=1725210148 node_paths=PackedStringArray("InfoContainer", "Title", "Content", "Prompt")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -30,6 +30,7 @@ script = ExtResource("1_uc7ti")
 InfoContainer = NodePath("MarginContainer/InfoContainer")
 Title = NodePath("MarginContainer/InfoContainer/Title")
 Content = NodePath("MarginContainer/InfoContainer/Content")
+Prompt = NodePath("MarginContainer/InfoContainer/Prompt")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1229916357]
 layout_mode = 1
@@ -56,4 +57,9 @@ horizontal_alignment = 2
 layout_mode = 2
 text = "这是文字的内容。
 这是另一条文字的内容。"
+horizontal_alignment = 2
+
+[node name="Prompt" type="Label" parent="MarginContainer/InfoContainer" unique_id=1502085874]
+layout_mode = 2
+text = "(单击继续)"
 horizontal_alignment = 2

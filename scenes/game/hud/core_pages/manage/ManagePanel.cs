@@ -28,15 +28,19 @@ namespace SunriseSunset
 		private CameraService _cameraService;
 		private RegionsService _regionService;
 		private TechnologyService _technologyService;
+		private NoticeService _noticeService;
+		private bool _isFirsetShow = true;
 		public override void _EnterTree()
         {
 			_technologyService = ServiceFinder.FindService<TechnologyService>(this);
+			_noticeService = ServiceFinder.FindService<NoticeService>(this);
         }
         public override void _Ready()
         {
 			// 获取服务
 			_cameraService = ServiceFinder.FindService<CameraService>(this);
 			_regionService = ServiceFinder.FindService<RegionsService>(this);
+			_noticeService = ServiceFinder.FindService<NoticeService>(this);
 
             // 当面板可见时设置摄像机锁定和偏移
             VisibilityChanged += () =>
@@ -44,9 +48,21 @@ namespace SunriseSunset
 				if (IsVisibleInTree())
 				{
 					_cameraService.LockTargetPosition(ViewOffset);
+					_cameraService.UnlockTargetRotation();
+					_cameraService.UnlockTargetShadow();
 					_cameraService.ResetCameraZoom();
 					_cameraService.SetCameraZoom(ViewZoom);
-				}
+                    if (_isFirsetShow)
+                    {
+                        _isFirsetShow = false;
+                        NoticeWindow window = _noticeService.CreateNoticeWindow();
+                        window.ShowNotice(
+                            title: "管理区域",
+                            messages: ["区域管理可以查看当前区域的建筑图和物资统计。",
+                        "你需要先选定节点作为迁徙路接入点才能修建道路。每个建筑都需要能够到达迁徙路接入点。",
+                        "建筑的生成效率或者人口上限取决于与特定建筑的距离和当前区域的环境。"]);
+                    }
+                }
 			};
 			PopoutTab.CurrentTab = 0;
 			_regionService.RegionCreated += CreateRegion;

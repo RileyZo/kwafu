@@ -47,11 +47,13 @@ toggle_mode = true
 icon = ExtResource("5_048du")
 
 [node name="Rewind" type="Button" parent="HBoxContainer" unique_id=68664545]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 icon = ExtResource("6_jy7kf")
 
 [node name="FastForward" type="Button" parent="HBoxContainer" unique_id=856986881]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 icon = ExtResource("7_1clnv")
