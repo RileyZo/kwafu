@@ -19,6 +19,10 @@ namespace SunriseSunset
 			ManagePanel = 2,
 			Migration = 3,
 		}
+		public override void _Ready()
+        {
+            AudioService.Instance.PlayMusic(AudioID.gameBGM1, true);
+        }
 
 		public void SwitchPageTo(int pageIndex)
 		{
