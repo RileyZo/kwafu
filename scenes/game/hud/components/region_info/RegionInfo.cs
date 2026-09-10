@@ -31,6 +31,7 @@ namespace SunriseSunset
 			_regionsService = ServiceFinder.FindService<RegionsService>(this);
 			_regionsService.CurrentRegionChanged += OnCurrentRegionChanged;
 			UpdateSuppliesDisplay();
+
 		}
 
         private void OnCurrentRegionChanged(MigrationRegion region)
