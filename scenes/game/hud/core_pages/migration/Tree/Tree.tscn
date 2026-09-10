@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://bid5u542p2nht"]
 
 [ext_resource type="Script" uid="uid://djkbyd5noqwn2" path="res://scenes/game/hud/core_pages/migration/Tree/Tree.cs" id="1_l1iqg"]
-[ext_resource type="Texture2D" uid="uid://b8mjjxp7xugct" path="res://scenes/game/hud/core_pages/migration/Tree/textures/tree_infant.png" id="2_c6u0m"]
-[ext_resource type="Texture2D" uid="uid://bfiwaig71jrtn" path="res://scenes/game/hud/core_pages/migration/Tree/textures/tree_adult.png" id="3_7lgh7"]
-[ext_resource type="Texture2D" uid="uid://6u6571glym66" path="res://scenes/game/hud/core_pages/migration/Tree/textures/tree_elder.png" id="4_ttub8"]
-[ext_resource type="Texture2D" uid="uid://cligva245gkoq" path="res://scenes/game/hud/core_pages/migration/Tree/textures/tree_dead.png" id="5_lcvpo"]
+[ext_resource type="Texture2D" uid="uid://csjdbbfwyhirk" path="res://scenes/game/hud/core_pages/migration/Tree/textures/tree_infant.png" id="2_c6u0m"]
+[ext_resource type="Texture2D" uid="uid://cwdta85etx6xf" path="res://scenes/game/hud/core_pages/migration/Tree/textures/tree_adult.png" id="3_7lgh7"]
+[ext_resource type="Texture2D" uid="uid://cvqxwv78rg65b" path="res://scenes/game/hud/core_pages/migration/Tree/textures/tree_elder.png" id="4_ttub8"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ttub8"]
 
@@ -22,8 +21,7 @@ TreeButton = NodePath("Button")
 StateToTextureMap = Dictionary[int, Texture2D]({
 0: ExtResource("2_c6u0m"),
 1: ExtResource("3_7lgh7"),
-2: ExtResource("4_ttub8"),
-3: ExtResource("5_lcvpo")
+2: ExtResource("4_ttub8")
 })
 
 [node name="Button" type="Button" parent="." unique_id=1777802382]
@@ -35,7 +33,7 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_ypgo6")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_splxm")
 theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_ljxfw")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_hrhns")
-icon = ExtResource("3_7lgh7")
+icon = ExtResource("2_c6u0m")
 icon_alignment = 1
 
 [connection signal="pressed" from="Button" to="." method="OnTreeButtonPressed"]

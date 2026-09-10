@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="AudioRegistry" format=3 uid="uid://qdwfau5jy2mf"]
 
-[ext_resource type="AudioStream" uid="uid://cxsrtpqups3kc" path="res://services/audio/bgms/gameBGM.mp3" id="1_3rekl"]
 [ext_resource type="Script" uid="uid://bhqktdhy7wc6l" path="res://services/audio/AudioRegistry.cs" id="1_6avkl"]
-[ext_resource type="AudioStream" uid="uid://bo1ulcfgmuc5k" path="res://services/audio/bgms/gameBGM1.mp3" id="2_ps0et"]
+[ext_resource type="AudioStream" uid="uid://2i1ykk41iq2m" path="res://services/audio/bgms/gameBGM.mp3" id="1_ps0et"]
+[ext_resource type="AudioStream" uid="uid://bc1ryhnrk2ilc" path="res://services/audio/bgms/gameBGM1.mp3" id="2_y6dri"]
 
 [resource]
 script = ExtResource("1_6avkl")
 Streams = Dictionary[int, AudioStream]({
-0: ExtResource("1_3rekl"),
-1: ExtResource("2_ps0et")
+0: ExtResource("1_ps0et"),
+1: ExtResource("2_y6dri")
 })
 metadata/_custom_type_script = "uid://bhqktdhy7wc6l"
