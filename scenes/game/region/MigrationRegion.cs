@@ -34,7 +34,7 @@ namespace SunriseSunset
 		/// <summary>
 		/// 区域的最大生命时长。
 		/// </summary>
-		public float MaxAliveTime { get; set; } = 3600.0f;
+		public float MaxAliveTime { get; set; } = 600.0f;
 
         /// <summary>
 		/// 区域的当前已使用人口。
