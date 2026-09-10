@@ -2,6 +2,7 @@
 
 [ext_resource type="Resource" uid="uid://cjuuwhs6vuvdh" path="res://resources/goods/matters/电路工具.tres" id="1_jxp2h"]
 [ext_resource type="Script" uid="uid://chmituk7dto6l" path="res://resources/definitions/buildings/LivingBuilding.cs" id="1_qqa0f"]
+[ext_resource type="Texture2D" uid="uid://dv7ji0m4xx70u" path="res://resources/buildings/icon/智能家居.png" id="1_td0op"]
 [ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="2_td0op"]
 [ext_resource type="Resource" uid="uid://qs7vh21v4qgk" path="res://resources/goods/matters/合金.tres" id="3_5eciw"]
 
@@ -9,6 +10,8 @@
 script = ExtResource("1_qqa0f")
 BaseResidence = 120
 MaxResidence = 240
+Icon = ExtResource("1_td0op")
+Texture = ExtResource("1_td0op")
 Name = "智能家居"
 SortOrder = 4
 Summary = "增加人口上限"
