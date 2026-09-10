@@ -2,6 +2,7 @@
 
 [ext_resource type="Resource" uid="uid://cpbyoup31hms2" path="res://resources/goods/matters/淬油工具.tres" id="1_ee33v"]
 [ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_hgo8e"]
+[ext_resource type="Texture2D" uid="uid://ba8ksytpn58hp" path="res://resources/buildings/icon/陷阱区.png" id="1_nmips"]
 [ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="2_nmips"]
 [ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/树木.tres" id="3_e25e0"]
 [ext_resource type="Resource" uid="uid://b2v0cjpfksgt" path="res://resources/goods/matters/树脂.tres" id="4_58p0w"]
@@ -19,6 +20,8 @@ ExtResource("2_nmips"): 10
 OutputMatters = Dictionary[Object, int]({
 ExtResource("5_34dkm"): 30
 })
+Icon = ExtResource("1_nmips")
+Texture = ExtResource("1_nmips")
 Name = "陷阱区"
 SortOrder = 1
 Summary = "捕猎肉类"

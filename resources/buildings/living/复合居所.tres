@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="LivingBuilding" format=3 uid="uid://dct68jdv0hhn5"]
 
+[ext_resource type="Texture2D" uid="uid://ce2en8y8alisn" path="res://resources/buildings/icon/复合居所.png" id="1_5v42a"]
 [ext_resource type="Script" uid="uid://chmituk7dto6l" path="res://resources/definitions/buildings/LivingBuilding.cs" id="1_cwqhu"]
 [ext_resource type="Resource" uid="uid://cclproo2fyxaa" path="res://resources/goods/matters/煅木.tres" id="1_uqe8w"]
 [ext_resource type="Resource" uid="uid://d2u1rhfhk3gkh" path="res://resources/goods/matters/煅纤.tres" id="2_5v42a"]
@@ -9,6 +10,8 @@
 script = ExtResource("1_cwqhu")
 BaseResidence = 80
 MaxResidence = 160
+Icon = ExtResource("1_5v42a")
+Texture = ExtResource("1_5v42a")
 Name = "复合居所"
 SortOrder = 2
 Summary = "增加人口上限"

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://4wve0f6pj78c"]
 
 [ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="1_ae30m"]
+[ext_resource type="Texture2D" uid="uid://b6wy5i3lvnry8" path="res://resources/buildings/icon/兽圈.png" id="1_tbc6m"]
 [ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_xdje2"]
 [ext_resource type="Resource" uid="uid://bquj7n2ditb0h" path="res://resources/goods/matters/点火工具.tres" id="2_tbc6m"]
 [ext_resource type="Resource" uid="uid://cclproo2fyxaa" path="res://resources/goods/matters/煅木.tres" id="3_y2jch"]
@@ -18,6 +19,8 @@ ExtResource("1_ae30m"): 10
 OutputMatters = Dictionary[Object, int]({
 ExtResource("5_24v5a"): 30
 })
+Icon = ExtResource("1_tbc6m")
+Texture = ExtResource("1_tbc6m")
 Name = "兽圈"
 SortOrder = 2
 Summary = "圈养动物获取肉类"

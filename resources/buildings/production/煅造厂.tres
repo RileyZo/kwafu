@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_6o6cm"]
 [ext_resource type="Resource" uid="uid://bquj7n2ditb0h" path="res://resources/goods/matters/点火工具.tres" id="1_rngnv"]
+[ext_resource type="Texture2D" uid="uid://nhwid8ts5ise" path="res://resources/buildings/icon/锻造厂.png" id="1_rr3l8"]
 [ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="2_rr3l8"]
 [ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/树木.tres" id="3_t7xc8"]
 [ext_resource type="Resource" uid="uid://chfs05ydssg6v" path="res://resources/goods/matters/藤蔓.tres" id="4_gnlb1"]
@@ -22,6 +23,8 @@ OutputMatters = Dictionary[Object, int]({
 ExtResource("5_lla4f"): 30,
 ExtResource("6_4owcq"): 30
 })
+Icon = ExtResource("1_rr3l8")
+Texture = ExtResource("1_rr3l8")
 Name = "锻造厂"
 SortOrder = 2
 Summary = "锻造煅木"

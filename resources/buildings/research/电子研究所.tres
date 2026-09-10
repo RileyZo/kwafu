@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="ResearchBuilding" format=3 uid="uid://buauikwd50iqt"]
 
+[ext_resource type="Texture2D" uid="uid://n7udcuh2nges" path="res://resources/buildings/icon/电子研究所.png" id="1_8h3tc"]
 [ext_resource type="Script" uid="uid://d0go7kkwqfbyi" path="res://resources/definitions/buildings/ResearchBuilding.cs" id="1_8uryf"]
 [ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="1_rtu1n"]
 [ext_resource type="Resource" uid="uid://bjq6un2cllyth" path="res://resources/goods/matters/矿石.tres" id="2_8h3tc"]
@@ -7,6 +8,8 @@
 
 [resource]
 script = ExtResource("1_8uryf")
+Icon = ExtResource("1_8h3tc")
+Texture = ExtResource("1_8h3tc")
 Name = "电子研究所"
 SortOrder = 3
 Summary = "进行关于电子的高级研究"

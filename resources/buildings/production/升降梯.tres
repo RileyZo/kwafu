@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_3g5s1"]
 [ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="1_ly612"]
+[ext_resource type="Texture2D" uid="uid://wdsw1yoeueiy" path="res://resources/buildings/icon/升降梯.png" id="1_nliit"]
 [ext_resource type="Resource" uid="uid://dqkexu4fmp6ic" path="res://resources/goods/matters/煅木工具.tres" id="2_nliit"]
 [ext_resource type="Resource" uid="uid://d2u1rhfhk3gkh" path="res://resources/goods/matters/煅纤.tres" id="3_sd70t"]
 [ext_resource type="Resource" uid="uid://cclproo2fyxaa" path="res://resources/goods/matters/煅木.tres" id="4_1ec21"]
@@ -10,6 +11,8 @@
 script = ExtResource("1_3g5s1")
 InputMatters = Dictionary[Object, int]({})
 OutputMatters = Dictionary[Object, int]({})
+Icon = ExtResource("1_nliit")
+Texture = ExtResource("1_nliit")
 Name = "升降梯"
 SortOrder = 3
 Summary = "提供升降功能"

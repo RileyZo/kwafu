@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="LivingBuilding" format=3 uid="uid://c0u3a1tkqtt6d"]
 
+[ext_resource type="Texture2D" uid="uid://buhbu1yjvnxm6" path="res://resources/buildings/icon/镜面单位.png" id="1_5gyft"]
 [ext_resource type="Resource" uid="uid://dqkexu4fmp6ic" path="res://resources/goods/matters/煅木工具.tres" id="1_axf1h"]
 [ext_resource type="Script" uid="uid://chmituk7dto6l" path="res://resources/definitions/buildings/LivingBuilding.cs" id="1_kjvxw"]
 [ext_resource type="Resource" uid="uid://cclproo2fyxaa" path="res://resources/goods/matters/煅木.tres" id="2_5gyft"]
@@ -9,6 +10,8 @@
 script = ExtResource("1_kjvxw")
 BaseResidence = 100
 MaxResidence = 200
+Icon = ExtResource("1_5gyft")
+Texture = ExtResource("1_5gyft")
 Name = "镜面单元"
 SortOrder = 3
 Summary = "增加人口上限"

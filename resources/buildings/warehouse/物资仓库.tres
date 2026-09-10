@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="WarehouseBuilding" format=3 uid="uid://bvrqgge7cjnje"]
 
 [ext_resource type="Resource" uid="uid://bquj7n2ditb0h" path="res://resources/goods/matters/点火工具.tres" id="1_0cdiw"]
+[ext_resource type="Texture2D" uid="uid://dbxsq4jrirv68" path="res://resources/buildings/icon/物资仓库.png" id="1_5y3yd"]
 [ext_resource type="Script" uid="uid://dpgdi1smjpme0" path="res://resources/definitions/buildings/WarehouseBuilding.cs" id="1_q64ji"]
 [ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/树木.tres" id="2_5y3yd"]
 [ext_resource type="Resource" uid="uid://b2v0cjpfksgt" path="res://resources/goods/matters/树脂.tres" id="3_ip82m"]
@@ -9,6 +10,8 @@
 script = ExtResource("1_q64ji")
 BaseCapacity = 300
 MaxCapacity = 500
+Icon = ExtResource("1_5y3yd")
+Texture = ExtResource("1_5y3yd")
 Name = "物资仓库"
 SortOrder = 1
 Summary = "增加物资容量上限"

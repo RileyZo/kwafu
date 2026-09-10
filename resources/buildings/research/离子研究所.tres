@@ -2,11 +2,14 @@
 
 [ext_resource type="Script" uid="uid://d0go7kkwqfbyi" path="res://resources/definitions/buildings/ResearchBuilding.cs" id="1_joqxj"]
 [ext_resource type="Resource" uid="uid://bhrqmlsgxna8f" path="res://resources/goods/matters/煅炭.tres" id="1_jtt4k"]
+[ext_resource type="Texture2D" uid="uid://cmutnlg5t7d0m" path="res://resources/buildings/icon/离子研究所.png" id="1_o0qfh"]
 [ext_resource type="Resource" uid="uid://d2u1rhfhk3gkh" path="res://resources/goods/matters/煅纤.tres" id="2_o0qfh"]
 [ext_resource type="Resource" uid="uid://cclproo2fyxaa" path="res://resources/goods/matters/煅木.tres" id="3_kx7j6"]
 
 [resource]
 script = ExtResource("1_joqxj")
+Icon = ExtResource("1_o0qfh")
+Texture = ExtResource("1_o0qfh")
 Name = "离子研究所"
 SortOrder = 2
 Summary = "进行关于火焰的正统研究"

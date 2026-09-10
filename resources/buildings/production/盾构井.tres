@@ -2,6 +2,7 @@
 
 [ext_resource type="Resource" uid="uid://dqkexu4fmp6ic" path="res://resources/goods/matters/煅木工具.tres" id="1_0cdq8"]
 [ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_i4wji"]
+[ext_resource type="Texture2D" uid="uid://consa3xsln5v3" path="res://resources/buildings/icon/盾构机.png" id="1_opol8"]
 [ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="2_opol8"]
 [ext_resource type="Resource" uid="uid://b2v0cjpfksgt" path="res://resources/goods/matters/树脂.tres" id="3_2nmgc"]
 [ext_resource type="Resource" uid="uid://cclproo2fyxaa" path="res://resources/goods/matters/煅木.tres" id="4_gmur2"]
@@ -22,6 +23,8 @@ ExtResource("3_2nmgc"): 10
 OutputMatters = Dictionary[Object, int]({
 ExtResource("7_qdqwf"): 30
 })
+Icon = ExtResource("1_opol8")
+Texture = ExtResource("1_opol8")
 Name = "盾构井"
 SortOrder = 3
 Summary = "挖取木芯"

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://c5basetiruqee"]
 
 [ext_resource type="Resource" uid="uid://bhrqmlsgxna8f" path="res://resources/goods/matters/煅炭.tres" id="1_7eu83"]
+[ext_resource type="Texture2D" uid="uid://b0bguc3ctki8i" path="res://resources/buildings/icon/温室.png" id="1_e1m65"]
 [ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_elusq"]
 [ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="2_e1m65"]
 [ext_resource type="Resource" uid="uid://cclproo2fyxaa" path="res://resources/goods/matters/煅木.tres" id="3_m6rl8"]
@@ -20,6 +21,8 @@ ExtResource("2_e1m65"): 20
 OutputMatters = Dictionary[Object, int]({
 ExtResource("6_sedq0"): 120
 })
+Icon = ExtResource("1_e1m65")
+Texture = ExtResource("1_e1m65")
 Name = "温室"
 Summary = "种植菌类"
 ExtraDescription = "自古以来，温度一直是制约迁徙星人粮食产量的主要因素。在温室大棚发明后，这个问题得到了完美解决。通过煅炭的缓慢燃烧使温室在寒带升温；通过气体抽吸使问世在热带降温，种植在其中的真菌会一直保持高产。"

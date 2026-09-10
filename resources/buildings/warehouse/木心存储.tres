@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="WarehouseBuilding" format=3 uid="uid://bqmklum5jihya"]
 
+[ext_resource type="Texture2D" uid="uid://b5fg1wbiu0sa7" path="res://resources/buildings/icon/木心储存.png" id="1_r1jwy"]
 [ext_resource type="Resource" uid="uid://cn3xj0shvbgg8" path="res://resources/goods/matters/木芯.tres" id="1_tyie5"]
 [ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="2_r1jwy"]
 [ext_resource type="Resource" uid="uid://dqkexu4fmp6ic" path="res://resources/goods/matters/煅木工具.tres" id="3_2oems"]
@@ -10,6 +11,8 @@
 script = ExtResource("5_p6f8o")
 BaseCapacity = 500
 MaxCapacity = 750
+Icon = ExtResource("1_r1jwy")
+Texture = ExtResource("1_r1jwy")
 Name = "木心存储"
 Summary = "增加物资容量上限"
 ExtraDescription = "在凿穿并开采迁徙树的树木后，在留下的坑道进行加固处理的用于堆放物资建筑。"

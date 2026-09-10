@@ -2,6 +2,7 @@
 
 [ext_resource type="Resource" uid="uid://bquj7n2ditb0h" path="res://resources/goods/matters/点火工具.tres" id="1_5kv0j"]
 [ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_712cm"]
+[ext_resource type="Texture2D" uid="uid://c6n5c2r7mrlhw" path="res://resources/buildings/icon/焚化炉.png" id="1_83738"]
 [ext_resource type="Resource" uid="uid://d1ymxp3m1fmma" path="res://resources/goods/matters/树油.tres" id="2_83738"]
 [ext_resource type="Resource" uid="uid://di8nndoqd18dm" path="res://resources/goods/matters/枝叶.tres" id="3_8lx4b"]
 [ext_resource type="Resource" uid="uid://cexndxobq0f8d" path="res://resources/goods/matters/树木.tres" id="4_g13on"]
@@ -21,6 +22,8 @@ ExtResource("3_8lx4b"): 20
 OutputMatters = Dictionary[Object, int]({
 ExtResource("6_tfhaa"): 30
 })
+Icon = ExtResource("1_83738")
+Texture = ExtResource("1_83738")
 Name = "焚化炉"
 Summary = "生产煅纤"
 ExtraDescription = "将迁徙树的树叶点燃，燃尽之后树叶的叶脉就化成了具有极高强度和韧性的煅纤。但是如果要大规模焚烧制取煅纤，就要考虑许多问题。"

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://f18kcvrx0wun"]
 
 [ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_7tby3"]
+[ext_resource type="Texture2D" uid="uid://cetx7btvwext3" path="res://resources/buildings/icon/播菌站.png" id="1_ucll6"]
 [ext_resource type="Resource" uid="uid://btjg10dnjkaii" path="res://resources/goods/foods/菌类.tres" id="1_vnnk8"]
 [ext_resource type="Resource" uid="uid://dqkexu4fmp6ic" path="res://resources/goods/matters/煅木工具.tres" id="2_ucll6"]
 [ext_resource type="Resource" uid="uid://cclproo2fyxaa" path="res://resources/goods/matters/煅木.tres" id="3_jmrfl"]
@@ -16,6 +17,8 @@ InputMatters = Dictionary[Object, int]({
 ExtResource("1_vnnk8"): 30
 })
 OutputMatters = Dictionary[Object, int]({})
+Icon = ExtResource("1_ucll6")
+Texture = ExtResource("1_ucll6")
 Name = "播菌站"
 SortOrder = 3
 Summary = "在灌木层播撒菌类"
