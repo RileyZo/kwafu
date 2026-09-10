@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dcbb280ocdnkd" path="res://scenes/game/galaxy/planet/PlanetOrbit.cs" id="2_k36i8"]
 [ext_resource type="Script" uid="uid://bjabed6bb3q8m" path="res://scenes/game/galaxy/planet/PlanetTexture.cs" id="2_v2ub0"]
 [ext_resource type="Script" uid="uid://coxi7iojsrngj" path="res://scenes/game/galaxy/planet/PlanetDrawer.cs" id="2_ymg56"]
+[ext_resource type="Texture2D" uid="uid://noqrr051vifd" path="res://scenes/game/galaxy/migrate_planet/planet.png" id="4_bl746"]
 [ext_resource type="Script" uid="uid://bb8v273qbbtpj" path="res://scenes/game/galaxy/migrate_planet/MigrateManager.cs" id="5_jh6mw"]
 [ext_resource type="PackedScene" uid="uid://dusosf4wpuq3x" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/MigrateTree.tscn" id="6_o2io1"]
 
@@ -26,18 +27,6 @@ shader_parameter/shadow_smoothness = 0.5
 shader_parameter/light_intensity = 1.0
 shader_parameter/planet_rotation = 0.0
 
-[sub_resource type="Gradient" id="Gradient_b31y5"]
-offsets = PackedFloat32Array(0.14, 0.5, 0.836, 0.872, 0.912, 1)
-colors = PackedColorArray(0.840145, 0.2703676, 0, 1, 0.73082924, 0.39144152, 9.62615e-07, 1, 0.76929355, 0.49296802, 0, 1, 0.85327196, 0.56089926, 0, 1, 0.627451, 0.79607844, 0.28627452, 0, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_ymg56"]
-gradient = SubResource("Gradient_b31y5")
-width = 1024
-height = 1024
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.10693642, 0.88439304)
-
 [node name="MigratePlanet" type="Node2D" unique_id=525512515 node_paths=PackedStringArray("MigrateManager", "PlanetDrawer", "PlanetTexture")]
 script = ExtResource("1_b31y5")
 MigrateManager = NodePath("MigrateManager")
@@ -49,7 +38,8 @@ Orbit = SubResource("Resource_k36i8")
 
 [node name="PlanetTexture" type="Sprite2D" parent="." unique_id=1504679205]
 material = SubResource("ShaderMaterial_v2ub0")
-texture = SubResource("GradientTexture2D_ymg56")
+scale = Vector2(2, 2)
+texture = ExtResource("4_bl746")
 script = ExtResource("2_v2ub0")
 
 [node name="PlanetDrawer" type="Node2D" parent="." unique_id=977456998]

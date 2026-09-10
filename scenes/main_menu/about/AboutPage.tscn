@@ -1,6 +1,15 @@
 [gd_scene format=3 uid="uid://bwpmd1buwny6c"]
 
 [ext_resource type="Script" uid="uid://yjov6p2ccxee" path="res://scenes/main_menu/about/AboutPageController.cs" id="1_er561"]
+[ext_resource type="Shader" uid="uid://dynd0vg1hoi1i" path="res://scenes/main_menu/about/HeadClip.gdshader" id="2_l3503"]
+[ext_resource type="Texture2D" uid="uid://df08pj0372yc6" path="res://scenes/main_menu/about/head_images/SnChui.jpg" id="3_dhmyf"]
+[ext_resource type="Texture2D" uid="uid://cmfkfeku8gki" path="res://scenes/main_menu/about/head_images/ChiJiu.jpg" id="4_bwjwo"]
+[ext_resource type="Texture2D" uid="uid://kxmjuy0djwal" path="res://scenes/main_menu/about/head_images/JiHuanZhen.jpg" id="5_lgwhn"]
+[ext_resource type="Texture2D" uid="uid://n3qmig5ehylo" path="res://scenes/main_menu/about/head_images/SnianPai.jpg" id="6_vywfn"]
+[ext_resource type="Texture2D" uid="uid://dux7d7akijvgf" path="res://scenes/main_menu/about/head_images/FengShiQian.jpg" id="7_a687g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l3503"]
+shader = ExtResource("2_l3503")
 
 [node name="AboutPage" type="Control" unique_id=337642360]
 layout_mode = 3
@@ -13,7 +22,7 @@ size_flags_horizontal = 6
 size_flags_vertical = 6
 script = ExtResource("1_er561")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1288655450]
+[node name="MainMargin" type="MarginContainer" parent="." unique_id=1288655450]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,35 +34,554 @@ theme_override_constants/margin_top = 64
 theme_override_constants/margin_right = 128
 theme_override_constants/margin_bottom = 128
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=1946061353]
+[node name="BackgroundPanel" type="PanelContainer" parent="MainMargin" unique_id=1946061353]
 custom_minimum_size = Vector2(512, 512)
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer" unique_id=2034815309]
+[node name="MainLayout" type="VBoxContainer" parent="MainMargin/BackgroundPanel" unique_id=2034815309]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="TitleLabel" type="Label" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=625765028]
-layout_mode = 2
-theme_override_font_sizes/font_size = 56
-text = "关于游戏"
-
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=515856102]
+[node name="Tab" type="TabContainer" parent="MainMargin/BackgroundPanel/MainLayout" unique_id=1679377431]
 layout_mode = 2
 size_flags_vertical = 3
+current_tab = 0
+tab_0/title = "背景设定"
+tab_1/title = "开发者名单"
+tab_2/title = "版权声明"
 
-[node name="AboutLabel" type="Label" parent="MarginContainer/PanelContainer/VBoxContainer/PanelContainer" unique_id=1256653451]
-custom_minimum_size = Vector2(128, 24)
+[node name="BackgroundSetting" type="PanelContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab" unique_id=1042416932]
 layout_mode = 2
-size_flags_vertical = 2
-text = "你们都是来招笑的"
-autowrap_mode = 2
+metadata/_tab_index = 0
+metadata/_tab_name = "背景设定"
 
-[node name="BackButton" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=1325692244]
+[node name="ScrollContainer" type="ScrollContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/BackgroundSetting" unique_id=176023608]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/BackgroundSetting/ScrollContainer" unique_id=1595618246]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContentPanel1" type="PanelContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/BackgroundSetting/ScrollContainer/VBoxContainer" unique_id=1510013603]
+layout_mode = 2
+
+[node name="Layout" type="VBoxContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/BackgroundSetting/ScrollContainer/VBoxContainer/ContentPanel1" unique_id=517678306]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainMargin/BackgroundPanel/MainLayout/Tab/BackgroundSetting/ScrollContainer/VBoxContainer/ContentPanel1/Layout" unique_id=690698133]
+layout_mode = 2
+text = "概述"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MainMargin/BackgroundPanel/MainLayout/Tab/BackgroundSetting/ScrollContainer/VBoxContainer/ContentPanel1/Layout" unique_id=302110853]
+layout_mode = 2
+text = "一颗离恒星极近、自转极慢的行星。向阳面温度极高，任何生物无法生存；生物必须持续移动，始终停留在背阳面。
+
+背阳面靠近白昼一侧的边缘称为“日出线”（即将进入白昼），靠近黑夜一侧的边缘称为“日落线”（刚刚脱离白昼）。生物群体的整体迁徙方向为由日出线向日落线移动。
+
+背阳面不同经度的地表温度取决于该地已脱离日照的时长——越靠近日落线温度越高，越靠近日出线温度越低。因此，沿经度方向形成递变的生物群系带，包含动物与植物。
+
+日落线附近不断萌发新的迁徙树，它们生根后会主动向背阳面深处移动，并逐渐汇入大范围的“迁徙树林”。整片迁徙树林整体缓慢地向日落线方向移动。日出线附近，老年的迁徙树逐渐停止移动，从树林中脱离，最终在日出后被高温燃尽。
+
+动物栖息在迁徙树上，不主动进行大范围移动。但由于迁徙树林整体不断向日落线方向推进，长期停留在一棵树上的动物会相对被动地靠近日出线。因此，所有动物会本能地在树林中反向移动（即从日出线方向向日落线方向跳跃迁徙），以维持自身在树林中的相对位置。
+
+智慧种族在迁徙树上搭建平台和房屋，并修建了一条几乎横跨整个背阳面的大型道路（以下简称“迁徙路”）。每当所在群落随树林推进而靠近日出线时，居民便放弃现有建筑，沿迁徙路向西（日落线方向）迁移，在日落线附近重建家园，并将迁徙路继续向日落线方向延伸。"
+fit_content = true
+
+[node name="ContentPanel2" type="PanelContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/BackgroundSetting/ScrollContainer/VBoxContainer" unique_id=99718484]
+layout_mode = 2
+
+[node name="Layout" type="VBoxContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/BackgroundSetting/ScrollContainer/VBoxContainer/ContentPanel2" unique_id=1153803879]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainMargin/BackgroundPanel/MainLayout/Tab/BackgroundSetting/ScrollContainer/VBoxContainer/ContentPanel2/Layout" unique_id=1098984586]
+layout_mode = 2
+text = "行星坐标系和运动逻辑"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MainMargin/BackgroundPanel/MainLayout/Tab/BackgroundSetting/ScrollContainer/VBoxContainer/ContentPanel2/Layout" unique_id=463874132]
+layout_mode = 2
+bbcode_enabled = true
+text = "[font_size=18]基本参数[/font_size]
+
+[ul]
+行星类型：岩质类地行星，半径 约4500km（约地球的0.7倍，表面重力约0.7g）。
+自转周期（恒星日）：约360地球年
+地表定点移动的速度：约78km/年
+轨道与日照：离恒星极近，轨道近圆且倾角极小，向阳面温度可超过 500℃，背阳面中心区域可低至 -20℃ 左右，沿经度形成从酷热到寒冷再回暖的梯度（因日出线靠近黎明，温度已开始回升）。
+背阳面弧长：从日出线到日落线横跨半个球面，距离 约14200km
+温度带速览（自西向东）：
+日落线附近：日最高温可降至约 60℃
+背阳面中部：长期脱离日照，温度稳定在 10～25℃
+日出线附近：温度回升至 30～50℃
+行星自转方向：自西向东。地表固定点随之向东移动。
+[/ul]
+
+[font_size=18]迁徙术语定义[/font_size]
+
+[ul]
+向阳面与背阳面：以恒星为参照，有阳光直射的半球被称为向阳面，没有被阳光直射的半球则成为背阳面。
+日出线和日落线：背阳面的西侧边缘是“日落线”（刚脱离白昼，温度最高），东侧边缘是“日出线”（即将进入白昼，温度最低）。
+温度带划分：相对于日落线的部分经度区域是热带，相对于日落线的部分经度区域是寒带，二者中间为温带。迁徙树林的主体分布在温带。温带的两端依然存在着生物可明显感知的温差，因此温带可以按照经度细分为西段、中段、东段。
+[/ul]
+
+[font_size=18]迁徙核心机制[/font_size]
+
+[ul]
+地表点的天然运动：从日落线进入背阳面，缓慢向东移向日出线。
+生物的基本生存策略：为留在背阳面，所有生物必须拥有向西（日落线方向）的运动分量，以抵消自转导致的东移。
+[/ul]
+
+行星自转极慢，无传统日夜交替。生物以“背阳面内部经度变化”和温度周期标记时间。文明以树木的发育阶段和漂移程度划分历法。
+
+[font_size=20]大气运动和地质运动[/font_size]
+
+[font_size=18]剧烈的大气运动[/font_size]
+
+[ul]
+向阳面和背阳面巨大的温度差，导致冷空气和热空气流动剧烈，同时生物的迁徙和大气运动的反作用使迁徙星低纬度地区几乎无地势起伏，导致整个行星存在着剧烈的大气运动。
+[/ul]
+
+[font_size=18]剧烈的地质活动[/font_size]
+
+[ul]
+行星具有由类似六水氯化钙或特定熔盐熔融盐组成的液态地核，大量的盐在向阳面的地表吸热变成熔融盐，在复杂的地核运动下被泵送到背阳面放热，由于这种盐的比热容极高，整个星球的昼夜温差和整体温度能够维持长期稳定。
+[/ul]
+
+[font_size=18]剧烈变化的磁场[/font_size]
+
+[ul]
+活跃的地质运动使行星拥有强大的磁场，但是行星与恒星的距离过短使太阳活动与行星磁场产生激烈的抗衡。因此整个星球的磁场极其不稳定。行星的磁场形状上像是圆的一端朝着恒星的水滴，且随着行星自转而转动，使背阳面中部的位置长期存在强度很高的垂直磁通量。
+[/ul]"
+fit_content = true
+
+[node name="ContentPanel3" type="PanelContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/BackgroundSetting/ScrollContainer/VBoxContainer" unique_id=1729449993]
+layout_mode = 2
+
+[node name="Layout" type="VBoxContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/BackgroundSetting/ScrollContainer/VBoxContainer/ContentPanel3" unique_id=524093363]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainMargin/BackgroundPanel/MainLayout/Tab/BackgroundSetting/ScrollContainer/VBoxContainer/ContentPanel3/Layout" unique_id=249855147]
+layout_mode = 2
+text = "以迁徙树为核心的生物群系"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MainMargin/BackgroundPanel/MainLayout/Tab/BackgroundSetting/ScrollContainer/VBoxContainer/ContentPanel3/Layout" unique_id=1604687065]
+layout_mode = 2
+bbcode_enabled = true
+text = "[font_size=18]迁徙树完整生命历程[/font_size]
+
+[ul]
+幼年期：从迁徙树越过日落线开始，此时迁徙树仅有木心和少量根系，高度在10~50米之间，表面被银单质包裹，木心内含有大量光质。在环境温度低于100度后，木心会主动破除银单质表面，驱动根部进行迁徙。在此后的近30年中，幼年期的迁徙树会长出枝干、树皮、树叶等结构，并随着行星自转深入背阳面数千公里。
+成年期：从迁徙树汇入迁徙树林的主体开始，此时迁徙树的迁徙速度接近于迁徙星自转速度，平均为19.6km/年，迁徙树的树冠将和其他迁徙树的树冠紧密相接，此时迁徙树的动力来源有三部分：根部的运动，树冠对大气运动的利用和来自其他迁徙树的相互作用。在此后的近200年内，迁徙树在迁徙树林的相对位置会保持高度稳定，进入缓慢生长阶段。
+老年期：从迁徙树的木心开始分裂开始，此时迁徙树的迁徙速度会逐步减慢，慢慢断开与其他迁徙树的联系，木心内部的醛类物质和银化合物将发生还原反应，为木心的表层覆盖一层银单质。随后迁徙树会越来越靠近日出线，最后正式越过日出线，在阳光的直射下迁徙树的所有枝干、树皮、树叶等结构将燃烧殆尽，深藏于树干中的十余株木心将暴露出来。
+木心期：从木心暴露在阳光下开始。木心表面覆盖的银单质会反射大约98%的阳光，只吸收2%的阳光。吸收的阳光将催化或参与光质的合成。此时迁徙树完全静止，由行星自转带向日落线。在到达日落线前，木心随时可能会因为银单质覆盖不完全、木心内反应过于剧烈等其他原因在阳光下爆裂开来。当越过日落线后，木心将进入幼年期。
+[/ul]
+
+[font_size=18]迁徙树基本参数[/font_size]
+
+[ul]
+树木完全寿命（从木心期到老年期）：约420地球年
+[/ul]
+
+这是树木从木心接触阳光，经幼年、成年、老年，最终在日出线被烧毁的总时长。
+
+[ul]
+成年树稳定向西速度：约 11.8 km/年（约32米/天）。
+[/ul]
+
+该速度小于抵消自转所需的速度（约35.3 km/年），导致成年树林整体以23.5 km/年（约64米/天）的净速度向东漂移。从日落线附近漂移到日出线用时约=240 年，与树木寿命一致。
+
+[font_size=18]迁徙树的环境适应表现[/font_size]
+
+[ul]
+大气适应性：迁徙树进化出了可以抵消大气运动的不利分量、利用大气运动的有利分量的空气动力学树冠，以抵消大气运动的影响甚至利用其帮助迁徙。
+地质活动适应性：剧烈的地质运动使地表的物质处于高度流通状态，迁徙树的迁徙树根无须深扎也能汲取到必要的物质。
+磁场适应性：迁徙树在垂直磁通量强烈的背阳面中部会利用自身身体的抗磁性减轻重力，降低迁徙的能量消耗和降低树干的支撑压力。生活在迁徙林中的生物则利用此特性显著降低了在迁徙树上栖息的坠落风险。
+环境反作用：迁徙树的木心在向阳面爆裂时会抛撒大量银到大气中，被大气运动送往全球高空，最终在星球高空形成了反射层，向阳面的大部分阳光被反射到外太空，进一步降低了向阳面的温度。
+环境变化反应性：迁徙树的木心会发出特定频率的声波，与其他迁徙树进行通信，用于传递环境变化信息、交流位置调整和危险信息等。然而这种通信方式较为昂贵，大部分情况下迁徙树会使用地表层的真菌进行间接通信。
+[/ul]
+
+[font_size=18]生物群系结构[/font_size]
+
+[ul]
+树林分布：在任意时刻，背阳面上从西到东依次分布着刚萌发的幼树、成年树、老年树，对应文明群落从“刚定居”到“即将废弃”的连续谱。
+迁徙树林垂直结构：
+地表：迁徙树之间分布着大量迁徙灌木。这些迁徙灌木仅有数十米甚至数米高，而且迁徙速度与迁徙树不同步。灌木之间被大量真菌的菌丝想连接，形成厚厚的一层真菌地表。
+树干下段：迁徙树的树干下段树枝分布少，生物缺乏树枝移动和支撑，因此树干下段是垂直结构的空腔区，鲜有生物活动。
+树干上段：迁徙树的树干上段树枝错综复杂，各种藤蔓、真菌在枝间繁茂生长，是大部分生物的主要栖息地。
+树冠：迁徙树的树冠紧密相接，将激烈的大气运动隔绝在迁徙树林外，为树冠下的生物群系提供了安全稳定的环境。
+群系更替：
+[/ul]
+
+迁徙树一生都拥有向日落线（西）的移动能力，但成年后向西速度小于完全抵消自转所需的速度，因此产生净向东漂移。
+
+[ul]
+幼树：向西速度极低，导致净东移很快，迅速“深入背阳面”（靠近日出线）。
+成年树：向西速度趋于稳定，净东移缓慢，形成大片缓慢东漂的“迁徙树林”。
+老年树：向西移动逐渐降低甚至停止，净东移增加，被日出线追上燃尽。
+[/ul]
+
+迁徙树林的日落线方向不断有刚发育的迁徙树入队，日出线方向则不断有年老的迁徙树掉队，整片树林处于不断更替的状态。栖息在迁徙树上的生物会随着迁徙林的更替从日落线方向不断靠近日出线，因此每过一段时间栖息在迁徙树上的生物都需要放弃自己的栖息地，在迁徙树间跳跃前进，直到在靠近日落线的新生迁徙树上确定新的栖息地。部分生物则放弃栖息地策略，始终进行缓慢西迁。"
+fit_content = true
+
+[node name="ContentPanel4" type="PanelContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/BackgroundSetting/ScrollContainer/VBoxContainer" unique_id=1059533998]
+layout_mode = 2
+
+[node name="Layout" type="VBoxContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/BackgroundSetting/ScrollContainer/VBoxContainer/ContentPanel4" unique_id=954461133]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainMargin/BackgroundPanel/MainLayout/Tab/BackgroundSetting/ScrollContainer/VBoxContainer/ContentPanel4/Layout" unique_id=1575063071]
+layout_mode = 2
+text = "智慧文明设定"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MainMargin/BackgroundPanel/MainLayout/Tab/BackgroundSetting/ScrollContainer/VBoxContainer/ContentPanel4/Layout" unique_id=924224392]
+layout_mode = 2
+bbcode_enabled = true
+text = "出于艺术创作的需要，假定这个星球上生活的智慧种族与人的身体构造、社会观念和事物概念与人类相似，下文中使用人类来称呼该智慧种族，使用人来称呼个体。
+
+[font_size=18]基本生命体征[/font_size]
+
+[ul]
+寿命与生命周期：平均寿命约80地球年
+信息获取能力：使用声波作为主要的信息获取能力，光线、触觉、味觉等作为次要信息获取手段。
+身体构造：身体形似猿猴，细长的手臂使人可以在树枝间自由来往。
+[/ul]
+
+[font_size=18]文明特征[/font_size]
+
+[ul]
+生产关系：文明最根本的生产资料是树。人类由很多个群落构成，每个群落都持有一棵树的完全使用权——该树在群落定居周期中锁产出的所有木材、果实等相关资源都归对应群落所有。在群落定居周期结束后，群落迁徙离开时便失去上一棵树的所有权，达到迁徙目的地后将获得一棵新树的所有权。
+群落分布与迁徙：所有群落都依树而建，沿着一条纬线均匀分布，一条长长的迁徙道路连通了所有的群落。每当定居周期结束，群落就会放弃现有居所和迁徙树，沿着迁徙道路西迁。迁徙中的群落会与沿途的群落交换物资和信息。
+政治结构：群落之间的信息和物资交流完全依靠迁徙队伍，在非紧急情况下不会派遣专人拜访其他群落。每个群落都高度自治。同时每个群落都有责任对迁徙道路进行延长、维护和保护。
+[/ul]
+
+[font_size=18]科技发展[/font_size]
+
+[ul]
+原始时代：人类使用迁徙树的树枝和树皮搭建房屋和道路，使用迁徙树的树叶和藤蔓制作衣物。他们在树皮上直接挂取真菌食用，通过打猎获取肉类，所有工作都由人工手动完成。
+烟火时代：人类发现迁徙树的树枝、树叶等在一定条件下可以发生剧烈氧化反应并产生等离子体（即火焰），经过控制的灼烧可以使迁徙木具有更高的硬度，即煅木。煅木的边缘可以在树皮上摩擦出锐利的缝纫，可以用于生产工具和加固建筑，还可以凿穿迁徙树的表面树皮，直达木心。凿穿树皮后，迁徙树会分泌一种树脂用于愈合伤口。这种树脂的热值很高，极其适合用作燃料。经过火烤的木叶分解成纤维，搓成绳索后具有极高的强度，可以用于建筑悬吊和超远索道连接。树皮在被火烧之后变成炭皮，可以点燃缓慢释放热量。这个时期的人类还学会了使用火对食物进行加工。
+电力时代：人类发现老年期的迁徙树会在木心表面镀上一层银单质。人类便掌握了提取金属材料的能力。随后人类发现在迁徙星紊乱的磁场下，银金属会随着迁徙树的运动切割磁感线（相对人类来说静止）产生感应电流，在稳压器和稳流器发明后人类便能够完全利用电能了。
+光质时代：人类发现木心中蕴含着大量光质。光质经过复杂的工艺应用后会释放惊人的能量。人类利用它制作飞船燃料，成功飞出迁徙星的大气，看到了真实的星空。
+[/ul]
+
+由于大气银质反射层和剧烈的大气运动，地表上看到的星空是完全扭曲混乱的。迁徙星人制造的第一艘飞船在飞上外太空后，失去大气保护的木心飞船没能经受住太阳直射，当场融化。后来人类制造了空间站并发射到迁徙同步轨道上，让飞船始终保持在行星阴影中，人类得以看到真实的星空。"
+fit_content = true
+
+[node name="GameDeveloper" type="PanelContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab" unique_id=1694589158]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+metadata/_tab_name = "开发者名单"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper" unique_id=376024939]
+layout_mode = 2
+
+[node name="DevelopersLayout" type="VBoxContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer" unique_id=1615359829]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MainDeveloperPanel" type="PanelContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout" unique_id=2102851846]
+layout_mode = 2
+
+[node name="Layout" type="VBoxContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/MainDeveloperPanel" unique_id=2078176883]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/MainDeveloperPanel/Layout" unique_id=1568595035]
+layout_mode = 2
+text = "主创代表"
+
+[node name="Introduction" type="HBoxContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/MainDeveloperPanel/Layout" unique_id=447919008]
+layout_mode = 2
+
+[node name="HeadImage" type="TextureRect" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/MainDeveloperPanel/Layout/Introduction" unique_id=1991003493]
+material = SubResource("ShaderMaterial_l3503")
+layout_mode = 2
+texture = ExtResource("3_dhmyf")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="DescriptionLayout" type="VBoxContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/MainDeveloperPanel/Layout/Introduction" unique_id=1685413178]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="NameLabel" type="Label" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/MainDeveloperPanel/Layout/Introduction/DescriptionLayout" unique_id=970296437]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "山吹"
+
+[node name="IntroductionLabel" type="Label" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/MainDeveloperPanel/Layout/Introduction/DescriptionLayout" unique_id=1342273060]
+layout_mode = 2
+text = "游戏主策划、核心开发。负责设计游戏内容和核心架构。"
+
+[node name="CoreDeveloperPanel" type="PanelContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout" unique_id=1575376643]
+layout_mode = 2
+
+[node name="Layout" type="VBoxContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/CoreDeveloperPanel" unique_id=1679439168]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/CoreDeveloperPanel/Layout" unique_id=1916115823]
+layout_mode = 2
+text = "主创成员"
+
+[node name="Introduction1" type="HBoxContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/CoreDeveloperPanel/Layout" unique_id=1002522210]
+layout_mode = 2
+
+[node name="HeadImage" type="TextureRect" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/CoreDeveloperPanel/Layout/Introduction1" unique_id=1614573959]
+material = SubResource("ShaderMaterial_l3503")
+layout_mode = 2
+texture = ExtResource("4_bwjwo")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="DescriptionLayout" type="VBoxContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/CoreDeveloperPanel/Layout/Introduction1" unique_id=42502633]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="NameLabel" type="Label" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/CoreDeveloperPanel/Layout/Introduction1/DescriptionLayout" unique_id=1385694972]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "轻淡"
+
+[node name="IntroductionLabel" type="Label" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/CoreDeveloperPanel/Layout/Introduction1/DescriptionLayout" unique_id=1525107647]
+layout_mode = 2
+text = "核心开发成员，负责游戏的大部分核心系统的开发。"
+
+[node name="Introduction2" type="HBoxContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/CoreDeveloperPanel/Layout" unique_id=502981170]
+layout_mode = 2
+
+[node name="HeadImage" type="TextureRect" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/CoreDeveloperPanel/Layout/Introduction2" unique_id=2086393489]
+material = SubResource("ShaderMaterial_l3503")
+layout_mode = 2
+texture = ExtResource("5_lgwhn")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="DescriptionLayout" type="VBoxContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/CoreDeveloperPanel/Layout/Introduction2" unique_id=1485234709]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="NameLabel" type="Label" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/CoreDeveloperPanel/Layout/Introduction2/DescriptionLayout" unique_id=1851329761]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "极幻·真"
+
+[node name="IntroductionLabel" type="Label" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/CoreDeveloperPanel/Layout/Introduction2/DescriptionLayout" unique_id=1205674841]
+layout_mode = 2
+text = "核心开发成员，负责游戏的多个重要模块的开发。"
+
+[node name="SpecialThanks" type="PanelContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout" unique_id=1745325122]
+layout_mode = 2
+
+[node name="Layout" type="VBoxContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/SpecialThanks" unique_id=2146819853]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/SpecialThanks/Layout" unique_id=107274402]
+layout_mode = 2
+text = "特别鸣谢"
+
+[node name="Introduction1" type="HBoxContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/SpecialThanks/Layout" unique_id=1521239602]
+layout_mode = 2
+
+[node name="HeadImage" type="TextureRect" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/SpecialThanks/Layout/Introduction1" unique_id=430795373]
+material = SubResource("ShaderMaterial_l3503")
+layout_mode = 2
+texture = ExtResource("6_vywfn")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="DescriptionLayout" type="VBoxContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/SpecialThanks/Layout/Introduction1" unique_id=1283301663]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="NameLabel" type="Label" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/SpecialThanks/Layout/Introduction1/DescriptionLayout" unique_id=791960596]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Snian-Pai"
+
+[node name="IntroductionLabel" type="Label" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/SpecialThanks/Layout/Introduction1/DescriptionLayout" unique_id=1104488995]
+layout_mode = 2
+text = "使用像素画为游戏绘制了大部分建筑图标和贴图。"
+
+[node name="Introduction2" type="HBoxContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/SpecialThanks/Layout" unique_id=184310295]
+layout_mode = 2
+
+[node name="HeadImage" type="TextureRect" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/SpecialThanks/Layout/Introduction2" unique_id=1101019758]
+material = SubResource("ShaderMaterial_l3503")
+layout_mode = 2
+texture = ExtResource("7_a687g")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="DescriptionLayout" type="VBoxContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/SpecialThanks/Layout/Introduction2" unique_id=1470982303]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="NameLabel" type="Label" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/SpecialThanks/Layout/Introduction2/DescriptionLayout" unique_id=857570556]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "逢时签"
+
+[node name="IntroductionLabel" type="Label" parent="MainMargin/BackgroundPanel/MainLayout/Tab/GameDeveloper/ScrollContainer/DevelopersLayout/SpecialThanks/Layout/Introduction2/DescriptionLayout" unique_id=1803846064]
+layout_mode = 2
+text = "为游戏进行了整体数值设计和平衡。"
+
+[node name="CopyrightNotice" type="PanelContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab" unique_id=148599050]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+metadata/_tab_name = "版权声明"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/CopyrightNotice" unique_id=827137611]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/CopyrightNotice/ScrollContainer" unique_id=1569661575]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Font" type="PanelContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/CopyrightNotice/ScrollContainer/VBoxContainer" unique_id=600705426]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/CopyrightNotice/ScrollContainer/VBoxContainer/Font" unique_id=1793987315]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MainMargin/BackgroundPanel/MainLayout/Tab/CopyrightNotice/ScrollContainer/VBoxContainer/Font/VBoxContainer" unique_id=1193491114]
+layout_mode = 2
+text = "字体使用"
+
+[node name="Font1" type="RichTextLabel" parent="MainMargin/BackgroundPanel/MainLayout/Tab/CopyrightNotice/ScrollContainer/VBoxContainer/Font/VBoxContainer" unique_id=73994085]
+layout_mode = 2
+text = "使用字体1《南西新圆体-简繁》
+来源：https://zfont.cn/cn/font_726.html
+授权网址：https://www.xiaohongshu.com/explore/68f3064000000000070007fc?source=webshare&xhsshare=pc_web&xsec_token=CBFLAcLr5xtlHuSxU9_8pXWCfExqSor53Pa91x17_rtas=
+许可协议：IPA字体协议"
+fit_content = true
+
+[node name="Font2" type="RichTextLabel" parent="MainMargin/BackgroundPanel/MainLayout/Tab/CopyrightNotice/ScrollContainer/VBoxContainer/Font/VBoxContainer" unique_id=1543775621]
+layout_mode = 2
+text = "使用字体2《阿里妈妈方圆体》
+来源：https://zfont.cn/cn/font_576.html
+授权地址：https://www.yuque.com/alimama_ai-font/vfse9w/co47p8ge57qsanz2?singleDoc#
+许可协议：阿里巴巴集团授权"
+fit_content = true
+
+[node name="Icon" type="PanelContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/CopyrightNotice/ScrollContainer/VBoxContainer" unique_id=1344887891]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/CopyrightNotice/ScrollContainer/VBoxContainer/Icon" unique_id=1901889995]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MainMargin/BackgroundPanel/MainLayout/Tab/CopyrightNotice/ScrollContainer/VBoxContainer/Icon/VBoxContainer" unique_id=1813052133]
+layout_mode = 2
+text = "图标使用"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MainMargin/BackgroundPanel/MainLayout/Tab/CopyrightNotice/ScrollContainer/VBoxContainer/Icon/VBoxContainer" unique_id=633158975]
+layout_mode = 2
+text = "以下图标均来自https://www.flaticon.com/
+
+人工智能——Grafixpoint
+
+伐木技巧——Magnific
+
+划线菌槽——prettycons
+
+可控火化——Magnific
+
+垂直交通——PopVectors
+
+恒温种植——Magnific
+
+手工木匠——Aranagraphics
+
+木芯钻探——Magnific
+
+木质钻探——Magnific
+
+树脂熔融——Yudhi Restu
+
+榫卯结构——juicy_fish
+
+油菌分离——Pixelmeetup
+
+淬油工艺——Handicon
+
+煅木塑形——surang
+
+煅烧工艺——Magnific
+
+牵引摘叶——flatart_icons
+
+生物诱捕——Magnific
+
+电弧冶炼——Magnific
+
+电磁线圈——Icongeek26
+
+电路蚀刻——Uniconlabs
+
+矿石探查——Magnific
+
+粒子激发——FauzIDEA
+
+自转电机——Good Ware
+
+螺旋去藤——Magnific
+
+载人飞船——Magnific
+
+迁徙定位——Magnific
+
+金属提炼——gravisio
+
+金属重塑——Iconjam
+
+钻木取脂——Magnific
+
+长存火种——Magnific"
+fit_content = true
+
+[node name="Art" type="PanelContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/CopyrightNotice/ScrollContainer/VBoxContainer" unique_id=889925529]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMargin/BackgroundPanel/MainLayout/Tab/CopyrightNotice/ScrollContainer/VBoxContainer/Art" unique_id=1631686367]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MainMargin/BackgroundPanel/MainLayout/Tab/CopyrightNotice/ScrollContainer/VBoxContainer/Art/VBoxContainer" unique_id=454379531]
+layout_mode = 2
+text = "美术资源"
+
+[node name="Content" type="RichTextLabel" parent="MainMargin/BackgroundPanel/MainLayout/Tab/CopyrightNotice/ScrollContainer/VBoxContainer/Art/VBoxContainer" unique_id=1795626736]
+layout_mode = 2
+text = "主页面视差滚动背景：https://assetsmithy.itch.io/32-free-medieval-crafting-material-icons-2d-rpg-survival-sampler
+
+部分资源图标：https://eldrion-team.itch.io/grounded-medieval-crafting-materials-32-rpg-icons
+
+部分资源图标：https://timotty.itch.io/wilderness-survival-crafting-306-icons
+
+部分资源图标：https://assetsmithy.itch.io/32-free-medieval-crafting-material-icons-2d-rpg-survival-sampler
+
+迁徙树：
+https://www.flaticon.com/free-icon/banana_1776935
+https://www.flaticon.com/free-icon/dead-tree_8565479
+https://www.flaticon.com/free-icon/banana_1776935
+https://www.flaticon.com/free-icon/leaf_10618403
+https://www.flaticon.com/free-icon/tree_736859
+https://www.flaticon.com/free-icon/dead-tree_3384274
+https://www.flaticon.com/free-icon/tree_2417600
+https://www.flaticon.com/free-icon/dead-tree_5164000
+https://www.flaticon.com/free-icon/tree_11802528
+https://www.flaticon.com/free-icon/tree_740936
+https://www.flaticon.com/free-icon/tree_616541
+https://www.flaticon.com/free-icon/tree_740934"
+fit_content = true
+
+[node name="BackButton" type="Button" parent="MainMargin/BackgroundPanel/MainLayout" unique_id=1325692244]
 custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "返回"
 
-[connection signal="pressed" from="MarginContainer/PanelContainer/VBoxContainer/BackButton" to="." method="OnBackButtonPressed"]
+[connection signal="pressed" from="MainMargin/BackgroundPanel/MainLayout/BackButton" to="." method="OnBackButtonPressed"]

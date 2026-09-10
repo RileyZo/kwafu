@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dyeu1ab1q8cec"
-path="res://.godot/imported/tree_adult.png-e649e23871c27cc0d7516608daf68c0e.ctex"
+uid="uid://dla2r7v0vm7vx"
+path="res://.godot/imported/MigrateTree-Adult (1).png-c4083bb9f27b2302381270e5bea9d522.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/tree_adult.png"
-dest_files=["res://.godot/imported/tree_adult.png-e649e23871c27cc0d7516608daf68c0e.ctex"]
+source_file="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/adult/MigrateTree-Adult (1).png"
+dest_files=["res://.godot/imported/MigrateTree-Adult (1).png-c4083bb9f27b2302381270e5bea9d522.ctex"]
 
 [params]
 

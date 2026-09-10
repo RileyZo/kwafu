@@ -27,6 +27,7 @@ namespace SunriseSunset
         private float _speed;
         private float _dotProduct;
         private int _lastStateAge;
+        private static readonly Random _random = new Random();
 
         // 当前状态
         public LifeState State
@@ -148,7 +149,7 @@ namespace SunriseSunset
         /// <param name="state">新状态</param>
         private void OnStateChanged(LifeState state)
         {
-            Sprite.Texture = _stateData.Texture;
+            Sprite.Texture = _stateData.Textures[_random.Next(_stateData.Textures.Length)];
         }
         public float DotProduct
         {

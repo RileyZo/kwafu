@@ -1,30 +1,37 @@
 [gd_scene format=3 uid="uid://dusosf4wpuq3x"]
 
-[ext_resource type="Texture2D" uid="uid://dyeu1ab1q8cec" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/tree_adult.png" id="1_fr0lp"]
 [ext_resource type="Script" uid="uid://irystrh6vxrd" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/MigrateTree.cs" id="1_mvk5n"]
 [ext_resource type="Script" uid="uid://c0fvyfuqooy1e" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/LifeStateData.cs" id="2_c1f87"]
-[ext_resource type="Texture2D" uid="uid://bm812eq6svuox" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/tree_infant.png" id="3_2l7q7"]
-[ext_resource type="Texture2D" uid="uid://6u6571glym66" path="res://scenes/game/hud/core_pages/migration/Tree/textures/tree_elder.png" id="4_adpct"]
-[ext_resource type="Texture2D" uid="uid://cligva245gkoq" path="res://scenes/game/hud/core_pages/migration/Tree/textures/tree_dead.png" id="5_2l7q7"]
+[ext_resource type="Texture2D" uid="uid://bq5k8aad6xnp6" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/infant/MigrateTree-Infant (1).png" id="3_11evj"]
+[ext_resource type="Texture2D" uid="uid://ch0mfv67tpk0j" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/infant/MigrateTree-Infant (2).png" id="4_2bgcn"]
+[ext_resource type="Texture2D" uid="uid://dla2r7v0vm7vx" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/adult/MigrateTree-Adult (1).png" id="5_snrqn"]
+[ext_resource type="Texture2D" uid="uid://cipy0gci2v8ix" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/adult/MigrateTree-Adult (2).png" id="6_ok1f1"]
+[ext_resource type="Texture2D" uid="uid://mk8h1vlvv46h" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/adult/MigrateTree-Adult (3).png" id="7_c7l2a"]
+[ext_resource type="Texture2D" uid="uid://dt2coafj5jufh" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/adult/MigrateTree-Adult (4).png" id="8_8rnvt"]
+[ext_resource type="Texture2D" uid="uid://dnwe2ieq12o65" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/elder/MigrateTree-Elder (1).png" id="9_m3dwn"]
+[ext_resource type="Texture2D" uid="uid://cwobnfsgmh3m5" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/elder/MigrateTree-Elder (2).png" id="10_mjy6y"]
+[ext_resource type="Texture2D" uid="uid://dif7pe4embkv8" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/dead/MigrateTree-Dead (1).png" id="11_y6nyo"]
+[ext_resource type="Texture2D" uid="uid://c0ake0c6tab7x" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/dead/MigrateTree-Dead (2).png" id="12_pr2b5"]
+[ext_resource type="Texture2D" uid="uid://bxxthkrty6ns4" path="res://scenes/game/galaxy/migrate_planet/migrate_tree/textures/dead/MigrateTree-Dead (3).png" id="13_64thi"]
 
 [sub_resource type="Resource" id="Resource_r7hvr"]
 script = ExtResource("2_c1f87")
-Texture = ExtResource("3_2l7q7")
+Textures = Array[Texture2D]([ExtResource("3_11evj"), ExtResource("4_2bgcn")])
 metadata/_custom_type_script = "uid://c0fvyfuqooy1e"
 
 [sub_resource type="Resource" id="Resource_2l7q7"]
 script = ExtResource("2_c1f87")
-Texture = ExtResource("1_fr0lp")
+Textures = Array[Texture2D]([ExtResource("5_snrqn"), ExtResource("6_ok1f1"), ExtResource("7_c7l2a"), ExtResource("8_8rnvt")])
 metadata/_custom_type_script = "uid://c0fvyfuqooy1e"
 
 [sub_resource type="Resource" id="Resource_mcuj5"]
 script = ExtResource("2_c1f87")
-Texture = ExtResource("4_adpct")
+Textures = Array[Texture2D]([ExtResource("9_m3dwn"), ExtResource("10_mjy6y")])
 metadata/_custom_type_script = "uid://c0fvyfuqooy1e"
 
 [sub_resource type="Resource" id="Resource_n63fe"]
 script = ExtResource("2_c1f87")
-Texture = ExtResource("5_2l7q7")
+Textures = Array[Texture2D]([ExtResource("11_y6nyo"), ExtResource("12_pr2b5"), ExtResource("13_64thi")])
 metadata/_custom_type_script = "uid://c0fvyfuqooy1e"
 
 [node name="MigrateTree" type="Node2D" unique_id=1460040336 node_paths=PackedStringArray("Sprite")]
@@ -40,7 +47,6 @@ LifeStateDatas = Dictionary[int, ExtResource("2_c1f87")]({
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1267976097]
 rotation = 1.5707964
-texture = ExtResource("3_2l7q7")
 offset = Vector2(0, -16)
 
 [node name="GrowTimer" type="Timer" parent="." unique_id=753696860]
