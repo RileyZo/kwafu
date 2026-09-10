@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://7iu05dt8nkn4"]
 
+[ext_resource type="Texture2D" uid="uid://b626t52hc6e80" path="res://resources/buildings/icon/激光矩阵.png" id="1_4o0ru"]
 [ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_b1gsd"]
 [ext_resource type="Resource" uid="uid://cn3xj0shvbgg8" path="res://resources/goods/matters/木芯.tres" id="1_rw6o8"]
 [ext_resource type="Resource" uid="uid://cjuuwhs6vuvdh" path="res://resources/goods/matters/电路工具.tres" id="2_4o0ru"]
@@ -19,6 +20,8 @@ ExtResource("1_rw6o8"): 60
 OutputMatters = Dictionary[Object, int]({
 ExtResource("6_1hg0k"): 20
 })
+Icon = ExtResource("1_4o0ru")
+Texture = ExtResource("1_4o0ru")
 Name = "激光矩阵"
 SortOrder = 4
 Summary = "提取光质"
