@@ -2,6 +2,7 @@
 
 [ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="1_h7svj"]
 [ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_s0nqt"]
+[ext_resource type="Texture2D" uid="uid://cajdhcblknx1i" path="res://resources/buildings/icon/电刻所.png" id="1_w4rs6"]
 [ext_resource type="Resource" uid="uid://bjq6un2cllyth" path="res://resources/goods/matters/矿石.tres" id="2_w4rs6"]
 [ext_resource type="Resource" uid="uid://dqkexu4fmp6ic" path="res://resources/goods/matters/煅木工具.tres" id="3_b4qxt"]
 [ext_resource type="Resource" uid="uid://cclproo2fyxaa" path="res://resources/goods/matters/煅木.tres" id="4_vo3wn"]
@@ -19,6 +20,8 @@ ExtResource("2_w4rs6"): 10
 OutputMatters = Dictionary[Object, int]({
 ExtResource("5_mk6mr"): 30
 })
+Icon = ExtResource("1_w4rs6")
+Texture = ExtResource("1_w4rs6")
 Name = "电刻所"
 SortOrder = 4
 Summary = "生产电路工具"

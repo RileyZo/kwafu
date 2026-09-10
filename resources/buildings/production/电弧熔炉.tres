@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="ProductionBuilding" format=3 uid="uid://g0dbocxli4it"]
 
+[ext_resource type="Texture2D" uid="uid://lwxmnj6c3dj5" path="res://resources/buildings/icon/电弧熔炉.png" id="1_207fh"]
 [ext_resource type="Script" uid="uid://cpqpm5avg5hwd" path="res://resources/definitions/buildings/ProductionBuilding.cs" id="1_ovrsp"]
 [ext_resource type="Resource" uid="uid://bjq6un2cllyth" path="res://resources/goods/matters/矿石.tres" id="1_xf21k"]
 [ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="2_207fh"]
@@ -19,6 +20,8 @@ ExtResource("2_207fh"): 15
 OutputMatters = Dictionary[Object, int]({
 ExtResource("5_0nmsj"): 30
 })
+Icon = ExtResource("1_207fh")
+Texture = ExtResource("1_207fh")
 Name = "电弧熔炉"
 SortOrder = 4
 Summary = "生产合金"

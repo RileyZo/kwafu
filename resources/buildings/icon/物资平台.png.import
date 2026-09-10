@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cajdhcblknx1i"
-path="res://.godot/imported/光刻所.png-45128fa4f43131b019902d0088285a08.ctex"
+uid="uid://cggibdd13vyfw"
+path="res://.godot/imported/物资平台.png-df60e63f5a2fa98e2f44afbb811f331b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/buildings/icon/光刻所.png"
-dest_files=["res://.godot/imported/光刻所.png-45128fa4f43131b019902d0088285a08.ctex"]
+source_file="res://resources/buildings/icon/物资平台.png"
+dest_files=["res://.godot/imported/物资平台.png-df60e63f5a2fa98e2f44afbb811f331b.ctex"]
 
 [params]
 

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="WarehouseBuilding" format=3 uid="uid://5julbxj42dsb"]
 
 [ext_resource type="Script" uid="uid://dpgdi1smjpme0" path="res://resources/definitions/buildings/WarehouseBuilding.cs" id="1_5vyjo"]
+[ext_resource type="Texture2D" uid="uid://cfa1fopde0k85" path="res://resources/buildings/icon/智能物流.png" id="1_c8dj5"]
 [ext_resource type="Resource" uid="uid://cjuuwhs6vuvdh" path="res://resources/goods/matters/电路工具.tres" id="1_fp56u"]
 [ext_resource type="Resource" uid="uid://o45n6rfadedn" path="res://resources/goods/matters/银锭.tres" id="2_c8dj5"]
 [ext_resource type="Resource" uid="uid://cfeqbo4uohfl5" path="res://resources/goods/matters/磁芯.tres" id="3_8hxbr"]
@@ -9,6 +10,8 @@
 script = ExtResource("1_5vyjo")
 BaseCapacity = 750
 MaxCapacity = 1000
+Icon = ExtResource("1_c8dj5")
+Texture = ExtResource("1_c8dj5")
 Name = "智能物流"
 SortOrder = 4
 Summary = "增加物资容量上限"
