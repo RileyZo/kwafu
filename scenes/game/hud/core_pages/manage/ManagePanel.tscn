@@ -511,23 +511,10 @@ metadata/_tab_name = "建筑图"
 layout_mode = 2
 script = ExtResource("7_emki0")
 SuppliesItemList = NodePath("SuppliesPanel/MaterialsList")
-RegionNameLabel = NodePath("TitlePanel/RegionNameLabel")
-PopulationLabel = NodePath("TitlePanel/PopulationLabel")
+RegionNameLabel = NodePath("")
+PopulationLabel = NodePath("")
 metadata/_tab_index = 1
 metadata/_tab_name = "物资列表"
-
-[node name="TitlePanel" type="VBoxContainer" parent="MainOperationPanel/ManageTab/SuppliesList" unique_id=73073543]
-layout_mode = 2
-size_flags_vertical = 0
-
-[node name="RegionNameLabel" type="Label" parent="MainOperationPanel/ManageTab/SuppliesList/TitlePanel" unique_id=987150680]
-layout_mode = 2
-size_flags_horizontal = 0
-text = "区域名"
-
-[node name="PopulationLabel" type="Label" parent="MainOperationPanel/ManageTab/SuppliesList/TitlePanel" unique_id=573955353]
-layout_mode = 2
-text = "人口"
 
 [node name="SuppliesPanel" type="ScrollContainer" parent="MainOperationPanel/ManageTab/SuppliesList" unique_id=474386849]
 layout_mode = 2
