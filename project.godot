@@ -11,9 +11,11 @@ config_version=5
 [application]
 
 config/name="日出日落"
+config/version="1.0.0"
 run/main_scene="uid://cnnbckuhnky85"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://bg7c7oe75bmb3"
+config/windows_native_icon="res://icon.ico"
 
 [audio]
 
